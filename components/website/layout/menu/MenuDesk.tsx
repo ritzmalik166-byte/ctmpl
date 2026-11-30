@@ -76,9 +76,9 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
               </div>
             </div>
             <p className="absolute" style={{ left: 54, top: 9, width: 154, height: 23, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 19, lineHeight: "23.18px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Print</p>
-            <p className="absolute" style={{ left: 0, top: 52, width: 208, height: 59, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19.5px", color: "#67625e", whiteSpace: "pre-wrap" }}>Press ads, brochures and hoardings: everything that has to look good on paper.</p>
-            <p className="absolute" style={{ left: 0, top: 119, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
-            <div className="absolute" style={{ left: 0, top: 138, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
+            <p className="absolute" style={{ left: 0, top: 50, width: 208, height: 68, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We create impactful newspaper ads, brochures and hoardings that build brand visibility and make your message stand out.</p>
+            <p className="absolute" style={{ left: 0, top: 124, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
+            <div className="absolute" style={{ left: 0, top: 143, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
           </Link>
           <Link href="#" onClick={onNavigate} aria-label="Radio: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 266, top: 78, width: 208, height: 150 }}>
             <div className="absolute" style={{ left: 4, top: 4, width: 40, height: 40, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "#b84a0c", borderRadius: 8 }} />
@@ -90,9 +90,9 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
               </div>
             </div>
             <p className="absolute" style={{ left: 54, top: 9, width: 154, height: 23, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 19, lineHeight: "23.18px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Radio</p>
-            <p className="absolute" style={{ left: 0, top: 52, width: 208, height: 59, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19.5px", color: "#67625e", whiteSpace: "pre-wrap" }}>Jingles, spots and on-air campaigns people hum on the way to work.</p>
-            <p className="absolute" style={{ left: 0, top: 119, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
-            <div className="absolute" style={{ left: 0, top: 138, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
+            <p className="absolute" style={{ left: 0, top: 50, width: 208, height: 68, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We create radio jingles, engaging audio ads and on-air campaigns that keep your brand top-of-mind.</p>
+            <p className="absolute" style={{ left: 0, top: 124, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
+            <div className="absolute" style={{ left: 0, top: 143, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
           </Link>
           <Link href="#" onClick={onNavigate} aria-label="Production: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 26, top: 246, width: 208, height: 150 }}>
             <div className="absolute" style={{ left: 4, top: 4, width: 40, height: 40, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "#000000", borderRadius: 8 }} />
@@ -104,9 +104,9 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
               </div>
             </div>
             <p className="absolute" style={{ left: 54, top: 9, width: 154, height: 23, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 19, lineHeight: "23.18px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Production</p>
-            <p className="absolute" style={{ left: 0, top: 52, width: 208, height: 59, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19.5px", color: "#67625e", whiteSpace: "pre-wrap" }}>Films, ad shoots and reels, from the first storyboard to the final cut.</p>
-            <p className="absolute" style={{ left: 0, top: 119, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
-            <div className="absolute" style={{ left: 0, top: 138, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
+            <p className="absolute" style={{ left: 0, top: 50, width: 208, height: 68, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We produce engaging films, ad shoots and reels, taking ideas from storyboard to final cut.</p>
+            <p className="absolute" style={{ left: 0, top: 124, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
+            <div className="absolute" style={{ left: 0, top: 143, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
           </Link>
           <Link href="#" onClick={onNavigate} aria-label="Event Management: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 266, top: 246, width: 208, height: 150 }}>
             <div className="absolute" style={{ left: 4, top: 4, width: 40, height: 40, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "#11542a", borderRadius: 8 }} />
@@ -117,9 +117,9 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
               </div>
             </div>
             <p className="absolute" style={{ left: 54, top: 0, width: 154, height: 46, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 19, lineHeight: "23.18px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Event Management</p>
-            <p className="absolute" style={{ left: 0, top: 54, width: 208, height: 59, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19.5px", color: "#67625e", whiteSpace: "pre-wrap" }}>Launches, activations and stage shows, planned down to the last cue.</p>
-            <p className="absolute" style={{ left: 0, top: 121, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
-            <div className="absolute" style={{ left: 0, top: 140, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
+            <p className="absolute" style={{ left: 0, top: 50, width: 208, height: 68, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We plan and execute brand launches, corporate events and activations that create memorable audience experiences.</p>
+            <p className="absolute" style={{ left: 0, top: 124, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
+            <div className="absolute" style={{ left: 0, top: 143, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
           </Link>
           <Link href="#" onClick={onNavigate} aria-label="Artist Management: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 26, top: 414, width: 208, height: 150 }}>
             <div className="absolute" style={{ left: 4, top: 4, width: 40, height: 40, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "#a87c05", borderRadius: 8 }} />
@@ -129,9 +129,9 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
               </div>
             </div>
             <p className="absolute" style={{ left: 54, top: 0, width: 154, height: 46, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 19, lineHeight: "23.18px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Artist Management</p>
-            <p className="absolute" style={{ left: 0, top: 54, width: 208, height: 59, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19.5px", color: "#67625e", whiteSpace: "pre-wrap" }}>The right faces and voices for your brand, booked and looked after.</p>
-            <p className="absolute" style={{ left: 0, top: 121, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
-            <div className="absolute" style={{ left: 0, top: 140, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
+            <p className="absolute" style={{ left: 0, top: 50, width: 208, height: 68, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We connect your brand with suitable artists, handling bookings and coordination for smooth, memorable collaborations.</p>
+            <p className="absolute" style={{ left: 0, top: 124, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
+            <div className="absolute" style={{ left: 0, top: 143, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
           </Link>
           <Link href="#" onClick={onNavigate} aria-label="Digital Marketing: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 266, top: 414, width: 208, height: 150 }}>
             <div className="absolute" style={{ left: 4, top: 4, width: 40, height: 40, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "#55407a", borderRadius: 8 }} />
@@ -143,9 +143,9 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
               </div>
             </div>
             <p className="absolute" style={{ left: 54, top: 0, width: 154, height: 46, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 19, lineHeight: "23.18px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Digital Marketing</p>
-            <p className="absolute" style={{ left: 0, top: 54, width: 208, height: 59, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19.5px", color: "#67625e", whiteSpace: "pre-wrap" }}>Social, search and performance campaigns that turn scrolls into calls.</p>
-            <p className="absolute" style={{ left: 0, top: 121, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
-            <div className="absolute" style={{ left: 0, top: 140, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
+            <p className="absolute" style={{ left: 0, top: 50, width: 208, height: 68, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We create social, search and performance campaigns to grow visibility, attract audiences and generate leads.</p>
+            <p className="absolute" style={{ left: 0, top: 124, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
+            <div className="absolute" style={{ left: 0, top: 143, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
           </Link>
           <span aria-hidden="true" className="absolute" style={{ left: 26, top: 231.4, width: 448, height: 1.2, backgroundImage: "repeating-linear-gradient(90deg, #b38f5c 0 5px, transparent 5px 10px)" }} />
           <span aria-hidden="true" className="absolute" style={{ left: 26, top: 399.4, width: 448, height: 1.2, backgroundImage: "repeating-linear-gradient(90deg, #b38f5c 0 5px, transparent 5px 10px)" }} />
@@ -164,9 +164,9 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
               </div>
             </div>
             <p className="absolute" style={{ left: 92, top: 22, width: 204, height: 32, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 26, lineHeight: "31.72px", color: "#ffffff", whiteSpace: "pre" }}>Creative Agency</p>
-            <p className="absolute" style={{ left: 92, top: 58, width: 230, height: 42, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 14, lineHeight: "21px", color: "#fff4ec", whiteSpace: "pre-wrap" }}>Ideas, identities and campaigns, all made in-house in Noida.</p>
-            <p className="absolute" style={{ left: 92, top: 112, width: 94, height: 17, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 14, lineHeight: "16.94px", color: "#ffffff", whiteSpace: "pre" }}>Learn more →</p>
-            <div className="absolute" style={{ left: 92, top: 132, width: 94, height: 1.5, backgroundColor: "#fbf3e6" }} />
+            <p className="absolute" style={{ left: 92, top: 58, width: 236, height: 54, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "18px", color: "#fff4ec", whiteSpace: "pre-wrap" }}>We craft brand identities and advertising campaigns in-house in Noida to help businesses stand out.</p>
+            <p className="absolute" style={{ left: 92, top: 118, width: 94, height: 17, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 14, lineHeight: "16.94px", color: "#ffffff", whiteSpace: "pre" }}>Learn more →</p>
+            <div className="absolute" style={{ left: 92, top: 138, width: 94, height: 1.5, backgroundColor: "#fbf3e6" }} />
             <div className="absolute" style={{ left: 338, top: 30, width: 92, height: 84, transformOrigin: "0 0", transform: "matrix(0.99619, -0.08716, 0.08716, 0.99619, 0, 0)", backgroundColor: "#f7e08a", boxShadow: "0px 4px 6px 0px rgba(64,41,20,0.25)" }}>
               <p className="absolute" style={{ left: 8, top: 12, width: 76, height: 57, fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 18, lineHeight: "19px", color: "#3b3a6b", whiteSpace: "pre-wrap", textAlign: "center" }}>Made in Noida since 2008</p>
             </div>

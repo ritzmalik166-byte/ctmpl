@@ -74,8 +74,8 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
             </div>
             <div className="absolute" style={{ left: 56, top: 16, width: 262, height: 92.5 }}>
               <p className="absolute" style={{ left: 0, top: 0, width: 43, height: 22, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 18, lineHeight: "21.96px", color: "#2b2825", whiteSpace: "pre" }}>Print</p>
-              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 38, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19px", color: "#67625e", whiteSpace: "pre-wrap" }}>Press ads, brochures and hoardings: everything that has to look good on paper.</p>
-              <div className="absolute" style={{ left: 0, top: 68, width: 88, height: 24.5 }}>
+              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 51, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We create impactful newspaper ads, brochures and hoardings that build brand visibility and make your message stand out.</p>
+              <div className="absolute" style={{ left: 0, top: 80, width: 88, height: 24.5 }}>
                 <p className="absolute" style={{ left: 0, top: 4, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
                 <div className="absolute" style={{ left: 0, top: 23, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
               </div>
@@ -95,8 +95,8 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
             </div>
             <div className="absolute" style={{ left: 56, top: 16, width: 262, height: 92.5 }}>
               <p className="absolute" style={{ left: 0, top: 0, width: 49, height: 22, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 18, lineHeight: "21.96px", color: "#2b2825", whiteSpace: "pre" }}>Radio</p>
-              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 38, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19px", color: "#67625e", whiteSpace: "pre-wrap" }}>Jingles, spots and on-air campaigns people hum on the way to work.</p>
-              <div className="absolute" style={{ left: 0, top: 68, width: 88, height: 24.5 }}>
+              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 51, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We create radio jingles, engaging audio ads and on-air campaigns that keep your brand top-of-mind.</p>
+              <div className="absolute" style={{ left: 0, top: 80, width: 88, height: 24.5 }}>
                 <p className="absolute" style={{ left: 0, top: 4, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
                 <div className="absolute" style={{ left: 0, top: 23, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
               </div>
@@ -116,8 +116,8 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
             </div>
             <div className="absolute" style={{ left: 56, top: 16, width: 262, height: 92.5 }}>
               <p className="absolute" style={{ left: 0, top: 0, width: 97, height: 22, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 18, lineHeight: "21.96px", color: "#2b2825", whiteSpace: "pre" }}>Production</p>
-              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 38, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19px", color: "#67625e", whiteSpace: "pre-wrap" }}>Films, ad shoots and reels, from the first storyboard to the final cut.</p>
-              <div className="absolute" style={{ left: 0, top: 68, width: 88, height: 24.5 }}>
+              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 51, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We produce engaging films, ad shoots and reels, taking ideas from storyboard to final cut.</p>
+              <div className="absolute" style={{ left: 0, top: 80, width: 88, height: 24.5 }}>
                 <p className="absolute" style={{ left: 0, top: 4, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
                 <div className="absolute" style={{ left: 0, top: 23, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
               </div>
@@ -136,8 +136,8 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
             </div>
             <div className="absolute" style={{ left: 56, top: 16, width: 262, height: 92.5 }}>
               <p className="absolute" style={{ left: 0, top: 0, width: 167, height: 22, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 18, lineHeight: "21.96px", color: "#2b2825", whiteSpace: "pre" }}>Event Management</p>
-              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 38, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19px", color: "#67625e", whiteSpace: "pre-wrap" }}>Launches, activations and stage shows, planned down to the last cue.</p>
-              <div className="absolute" style={{ left: 0, top: 68, width: 88, height: 24.5 }}>
+              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 51, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We plan and execute brand launches, corporate events and activations that create memorable audience experiences.</p>
+              <div className="absolute" style={{ left: 0, top: 80, width: 88, height: 24.5 }}>
                 <p className="absolute" style={{ left: 0, top: 4, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
                 <div className="absolute" style={{ left: 0, top: 23, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
               </div>
@@ -155,8 +155,8 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
             </div>
             <div className="absolute" style={{ left: 56, top: 16, width: 262, height: 92.5 }}>
               <p className="absolute" style={{ left: 0, top: 0, width: 168, height: 22, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 18, lineHeight: "21.96px", color: "#2b2825", whiteSpace: "pre" }}>Artist Management</p>
-              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 38, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19px", color: "#67625e", whiteSpace: "pre-wrap" }}>The right faces and voices for your brand, booked and looked after.</p>
-              <div className="absolute" style={{ left: 0, top: 68, width: 88, height: 24.5 }}>
+              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 51, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We connect your brand with suitable artists, handling bookings and coordination for smooth, memorable collaborations.</p>
+              <div className="absolute" style={{ left: 0, top: 80, width: 88, height: 24.5 }}>
                 <p className="absolute" style={{ left: 0, top: 4, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
                 <div className="absolute" style={{ left: 0, top: 23, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
               </div>
@@ -176,8 +176,8 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
             </div>
             <div className="absolute" style={{ left: 56, top: 16, width: 262, height: 92.5 }}>
               <p className="absolute" style={{ left: 0, top: 0, width: 149, height: 22, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 18, lineHeight: "21.96px", color: "#2b2825", whiteSpace: "pre" }}>Digital Marketing</p>
-              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 38, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19px", color: "#67625e", whiteSpace: "pre-wrap" }}>Social, search and performance campaigns that turn scrolls into calls.</p>
-              <div className="absolute" style={{ left: 0, top: 68, width: 88, height: 24.5 }}>
+              <p className="absolute" style={{ left: 0, top: 26, width: 262, height: 51, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 12, lineHeight: "17px", color: "#67625e", whiteSpace: "pre-wrap" }}>We create social, search and performance campaigns to grow visibility, attract audiences and generate leads.</p>
+              <div className="absolute" style={{ left: 0, top: 80, width: 88, height: 24.5 }}>
                 <p className="absolute" style={{ left: 0, top: 4, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
                 <div className="absolute" style={{ left: 0, top: 23, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
               </div>
@@ -194,7 +194,7 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
                 </div>
               </div>
               <p className="absolute" style={{ left: 20, top: 80, width: 188, height: 29, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 24, lineHeight: "29.28px", color: "#ffffff", whiteSpace: "pre" }}>Creative Agency</p>
-              <p className="absolute" style={{ left: 20, top: 114, width: 200, height: 60, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 14, lineHeight: "20px", color: "#fff4ec", whiteSpace: "pre-wrap" }}>Ideas, identities and campaigns, all made in-house in Noida.</p>
+              <p className="absolute" style={{ left: 20, top: 114, width: 278, height: 60, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "19px", color: "#fff4ec", whiteSpace: "pre-wrap" }}>We craft brand identities and advertising campaigns in-house in Noida to help businesses stand out.</p>
               <p className="absolute" style={{ left: 20, top: 184, width: 94, height: 17, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 14, lineHeight: "16.94px", color: "#ffffff", whiteSpace: "pre" }}>Learn more →</p>
               <div className="absolute" style={{ left: 20, top: 204, width: 94, height: 1.5, backgroundColor: "#fbf3e6" }} />
               <div className="absolute" style={{ left: 222, top: 22, width: 82, height: 76, transformOrigin: "0 0", transform: "matrix(0.99452, -0.10453, 0.10453, 0.99452, 0, 0)", backgroundColor: "#f7e08a", boxShadow: "0px 4px 6px 0px rgba(64,41,20,0.25)" }}>
