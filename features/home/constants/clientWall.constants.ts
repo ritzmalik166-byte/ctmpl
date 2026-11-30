@@ -37,7 +37,7 @@ export const clientWallCopy = {
   heading: "Every brand that's walked through our door.",
   intro: "On your way out of the studio, have a look at the reception wall: thirty more brands that have trusted us with their stories, campaigns and launches.",
   /** The paper notice pinned up by the heading. */
-  sign: { count: "30+", text: "brands & counting" },
+  sign: { count: "200+", text: "brands & counting" },
   listLabel: "Our clients",
 } as const;
 
