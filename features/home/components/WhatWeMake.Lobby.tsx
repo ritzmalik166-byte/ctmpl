@@ -5,7 +5,7 @@ import { INITIAL_FLOOR } from "../constants/whatWeMake.constants";
 import { BuildingDirectory, FloorDetails, FloorSelect } from "./WhatWeMake.Directory";
 import { Lift } from "./WhatWeMake.Lift";
 import { FloorArtworkPreloader } from "./WhatWeMake.Floors";
-import { scrollToElement } from "@/lib/scroll/smoothScroll";
+import { scrollToElement, scrollToRange } from "@/lib/scroll/smoothScroll";
 
 /**
  * The lobby: press a floor in the directory (or "Next floor") and the lift rides to it.
@@ -13,25 +13,43 @@ import { scrollToElement } from "@/lib/scroll/smoothScroll";
  *  - scene:     the studio inside the car (swapped while the doors are shut)
  *  - current:   the floor the lift has arrived at (its row is lit, its details shown)
  *
- * Laid out in the section's panel, which (below xl) is whatever height is left
- * of one screen under the heading:
+ * Laid out in the section's panel, which on lg (below xl) is whatever height is
+ * left of one screen under the heading (phones and tablets let the section grow
+ * with its content, so nothing is squeezed):
  *  - xl: the Figma desktop frame, to its coordinates (1440 wide): the directory
  *    on the left, the floor's details in the middle, the lift on the right;
  *  - lg: the same three side by side, scaled to the screen's height;
- *  - md: the directory and the details stacked on the left, the lift beside them;
+ *  - md: the directory (rows of a fixed height) and the details stacked on the
+ *    left, the lift beside them at its own shape;
  *  - phones: the floors as a dropdown on top, the lift in the middle (taking the
  *    height that's left), the floor's details under it.
  * Below xl the lift fits its box (as tall as the panel allows, never wider than
  * its column). Picking a floor brings the lift into view if it isn't, so the
- * ride is never missed.
+ * ride is never missed; as its doors open, the page glides on to that floor's
+ * details if they aren't all on screen (phones and tablets: under the lift or
+ * the directory).
  */
 export function WhatWeMakeLobby() {
   const [requested, setRequested] = useState(INITIAL_FLOOR);
   const [scene, setScene] = useState(INITIAL_FLOOR);
   const [current, setCurrent] = useState(INITIAL_FLOOR);
   const liftRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+  // a ride the visitor asked for (not the first floor on load), and the pending move down to its details
+  const picked = useRef(false);
+
+  const doorsOpening = () => {
+    if (!picked.current) return;
+    picked.current = false;
+    const card = cardRef.current;
+    if (!card) return;
+    const { top, bottom } = card.getBoundingClientRect();
+    if (top >= 70 && bottom <= window.innerHeight) return; // all there already
+    scrollToRange(top + window.scrollY, bottom + window.scrollY);
+  };
 
   const select = (floor: number) => {
+    picked.current = true;
     setRequested(floor);
     const lift = liftRef.current;
     if (!lift) return;
@@ -53,18 +71,18 @@ export function WhatWeMakeLobby() {
           onSelect={select}
           className="max-md:hidden md:min-h-0 md:shrink lg:w-[clamp(290px,36%,400px)] lg:flex-none lg:shrink-0 xl:absolute xl:top-[402px] xl:left-[101px] xl:w-[440px]"
         />
-        <div data-wwm="card" className="lg:min-w-0 lg:flex-1 lg:self-center xl:absolute xl:top-[472px] xl:left-[601px] xl:w-[325px]">
+        <div ref={cardRef} data-wwm="card" className="lg:min-w-0 lg:flex-1 lg:self-center xl:absolute xl:top-[472px] xl:left-[601px] xl:w-[325px]">
           <FloorDetails floor={current} onSelect={select} />
         </div>
       </div>
       <FloorArtworkPreloader />
-      {/* below xl a box the lift fits in (a size container: see Lift) */}
+      {/* below xl a box the lift fits in (a size container: see Lift); on phones it has its own height, so the lift shows big */}
       <div
         ref={liftRef}
         data-wwm="lift"
-        className="flex w-full items-start justify-center drop-shadow-[0_22px_24px_rgba(60,45,30,0.22)] max-md:order-2 max-md:min-h-[150px] max-md:flex-1 max-xl:[container-type:size] md:h-full md:w-[45%] md:shrink-0 md:items-center md:justify-end lg:w-[30%] xl:absolute xl:top-[395px] xl:left-[955px] xl:block xl:h-auto xl:w-[368px]"
+        className="flex w-full items-start justify-center drop-shadow-[0_22px_24px_rgba(60,45,30,0.22)] max-md:order-2 max-md:h-[min(128vw,560px)] max-md:flex-none max-xl:[container-type:size] md:w-[45%] md:shrink-0 md:items-center md:justify-end md:max-lg:aspect-[428/619] md:max-lg:self-center lg:h-full lg:w-[30%] xl:absolute xl:top-[395px] xl:left-[955px] xl:block xl:h-auto xl:w-[368px]"
       >
-        <Lift target={requested} initialFloor={INITIAL_FLOOR} sceneFloor={scene} onSceneChange={setScene} onArrive={setCurrent} />
+        <Lift target={requested} initialFloor={INITIAL_FLOOR} sceneFloor={scene} onSceneChange={setScene} onArrive={setCurrent} onDoorsOpen={doorsOpening} />
       </div>
     </>
   );

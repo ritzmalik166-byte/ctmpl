@@ -33,7 +33,7 @@ const [headingFirst, headingRest] = (() => {
 function WhatWeMakeSection() {
   const ref = useWhatWeMakeReveal();
   return (
-    <section ref={ref} id="what-we-make" className="relative isolate flex h-svh min-h-[600px] flex-col overflow-hidden py-[clamp(1.5rem,5svh,3.5rem)] md:min-h-[620px] xl:block xl:h-[1135px] xl:min-h-0 xl:py-0">
+    <section ref={ref} id="what-we-make" className="relative isolate flex h-svh min-h-[600px] flex-col overflow-hidden max-lg:h-auto py-[clamp(1.5rem,5svh,3.5rem)] md:min-h-[620px] xl:block xl:h-[1135px] xl:min-h-0 xl:py-0">
       {/* paper, washed almost white */}
       <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(250,247,242,0.84)]" />

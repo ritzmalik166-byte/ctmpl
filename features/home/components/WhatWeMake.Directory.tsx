@@ -35,14 +35,14 @@ type FloorRowProps = { floor: Floor; current: boolean; pending: boolean; onSelec
  */
 function FloorRow({ floor, current, pending, onSelect }: FloorRowProps) {
   return (
-    <li data-wwm="floor" className="border-b border-[rgba(70,58,44,0.13)] md:max-xl:flex md:max-xl:min-h-0 md:max-xl:shrink md:max-xl:basis-[60px]">
+    <li data-wwm="floor" className="border-b border-[rgba(70,58,44,0.13)] lg:max-xl:flex lg:max-xl:min-h-0 lg:max-xl:shrink lg:max-xl:basis-[60px]">
       <button
         type="button"
         onClick={() => onSelect(floor.number)}
         aria-current={current ? "true" : undefined}
         aria-label={`Ride to floor ${floor.number}: ${floor.name}`}
         className={cn(
-          "group relative flex h-14 w-full cursor-pointer items-center gap-4 rounded-[4px] pr-[15px] pl-3 text-left outline-none transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#b84530] md:h-full md:gap-[clamp(10px,1.6vw,16px)] md:pl-[15px] xl:h-[63px] xl:gap-[19px]",
+          "group relative flex h-14 w-full cursor-pointer items-center gap-4 rounded-[4px] pr-[15px] pl-3 text-left outline-none transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#b84530] md:h-[52px] md:gap-[clamp(10px,1.6vw,16px)] lg:h-full md:pl-[15px] xl:h-[63px] xl:gap-[19px]",
           current ? "bg-[#eee2ca]" : pending ? "bg-[#eee2ca]/55" : "hover:bg-[#eee2ca]/45"
         )}
       >

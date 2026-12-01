@@ -284,7 +284,7 @@ export function DeskChannel({ active, onOpen, variant = "desk" }: DeskChannelPro
 
   return (
     <div
-      className={cn(frame ? "pointer-events-auto absolute" : "relative mx-auto w-full max-w-[440px]")}
+      className={cn(frame ? "pointer-events-auto absolute" : "relative mx-auto w-full max-w-[440px] md:max-w-none")}
       style={frame ? { left: frame.left, top: frame.top, width: frame.width, height: frame.height } : { height }}
       role="group"
       aria-roledescription="carousel"

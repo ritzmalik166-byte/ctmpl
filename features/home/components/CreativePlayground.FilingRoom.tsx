@@ -102,16 +102,16 @@ export function FilingRoom() {
 
   return (
     <div ref={ref}>
-      {/* phones: no room, just the case file to flip through, and the clients' drawers under it */}
-      <div className="site-container md:hidden">
+      {/* phones and tablets: no room, just the case file to flip through, and the clients' drawers under it */}
+      <div className="site-container lg:hidden">
         <CaseBook active={active} onSelect={open} />
-        <div className="mt-12 mb-2">
+        <div className="mx-auto mt-12 mb-2 md:mt-14">
           <DeskChannel variant="strip" active={active} onOpen={open} />
         </div>
       </div>
 
-      {/* md up: the room, scaled as one piece to the screen (see PlaygroundStage) */}
-      <div data-cp="room" className="max-md:hidden">
+      {/* lg up: the room, scaled as one piece to the screen (see PlaygroundStage) */}
+      <div data-cp="room" className="max-lg:hidden">
         <PlaygroundStage>
           {/* (its top edge fades into the section's wall above, so there's no line between them) */}
           <div className="pointer-events-none absolute top-[339px] left-0 h-[844px] w-[1440px] [mask-image:linear-gradient(to_bottom,transparent,black_90px)]">
@@ -196,7 +196,7 @@ export function FilingRoom() {
                 {creativePlaygroundCopy.caseFileTab}
               </p>
             </div>
-            <CaseFile />
+            <CaseFile active={active} />
             </div>
           </div>
 
@@ -211,8 +211,8 @@ export function FilingRoom() {
         </PlaygroundStage>
       </div>
 
-      {/* all the work (phones; from md it's the almirah's bottom drawer) */}
-      <div data-cp="controls" className="site-container mt-8 flex justify-center md:hidden">
+      {/* all the work (phones and tablets; from lg it's the almirah's bottom drawer) */}
+      <div data-cp="controls" className="site-container mt-8 flex justify-center lg:hidden">
         <ButtonLink href={creativePlaygroundCopy.projectsHref} variant="folded">
           {/* the button capitalises words; this label stays in sentence case */}
           <span className="normal-case">{creativePlaygroundCopy.viewAll}</span>

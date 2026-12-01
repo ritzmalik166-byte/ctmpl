@@ -1,7 +1,7 @@
 "use client";
 
 import gsap from "gsap";
-import { usePuppet } from "./puppet";
+import { usePuppet, type PartQuery } from "./puppet";
 import { LIFT_DOORS_OPEN } from "./WhatWeMake.Lift";
 
 /**
@@ -347,12 +347,13 @@ export function useEventsStage() {
  * Floor 7 · Artists. She waves hello: the forearm and hand swing from the
  * elbow (the arm follows a little from the shoulder), and she smiles as she
  * waves (a smile, a bright open smile on "hel-lo", then a smile again), with a
- * small head tilt and bounce. Then a pause. The gold star shines every 3 s.
+ * small head tilt and bounce. Then a pause. She blinks now and then, and the
+ * gold star shines every 3 s.
  */
 export function useArtistsCarpet() {
   return usePuppet((q) => {
-    const [artist, head, forearm, glint, star, glow, gleam] = [
-      q("artist"), q("head"), q("forearm"), q("glint"), q("star"), q("star-glow"), q("star-gleam"),
+    const [artist, head, eyes, forearm, star, glow, gleam] = [
+      q("artist"), q("head"), q("eye"), q("forearm"), q("star"), q("star-glow"), q("star-gleam"),
     ];
 
     // hello: smile, wave, "hel-lo", smile on, then back to rest
@@ -366,10 +367,7 @@ export function useArtistsCarpet() {
       .to(forearm, { rotation: 0, duration: 0.35, ease: "sine.out" }, 1.71)
       .to(head, { rotation: 2, duration: 0.5, ease: "sine.inOut" }, 0.1)
       .to(head, { rotation: 0, duration: 0.6, ease: "sine.inOut" }, 1.9)
-      .to(artist, { yPercent: -0.35, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.4)
-      // her sunglasses catch the light as she turns to us (her eyes are behind them, so no blink)
-      .fromTo(glint, { left: "-40%", opacity: 1 }, { left: "120%", duration: 0.55, ease: "power1.inOut", immediateRender: false }, 1.95)
-      .set(glint, { opacity: 0 }, 2.5);
+      .to(artist, { yPercent: -0.35, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.4);
 
     // the star: 3 s rest, then a warm glow, a little swell and a gleam across it
     const shine = gsap.timeline({ repeat: -1 });
@@ -382,8 +380,9 @@ export function useArtistsCarpet() {
       .to(star, { scale: 1, duration: 0.6, ease: "power2.inOut" }, "shine+=0.6")
       .to(glow, { opacity: 0, duration: 0.7, ease: "power2.in" }, "shine+=0.6");
 
+    const blinking = squashBlink(eyes);
     const breathing = gsap.to(artist, { scaleY: 1.006, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    return [hello, shine, breathing];
+    return [hello, shine, blinking, breathing];
   });
 }
 
@@ -450,6 +449,66 @@ export function useDigitalGrowth() {
 
     const blinking = squashBlink(eyes);
     const breathing = gsap.to(strategist, { scaleY: 1.006, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    return [show, chart, blinking, breathing];
+    return [show, chart, blinking, breathing, ...tabletVideo(q)];
   });
+}
+
+/**
+ * The reel on floor 8's tablet: four scenes of 2.4 s each, cross-fading — a post
+ * collecting likes, an arrow landing on its target, bars and a trend rising to
+ * "+240%", visitors dropping through a funnel into a lead — with the progress
+ * bar running under them and the REC light blinking.
+ */
+function tabletVideo(q: PartQuery) {
+  const [scenes, rec, progress, likes, hearts, ring, arrow, bars, trend, stat, dots, lead] = [
+    q("vid-scene"), q("vid-rec"), q("vid-progress"), q("vid-likes"), q("vid-heart"), q("vid-ring"),
+    q("vid-arrow"), q("vid-bar"), q("vid-trend"), q("vid-stat"), q("vid-dot"), q("vid-lead"),
+  ];
+  if (scenes.length < 4) return [];
+  const SCENE = 2.4;
+  const LOOP = SCENE * scenes.length;
+
+  gsap.set([likes, progress], { scaleX: 0, transformOrigin: "0% 50%" });
+  gsap.set(bars, { scaleY: 0.1, transformOrigin: "50% 100%" });
+  gsap.set([ring, lead, stat], { transformOrigin: "50% 50%" });
+
+  const video = gsap.timeline({ repeat: -1 });
+  video.fromTo(progress, { scaleX: 0 }, { scaleX: 1, duration: LOOP, ease: "none" }, 0);
+  scenes.forEach((scene, i) => {
+    const at = i * SCENE;
+    if (i > 0) video.fromTo(scene, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, at);
+    video.to(scene, { opacity: 0, duration: 0.3, ease: "power1.in" }, at + SCENE - 0.3);
+  });
+  video.set(scenes[0], { opacity: 1 }, LOOP); // the loop starts on the post again
+
+  // 1 · the likes bar fills and hearts float up off the post
+  video
+    .fromTo(likes, { scaleX: 0.08 }, { scaleX: 1, duration: 1.6, ease: "power2.out" }, 0.2)
+    .fromTo(hearts, { y: 0, opacity: 0, scale: 0.6 }, { y: -46, opacity: 1, scale: 1, duration: 0.9, ease: "power1.out", stagger: 0.3 }, 0.3)
+    .to(hearts, { opacity: 0, duration: 0.4, stagger: 0.3 }, 1.0);
+
+  // 2 · the arrow flies in and the target pulses
+  const t2 = SCENE;
+  video
+    .fromTo(arrow, { x: 34, y: -34, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.45, ease: "power3.in" }, t2 + 0.35)
+    .fromTo(ring, { scale: 1 }, { scale: 1.08, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 3 }, t2 + 0.8)
+    .fromTo(arrow, { rotation: 0, svgOrigin: "60 88" }, { rotation: 3, duration: 0.08, yoyo: true, repeat: 5, ease: "sine.inOut" }, t2 + 0.8);
+
+  // 3 · bars rise one by one, the trend draws, the number pops
+  const t3 = SCENE * 2;
+  video
+    .fromTo(bars, { scaleY: 0.1 }, { scaleY: 1, duration: 0.5, ease: "back.out(1.6)", stagger: 0.15 }, t3 + 0.25)
+    .fromTo(trend, { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 1, ease: "power1.inOut" }, t3 + 0.4)
+    .fromTo(stat, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.2)" }, t3 + 1.2);
+
+  // 4 · visitors drop through the funnel, the lead pops
+  const t4 = SCENE * 3;
+  video
+    .fromTo(dots, { y: 0, opacity: 0 }, { y: 0, opacity: 1, duration: 0.15, stagger: 0.18 }, t4 + 0.2)
+    .to(dots, { y: 90, x: (i: number, el: SVGCircleElement) => 60 - Number(el.getAttribute("cx")), duration: 0.75, ease: "power2.in", stagger: 0.18 }, t4 + 0.3)
+    .to(dots, { opacity: 0, duration: 0.1, stagger: 0.18 }, t4 + 0.95)
+    .fromTo(lead, { scale: 1 }, { scale: 1.14, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 3 }, t4 + 1.2);
+
+  const recBlink = gsap.to(rec, { opacity: 0.25, duration: 0.6, ease: "steps(1)", yoyo: true, repeat: -1 });
+  return [video, recBlink];
 }

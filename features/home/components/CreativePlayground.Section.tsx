@@ -25,7 +25,7 @@ function CreativePlaygroundSection() {
   const ref = useCreativePlaygroundReveal();
   return (
     <section ref={ref} id="creative-playground" // (no padding under the room: it ends the section; phones keep a little under their "View all projects" button)
-      className="relative isolate overflow-hidden pt-12 pb-10 md:pt-16 md:pb-0">
+      className="relative isolate overflow-hidden pt-12 pb-10 md:pt-16 lg:pb-0">
       {/* paper wall, washed the filing room's own peach, so the heading is on the room's wall (one scene, not a band above it) */}
       <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover object-top" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(239,205,170,0.86)]" />
