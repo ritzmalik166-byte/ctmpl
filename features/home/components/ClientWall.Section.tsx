@@ -5,6 +5,7 @@ import Image from "next/image";
 import SectionLabel from "@/components/website/shared/SectionLabel";
 import { useScrollReveal } from "@/lib/animations/scrollReveal";
 import { useClientWall } from "../animations/ClientWall";
+import { ClientWallSign } from "./ClientWall.Sign";
 import { clientWallCopy, frameStyles, wallLights, wallRows, type WallClient } from "../constants/clientWall.constants";
 import paperWall from "@/public/images/website/home/who-we-are/paper-wall.jpg";
 
@@ -111,24 +112,8 @@ function ClientWallSection() {
             {clientWallCopy.intro}
           </p>
         </div>
-        {/* the notice: a sheet pinned to the wall, "30+" cut from terracotta paper */}
-        <div data-sign className="relative -rotate-2 bg-[#fbf5e8] px-6 pt-6 pb-4 shadow-[1px_2px_0_rgba(60,40,20,0.15),4px_14px_18px_-8px_rgba(60,40,20,0.4)] md:px-7">
-          <span aria-hidden="true" className={`absolute inset-0 opacity-50 ${GRAIN}`} />
-          {["left-[14px]", "right-[14px]"].map((at, i) => (
-            <span
-              key={at}
-              aria-hidden="true"
-              className={`absolute top-[7px] ${at} block size-[12px] rounded-full shadow-[1px_2px_2px_rgba(40,25,10,0.35)]`}
-              style={{ background: `radial-gradient(circle at 35% 30%, rgba(255,255,255,0.7) 0 1.5px, transparent 2.5px), ${i ? "#1f57a5" : "#c0392b"}` }}
-            />
-          ))}
-          <p className="relative flex items-center gap-3">
-            <span className="relative bg-[#c8714f] px-[10px] py-[2px] font-instrument text-[40px] leading-none font-bold text-[#fbf5e8] shadow-[1px_2px_0_rgba(60,40,20,0.2)] md:text-[48px]" style={{ clipPath: TORN }}>
-              {clientWallCopy.sign.count}
-            </span>
-            <span className="max-w-[110px] font-typewriter text-[12px] leading-[1.35] font-bold tracking-[0.12em] text-ink-soft uppercase md:text-[13px]">{clientWallCopy.sign.text}</span>
-          </p>
-        </div>
+        {/* the notice: a sheet pinned to the wall, the count cut from terracotta paper (comes alive on hover) */}
+        <ClientWallSign />
       </div>
 
       {/* the gallery: the track of paper lamps, and the rows of frames under them */}

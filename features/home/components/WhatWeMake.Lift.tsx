@@ -35,6 +35,8 @@ type LiftProps = {
   sceneFloor: number;
   onSceneChange: (floor: number) => void;
   onArrive: (floor: number) => void;
+  /** The doors start to open on the floor. */
+  onDoorsOpen?: (floor: number) => void;
 };
 
 /**
@@ -43,8 +45,8 @@ type LiftProps = {
  * parent's width (368px wide on desktop); below xl its parent is a size
  * container and it's as big as fits in it. It scales as one piece.
  */
-export function Lift({ target, initialFloor, sceneFloor, onSceneChange, onArrive }: LiftProps) {
-  const ref = useLiftRide(target, initialFloor, { onSceneChange, onArrive });
+export function Lift({ target, initialFloor, sceneFloor, onSceneChange, onArrive, onDoorsOpen }: LiftProps) {
+  const ref = useLiftRide(target, initialFloor, { onSceneChange, onArrive, onDoorsOpen });
   const { car, dial, label } = LIFT;
 
   return (

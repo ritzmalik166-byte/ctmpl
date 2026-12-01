@@ -9,6 +9,8 @@ type LiftCallbacks = {
   onSceneChange: (floor: number) => void;
   /** The lift has arrived at this floor (doors about to open). */
   onArrive: (floor: number) => void;
+  /** The doors start to open on this floor. */
+  onDoorsOpen?: (floor: number) => void;
 };
 
 /** Seconds of travel per floor, and the limits for a whole ride. */
@@ -31,13 +33,13 @@ const MAX_TRAVEL = 2.8;
  */
 export const LIFT_DOORS_OPEN = "lift:doors-open";
 
-export function useLiftRide(target: number, initialFloor: number, { onSceneChange, onArrive }: LiftCallbacks) {
+export function useLiftRide(target: number, initialFloor: number, { onSceneChange, onArrive, onDoorsOpen }: LiftCallbacks) {
   const ref = useRef<HTMLDivElement>(null);
   const state = useRef({ floor: initialFloor, busy: false, pending: null as number | null, doorsOpen: true });
-  const callbacks = useRef({ onSceneChange, onArrive });
+  const callbacks = useRef({ onSceneChange, onArrive, onDoorsOpen });
   const ridesRef = useRef<gsap.core.Timeline | null>(null);
   useEffect(() => {
-    callbacks.current = { onSceneChange, onArrive };
+    callbacks.current = { onSceneChange, onArrive, onDoorsOpen };
   });
 
   // Doors start open (slid into the walls); stop any ride if the section unmounts.
@@ -80,6 +82,7 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
         callbacks.current.onArrive(to);
         s.floor = to;
         s.busy = false;
+        callbacks.current.onDoorsOpen?.(to);
         return;
       }
 
@@ -140,6 +143,7 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
         .add(() => {
           root.dataset.doors = "open";
           root.querySelector('[data-lift="scene"]')?.dispatchEvent(new Event(LIFT_DOORS_OPEN));
+          callbacks.current.onDoorsOpen?.(to);
         }, "+=0.1")
         .to(doorL, { xPercent: -100, duration: 0.8, ease: "power2.inOut" }, "<")
         .to(doorR, { xPercent: 100, duration: 0.8, ease: "power2.inOut" }, "<")

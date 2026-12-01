@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { caseFileLabels, creativePlaygroundCopy, playgroundCases } from "../constants/creativePlayground.constants";
 import paperBlank from "@/public/images/website/home/creative-playground/case-file/paper-blank.png";
+import { CreativeCaption, CreativeShot } from "./CreativePlayground.Creatives";
 import stampApproved from "@/public/images/website/home/creative-playground/case-file/stamp-approved.png";
 
 /** How long a page takes to turn (s). */
@@ -14,47 +15,58 @@ const SWIPE = 40;
 /** A press that moves less than this (px) is a tap: it turns to the next page. */
 const TAP = 10;
 
-/** One page of the case file: the campaign photo clipped on, the typed details and the APPROVED stamp. */
-function CasePage({ index }: { index: number }) {
-  const { client, cover, file } = playgroundCases[index];
+/**
+ * One page of the case file: the client's work clipped on (tablets only; `open`:
+ * it's the page lying open), the typed details, the brief and the APPROVED
+ * stamp. `sizer`: drawn invisibly in the flow, to give the book its height.
+ */
+function CasePage({ index, open = false, sizer = false }: { index: number; open?: boolean; sizer?: boolean }) {
+  const { client, creative, file } = playgroundCases[index];
   return (
-    <div className="absolute inset-0 overflow-hidden rounded-[3px] shadow-[0_2px_6px_rgba(60,44,20,0.18)]">
-      <Image src={paperBlank} alt="" fill sizes="340px" className="pointer-events-none object-cover" />
-      <div className="absolute inset-0 flex flex-col px-[7%] pt-[7%] pb-[6%]">
+    <div
+      aria-hidden={sizer || undefined}
+      className={sizer ? "invisible col-start-1 row-start-1" : "absolute inset-0 overflow-hidden rounded-[3px] shadow-[0_2px_6px_rgba(60,44,20,0.18)]"}
+    >
+      {!sizer && <Image src={paperBlank} alt="" fill sizes="(min-width: 768px) 420px, 340px" className="pointer-events-none object-cover" />}
+      <div className="relative flex flex-col px-[7%] pt-[7%] pb-[6%]">
         <p className="font-typewriter text-[10px] leading-none font-bold tracking-[1.8px] text-[#a17351] uppercase">
           {caseFileLabels.title}
         </p>
-        {/* the photo, in a polaroid with a paperclip */}
-        <div className="relative mx-auto mt-[7%] w-[86%] -rotate-2 bg-white p-[3%] pb-[8%] shadow-[0_3px_8px_rgba(60,44,20,0.25)]">
-          <div className="relative aspect-[270/202] overflow-hidden">
-            <Image src={cover} alt={`${client} campaign artwork`} fill sizes="290px" className="object-cover" />
+        {/* the photo, in a polaroid with a paperclip (tablets; phones have just the details) */}
+        <div className="relative mx-auto mt-[7%] w-[86%] -rotate-2 bg-white p-[3%] pb-[4%] shadow-[0_3px_8px_rgba(60,44,20,0.25)] max-md:hidden">
+          <div className="relative aspect-[270/166.5] overflow-hidden">
+            {!sizer && <CreativeShot client={client} creative={creative} open={open} sizes="380px" />}
           </div>
+          <CreativeCaption client={client} services={file.services} className="mt-[4%]" />
           <span aria-hidden="true" className="absolute -top-2.5 left-[14%] h-7 w-2.5 rounded-full border-2 border-[#9aa1a8] bg-transparent" />
         </div>
         {/* the typed details */}
-        <dl className="mt-[8%] grid grid-cols-[auto_1fr] gap-x-3 gap-y-2.5 font-typewriter">
+        <dl className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-3 font-typewriter md:mt-[7%]">
           {[
             [caseFileLabels.client, file.client],
             [caseFileLabels.campaign, file.campaign],
             [caseFileLabels.services, file.services],
           ].map(([label, value]) => (
             <div key={label} className="contents">
-              <dt className="pt-px text-[9px] leading-none font-bold tracking-[1.2px] text-[#625d58] uppercase">{label}</dt>
-              <dd className="text-[13px] leading-[1.25] text-[#3f3b38]">{value}</dd>
+              <dt className="pt-[3px] text-[9px] leading-none font-bold tracking-[1.2px] text-[#625d58] uppercase">{label}</dt>
+              <dd className="text-[14px] leading-[1.3] break-words text-[#3f3b38]">{value}</dd>
             </div>
           ))}
         </dl>
-      </div>
-      {/* APPROVED, stamped over the photo's corner (the details under it stay clear) */}
-      <div data-book="stamp" className="absolute top-[47%] right-[4%] aspect-[214/88] w-[40%] -rotate-6">
-        <Image src={stampApproved} alt="Approved" fill sizes="160px" className="pointer-events-none" />
+        {/* the brief */}
+        <p className="mt-5 font-typewriter text-[9px] leading-none font-bold tracking-[1.2px] text-[#625d58] uppercase">{caseFileLabels.brief}</p>
+        <p className="mt-2 font-typewriter text-[12.5px] leading-[1.55] break-words text-[#3f3b38]">{file.brief}</p>
+        {/* APPROVED, stamped at the foot of the page (clear of the text) */}
+        <div data-book={sizer ? undefined : "stamp"} className="pointer-events-none relative mt-4 aspect-[214/88] w-[42%] max-w-[150px] -rotate-6 self-end">
+          {!sizer && <Image src={stampApproved} alt="Approved" fill sizes="150px" className="pointer-events-none" />}
+        </div>
       </div>
     </div>
   );
 }
 
 /**
- * Phones (below md): the case files as one file you flip through like a book,
+ * Phones and tablets (below lg): the case files as one file you flip through like a book,
  * instead of the filing room. Each case is a page; choosing another (the client
  * buttons, the arrows, the name slider, or a swipe across the file) turns the
  * pages over to it (a tap or click on the file turns to the next one): forward,
@@ -124,7 +136,7 @@ export function CaseBook({ active, onSelect }: { active: number; onSelect: (inde
       role="button"
       tabIndex={0}
       aria-label={`${creativePlaygroundCopy.caseFileTab}: ${playgroundCases[active].client}. ${creativePlaygroundCopy.next}`}
-      className="relative mx-auto w-full max-w-[340px] cursor-pointer touch-pan-y pt-7 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#b96245] focus-visible:ring-offset-4"
+      className="relative mx-auto w-full max-w-[340px] cursor-pointer md:max-w-[420px] touch-pan-y pt-7 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#b96245] focus-visible:ring-offset-4"
       onKeyDown={(e) => {
         if (e.key !== "Enter" && e.key !== " ") return;
         e.preventDefault();
@@ -142,11 +154,15 @@ export function CaseBook({ active, onSelect }: { active: number; onSelect: (inde
       </div>
       <div className="relative rounded-md bg-[#e2be82] p-[4%] shadow-[0_10px_22px_rgba(60,44,20,0.28)]">
         {/* the pages; perspective so a turning page lifts towards us */}
-        <div className="relative aspect-[320/392] [perspective:1400px]">
+        <div className="relative grid [perspective:1400px]">
+          {/* every case's page, drawn invisibly on top of one another: the book is as tall as the longest, so no page's text ever runs off it */}
+          {playgroundCases.map((c, i) => (
+            <CasePage key={c.client} index={i} sizer />
+          ))}
           {/* a hint of the pages underneath */}
           <span aria-hidden="true" className="absolute inset-0 translate-x-[3px] translate-y-[3px] rounded-[3px] bg-[#efe6d2]" />
           <div data-book="base" className="absolute inset-0">
-            <CasePage key={view.base} index={view.base} />
+            <CasePage key={view.base} index={view.base} open={view.leaf === null} />
           </div>
           {view.leaf !== null && (
             // the turning page: its front is the page, its back plain paper; it turns about the spine (left edge)
@@ -156,7 +172,7 @@ export function CaseBook({ active, onSelect }: { active: number; onSelect: (inde
                 <span data-book="shade" className="absolute inset-0 rounded-[3px] bg-black opacity-0" />
               </div>
               <div className="absolute inset-0 rotate-y-180 overflow-hidden rounded-[3px] backface-hidden">
-                <Image src={paperBlank} alt="" fill sizes="340px" className="pointer-events-none -scale-x-100 object-cover" />
+                <Image src={paperBlank} alt="" fill sizes="(min-width: 768px) 420px, 340px" className="pointer-events-none -scale-x-100 object-cover" />
               </div>
             </div>
           )}

@@ -6,49 +6,55 @@ import { useAiCreativesStudio, useArtistsCarpet, useDigitalGrowth, useEventsStag
 import { floorByNumber, whatWeMakeCopy } from "../constants/whatWeMake.constants";
 import { STAGE_CONFETTI } from "../constants/stageConfetti.constants";
 import { Layer } from "./Puppet";
+import { TabletVideo } from "./WhatWeMake.TabletVideo";
 // floors 3-8: the new characters (floorN-updated), each cut into a puppet laid out on the 880 x 1180 car (the old floorN art is kept)
-import floor3Body from "@/public/images/website/home/what-we-make/lift/floor3-updated/body.webp";
-import floor3Head from "@/public/images/website/home/what-we-make/lift/floor3-updated/head.webp";
-import floor3EyeLeft from "@/public/images/website/home/what-we-make/lift/floor3-updated/eye-left.webp";
-import floor3EyeRight from "@/public/images/website/home/what-we-make/lift/floor3-updated/eye-right.webp";
-import floor3Forearm from "@/public/images/website/home/what-we-make/lift/floor3-updated/forearm.webp";
+import floor3Body from "@/public/images/website/home/what-we-make/lift/floor3-new/body.webp";
+import floor3Head from "@/public/images/website/home/what-we-make/lift/floor3-new/head.webp";
+import floor3EyeLeft from "@/public/images/website/home/what-we-make/lift/floor3-new/eye-left.webp";
+import floor3EyeRight from "@/public/images/website/home/what-we-make/lift/floor3-new/eye-right.webp";
+import floor3Forearm from "@/public/images/website/home/what-we-make/lift/floor3-new/forearm.webp";
+import floor3Screen from "@/public/images/website/home/what-we-make/lift/floor3-new/screen.webp";
 import floor4Body from "@/public/images/website/home/what-we-make/lift/floor4-updated/body.webp";
 import floor4Head from "@/public/images/website/home/what-we-make/lift/floor4-updated/head.webp";
 import floor4EyeLeft from "@/public/images/website/home/what-we-make/lift/floor4-updated/eye-left.webp";
 import floor4EyeRight from "@/public/images/website/home/what-we-make/lift/floor4-updated/eye-right.webp";
 import floor4Paper from "@/public/images/website/home/what-we-make/lift/floor4-updated/paper.webp";
-import floor5Body from "@/public/images/website/home/what-we-make/lift/floor5-updated/body.webp";
-import floor5Head from "@/public/images/website/home/what-we-make/lift/floor5-updated/head.webp";
-import floor5EyeLeft from "@/public/images/website/home/what-we-make/lift/floor5-updated/eye-left.webp";
-import floor5EyeRight from "@/public/images/website/home/what-we-make/lift/floor5-updated/eye-right.webp";
-import floor5Arm from "@/public/images/website/home/what-we-make/lift/floor5-updated/arm.webp";
-import floor6Body from "@/public/images/website/home/what-we-make/lift/floor6-updated/body.webp";
-import floor6Head from "@/public/images/website/home/what-we-make/lift/floor6-updated/head.webp";
-import floor6EyeLeft from "@/public/images/website/home/what-we-make/lift/floor6-updated/eye-left.webp";
-import floor6EyeRight from "@/public/images/website/home/what-we-make/lift/floor6-updated/eye-right.webp";
-import floor6Arm from "@/public/images/website/home/what-we-make/lift/floor6-updated/arm.webp";
-import floor7Body from "@/public/images/website/home/what-we-make/lift/floor7-updated/body.webp";
-import floor7Head from "@/public/images/website/home/what-we-make/lift/floor7-updated/head.webp";
-import floor7Forearm from "@/public/images/website/home/what-we-make/lift/floor7-updated/forearm.webp";
-import floor8Body from "@/public/images/website/home/what-we-make/lift/floor8-updated/body.webp";
-import floor8Head from "@/public/images/website/home/what-we-make/lift/floor8-updated/head.webp";
-import floor8EyeLeft from "@/public/images/website/home/what-we-make/lift/floor8-updated/eye-left.webp";
-import floor8EyeRight from "@/public/images/website/home/what-we-make/lift/floor8-updated/eye-right.webp";
-import floor8Forearm from "@/public/images/website/home/what-we-make/lift/floor8-updated/forearm.webp";
+import floor5Body from "@/public/images/website/home/what-we-make/lift/floor5-new/body.webp";
+import floor5Head from "@/public/images/website/home/what-we-make/lift/floor5-new/head.webp";
+import floor5EyeLeft from "@/public/images/website/home/what-we-make/lift/floor5-new/eye-left.webp";
+import floor5EyeRight from "@/public/images/website/home/what-we-make/lift/floor5-new/eye-right.webp";
+import floor5Arm from "@/public/images/website/home/what-we-make/lift/floor5-new/arm.webp";
+import floor6Body from "@/public/images/website/home/what-we-make/lift/floor6-new/body.webp";
+import floor6Head from "@/public/images/website/home/what-we-make/lift/floor6-new/head.webp";
+import floor6EyeLeft from "@/public/images/website/home/what-we-make/lift/floor6-new/eye-left.webp";
+import floor6EyeRight from "@/public/images/website/home/what-we-make/lift/floor6-new/eye-right.webp";
+import floor6Arm from "@/public/images/website/home/what-we-make/lift/floor6-new/arm.webp";
+import floor7Body from "@/public/images/website/home/what-we-make/lift/floor7-new/body.webp";
+import floor7Head from "@/public/images/website/home/what-we-make/lift/floor7-new/head.webp";
+import floor7EyeLeft from "@/public/images/website/home/what-we-make/lift/floor7-new/eye-left.webp";
+import floor7EyeRight from "@/public/images/website/home/what-we-make/lift/floor7-new/eye-right.webp";
+import floor7Forearm from "@/public/images/website/home/what-we-make/lift/floor7-new/forearm.webp";
+import floor8Body from "@/public/images/website/home/what-we-make/lift/floor8-new/body.webp";
+import floor8Head from "@/public/images/website/home/what-we-make/lift/floor8-new/head.webp";
+import floor8EyeLeft from "@/public/images/website/home/what-we-make/lift/floor8-new/eye-left.webp";
+import floor8EyeRight from "@/public/images/website/home/what-we-make/lift/floor8-new/eye-right.webp";
+import floor8Forearm from "@/public/images/website/home/what-we-make/lift/floor8-new/forearm.webp";
 import floor1Room from "@/public/images/website/home/what-we-make/lift/floor1-room.png";
-// the photographer (floor1-updated, laid out on the car at twice its size; the old floor1-cameraman.png is kept)
-import floor1Cameraman from "@/public/images/website/home/what-we-make/lift/floor1-updated/cameraman.webp";
-import floor1EyeLeft from "@/public/images/website/home/what-we-make/lift/floor1-updated/eye-left.webp";
-import floor1EyeRight from "@/public/images/website/home/what-we-make/lift/floor1-updated/eye-right.webp";
-// floor 2's creator (floor2-updated, cut into a puppet on the 880 x 1180 car frame; the old floor2 files are kept)
+// the camera operator in his mustard shirt (floor1-new, cut from floor1-updated's "Friendly camera operator in mustard
+// shirt.png", laid out on the car at twice its size; the earlier photographers' files are kept)
+import floor1Cameraman from "@/public/images/website/home/what-we-make/lift/floor1-new/cameraman.webp";
+import floor1EyeLeft from "@/public/images/website/home/what-we-make/lift/floor1-new/eye-left.webp";
+import floor1EyeRight from "@/public/images/website/home/what-we-make/lift/floor1-new/eye-right.webp";
+// floor 2: the wall and the social icons (floor2-updated), the ring light rebuilt whole and the new creator with her
+// phone and peace sign (floor2-new, cut into a puppet on the 880 x 1180 car frame; the earlier files are kept)
 import reelsBackground from "@/public/images/website/home/what-we-make/lift/floor2-updated/background.webp";
-import reelsRing from "@/public/images/website/home/what-we-make/lift/floor2-updated/body-back.webp";
-import reelsBody from "@/public/images/website/home/what-we-make/lift/floor2-updated/body-front.webp";
-import reelsHead from "@/public/images/website/home/what-we-make/lift/floor2-updated/head.webp";
-import reelsEyeLeft from "@/public/images/website/home/what-we-make/lift/floor2-updated/eye-left.webp";
-import reelsEyeRight from "@/public/images/website/home/what-we-make/lift/floor2-updated/eye-right.webp";
-import reelsArmWave from "@/public/images/website/home/what-we-make/lift/floor2-updated/arm-wave.webp";
-import reelsArmPhone from "@/public/images/website/home/what-we-make/lift/floor2-updated/arm-phone.webp";
+import reelsRing from "@/public/images/website/home/what-we-make/lift/floor2-new/body-back.webp";
+import reelsBody from "@/public/images/website/home/what-we-make/lift/floor2-new/body-front.webp";
+import reelsHead from "@/public/images/website/home/what-we-make/lift/floor2-new/head.webp";
+import reelsEyeLeft from "@/public/images/website/home/what-we-make/lift/floor2-new/eye-left.webp";
+import reelsEyeRight from "@/public/images/website/home/what-we-make/lift/floor2-new/eye-right.webp";
+import reelsArmWave from "@/public/images/website/home/what-we-make/lift/floor2-new/arm-wave.webp";
+import reelsArmPhone from "@/public/images/website/home/what-we-make/lift/floor2-new/arm-phone.webp";
 import reelsIconYoutube from "@/public/images/website/home/what-we-make/lift/floor2-updated/icon-youtube.webp";
 import reelsIconFacebook from "@/public/images/website/home/what-we-make/lift/floor2-updated/icon-facebook.webp";
 import reelsIconFollow from "@/public/images/website/home/what-we-make/lift/floor2-updated/icon-follow.webp";
@@ -110,7 +116,7 @@ import radioPanel45 from "@/public/images/website/home/what-we-make/lift/floor5/
  */
 
 /**
- * Floor 1 · Brand films: the photographer leans in, counts you down with little
+ * Floor 1 · Brand films: the camera operator (mustard shirt) leans in, counts you down with little
  * nods, and takes the shot: the camera flashes and the slate moves to the next
  * take. He blinks now and then.
  */
@@ -131,17 +137,17 @@ export function FilmStudioFloor() {
       <div data-part="cameraman" className="absolute inset-0" style={{ transformOrigin: "50% 97.07%" }}>
         <Image src={floor1Cameraman} alt="" fill sizes="324px" className="pointer-events-none" />
         {/* his eyes, each squashed shut for a blink */}
-        <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "47.13% 32.38%" }}>
+        <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "45.88% 30.04%" }}>
           <Image src={floor1EyeLeft} alt="" fill sizes="324px" className="pointer-events-none" />
         </div>
-        <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "52.55% 32.14%" }}>
+        <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "49.70% 29.33%" }}>
           <Image src={floor1EyeRight} alt="" fill sizes="324px" className="pointer-events-none" />
         </div>
-        <span data-part="rec" className="absolute size-[0.75cqw] -translate-1/2 rounded-[0.1cqw] bg-[#ff3b30]" style={{ left: "61.76%", top: "34.16%" }} />
+        <span data-part="rec" className="absolute size-[1.05cqw] -translate-1/2 rounded-[0.1cqw] bg-[#ff3b30]" style={{ left: "61.58%", top: "32.67%" }} />
         <span
           data-part="flash-burst"
           className="absolute aspect-square w-[34%] -translate-1/2 rounded-full bg-[radial-gradient(circle,#fff_0%,rgba(255,250,235,0.85)_22%,rgba(255,240,200,0)_68%)] opacity-0"
-          style={{ left: "57.75%", top: "36.21%" }}
+          style={{ left: "56.98%", top: "35.21%" }}
         />
       </div>
       {/* the whole room lights up for an instant */}
@@ -152,8 +158,8 @@ export function FilmStudioFloor() {
 
 /** The ring light's bulbs that show (round her head and phone), in % of the car. */
 const RING_BULBS = [
-  ["53.44%", "5.51%"], ["46.68%", "6.10%"], ["60.12%", "6.52%"], ["40.64%", "8.12%"], ["66.09%", "9.07%"], ["36.18%", "11.20%"], ["70.47%", "12.92%"],
-  ["32.28%", "16.13%"], ["72.61%", "17.43%"], ["31.09%", "20.58%"], ["73.25%", "21.88%"], ["31.73%", "25.20%"], ["72.85%", "26.21%"], ["34.19%", "29.53%"],
+  ["53.43%", "5.46%"], ["46.81%", "5.96%"], ["59.93%", "6.50%"], ["40.73%", "7.96%"], ["65.67%", "9.00%"], ["35.77%", "11.26%"], ["70.10%", "12.69%"],
+  ["32.43%", "15.55%"], ["72.79%", "17.23%"], ["31.03%", "20.39%"], ["73.46%", "22.16%"], ["31.70%", "25.33%"], ["72.05%", "27.01%"],
 ].map(([left, top]) => ({ left, top }));
 
 /** The social icons round her (each floats from its own middle, in % of the car). */
@@ -180,14 +186,14 @@ export function ReelsStudioFloor() {
       <Image src={reelsBackground} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
 
       {/* the creator, her ring light and its stand, breathing from her feet */}
-      <div data-part="creator" className="absolute inset-0" style={{ transformOrigin: "52.73% 96.57%" }}>
+      <div data-part="creator" className="absolute inset-0" style={{ transformOrigin: "54.23% 96.15%" }}>
         {/* behind her: the ring light, its stand and the icons stuck on it */}
         <Layer src={reelsRing} sizes={sizes} />
         {/* the ring light, switched on (between the ring and her, so it shines from behind her): each bulb glows, plus a soft halo round the ring */}
         <div
           data-part="ring-halo"
           className="pointer-events-none absolute aspect-square w-[52%] -translate-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,244,214,0)_58%,rgba(255,244,214,0.55)_70%,rgba(255,244,214,0)_84%)] opacity-0"
-          style={{ left: "52.17%", top: "20.34%" }}
+          style={{ left: "52.24%", top: "21.28%" }}
         />
         {RING_BULBS.map((pos, i) => (
           <span
@@ -204,20 +210,20 @@ export function ReelsStudioFloor() {
           </div>
         ))}
         {/* the peace sign: her forearm and hand, cut exactly round them, turning where her forearm leaves the sleeve */}
-        <div data-part="arm-wave" className="absolute inset-0" style={{ transformOrigin: "37.61% 40.63%" }}>
+        <div data-part="arm-wave" className="absolute inset-0" style={{ transformOrigin: "37.83% 36.82%" }}>
           <Layer src={reelsArmWave} sizes={sizes} />
         </div>
         {/* the phone: forearm, hand and phone, from the elbow */}
-        <div data-part="arm-phone" className="absolute inset-0" style={{ transformOrigin: "71.18% 33.51%" }}>
+        <div data-part="arm-phone" className="absolute inset-0" style={{ transformOrigin: "68.14% 35.38%" }}>
           <Layer src={reelsArmPhone} sizes={sizes} />
         </div>
-        <div data-part="head" className="absolute inset-0" style={{ transformOrigin: "51.93% 26.86%" }}>
+        <div data-part="head" className="absolute inset-0" style={{ transformOrigin: "52.16% 26.81%" }}>
           <Layer src={reelsHead} sizes={sizes} />
           {/* her eyes, each squashed shut for a blink */}
-          <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "49.47% 21.58%" }}>
+          <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "49.89% 20.64%" }}>
             <Layer src={reelsEyeLeft} sizes={sizes} />
           </div>
-          <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "54.64% 20.16%" }}>
+          <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "54.98% 19.41%" }}>
             <Layer src={reelsEyeRight} sizes={sizes} />
           </div>
         </div>
@@ -234,16 +240,18 @@ type CutPart = { name: string; src: StaticImageData; origin: string };
  * the body, the parts that move (an arm, a newspaper...), each turning about
  * its own `origin`, and the head, its eyes cut out on their own so a blink can
  * squash them shut (`eye` parts). `part` names the whole figure for its floor's
- * motion (it breathes and sways from its feet).
+ * motion (it breathes and sways from its feet). `onBody` is drawn on the body,
+ * under the head and the moving parts (a tablet's screen, say).
  */
-function CutCharacter({ part, feet, body, head, headOrigin, eyes, parts, children }: {
+function CutCharacter({ part, feet, body, head, headOrigin, eyes, parts, children, onBody }: {
   part: string; feet: string; body: StaticImageData; head: StaticImageData; headOrigin: string;
-  eyes: { src: StaticImageData; origin: string }[]; parts: CutPart[]; children?: ReactNode;
+  eyes: { src: StaticImageData; origin: string }[]; parts: CutPart[]; children?: ReactNode; onBody?: ReactNode;
 }) {
   const sizes = "330px";
   return (
     <div data-part={part} className="absolute inset-0" style={{ transformOrigin: feet }}>
       <Layer src={body} sizes={sizes} />
+      {onBody}
       <div data-part="head" className="absolute inset-0" style={{ transformOrigin: headOrigin }}>
         <Layer src={head} sizes={sizes} />
         {eyes.map(({ src, origin }) => (
@@ -284,6 +292,17 @@ function ShiningStar({ src, sizes, left, top, glow }: { src: StaticImageData; si
   );
 }
 
+/** His tablet's screen: a paper-cut sunset, a flower card, swatches and a prompt bar; its sun and sparkle glow softly. */
+function TabletScreen() {
+  return (
+    <>
+      <Layer src={floor3Screen} sizes="330px" />
+      <span className="pointer-events-none absolute aspect-square w-[3.6%] -translate-1/2 animate-pulse rounded-full bg-[radial-gradient(circle,rgba(255,246,220,0.9)_0%,rgba(255,226,150,0.45)_40%,rgba(255,226,150,0)_70%)]" style={{ left: "57.57%", top: "41.12%" }} />
+      <span className="pointer-events-none absolute aspect-square w-[2%] -translate-1/2 animate-pulse rounded-full bg-[radial-gradient(circle,rgba(255,236,160,0.95)_0%,rgba(255,214,90,0)_70%)] [animation-delay:0.9s]" style={{ left: "51.11%", top: "45.94%" }} />
+    </>
+  );
+}
+
 /**
  * Floor 3 · AI creatives: a strategist presents his idea on a tablet in front
  * of a wall of sticky notes. Every 3 seconds he lifts his pencil hand and
@@ -309,7 +328,9 @@ export function AiCreativesFloor() {
       <ShiningStar src={aiStarMid} sizes={sizes} left="86.31%" top="50.85%" glow="16%" />
 
       {/* the designer, refining his AI concepts on a tablet, standing in front of the wall */}
-      <CutCharacter part="strategist" feet="50.00% 96.61%" body={floor3Body} head={floor3Head} headOrigin="50.99% 34.22%" eyes={[{ src: floor3EyeLeft, origin: "50.13% 29.44%" }, { src: floor3EyeRight, origin: "53.64% 28.99%" }]} parts={[{ name: "forearm", src: floor3Forearm, origin: "41.07% 45.23%" }]} />
+      <CutCharacter part="strategist" feet="50.00% 96.86%" body={floor3Body} head={floor3Head} headOrigin="49.05% 33.39%" eyes={[{ src: floor3EyeLeft, origin: "48.01% 28.91%" }, { src: floor3EyeRight, origin: "51.44% 28.32%" }]} parts={[{ name: "forearm", src: floor3Forearm, origin: "38.02% 47.10%" }]}
+        onBody={<TabletScreen />}
+      />
     </div>
   );
 }
@@ -411,7 +432,7 @@ export function RadioStudioFloor() {
       ))}
 
       {/* the host: headphones on, talking into her mic */}
-      <CutCharacter part="host" feet="50.00% 96.61%" body={floor5Body} head={floor5Head} headOrigin="52.42% 36.36%" eyes={[{ src: floor5EyeLeft, origin: "52.35% 30.73%" }, { src: floor5EyeRight, origin: "56.59% 30.18%" }]} parts={[{ name: "arm", src: floor5Arm, origin: "65.99% 51.07%" }]} />
+      <CutCharacter part="host" feet="50.00% 96.86%" body={floor5Body} head={floor5Head} headOrigin="51.02% 36.36%" eyes={[{ src: floor5EyeLeft, origin: "50.96% 30.36%" }, { src: floor5EyeRight, origin: "55.49% 29.69%" }]} parts={[{ name: "arm", src: floor5Arm, origin: "65.19% 50.92%" }]} />
     </div>
   );
 }
@@ -463,7 +484,7 @@ export function EventsStageFloor() {
       ))}
 
       {/* the emcee, centre stage: mic in one hand, welcoming everyone in with the other */}
-      <CutCharacter part="singer" feet="50.00% 96.61%" body={floor6Body} head={floor6Head} headOrigin="52.89% 34.25%" eyes={[{ src: floor6EyeLeft, origin: "50.67% 28.84%" }, { src: floor6EyeRight, origin: "54.97% 28.54%" }]} parts={[{ name: "arm", src: floor6Arm, origin: "42.82% 37.85%" }]} />
+      <CutCharacter part="singer" feet="50.00% 96.86%" body={floor6Body} head={floor6Head} headOrigin="50.98% 34.14%" eyes={[{ src: floor6EyeLeft, origin: "49.76% 28.35%" }, { src: floor6EyeRight, origin: "53.88% 27.75%" }]} parts={[{ name: "arm", src: floor6Arm, origin: "40.39% 38.97%" }]} />
     </div>
   );
 }
@@ -503,12 +524,7 @@ export function ArtistsCarpetFloor() {
       </div>
 
       {/* the artist on the carpet, waving */}
-      <CutCharacter part="artist" feet="50.00% 96.61%" body={floor7Body} head={floor7Head} headOrigin="50.74% 35.73%" eyes={[]} parts={[{ name: "forearm", src: floor7Forearm, origin: "66.55% 37.39%" }]}>
-        {/* her sunglasses: a glint runs across the lenses now and then */}
-        <div className="pointer-events-none absolute overflow-hidden rounded-[30%]" style={{ left: "45.69%", top: "28.86%", width: "9.62%", height: "3.16%" }}>
-          <span data-part="glint" className="absolute -inset-y-full w-[28%] rotate-[25deg] bg-linear-to-r from-transparent via-white/80 to-transparent opacity-0" style={{ left: "-40%" }} />
-        </div>
-      </CutCharacter>
+      <CutCharacter part="artist" feet="50.00% 96.95%" body={floor7Body} head={floor7Head} headOrigin="50.52% 34.46%" eyes={[{ src: floor7EyeLeft, origin: "48.84% 28.87%" }, { src: floor7EyeRight, origin: "52.77% 28.25%" }]} parts={[{ name: "forearm", src: floor7Forearm, origin: "66.84% 37.20%" }]} />
     </div>
   );
 }
@@ -574,7 +590,9 @@ export function DigitalGrowthFloor() {
       ))}
 
       {/* the digital strategist, presenting her growth chart on a tablet */}
-      <CutCharacter part="strategist" feet="50.00% 96.61%" body={floor8Body} head={floor8Head} headOrigin="54.48% 36.14%" eyes={[{ src: floor8EyeLeft, origin: "52.09% 29.06%" }, { src: floor8EyeRight, origin: "56.60% 28.32%" }]} parts={[{ name: "forearm", src: floor8Forearm, origin: "52.49% 48.91%" }]} />
+      <CutCharacter part="strategist" feet="50.00% 97.20%" body={floor8Body} head={floor8Head} headOrigin="55.52% 34.84%" eyes={[{ src: floor8EyeLeft, origin: "53.00% 29.25%" }, { src: floor8EyeRight, origin: "57.36% 28.34%" }]} parts={[{ name: "forearm", src: floor8Forearm, origin: "55.52% 47.45%" }]}
+        onBody={<TabletVideo />}
+      />
     </div>
   );
 }
@@ -614,7 +632,7 @@ export function FloorArtworkPreloader() {
     { src: artistsStar, sizes: "150px" },
     ...[digitalWall].map((src) => ({ src, sizes: "330px" })),
     { src: digitalTrend, sizes: "250px" }, { src: digitalHeart, sizes: "48px" }, { src: digitalStar, sizes: "48px" },
-    ...[floor3Body, floor3Head, floor3EyeLeft, floor3EyeRight, floor3Forearm, floor4Body, floor4Head, floor4EyeLeft, floor4EyeRight, floor4Paper, floor5Body, floor5Head, floor5EyeLeft, floor5EyeRight, floor5Arm, floor6Body, floor6Head, floor6EyeLeft, floor6EyeRight, floor6Arm, floor7Body, floor7Head, floor7Forearm, floor8Body, floor8Head, floor8EyeLeft, floor8EyeRight, floor8Forearm].map((src) => ({ src, sizes: "330px" })),
+    ...[floor3Body, floor3Head, floor3EyeLeft, floor3EyeRight, floor3Forearm, floor3Screen, floor4Body, floor4Head, floor4EyeLeft, floor4EyeRight, floor4Paper, floor5Body, floor5Head, floor5EyeLeft, floor5EyeRight, floor5Arm, floor6Body, floor6Head, floor6EyeLeft, floor6EyeRight, floor6Arm, floor7Body, floor7Head, floor7EyeLeft, floor7EyeRight, floor7Forearm, floor8Body, floor8Head, floor8EyeLeft, floor8EyeRight, floor8Forearm].map((src) => ({ src, sizes: "330px" })),
   ];
   return (
     <div aria-hidden="true" className="pointer-events-none absolute size-px overflow-hidden opacity-0">
