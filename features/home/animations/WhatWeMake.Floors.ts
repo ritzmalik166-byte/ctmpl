@@ -120,7 +120,8 @@ export function useAiCreativesStudio() {
     const [strategist, head, eyes, forearm, notes, stars, glows] = [
       q("strategist"), q("head"), q("eye"), q("forearm"), q("note"), q("star"), q("star-glow"),
     ];
-    const [aiCaret, aiProgress, aiResults, aiNodes, aiCore] = [q("ai-caret"), q("ai-progress"), q("ai-result"), q("ai-node"), q("ai-core")];
+    const [aiCaret, aiProgress, aiResults] = [q("ai-caret"), q("ai-progress"), q("ai-result")];
+    const [agentArm, agentArt, agentEyes, agentAntenna, agentDots] = [q("agent-arm"), q("agent-art"), q("agent-eye"), q("agent-antenna"), q("agent-dot")];
 
     const show = gsap.timeline({ repeat: -1, delay: 0.6 });
     show.to({}, { duration: 3 }).addLabel("go"); // 3 s rest, then he explains and the stars shine
@@ -161,7 +162,7 @@ export function useAiCreativesStudio() {
     const blinking = squashBlink(eyes);
     const breathing = gsap.to(strategist, { scaleY: 1.006, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
     // AI at work: the prompt's caret blinks; the generator fills its bar and its results appear one by
-    // one, then starts again; signals pulse through the network's nodes, round the AI core
+    // one, then starts again
     const caretBlink = gsap.to(aiCaret, { opacity: 0, duration: 0.5, ease: "steps(1)", yoyo: true, repeat: -1 });
     const generating = gsap.timeline({ repeat: -1, repeatDelay: 1.2 });
     generating
@@ -169,9 +170,20 @@ export function useAiCreativesStudio() {
       .fromTo(aiProgress, { scaleX: 0 }, { scaleX: 1, transformOrigin: "0% 50%", duration: 1.8, ease: "power1.inOut" })
       .to(aiResults, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.22 })
       .to({}, { duration: 1.6 });
-    const signals = gsap.to(aiNodes, { scale: 1.35, transformOrigin: "50% 50%", duration: 0.35, ease: "sine.inOut", yoyo: true, repeat: -1, repeatDelay: 0.9, stagger: { each: 0.12, repeat: -1, yoyo: true } });
-    const core = gsap.to(aiCore, { scale: 1.08, transformOrigin: "50% 50%", duration: 1, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    return [show, blinking, breathing, ...flutter, caretBlink, generating, signals, core];
+    // the AI agent at its easel: its brush arm dabs away while the artwork builds up layer by layer
+    // (then a fresh canvas); its eyes blink, its antenna glows, its status dots type
+    const painting = gsap.timeline({ repeat: -1, repeatDelay: 1 });
+    painting.set(agentArt, { opacity: 0 });
+    agentArt.forEach((layer) => {
+      painting
+        .to(agentArm, { rotation: -8, transformOrigin: "0% 100%", duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 })
+        .to(layer, { opacity: 1, duration: 0.4, ease: "power1.out" }, "<+0.3");
+    });
+    painting.to({}, { duration: 1.4 }).to(agentArt, { opacity: 0, duration: 0.4 });
+    const agentBlink = gsap.timeline({ repeat: -1, repeatDelay: 2.6 }).to(agentEyes, { scaleY: 0.15, transformOrigin: "50% 50%", duration: 0.08, yoyo: true, repeat: 1 });
+    const antenna = gsap.to(agentAntenna, { opacity: 0.35, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    const typingDots = gsap.to(agentDots, { y: -4, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: { each: 0.15, repeat: -1, yoyo: true } });
+    return [show, blinking, breathing, ...flutter, caretBlink, generating, painting, agentBlink, antenna, typingDots];
   });
 }
 

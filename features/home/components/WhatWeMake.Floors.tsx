@@ -319,7 +319,7 @@ export function AiCreativesFloor() {
       ))}
       <ShiningStar src={aiStarBig} sizes={sizes} left="14.72%" top="54.19%" glow="21%" />
       <ShiningStar src={aiStarMid} sizes={sizes} left="86.31%" top="50.85%" glow="16%" />
-      {/* AI at work under them: an image generator on a wall display, a neural network */}
+      {/* AI at work under them: an image generator on a wall display, an AI agent painting a creative */}
       <AiRoom />
 
       {/* the designer, refining his AI concepts on a tablet, standing in front of the wall */}
