@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils/cn";
 import { floorByNumber, floors, whatWeMakeCopy, type Floor } from "../constants/whatWeMake.constants";
+import { FloorHoverArt } from "./WhatWeMake.FloorHover";
 
 /**
  * Round brass floor button, like the ones in an old lift. The floor the lift is
@@ -9,10 +10,10 @@ function FloorButton({ number, current, pending }: { number: number; current: bo
   return (
     <span
       className={cn(
-        "flex size-9 shrink-0 items-center justify-center rounded-full font-inter text-[15px] leading-none font-bold text-[#3a2e1c] transition-[box-shadow,filter] duration-300 md:size-[clamp(26px,4.2svh,34px)] md:text-[clamp(12px,1.8svh,14px)] xl:size-10 xl:text-[15px]",
+        "flex size-9 shrink-0 items-center justify-center rounded-full font-inter text-[15px] leading-none font-bold text-[#3a2e1c] transition-[box-shadow,filter,rotate,scale] duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] md:size-[clamp(26px,4.2svh,34px)] md:text-[clamp(12px,1.8svh,14px)] xl:size-10 xl:text-[15px]",
         current || pending
           ? "bg-[radial-gradient(circle_at_50%_30%,#ffe98f,#f6c93e_55%,#dca523)] shadow-[0_2px_4px_rgba(90,60,10,0.3),0_0_16px_rgba(246,196,60,0.55)]"
-          : "bg-linear-to-b from-[#f1d798] via-[#d9b56c] to-[#b48d48] shadow-[0_2px_4px_rgba(60,40,10,0.28)] group-hover:brightness-110",
+          : "bg-linear-to-b from-[#f1d798] via-[#d9b56c] to-[#b48d48] shadow-[0_2px_4px_rgba(60,40,10,0.28)] group-hover:scale-110 group-hover:rotate-[360deg] group-hover:brightness-110 motion-reduce:group-hover:rotate-0",
         pending && "animate-pulse"
       )}
     >
@@ -25,6 +26,14 @@ function FloorButton({ number, current, pending }: { number: number; current: bo
 function AiTag({ className }: { className?: string }) {
   return <span className={cn("shrink-0 font-inter text-[10px] leading-none font-semibold tracking-[0.13em] whitespace-nowrap text-[#b84530] uppercase md:text-[11px]", className)}>{whatWeMakeCopy.aiTag}</span>;
 }
+
+/**
+ * Where each floor's cursor clicks (px of its 64 × 64 picture). Each cursor is a tool of that trade, unlike
+ * its row's hover scene: a cinema camera (its lens), a ring light (its top), an AI chip (its corner pin), an
+ * office printer (the page's corner), studio headphones (the band), an event pass (its clip), a stage
+ * spotlight (its lens) and a target (the bullseye).
+ */
+const CURSOR_TIPS: Record<number, [number, number]> = { 1: [5, 33], 2: [32, 4], 3: [10, 10], 4: [19, 4], 5: [32, 7], 6: [32, 5], 7: [48, 40], 8: [27, 37] };
 
 type FloorRowProps = { floor: Floor; current: boolean; pending: boolean; onSelect: (floor: number) => void };
 
@@ -41,6 +50,8 @@ function FloorRow({ floor, current, pending, onSelect }: FloorRowProps) {
         onClick={() => onSelect(floor.number)}
         aria-current={current ? "true" : undefined}
         aria-label={`Ride to floor ${floor.number}: ${floor.name}`}
+        // its own cursor: a tool of the floor's trade, clicking at its tip (falls back to the usual hand)
+        style={{ cursor: `url(/images/website/home/what-we-make/cursors/floor-${floor.number}.svg) ${CURSOR_TIPS[floor.number]?.join(" ") ?? "6 6"}, pointer` }}
         className={cn(
           "group relative flex h-14 w-full cursor-pointer items-center gap-4 rounded-[4px] pr-[15px] pl-3 text-left outline-none transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#b84530] md:h-[52px] md:gap-[clamp(10px,1.6vw,16px)] lg:h-full md:pl-[15px] xl:h-[63px] xl:gap-[19px]",
           current ? "bg-[#eee2ca]" : pending ? "bg-[#eee2ca]/55" : "hover:bg-[#eee2ca]/45"
@@ -49,7 +60,9 @@ function FloorRow({ floor, current, pending, onSelect }: FloorRowProps) {
         {/* the lit floor's red bar */}
         <span aria-hidden="true" className={cn("absolute inset-y-0 left-0 w-[3px] rounded-l-[4px] bg-[#b84530] transition-opacity duration-300", current ? "opacity-100" : "opacity-0")} />
         <FloorButton number={floor.number} current={current} pending={pending} />
-        <span className="min-w-0 flex-1 truncate text-lg leading-none font-semibold tracking-[-0.01em] text-[#2d2c28] md:text-[clamp(15px,2.4svh,18px)] xl:text-[22px]">{floor.name}</span>
+        <span className={cn("min-w-0 flex-1 truncate text-lg leading-none font-semibold tracking-[-0.01em] text-[#2d2c28] transition-[margin,translate] duration-300 md:text-[clamp(15px,2.4svh,18px)] xl:text-[22px]", !current && "group-hover:translate-x-1 group-hover:mr-[66px] group-focus-visible:mr-[66px] xl:group-hover:mr-[78px]")}>{floor.name}</span>
+        {/* its studio's prop, come alive on hover (not on the lit floor: it has its tag and arrow there) */}
+        {!current && <FloorHoverArt floor={floor.number} className="pointer-events-none absolute top-1/2 right-[10px] h-[42px] w-[68px] -translate-y-1/2 xl:h-[48px] xl:w-[78px]" />}
         {/* (only on the floor the lift is at) */}
         {floor.aiPowered && current && <AiTag className="mr-[9px]" />}
         {/* the lit floor's arrow */}

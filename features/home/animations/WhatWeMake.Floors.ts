@@ -24,6 +24,7 @@ function squashBlink(eyes: Element[]) {
 export function useFilmStudio() {
   return usePuppet((q) => {
     const [man, burst, fill, rec, take, eyes] = [q("cameraman"), q("flash-burst"), q("flash-fill"), q("rec"), q("take"), q("eye")];
+    const [tvProgress, reel, hookClap] = [q("tv-progress"), q("reel"), q("hook-clap")];
     let takeNumber = 12;
     // flash parts start hidden; their tweens below don't render until the click
     gsap.set(burst, { scale: 0, opacity: 0 });
@@ -48,7 +49,12 @@ export function useFilmStudio() {
       .to(man, { scale: 1, rotation: 0, duration: 0.8, ease: "power2.inOut" }, "click+=0.4");
 
     const recording = gsap.to(rec, { opacity: 0.15, duration: 0.6, ease: "steps(1)", yoyo: true, repeat: -1 });
-    return [shoot, recording, squashBlink(eyes)];
+    // the studio round him: the wall TV's ad plays (its progress bar runs), the film reel turns,
+    // the clapperboard on its hook swings a little
+    const playing = gsap.fromTo(tvProgress, { scaleX: 0 }, { scaleX: 1, transformOrigin: "0% 50%", duration: 6, ease: "none", repeat: -1 });
+    const turning = gsap.to(reel, { rotation: 360, transformOrigin: "50% 50%", duration: 6, ease: "none", repeat: -1 });
+    const swinging = gsap.fromTo(hookClap, { rotation: -3 }, { rotation: 3, transformOrigin: "50% 0%", duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    return [shoot, recording, squashBlink(eyes), playing, turning, swinging];
   });
 }
 
@@ -114,6 +120,8 @@ export function useAiCreativesStudio() {
     const [strategist, head, eyes, forearm, notes, stars, glows] = [
       q("strategist"), q("head"), q("eye"), q("forearm"), q("note"), q("star"), q("star-glow"),
     ];
+    const [aiCaret, aiProgress, aiResults] = [q("ai-caret"), q("ai-progress"), q("ai-result")];
+    const [agentArm, agentArt, agentEyes, agentAntenna, agentDots] = [q("agent-arm"), q("agent-art"), q("agent-eye"), q("agent-antenna"), q("agent-dot")];
 
     const show = gsap.timeline({ repeat: -1, delay: 0.6 });
     show.to({}, { duration: 3 }).addLabel("go"); // 3 s rest, then he explains and the stars shine
@@ -153,7 +161,29 @@ export function useAiCreativesStudio() {
 
     const blinking = squashBlink(eyes);
     const breathing = gsap.to(strategist, { scaleY: 1.006, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    return [show, blinking, breathing, ...flutter];
+    // AI at work: the prompt's caret blinks; the generator fills its bar and its results appear one by
+    // one, then starts again
+    const caretBlink = gsap.to(aiCaret, { opacity: 0, duration: 0.5, ease: "steps(1)", yoyo: true, repeat: -1 });
+    const generating = gsap.timeline({ repeat: -1, repeatDelay: 1.2 });
+    generating
+      .set(aiResults, { opacity: 0, scale: 0.85, transformOrigin: "50% 50%" })
+      .fromTo(aiProgress, { scaleX: 0 }, { scaleX: 1, transformOrigin: "0% 50%", duration: 1.8, ease: "power1.inOut" })
+      .to(aiResults, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.22 })
+      .to({}, { duration: 1.6 });
+    // the AI agent at its easel: its brush arm dabs away while the artwork builds up layer by layer
+    // (then a fresh canvas); its eyes blink, its antenna glows, its status dots type
+    const painting = gsap.timeline({ repeat: -1, repeatDelay: 1 });
+    painting.set(agentArt, { opacity: 0 });
+    agentArt.forEach((layer) => {
+      painting
+        .to(agentArm, { rotation: -8, transformOrigin: "0% 100%", duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 })
+        .to(layer, { opacity: 1, duration: 0.4, ease: "power1.out" }, "<+0.3");
+    });
+    painting.to({}, { duration: 1.4 }).to(agentArt, { opacity: 0, duration: 0.4 });
+    const agentBlink = gsap.timeline({ repeat: -1, repeatDelay: 2.6 }).to(agentEyes, { scaleY: 0.15, transformOrigin: "50% 50%", duration: 0.08, yoyo: true, repeat: 1 });
+    const antenna = gsap.to(agentAntenna, { opacity: 0.35, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    const typingDots = gsap.to(agentDots, { y: -4, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: { each: 0.15, repeat: -1, yoyo: true } });
+    return [show, blinking, breathing, ...flutter, caretBlink, generating, painting, agentBlink, antenna, typingDots];
   });
 }
 
@@ -166,8 +196,8 @@ export function useAiCreativesStudio() {
  */
 export function usePrintStudio() {
   return usePuppet((q) => {
-    const [reader, head, eyes, paper, signs, glows, lights] = [
-      q("reader"), q("head"), q("eye"), q("paper"), q("sign"), q("sign-glow"), q("sign-light"),
+    const [reader, head, eyes, paper, signs, glows, lights, prints] = [
+      q("reader"), q("head"), q("eye"), q("paper"), q("sign"), q("sign-glow"), q("sign-light"), q("print-hang"),
     ];
 
     // reading: two lines, then a snap of the paper and a short pause
@@ -210,7 +240,11 @@ export function usePrintStudio() {
 
     const blinking = squashBlink(eyes);
     const breathing = gsap.to(reader, { scaleY: 1.006, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    return [reading, holding, shine, blinking, breathing, ...swing];
+    // the fresh prints on the drying line sway from their pegs, each on its own beat
+    const drying = prints.map((print, i) =>
+      gsap.fromTo(print, { rotation: i % 2 ? 1.8 : -1.8 }, { rotation: i % 2 ? -1.8 : 1.8, transformOrigin: "50% 0%", duration: 1.8 + i * 0.25, ease: "sine.inOut", yoyo: true, repeat: -1 })
+    );
+    return [reading, holding, shine, blinking, breathing, ...drying, ...swing];
   });
 }
 
@@ -223,8 +257,9 @@ export function usePrintStudio() {
  */
 export function useRadioStudio() {
   return usePuppet((q) => {
-    const [host, head, arm, eyes, panels, glow, light] = [
+    const [host, head, arm, eyes, panels, glow, light, vu, clockSec, wave, live] = [
       q("host"), q("head"), q("arm"), q("eye"), q("panel"), q("on-air-glow"), q("on-air-light"),
+      q("vu"), q("clock-sec"), q("wave"), q("live"),
     ];
 
     // on air: two sentences with a breath between, then a longer pause
@@ -257,19 +292,27 @@ export function useRadioStudio() {
       .set([glow, light], { opacity: 1 }, "+=0.06")
       .to([glow, light], { opacity: 0, duration: 0.6, ease: "power2.in" }, "+=0.9");
 
-    // acoustic panels: a gentle sway, rippling across the wall column by column
+    // acoustic panels: a gentle sway, each a beat after the last
     const sway = gsap.fromTo(
       panels,
       { rotation: -1.3, skewX: 1 },
-      {
-        rotation: 1.3, skewX: -1, duration: 1.6, ease: "sine.inOut",
-        stagger: { each: 0.12, grid: [4, 5], from: "start", axis: "x", yoyo: true, repeat: -1 },
-      }
+      { rotation: 1.3, skewX: -1, duration: 1.6, ease: "sine.inOut", stagger: { each: 0.25, yoyo: true, repeat: -1 } }
     );
+
+    // the broadcast desk is live: the console's level meters bounce with her voice, the playout
+    // waveform scrolls, the LIVE dot pulses, and the studio clock's seconds hand ticks round
+    gsap.set(vu, { transformOrigin: "50% 100%" });
+    const meters = vu.map((bar) =>
+      gsap.to(bar, { scaleY: () => gsap.utils.random(0.25, 1), duration: 0.14, ease: "power1.out", repeat: -1, repeatRefresh: true, delay: gsap.utils.random(0, 0.2) })
+    );
+    gsap.set(vu, { scaleY: 0.5, transformOrigin: "50% 100%" }); // (each from its foot)
+    const waveform = gsap.fromTo(wave, { x: 0 }, { x: -120, duration: 3, ease: "none", repeat: -1 });
+    const pulse = gsap.to(live, { opacity: 0.25, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    const ticking = gsap.to(clockSec, { rotation: 360, svgOrigin: "130 318", duration: 60, ease: "steps(60)", repeat: -1 });
 
     const blinking = squashBlink(eyes);
     const breathing = gsap.to(host, { scaleY: 1.006, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    return [talking, onAir, sway, blinking, breathing];
+    return [talking, onAir, sway, blinking, breathing, ...meters, waveform, pulse, ticking];
   });
 }
 
@@ -286,6 +329,7 @@ export function useEventsStage() {
     const [singer, head, arm, eyes, curtains, confetti] = [
       q("singer"), q("head"), q("arm"), q("eye"), q("curtain"), q("confetti"),
     ];
+    const [beams, bulbs] = [q("beam"), q("bulb")];
 
     // the song: two phrases, each followed by a breath
     const song = gsap.timeline({ repeat: -1, delay: 0.4 });
@@ -339,7 +383,14 @@ export function useEventsStage() {
 
     const blinking = squashBlink(eyes);
     const breathing = gsap.to(singer, { scaleY: 1.006, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    return [song, sway, curtainSway, blinking, breathing];
+    // the production: the moving heads sweep their beams, each on its own beat; the gala lights twinkle
+    const sweeping = beams.map((b, i) =>
+      gsap.fromTo(b, { rotation: i % 2 ? 12 : -12 }, { rotation: i % 2 ? -12 : 12, transformOrigin: "50% 0%", duration: 2.4 + i * 0.4, ease: "sine.inOut", yoyo: true, repeat: -1 })
+    );
+    const twinkling = bulbs.map((b) =>
+      gsap.to(b, { opacity: 0.35, duration: gsap.utils.random(0.5, 1.2), ease: "sine.inOut", yoyo: true, repeat: -1, delay: gsap.utils.random(0, 1.5) })
+    );
+    return [song, sway, curtainSway, blinking, breathing, ...sweeping, ...twinkling];
   });
 }
 
@@ -355,6 +406,7 @@ export function useArtistsCarpet() {
     const [artist, head, eyes, forearm, star, glow, gleam] = [
       q("artist"), q("head"), q("eye"), q("forearm"), q("star"), q("star-glow"), q("star-gleam"),
     ];
+    const flashes = q("paparazzi");
 
     // hello: smile, wave, "hel-lo", smile on, then back to rest
     const hello = gsap.timeline({ repeat: -1, delay: 0.6, repeatDelay: 2.2 });
@@ -382,7 +434,13 @@ export function useArtistsCarpet() {
 
     const blinking = squashBlink(eyes);
     const breathing = gsap.to(artist, { scaleY: 1.006, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    return [hello, shine, blinking, breathing];
+    // the press: camera flashes pop here and there, a quick burst at a time
+    const press = flashes.map((f) =>
+      gsap.timeline({ repeat: -1, delay: gsap.utils.random(0, 3), repeatDelay: gsap.utils.random(1.4, 3.6) })
+        .fromTo(f, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.08, ease: "power4.out" })
+        .to(f, { opacity: 0, scale: 1.25, duration: 0.35, ease: "power2.in" })
+    );
+    return [hello, shine, blinking, breathing, ...press];
   });
 }
 
@@ -399,6 +457,7 @@ export function useDigitalGrowth() {
       q("strategist"), q("head"), q("eye"), q("forearm"),
       q("bar"), q("trend"), q("trend-glow"), q("badge"), q("badge-glow"), q("badge-gleam"),
     ];
+    const [caret, donut, notifs] = [q("caret"), q("donut"), q("notif")];
 
     const show = gsap.timeline({ repeat: -1, delay: 0.6 });
     show.to({}, { duration: 3 }).addLabel("go");
@@ -449,7 +508,16 @@ export function useDigitalGrowth() {
 
     const blinking = squashBlink(eyes);
     const breathing = gsap.to(strategist, { scaleY: 1.006, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    return [show, chart, blinking, breathing, ...tabletVideo(q)];
+    // the wall: the search caret blinks, the reach donut draws itself round, and reactions and
+    // a lead float up off the phone one after another
+    const typing = gsap.to(caret, { opacity: 0, duration: 0.5, ease: "steps(1)", yoyo: true, repeat: -1 });
+    const reach = gsap.fromTo(donut, { strokeDashoffset: 260 }, { strokeDashoffset: 0, duration: 1.8, ease: "power2.out", repeat: -1, repeatDelay: 2.4 });
+    const engagement = gsap.timeline({ repeat: -1 });
+    notifs.forEach((n, i) => {
+      engagement.fromTo(n, { y: 14, opacity: 0, scale: 0.8 }, { y: -18, opacity: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.7, ease: "back.out(2)" }, i * 0.9)
+        .to(n, { y: -36, opacity: 0, duration: 0.6, ease: "power1.in" }, i * 0.9 + 1.4);
+    });
+    return [show, chart, blinking, breathing, ...tabletVideo(q), typing, reach, engagement];
   });
 }
 

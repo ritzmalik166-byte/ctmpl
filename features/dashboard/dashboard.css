@@ -1,0 +1,204 @@
+/*
+ * Admin dashboard: the website's paper-craft office.
+ * Light = the cream office wall with paper sheets; dark = the lobby at night
+ * ("What we make": night panel, brass, chalk). Colours are variables so every
+ * component flips with the `dark` class on <html>.
+ */
+
+:root {
+  --d-bg: #f6efe4;
+  --d-stripe: rgba(120, 90, 60, 0.035);
+  --d-paper: #fffdf6;
+  --d-paper-2: #f8f1e3;
+  --d-line: #eadfcd;
+  --d-rule: #dbe6f2;
+  --d-margin: #e58a80;
+  --d-ink: #2b2825;
+  --d-ink-2: #67625e;
+  --d-ink-3: #9d948c;
+  --d-shadow: rgba(64, 41, 20, 0.16);
+  --d-accent: #d16a42;
+  --d-accent-deep: #b95534;
+  --d-hover: rgba(209, 106, 66, 0.06);
+  --d-chip: #f2ead9;
+  --d-topbar: rgba(250, 244, 234, 0.88);
+  --d-input: transparent;
+  --d-board: #f7f0e1;
+  --d-board-ink: #2d2c28;
+  --d-board-hover: #eee2ca;
+}
+
+.dark {
+  --d-bg: #1c1a1d;
+  --d-stripe: rgba(255, 255, 255, 0.018);
+  --d-paper: #2a272b;
+  --d-paper-2: #322e33;
+  --d-line: rgba(200, 162, 82, 0.2);
+  --d-rule: rgba(143, 179, 217, 0.13);
+  --d-margin: rgba(229, 138, 128, 0.45);
+  --d-ink: #f3f1ea;
+  --d-ink-2: #c2b9ac;
+  --d-ink-3: #8f867a;
+  --d-shadow: rgba(0, 0, 0, 0.45);
+  --d-accent: #e38a63;
+  --d-accent-deep: #c86b45;
+  --d-hover: rgba(200, 162, 82, 0.07);
+  --d-chip: #3a353a;
+  --d-topbar: rgba(28, 26, 29, 0.88);
+  --d-board: #2f2c30;
+  --d-board-ink: #f3f1ea;
+  --d-board-hover: rgba(200, 162, 82, 0.14);
+}
+
+/* the office wall: soft vertical wallpaper stripes */
+.dash-wall {
+  background-color: var(--d-bg);
+  background-image: repeating-linear-gradient(90deg, transparent 0 46px, var(--d-stripe) 46px 92px);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(-1.5deg) scale(0.97);
+  }
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(2deg);
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes stamp-thump {
+  0% {
+    opacity: 0;
+    scale: 1.8;
+  }
+  60% {
+    opacity: 1;
+    scale: 0.92;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes note-sway {
+  0%,
+  100% {
+    rotate: var(--tilt, -1deg);
+  }
+  50% {
+    rotate: calc(var(--tilt, -1deg) * -0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  [class*="animate-["] {
+    animation: none !important;
+  }
+}
+
+/* ---------------- blog editor: how the story reads while you write ---------------- */
+
+.blog-prose {
+  color: var(--d-ink);
+  font-size: 17px;
+  line-height: 1.75;
+  word-break: break-word;
+}
+.blog-prose > * + * {
+  margin-top: 1em;
+}
+.blog-prose h2,
+.blog-prose h3,
+.blog-prose h4 {
+  font-family: var(--font-instrument);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-top: 1.6em;
+}
+.blog-prose h2 {
+  font-size: 1.75em;
+}
+.blog-prose h3 {
+  font-size: 1.4em;
+}
+.blog-prose h4 {
+  font-size: 1.15em;
+}
+.blog-prose a {
+  color: var(--d-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.5em;
+}
+.blog-prose ul {
+  list-style: disc;
+}
+.blog-prose ol {
+  list-style: decimal;
+}
+.blog-prose li + li {
+  margin-top: 0.35em;
+}
+.blog-prose li > p {
+  margin: 0;
+}
+.blog-prose blockquote {
+  border-left: 3px solid var(--d-accent);
+  padding: 0.2em 0 0.2em 1.1em;
+  font-family: var(--font-serif-italic);
+  font-size: 1.15em;
+  color: var(--d-ink-2);
+}
+.blog-prose code {
+  font-family: var(--font-typewriter);
+  font-size: 0.88em;
+  background: var(--d-chip);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.blog-prose pre {
+  background: #1f1d20;
+  color: #f3f1ea;
+  border-radius: 6px;
+  padding: 1em 1.2em;
+  overflow-x: auto;
+}
+.blog-prose pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+.blog-prose hr {
+  border: 0;
+  border-top: 2px dashed var(--d-line);
+  margin: 2em 0;
+}
+.blog-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 8px 20px -10px var(--d-shadow);
+}
+.blog-prose img.ProseMirror-selectednode {
+  outline: 3px solid var(--d-accent);
+  outline-offset: 2px;
+}
+.blog-prose p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--d-ink-3);
+}

@@ -80,7 +80,7 @@ export function WhatWeMakeLobby() {
       <div
         ref={liftRef}
         data-wwm="lift"
-        className="flex w-full items-start justify-center drop-shadow-[0_22px_24px_rgba(60,45,30,0.22)] max-md:order-2 max-md:h-[min(128vw,560px)] max-md:flex-none max-xl:[container-type:size] md:w-[45%] md:shrink-0 md:items-center md:justify-end md:max-lg:aspect-[428/619] md:max-lg:self-center lg:h-full lg:w-[30%] xl:absolute xl:top-[395px] xl:left-[955px] xl:block xl:h-auto xl:w-[368px]"
+        className="flex w-full items-start justify-center max-md:order-2 max-md:h-[min(128vw,560px)] max-md:flex-none max-xl:[container-type:size] md:w-[45%] md:shrink-0 md:items-center md:justify-end md:max-lg:aspect-[428/619] md:max-lg:self-center lg:h-full lg:w-[30%] xl:absolute xl:top-[395px] xl:left-[955px] xl:block xl:h-auto xl:w-[368px]"
       >
         <Lift target={requested} initialFloor={INITIAL_FLOOR} sceneFloor={scene} onSceneChange={setScene} onArrive={setCurrent} onDoorsOpen={doorsOpening} />
       </div>

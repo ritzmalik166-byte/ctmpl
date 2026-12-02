@@ -6,6 +6,13 @@ import { useAiCreativesStudio, useArtistsCarpet, useDigitalGrowth, useEventsStag
 import { floorByNumber, whatWeMakeCopy } from "../constants/whatWeMake.constants";
 import { STAGE_CONFETTI } from "../constants/stageConfetti.constants";
 import { Layer } from "./Puppet";
+import { AiRoom } from "./WhatWeMake.AiRoom";
+import { ArtistRoom } from "./WhatWeMake.ArtistRoom";
+import { DigitalRoom } from "./WhatWeMake.DigitalRoom";
+import { EventRoom } from "./WhatWeMake.EventRoom";
+import { FilmRoom } from "./WhatWeMake.FilmRoom";
+import { PrintRoom } from "./WhatWeMake.PrintRoom";
+import { RadioRoom, type RadioPanel } from "./WhatWeMake.RadioRoom";
 import { TabletVideo } from "./WhatWeMake.TabletVideo";
 // floors 3-8: the new characters (floorN-updated), each cut into a puppet laid out on the 880 x 1180 car (the old floorN art is kept)
 import floor3Body from "@/public/images/website/home/what-we-make/lift/floor3-new/body.webp";
@@ -60,12 +67,12 @@ import reelsIconFacebook from "@/public/images/website/home/what-we-make/lift/fl
 import reelsIconFollow from "@/public/images/website/home/what-we-make/lift/floor2-updated/icon-follow.webp";
 import reelsIconClapper from "@/public/images/website/home/what-we-make/lift/floor2-updated/icon-clapper.webp";
 import aiWall from "@/public/images/website/home/what-we-make/lift/floor3/wall.webp";
-import aiNote1 from "@/public/images/website/home/what-we-make/lift/floor3/note-1.png";
-import aiNote2 from "@/public/images/website/home/what-we-make/lift/floor3/note-2.png";
-import aiNote3 from "@/public/images/website/home/what-we-make/lift/floor3/note-3.png";
-import aiNote4 from "@/public/images/website/home/what-we-make/lift/floor3/note-4.png";
-import aiNote5 from "@/public/images/website/home/what-we-make/lift/floor3/note-5.png";
-import aiNote6 from "@/public/images/website/home/what-we-make/lift/floor3/note-6.png";
+import aiNote1 from "@/public/images/website/home/what-we-make/lift/floor3/note-ai-1.png";
+import aiNote2 from "@/public/images/website/home/what-we-make/lift/floor3/note-ai-2.png";
+import aiNote3 from "@/public/images/website/home/what-we-make/lift/floor3/note-ai-3.png";
+import aiNote4 from "@/public/images/website/home/what-we-make/lift/floor3/note-ai-4.png";
+import aiNote5 from "@/public/images/website/home/what-we-make/lift/floor3/note-ai-5.png";
+import aiNote6 from "@/public/images/website/home/what-we-make/lift/floor3/note-ai-6.png";
 import aiStarBig from "@/public/images/website/home/what-we-make/lift/floor3/star-big.png";
 import aiStarMid from "@/public/images/website/home/what-we-make/lift/floor3/star-mid.png";
 import aiStarSmall from "@/public/images/website/home/what-we-make/lift/floor3/star-small.png";
@@ -89,25 +96,8 @@ import stageCurtain4 from "@/public/images/website/home/what-we-make/lift/floor6
 import stageCurtain5 from "@/public/images/website/home/what-we-make/lift/floor6/curtains/curtain-5.webp";
 import stageCurtain6 from "@/public/images/website/home/what-we-make/lift/floor6/curtains/curtain-6.webp";
 import radioPanel11 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-1-1.webp";
-import radioPanel12 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-1-2.webp";
-import radioPanel13 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-1-3.webp";
-import radioPanel14 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-1-4.webp";
 import radioPanel15 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-1-5.webp";
 import radioPanel21 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-2-1.webp";
-import radioPanel22 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-2-2.webp";
-import radioPanel23 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-2-3.webp";
-import radioPanel24 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-2-4.webp";
-import radioPanel25 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-2-5.webp";
-import radioPanel31 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-3-1.webp";
-import radioPanel32 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-3-2.webp";
-import radioPanel33 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-3-3.webp";
-import radioPanel34 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-3-4.webp";
-import radioPanel35 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-3-5.webp";
-import radioPanel41 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-4-1.webp";
-import radioPanel42 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-4-2.webp";
-import radioPanel43 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-4-3.webp";
-import radioPanel44 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-4-4.webp";
-import radioPanel45 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-4-5.webp";
 
 /*
  * Scenes inside the lift car, one per floor. Each fills the car (433 × 580 px
@@ -118,13 +108,16 @@ import radioPanel45 from "@/public/images/website/home/what-we-make/lift/floor5/
 /**
  * Floor 1 · Brand films: the camera operator (mustard shirt) leans in, counts you down with little
  * nods, and takes the shot: the camera flashes and the slate moves to the next
- * take. He blinks now and then.
+ * take. He blinks now and then. Round him, the studio (FilmRoom): an ad plays on
+ * the wall TV, the film reel turns, the clapperboard on its hook swings.
  */
 export function FilmStudioFloor() {
   const ref = useFilmStudio();
   return (
     <div ref={ref} className="absolute inset-0">
       <Image src={floor1Room} alt="" fill sizes="324px" className="pointer-events-none" />
+      {/* the brand-film studio round him: wall TV, award, storyboard, clapper on a hook, director's chair, film cans */}
+      <FilmRoom />
       {/* the take board on the wall (its number goes up with every shot) */}
       <span
         data-part="take"
@@ -270,7 +263,7 @@ function CutCharacter({ part, feet, body, head, headOrigin, eyes, parts, childre
   );
 }
 
-/** The sticky notes on the wall: each pinned at the middle of its top edge (in % of the 880 × 1180 background). */
+/** The notes on the wall, each with a printed AI creative on it (a poster, a product ad, a post, a type poster, an abstract, a palette): each pinned at the middle of its top edge (in % of the 880 × 1180 background). */
 const NOTES = [
   { src: aiNote1, pivot: "19.43% 7.12%" }, { src: aiNote2, pivot: "49.09% 7.03%" }, { src: aiNote3, pivot: "78.64% 7.46%" },
   { src: aiNote4, pivot: "19.43% 29.07%" }, { src: aiNote5, pivot: "48.98% 28.9%" }, { src: aiNote6, pivot: "78.58% 29.49%" },
@@ -305,7 +298,7 @@ function TabletScreen() {
 
 /**
  * Floor 3 · AI creatives: a strategist presents his idea on a tablet in front
- * of a wall of sticky notes. Every 3 seconds he lifts his pencil hand and
+ * of a wall of AI creatives pinned up on notes. Every 3 seconds he lifts his pencil hand and
  * explains, and the stars on the wall shine; the notes flutter gently.
  * Background 880 × 1180 (fills the car), cut into a clean wall, six notes and
  * three stars; he is a puppet cut from his own art (450 × 1105).
@@ -326,6 +319,8 @@ export function AiCreativesFloor() {
       ))}
       <ShiningStar src={aiStarBig} sizes={sizes} left="14.72%" top="54.19%" glow="21%" />
       <ShiningStar src={aiStarMid} sizes={sizes} left="86.31%" top="50.85%" glow="16%" />
+      {/* AI at work under them: an image generator on a wall display, an AI agent painting a creative */}
+      <AiRoom />
 
       {/* the designer, refining his AI concepts on a tablet, standing in front of the wall */}
       <CutCharacter part="strategist" feet="50.00% 96.86%" body={floor3Body} head={floor3Head} headOrigin="49.05% 33.39%" eyes={[{ src: floor3EyeLeft, origin: "48.01% 28.91%" }, { src: floor3EyeRight, origin: "51.44% 28.32%" }]} parts={[{ name: "forearm", src: floor3Forearm, origin: "38.02% 47.10%" }]}
@@ -349,7 +344,8 @@ const PRINT_SIGNS = [
  * Floor 4 · Print: a man reads the morning paper under three hanging signs.
  * He reads line by line (his head follows the line, his lips murmur the words)
  * and now and then snaps the paper straight; he blinks and breathes. The signs
- * swing gently and, one after another every 2 seconds, light up in their colour.
+ * swing gently and, one after another every 2 seconds, light up in their colour;
+ * round him the print agency's wall (PrintRoom), its fresh prints swaying on the line.
  * Background 880 × 1180 (fills the car), cut into a clean wall and three signs;
  * he is a puppet cut from his own art (494 × 1105).
  */
@@ -359,6 +355,9 @@ export function PrintStudioFloor() {
   return (
     <div ref={ref} className="absolute inset-0">
       <Image src={printWall} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
+
+      {/* the print agency's wall: prints drying on a line, a magazine cover, a newspaper ad, cards and a swatch fan */}
+      <PrintRoom />
 
       {PRINT_SIGNS.map(({ src, left, panelLeft, rgb }) => (
         <div key={src.src} data-part="sign" className="absolute inset-0" style={{ transformOrigin: `${left} 1.69%` }}>
@@ -384,20 +383,20 @@ export function PrintStudioFloor() {
   );
 }
 
-/** The acoustic panels (5 × 4, each 150 × 140 in the 880 × 1180 background). */
-const RADIO_PANELS = [radioPanel11, radioPanel12, radioPanel13, radioPanel14, radioPanel15, radioPanel21, radioPanel22, radioPanel23, radioPanel24, radioPanel25,
-  radioPanel31, radioPanel32, radioPanel33, radioPanel34, radioPanel35, radioPanel41, radioPanel42, radioPanel43, radioPanel44, radioPanel45].map((src, i) => ({
-  src,
-  left: `${[4.545, 23.295, 42.045, 60.795, 79.545][i % 5]}%`,
-  top: `${[22.034, 34.746, 47.458, 60.169][Math.floor(i / 5)]}%`,
-}));
+/** The acoustic panels kept on the RJ studio's wall: two down the left, one on the right (each 150 × 140 of the 880 × 1180 background). */
+const RADIO_PANELS: RadioPanel[] = [
+  { src: radioPanel11, left: "3.409%", top: "36.441%" },
+  { src: radioPanel21, left: "3.409%", top: "49.153%" },
+  { src: radioPanel15, left: "79.545%", top: "36.441%" },
+];
 
 /**
- * Floor 5 · Radio: a host on air, one hand pressing her headphones, the other
- * on her hip. She talks to her listeners, gesturing with her free arm (from the
- * shoulder) and tilting her head, and blinks. The acoustic panels behind her
- * sway like hanging curtains, and every 3 seconds the ON AIR sign glows red.
- * Background 880 × 1180 (fills the car), cut into a clean wall and 20 panels;
+ * Floor 5 · Radio: a host on air in an RJ studio, one hand pressing her
+ * headphones, talking into her mic, gesturing and tilting her head, and blinks.
+ * Behind her the broadcast desk is live: the console's level meters bounce, the
+ * playout screen's waveform runs, the studio clock ticks; the acoustic panels
+ * sway, and every 3 seconds the ON AIR sign glows red.
+ * Background 880 × 1180 (fills the car): a clean wall, the studio (RadioRoom);
  * she is a puppet cut from her own art (635 × 1151).
  */
 export function RadioStudioFloor() {
@@ -419,17 +418,8 @@ export function RadioStudioFloor() {
         style={{ left: "31.36%", top: "7.29%", width: "37.27%", height: "8.31%" }}
       />
 
-      {/* acoustic panels, each hanging from the middle of its top edge */}
-      {RADIO_PANELS.map(({ src, left, top }) => (
-        <div
-          key={src.src}
-          data-part="panel"
-          className="absolute h-[11.864%] w-[17.045%]"
-          style={{ left, top, transformOrigin: "50% 0%" }}
-        >
-          <Image src={src} alt="" fill sizes="64px" className="pointer-events-none" />
-        </div>
-      ))}
+      {/* the RJ studio: clock, gold record, a few acoustic panels, and the broadcast desk (console, boom mic, playout screen, speakers) */}
+      <RadioRoom panels={RADIO_PANELS} />
 
       {/* the host: headphones on, talking into her mic */}
       <CutCharacter part="host" feet="50.00% 96.86%" body={floor5Body} head={floor5Head} headOrigin="51.02% 36.36%" eyes={[{ src: floor5EyeLeft, origin: "50.96% 30.36%" }, { src: floor5EyeRight, origin: "55.49% 29.69%" }]} parts={[{ name: "arm", src: floor5Arm, origin: "65.19% 50.92%" }]} />
@@ -457,6 +447,8 @@ export function EventsStageFloor() {
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden">
       <Image src={stageBackground} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
+      {/* the event production: lighting truss and moving heads, the gala banner and its lights, the stage front */}
+      <EventRoom />
 
       {STAGE_CONFETTI.map(({ left, top, width, height, rotate, color }, i) => (
         <span
@@ -506,6 +498,8 @@ export function ArtistsCarpetFloor() {
   return (
     <div ref={ref} className="absolute inset-0">
       <Image src={artistsBackground} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
+      {/* the artist-management wall: a talent roster, a tour poster, a backstage pass, the press's flashes */}
+      <ArtistRoom />
 
       {/* the star: glow behind it, the star itself (swells), and a gleam clipped to its shape */}
       <span
@@ -555,6 +549,8 @@ export function DigitalGrowthFloor() {
   return (
     <div ref={ref} className="absolute inset-0">
       <Image src={digitalWall} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
+      {/* the digital-marketing wall: a #1 search, a campaign card, a social ad with reactions and leads */}
+      <DigitalRoom />
 
       {/* the chart: trend line under the bars (they are 90% opaque, as in the artwork) */}
       <div className="absolute" style={DIGITAL_BOARD}>
