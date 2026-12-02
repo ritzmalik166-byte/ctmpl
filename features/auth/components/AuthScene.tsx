@@ -28,13 +28,14 @@ export function AuthScene({ pad, pass }: { pad: ReactNode; pass?: ReactNode }) {
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(252,239,230,0.72),rgba(252,239,230,0.5))] lg:bg-[linear-gradient(90deg,rgba(252,239,230,0.85)_0%,rgba(252,239,230,0.55)_38%,rgba(252,239,230,0)_62%)]" />
       </div>
 
-      <header className="site-container flex items-center justify-between gap-4 pt-5 sm:pt-7">
-        <Link href="/" aria-label="Creative Thinks Media, home" className="shrink-0">
+      {/* z-20: on lg the staff pass is pulled up over this row (-mt-[150px]); keep the links above it */}
+      <header className="site-container relative z-20 flex items-center justify-between gap-4 pt-5 sm:pt-7">
+        <Link href="/" aria-label="Creative Thinks Media, home" className="shrink-0 cursor-pointer">
           <Image src={ctmLogo} alt="Creative Thinks Media" priority className="h-8 w-auto sm:h-10" sizes="160px" />
         </Link>
         <Link
           href="/"
-          className="group flex items-center gap-2 rounded-full bg-[#fffdf6]/80 px-4 py-2 font-typewriter text-[11px] font-bold tracking-[1.6px] text-ink uppercase shadow-[0_4px_10px_rgba(64,41,20,0.12)] backdrop-blur-sm transition hover:text-[#d16a42]"
+          className="group flex cursor-pointer items-center gap-2 rounded-full bg-[#fffdf6]/80 px-4 py-2 font-typewriter text-[11px] font-bold tracking-[1.6px] text-ink uppercase shadow-[0_4px_10px_rgba(64,41,20,0.12)] backdrop-blur-sm transition hover:text-[#d16a42]"
         >
           <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>
           Back to website

@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { LIFT } from "../constants/whatWeMake.constants";
 
 type LiftCallbacks = {
   /** Doors are shut: swap the scene inside the car to this floor. */
@@ -20,12 +19,13 @@ const MAX_TRAVEL = 2.8;
 
 /**
  * Drives the lift: when `target` changes it closes the doors, travels (the
- * dial needle sweeps and the "FLOOR n" label counts through each floor it
- * passes, with a slight tremble), swaps the scene, "dings" and opens the doors.
+ * indicator counts through each floor it passes and lights its up or down
+ * arrow, with a slight tremble), swaps the scene, "dings" and opens the doors.
  * A new floor picked mid-ride is taken straight after, without reopening.
  *
  * Markup contract inside the returned ref:
- *  [data-lift="door-left|door-right|needle|label|cabin"] and [data-lift-dot="n"].
+ *  [data-lift="door-left|door-right|label|cabin"] (and optional [data-lift-dot="n"]).
+ * While it travels the root carries data-dir="up" or "down".
  */
 /**
  * Fired on the car's scene ([data-lift="scene"]) as the doors start to open.
@@ -64,19 +64,18 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
     }
 
     const el = (name: string) => root.querySelector<HTMLElement>(`[data-lift="${name}"]`)!;
-    const [doorL, doorR, needle, label, cabin] = ["door-left", "door-right", "needle", "label", "cabin"].map(el);
+    const [doorL, doorR, label, cabin] = ["door-left", "door-right", "label", "cabin"].map(el);
     const dot = (n: number) => root.querySelector<HTMLElement>(`[data-lift-dot="${n}"]`);
     const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const showFloor = (n: number) => {
-      label.textContent = `FLOOR ${n}`;
+      label.textContent = String(n);
       root.querySelectorAll("[data-lift-dot]").forEach((d) => d.toggleAttribute("data-current", Number((d as HTMLElement).dataset.liftDot) === n));
     };
 
     const ride = (from: number, to: number) => {
       s.busy = true;
       if (instant) {
-        gsap.set(needle, { rotation: -LIFT.floorAngle(to) });
         showFloor(to);
         callbacks.current.onSceneChange(to);
         callbacks.current.onArrive(to);
@@ -100,17 +99,17 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
             root.dataset.doors = "closed";
           });
       }
-      // 2. ride: new scene behind the doors, needle + label move floor by floor, a slight tremble
+      // 2. ride: new scene behind the doors, the indicator counts floor by floor (its arrow lit), a slight tremble
       tl.add(() => callbacks.current.onSceneChange(to))
+        .add(() => void (root.dataset.dir = to > from ? "up" : "down"))
         .addLabel("travel", "+=0.12")
         .to(car, {
           floor: to,
           duration: travel,
           ease: "power1.inOut",
           onUpdate: () => {
-            gsap.set(needle, { rotation: -LIFT.floorAngle(car.floor) });
             const passing = Math.round(car.floor);
-            if (label.textContent !== `FLOOR ${passing}`) showFloor(passing);
+            if (label.textContent !== String(passing)) showFloor(passing);
           },
         }, "travel")
         .fromTo(cabin, { y: 0 }, { y: 0.8, duration: 0.07, ease: "none", yoyo: true, repeat: Math.max(1, Math.round(travel / 0.14)) }, "travel")
@@ -118,6 +117,7 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
         .add(() => {
           s.floor = to;
           showFloor(to);
+          delete root.dataset.dir;
           callbacks.current.onArrive(to);
           const d = dot(to);
           if (d) gsap.fromTo(d, { scale: 1.9 }, { scale: 1, duration: 0.6, ease: "power2.out" });

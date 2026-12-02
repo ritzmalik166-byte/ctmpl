@@ -348,7 +348,7 @@ export function SignupView() {
           <div className="mt-24 grid gap-3 sm:grid-cols-2">
             <Link
               href="/"
-              className="flex h-12 items-center justify-center rounded-full bg-paper-cream font-inter text-[15px] font-bold text-ink-soft shadow-[inset_0_0_0_1.5px_#d16a42] transition hover:-translate-y-0.5"
+              className="flex h-12 cursor-pointer items-center justify-center rounded-full bg-paper-cream font-inter text-[15px] font-bold text-ink-soft shadow-[inset_0_0_0_1.5px_#d16a42] transition hover:-translate-y-0.5"
             >
               Back to website
             </Link>

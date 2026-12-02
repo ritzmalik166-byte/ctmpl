@@ -91,4 +91,16 @@ export const LIFT = {
   floorAngle: (floor: number) => 168.2 - (floor - 1) * 22.34,
   /** the "FLOOR n" plate */
   label: { cx: 278, cy: 132.5, fontSize: 14 },
+  /**
+   * The glass shaft round the cabin: a strip of floor slabs (the pit, floors
+   * 1–8, the roof: 10 slabs, `pitch` lift-heights apart) slides past as the
+   * cabin rides. A floor's slab lines up with the cabin's sill (`sillAt`, of the
+   * lift's height) when the cabin is at that floor.
+   */
+  shaft: {
+    pitch: 0.9,
+    sillAt: 772 / 815,
+    /** the strip's offset (yPercent of its own height) with the cabin at this floor (fractional while riding) */
+    yPercent: (floor: number) => ((772 / 815 - (9 - floor) * 0.9) / (10 * 0.9)) * 100,
+  },
 } as const;

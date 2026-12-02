@@ -56,7 +56,7 @@ function Magnets({ active, onActivate, className, style }: ActiveStat & { classN
                   aria-hidden="true"
                   className="absolute top-[10%] left-[18%] h-[26%] w-[42%] -rotate-20 rounded-full bg-white opacity-0 blur-[0.08em] transition-opacity duration-300 group-data-lit:opacity-35"
                 />
-                <span className="absolute top-[29.825%] left-0 w-[98.214%] text-center leading-[normal] font-bold text-white">
+                <span className="absolute top-[33%] left-0 w-[98.214%] text-center font-instrument text-[0.66em] leading-[normal] font-bold tracking-[-0.01em] text-white">
                   {magnet.label}
                 </span>
               </span>
@@ -70,7 +70,7 @@ function Magnets({ active, onActivate, className, style }: ActiveStat & { classN
 
 function BoardTitle({ className, style }: { className?: string; style?: CSSProperties }) {
   return (
-    <p data-reveal="write" className={cn("leading-[1.1] font-bold whitespace-nowrap", className)} style={style}>
+    <p data-reveal="write" className={cn("font-instrument leading-[1.1] font-bold tracking-[-0.02em] whitespace-nowrap", className)} style={style}>
       <span className="text-marker-navy">{whoWeAreCopy.boardTitle.lead}</span>
       <span className="text-marker-red">{whoWeAreCopy.boardTitle.accent}</span>
     </p>
@@ -127,7 +127,7 @@ type StatProps = {
 };
 
 /**
- * One handwritten statistic. 1em = the value's size (64px in Figma).
+ * One statistic on the board. 1em = the value's box (64px in Figma); its number is set in the heading font a little smaller.
  * Hover, focus or tap it and a marker circle is drawn round it.
  * Pass `relative` or `absolute` in className to place it.
  */
@@ -148,9 +148,9 @@ function Stat({ stat, index, active, onActivate, className, style }: StatProps) 
       style={style}
     >
       <MarkerCircle index={index} />
-      <span data-reveal="stat" className="relative top-[-0.125em] block leading-[1.05]">{stat.value}</span>
-      {/* caption: 26px, 66px below the stat's top (2.538 of its own em); a line break in it starts a second line */}
-      <span data-reveal="caption" className="absolute top-[2.538em] left-0 text-[0.406em] leading-[1.1] whitespace-pre-line text-marker-black">{stat.caption}</span>
+      <span data-reveal="stat" className="relative top-[0.02em] block font-instrument text-[0.8em] leading-[1.05] tracking-[-0.02em]">{stat.value}</span>
+      {/* caption: in the paragraph font, 66px below the stat's top (3.55 of its own em); a line break in it starts a second line */}
+      <span data-reveal="caption" className="absolute top-[3.55em] left-0 font-inter text-[0.29em] leading-[1.3] font-medium whitespace-pre-line text-marker-black">{stat.caption}</span>
     </button>
   );
 }
@@ -162,7 +162,7 @@ function Stat({ stat, index, active, onActivate, className, style }: StatProps) 
  */
 function BoardStory({ active, className, style }: { active: number; className?: string; style?: CSSProperties }) {
   return (
-    <p data-reveal="write" aria-live="polite" className={cn("font-bold text-marker-navy", className)} style={style}>
+    <p data-reveal="write" aria-live="polite" className={cn("font-inter font-semibold text-marker-navy", className)} style={style}>
       <span key={active} className="block animate-[board-story-in_0.6s_ease-out] motion-reduce:animate-none">
         {whoWeAreCopy.stories[active]}
       </span>
@@ -221,13 +221,13 @@ export function WhiteboardScene() {
   const reveal = useWhiteboardReveal();
   return (
     <div ref={reveal} className="relative hidden aspect-[1200/732] w-full md:block lg:aspect-[1440/732]">
-      <div className="@container absolute inset-y-0 left-[-8.333%] w-[120%] font-caveat lg:left-0 lg:w-full">
+      <div className="@container absolute inset-y-0 left-[-8.333%] w-[120%] lg:left-0 lg:w-full">
         <Image data-reveal="room" src={whiteboardRoom} alt="" fill sizes="(min-width: 1024px) 100vw, 120vw" className="object-cover" />
 
         <Magnets {...activeStat} className="absolute text-[1.181cqw]" style={boardLayout.magnets} />
-        <BoardTitle className="absolute text-[2.639cqw]" style={boardLayout.title} />
+        <BoardTitle className="absolute text-[2.2cqw]" style={boardLayout.title} />
         <BoardStats {...activeStat} layout="board" />
-        <BoardStory active={activeStat.active} className="absolute w-[40%] text-[1.5cqw] leading-[1.25]" style={boardLayout.story} />
+        <BoardStory active={activeStat.active} className="absolute w-[40%] text-[1.18cqw] leading-[1.4]" style={boardLayout.story} />
 
         {/* Meera points at the board; her colleague cheers beside her */}
         <PresentingMeera
@@ -268,12 +268,12 @@ export function WhiteboardMobile() {
 
       {/* (no characters on phones: just the board, with a strip of floor under it, % of width like the floor art) */}
       <div className="relative px-(--gutter) pt-10 pb-[24%]">
-        <div data-reveal="room" className="font-caveat" style={boardFrame}>
+        <div data-reveal="room" style={boardFrame}>
           <div className="flex flex-col px-4 pt-4 pb-6">
             <Magnets {...activeStat} className="self-end text-[13px]" />
-            <BoardTitle className="mt-4 text-[28px]" />
+            <BoardTitle className="mt-4 text-[23px]" />
             <BoardStats {...activeStat} layout="list" />
-            <BoardStory active={activeStat.active} className="mt-10 text-[19px] leading-[1.25]" />
+            <BoardStory active={activeStat.active} className="mt-10 text-[15.5px] leading-[1.45]" />
           </div>
         </div>
       </div>
