@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Dark mode is switched by a `dark` class on <html> (used by the admin dashboard's theme toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Admin dashboard: the sidebar's short (icons-only) mode, desktop only (data-sidebar on <html>). */
+@custom-variant collapsed {
+  @media (width >= 64rem) {
+    &:where([data-sidebar="collapsed"] *) {
+      @slot;
+    }
+  }
+}
+
 /* ==========================================================================
    Design tokens (from Figma). Every token becomes a Tailwind utility,
    e.g. --color-ink -> text-ink / bg-ink, --font-inter -> font-inter.
