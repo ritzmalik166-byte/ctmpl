@@ -95,6 +95,20 @@ const ICONS = {
   ),
 };
 
+/**
+ * One way to reach us on the contact note (call, mail, visit), with a stroke of
+ * highlighter behind it that sweeps in while she points it out (useFooterScene).
+ */
+function ContactItem({ kind, className, children }: { kind: "call" | "mail" | "visit"; className?: string; children: ReactNode }) {
+  return (
+    <div className={cn("relative isolate", className)}>
+      {/* (folded away to its left edge until then: an inline transform, which GSAP takes over) */}
+      <span data-contact-mark={kind} aria-hidden="true" className="absolute -inset-x-[7px] -inset-y-[3px] -z-10 -rotate-[0.6deg] rounded-[3px] bg-[rgba(244,194,50,0.42)]" style={{ transform: "scaleX(0)", transformOrigin: "0% 50%" }} />
+      {children}
+    </div>
+  );
+}
+
 /** The contact note: our numbers, email and address, on yellow paper held up by a strip of tape. */
 function ContactNote({ className }: { className?: string }) {
   const { call, mail, visit } = footerContent.contact;
@@ -103,32 +117,34 @@ function ContactNote({ className }: { className?: string }) {
     <Note tilt={1} cream delay={0.15} className={cn("pt-[27px] pr-6 pb-4 pl-[22px]", className)}>
       {/* the tape */}
       <span aria-hidden="true" className="absolute -top-[16px] left-1/2 h-[22px] w-[90px] -translate-x-1/2 -rotate-3 bg-[rgba(214,192,152,0.82)] shadow-[0_1px_1px_rgba(90,60,20,0.12)]" />
-      <ScriptLabel icon={ICONS.phone}>{call.label}</ScriptLabel>
-      <ul className="mt-[2px]">
-        {call.numbers.map((n) => (
-          <li key={n.href}>
-            <a href={n.href} data-note={`call::${n.text}`} className={value}>
-              {n.text}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-[12px]">
+      <ContactItem kind="call">
+        <ScriptLabel icon={ICONS.phone}>{call.label}</ScriptLabel>
+        <ul className="mt-[2px]">
+          {call.numbers.map((n) => (
+            <li key={n.href}>
+              <a href={n.href} data-note={`call::${n.text}`} className={value}>
+                {n.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </ContactItem>
+      <ContactItem kind="mail" className="mt-[12px]">
         <ScriptLabel icon={ICONS.mail}>{mail.label}</ScriptLabel>
-      </div>
-      <a href={`mailto:${mail.email}`} data-note={`mail::${mail.email}`} className={cn(value, "mt-[3px] block break-all")}>
-        {mail.email}
-      </a>
-      <div className="mt-[11px]">
+        <a href={`mailto:${mail.email}`} data-note={`mail::${mail.email}`} className={cn(value, "mt-[3px] block break-all")}>
+          {mail.email}
+        </a>
+      </ContactItem>
+      <ContactItem kind="visit" className="mt-[11px]">
         <ScriptLabel icon={ICONS.pin}>{visit.label}</ScriptLabel>
-      </div>
-      <a href={visit.mapUrl} target="_blank" rel="noopener noreferrer" data-note="map::visit" className={cn(value, "mt-[4px] block leading-[22px]")}>
-        {visit.lines.map((line) => (
-          <span key={line} className="block">
-            {line}
-          </span>
-        ))}
-      </a>
+        <a href={visit.mapUrl} target="_blank" rel="noopener noreferrer" data-note="map::visit" className={cn(value, "mt-[4px] block leading-[22px]")}>
+          {visit.lines.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </a>
+      </ContactItem>
     </Note>
   );
 }
@@ -331,6 +347,51 @@ function SpeechBubble({ id, tail = "left", children, className }: { id: string; 
 }
 
 /**
+ * The caller's side of her phone call (shown a line at a time by useFooterScene):
+ * a smaller, cooler bubble with who's speaking, as if heard from her phone.
+ */
+function CallerBubble({ id, caller, children, className }: { id: string; caller: string; children: ReactNode; className?: string }) {
+  return (
+    <p
+      data-bubble={id}
+      aria-hidden="true"
+      className={cn(
+        "invisible absolute z-10 w-max max-w-[150px] origin-bottom-right rounded-[12px] border border-dashed border-[#9fb3bf] bg-[#eef4f6] px-2.5 py-1 font-caveat text-[14px] leading-[1.1] font-bold text-[#2b3a42] opacity-0 shadow-[0_5px_12px_-5px_rgba(40,60,70,0.35)] xl:max-w-[190px] xl:px-3 xl:py-1.5 xl:text-[18px]",
+        className
+      )}
+    >
+      <span className="mb-0.5 flex items-center gap-1 font-instrument text-[9px] font-semibold tracking-[0.08em] text-[#5b7280] uppercase xl:text-[10.5px]">
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[9px] fill-none stroke-current stroke-[2.4] xl:size-[11px]">
+          {ICONS.phone}
+        </svg>
+        {caller}
+      </span>
+      {children}
+    </p>
+  );
+}
+
+/**
+ * Her phone ringing, at her hip where she holds it (useFooterScene): ripples
+ * spreading from it and a little tag of who's calling.
+ */
+function PhoneRing({ caller, calling, className }: { caller: string; calling: string; className?: string }) {
+  return (
+    <div data-part="phone-ring" aria-hidden="true" className={cn("invisible absolute z-10 opacity-0", className)}>
+      {[0, 1, 2].map((i) => (
+        <span key={i} data-part="ripple" className="absolute top-1/2 left-1/2 size-[18px] -translate-1/2 rounded-full border-2 border-[#f28a3a] xl:size-[26px]" />
+      ))}
+      <span className="absolute bottom-[calc(100%+10px)] -left-3 flex w-max xl:left-1/2 xl:-translate-x-1/2 items-center gap-1 rounded-full bg-[#2b2420] px-2 py-0.5 font-instrument text-[9px] leading-[14px] font-semibold text-[#fbf3e4] shadow-[0_4px_10px_-4px_rgba(40,25,10,0.5)] xl:px-2.5 xl:py-1 xl:text-[11px]">
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[9px] fill-none stroke-[#f28a3a] stroke-[2.4] xl:size-[11px]">
+          {ICONS.phone}
+        </svg>
+        {caller} <span className="font-normal opacity-75">{calling}</span>
+      </span>
+    </div>
+  );
+}
+
+/**
  * The site footer: the studio's pinboard (Figma 211:1226). A cork board in a
  * wooden frame on a paper wall, our logo, "Find us online", our numbers and
  * address and the link lists all pinned to it; two of the team stand either
@@ -364,25 +425,39 @@ export function BoardFooter() {
         <div ref={sceneRef} className="relative mx-auto h-[230px] max-w-[979px] sm:h-[270px] xl:static xl:h-auto xl:max-w-none">
           <div data-sr="slide-left" className="absolute bottom-[6px] left-[6%] h-[180px] sm:h-[220px] xl:bottom-[6px] xl:left-[max(8px,calc(50%-649.3px))] xl:h-[415.7px]">
             <div data-actor="lead" className="relative h-full">
-              <FloorShadow className="-bottom-[5px] left-[54%] w-[105%] -translate-x-1/2" />
-              <FooterPerson person={FOOTER_PEOPLE.lead} sizes="(min-width: 1280px) 125px, 75px" />
+              <FloorShadow className="-bottom-[5px] left-[34%] w-[80%] -translate-x-1/2" />
+              <FooterPerson person={FOOTER_PEOPLE.lead} sizes="(min-width: 1280px) 205px, 90px" />
               {/* her lines: high over her head, clear of his when he's beside her */}
-              {[...scene.leadIntro, scene.leadReply, scene.leadAfter].map((line, i) => (
-                <SpeechBubble key={line} id={["lead-0", "lead-1", "lead-reply", "lead-after"][i]} className="bottom-[112%] left-[42%]">
+              {[...scene.leadIntro, scene.leadReply, scene.leadContact.call, scene.leadContact.mail, scene.leadContact.visit].map((line, i) => (
+                <SpeechBubble key={line} id={["lead-0", "lead-1", "lead-reply", "lead-call", "lead-mail", "lead-visit"][i]} className="bottom-[106%] left-[30%]">
                   {line}
                 </SpeechBubble>
               ))}
+              {/* her phone call: her lines as hers, the caller's from her phone (by her ear, on her far side) */}
+              {scene.call.map(({ who, line }, i) =>
+                who === "lead" ? (
+                  <SpeechBubble key={line} id={`call-${i}`} className="bottom-[106%] left-[30%]">
+                    {line}
+                  </SpeechBubble>
+                ) : (
+                  <CallerBubble key={line} id={`call-${i}`} caller={scene.caller} className="bottom-[96%] left-[30%]">
+                    {line}
+                  </CallerBubble>
+                )
+              )}
+              {/* her phone, where she holds it at her waist */}
+              <PhoneRing caller={scene.caller} calling={scene.calling} className="top-[33.5%] left-[32%]" />
             </div>
           </div>
           <div data-sr="slide-right" className="absolute right-[12%] bottom-[6px] h-[198px] sm:right-[10%] sm:h-[242px] xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+473px),calc(100%-195px))] xl:h-[456.7px]">
             <div data-actor="producer" className="relative h-full">
-              <FloorShadow className="-bottom-[5px] left-[53%] w-[100%] -translate-x-1/2" />
-              <FooterPerson person={FOOTER_PEOPLE.producer} sizes="(min-width: 1280px) 141px, 80px" />
+              <FloorShadow className="-bottom-[5px] left-[60%] w-[85%] -translate-x-1/2" />
+              <FooterPerson person={FOOTER_PEOPLE.producer} sizes="(min-width: 1280px) 186px, 81px" />
               {/* his lines: opening to his left, toward her (he stands near the right edge) */}
-              <SpeechBubble id="producer-hello" tail="right" className="right-[45%] bottom-[103%]">
+              <SpeechBubble id="producer-hello" tail="right" className="right-[42%] bottom-[101%]">
                 {scene.producerHello}
               </SpeechBubble>
-              <SpeechBubble id="producer-bye" tail="right" className="right-[45%] bottom-[103%]">
+              <SpeechBubble id="producer-bye" tail="right" className="right-[42%] bottom-[101%]">
                 {scene.producerBye}
               </SpeechBubble>
             </div>
