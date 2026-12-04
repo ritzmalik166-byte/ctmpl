@@ -422,42 +422,42 @@ export function BoardFooter() {
 
         {/* the two of them: either side of the board (xl), else on the floor under it */}
         {/* (the two of them chat: useFooterScene) */}
-        <div ref={sceneRef} className="relative mx-auto h-[230px] max-w-[979px] sm:h-[270px] xl:static xl:h-auto xl:max-w-none">
-          <div data-sr="slide-left" className="absolute bottom-[6px] left-[6%] h-[180px] sm:h-[220px] xl:bottom-[6px] xl:left-[max(8px,calc(50%-649.3px))] xl:h-[415.7px]">
+        <div ref={sceneRef} className="relative mx-auto h-[250px] max-w-[979px] sm:h-[290px] xl:static xl:h-auto xl:max-w-none">
+          <div data-sr="slide-left" className="absolute bottom-[6px] left-[6%] h-[200px] sm:h-[240px] xl:bottom-[6px] xl:left-[max(8px,calc(50%-649.3px))] xl:h-[470px]">
             <div data-actor="lead" className="relative h-full">
-              <FloorShadow className="-bottom-[5px] left-[34%] w-[80%] -translate-x-1/2" />
-              <FooterPerson person={FOOTER_PEOPLE.lead} sizes="(min-width: 1280px) 205px, 90px" />
+              <FloorShadow className="-bottom-[5px] left-[50%] w-[70%] -translate-x-1/2" />
+              <FooterPerson person={FOOTER_PEOPLE.lead} sizes="(min-width: 1280px) 165px, 70px" />
               {/* her lines: high over her head, clear of his when he's beside her */}
               {[...scene.leadIntro, scene.leadReply, scene.leadContact.call, scene.leadContact.mail, scene.leadContact.visit].map((line, i) => (
-                <SpeechBubble key={line} id={["lead-0", "lead-1", "lead-reply", "lead-call", "lead-mail", "lead-visit"][i]} className="bottom-[106%] left-[30%]">
+                <SpeechBubble key={line} id={["lead-0", "lead-1", "lead-reply", "lead-call", "lead-mail", "lead-visit"][i]} className="bottom-[102%] left-[30%]">
                   {line}
                 </SpeechBubble>
               ))}
               {/* her phone call: her lines as hers, the caller's from her phone (by her ear, on her far side) */}
               {scene.call.map(({ who, line }, i) =>
                 who === "lead" ? (
-                  <SpeechBubble key={line} id={`call-${i}`} className="bottom-[106%] left-[30%]">
+                  <SpeechBubble key={line} id={`call-${i}`} className="bottom-[102%] left-[30%]">
                     {line}
                   </SpeechBubble>
                 ) : (
-                  <CallerBubble key={line} id={`call-${i}`} caller={scene.caller} className="bottom-[96%] left-[30%]">
+                  <CallerBubble key={line} id={`call-${i}`} caller={scene.caller} className="bottom-[93%] left-[30%]">
                     {line}
                   </CallerBubble>
                 )
               )}
               {/* her phone, where she holds it at her waist */}
-              <PhoneRing caller={scene.caller} calling={scene.calling} className="top-[33.5%] left-[32%]" />
+              <PhoneRing caller={scene.caller} calling={scene.calling} className="top-[33.8%] left-[43%]" />
             </div>
           </div>
-          <div data-sr="slide-right" className="absolute right-[12%] bottom-[6px] h-[198px] sm:right-[10%] sm:h-[242px] xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+473px),calc(100%-195px))] xl:h-[456.7px]">
+          <div data-sr="slide-right" className="absolute right-[12%] bottom-[6px] h-[208px] sm:right-[10%] sm:h-[250px] xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+473px),calc(100%-215px))] xl:h-[490px]">
             <div data-actor="producer" className="relative h-full">
-              <FloorShadow className="-bottom-[5px] left-[60%] w-[85%] -translate-x-1/2" />
-              <FooterPerson person={FOOTER_PEOPLE.producer} sizes="(min-width: 1280px) 186px, 81px" />
+              <FloorShadow className="-bottom-[5px] left-[51%] w-[75%] -translate-x-1/2" />
+              <FooterPerson person={FOOTER_PEOPLE.producer} sizes="(min-width: 1280px) 199px, 68px" />
               {/* his lines: opening to his left, toward her (he stands near the right edge) */}
-              <SpeechBubble id="producer-hello" tail="right" className="right-[42%] bottom-[101%]">
+              <SpeechBubble id="producer-hello" tail="right" className="right-[46%] bottom-[101%]">
                 {scene.producerHello}
               </SpeechBubble>
-              <SpeechBubble id="producer-bye" tail="right" className="right-[42%] bottom-[101%]">
+              <SpeechBubble id="producer-bye" tail="right" className="right-[46%] bottom-[101%]">
                 {scene.producerBye}
               </SpeechBubble>
             </div>
