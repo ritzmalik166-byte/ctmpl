@@ -12,7 +12,7 @@ import {
   playgroundCases,
 } from "../constants/creativePlayground.constants";
 import { useFilingRoom } from "../animations/CreativePlayground.FilingRoom";
-import { CabinetDrawer, ViewAllDrawer } from "./CreativePlayground.Drawer";
+import { CabinetDrawer } from "./CreativePlayground.Drawer";
 import { CaseFile } from "./CreativePlayground.CaseFile";
 import { NehaPuppet } from "./CreativePlayground.Neha";
 import ButtonLink from "@/components/ui/ButtonLink";
@@ -131,7 +131,7 @@ export function FilingRoom() {
             <Image src={almirah} alt="" fill sizes="29.1vw" className="object-fill" />
           </div>
 
-          {/* cabinet: three clients' drawers, top to bottom, and at the bottom "View all projects" */}
+          {/* cabinet: four clients' drawers, top to bottom */}
           <div className="pointer-events-none absolute top-[549px] left-[116px] h-[121px] w-[302px]">
             <Image
               src={drawerTanishq}
@@ -153,7 +153,6 @@ export function FilingRoom() {
               onOpen={open}
             />
           ))}
-          <ViewAllDrawer top={cabinetDrawerTops[CABINET_CASES.length]} href={creativePlaygroundCopy.projectsHref} label={creativePlaygroundCopy.viewAll} />
           {/* the hint over the drawers, as the almirah comes into view: "Click a drawer to open its case file" */}
           <AlmirahHint show={hintShown} text={creativePlaygroundCopy.almirahHint} />
           {/* the coloured file tabs standing up out of each drawer (only the open one's show; the rest sit inside) */}
@@ -211,7 +210,7 @@ export function FilingRoom() {
         </PlaygroundStage>
       </div>
 
-      {/* all the work (phones and tablets; from lg it's the almirah's bottom drawer) */}
+      {/* all the work (phones and tablets) */}
       <div data-cp="controls" className="site-container mt-8 flex justify-center lg:hidden">
         <ButtonLink href={creativePlaygroundCopy.projectsHref} variant="folded">
           {/* the button capitalises words; this label stays in sentence case */}

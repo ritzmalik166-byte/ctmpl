@@ -3,7 +3,7 @@
 import { useArjunPuppet, useArjunSpeech } from "../animations/KindWords.Arjun";
 import { Layer } from "./Puppet";
 // Arjun (arjun-updated: cut from "Arjun holding an ivory cup.png", 1024 × 1536; the old arjun files are kept)
-import body from "@/public/images/website/home/kind-words/arjun-updated/body.webp";
+import body from "@/public/images/website/home/kind-words/arjun-updated/body-clean.webp"; // (the scraps of hair and ear left above the neck cleared, so nothing peeks out as his head moves)
 import head from "@/public/images/website/home/kind-words/arjun-updated/head.webp";
 import arm from "@/public/images/website/home/kind-words/arjun-updated/arm.webp";
 import eyeLeft from "@/public/images/website/home/kind-words/arjun-updated/eye-left.webp";

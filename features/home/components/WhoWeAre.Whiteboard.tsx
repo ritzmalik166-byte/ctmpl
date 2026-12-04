@@ -148,9 +148,9 @@ function Stat({ stat, index, active, onActivate, className, style }: StatProps) 
       style={style}
     >
       <MarkerCircle index={index} />
-      <span data-reveal="stat" className="relative top-[0.02em] block font-instrument text-[0.8em] leading-[1.05] tracking-[-0.02em]">{stat.value}</span>
-      {/* caption: in the paragraph font, 66px below the stat's top (3.55 of its own em); a line break in it starts a second line */}
-      <span data-reveal="caption" className="absolute top-[3.55em] left-0 font-inter text-[0.29em] leading-[1.3] font-medium whitespace-pre-line text-marker-black">{stat.caption}</span>
+      <span data-reveal="stat" className="relative top-[0.12em] block font-instrument text-[0.64em] leading-[1.05] tracking-[-0.02em]">{stat.value}</span>
+      {/* caption: in the paragraph font, 66px below the stat's top (4.12 of its own em); a line break in it starts a second line */}
+      <span data-reveal="caption" className="absolute top-[4.12em] left-0 font-inter text-[0.25em] leading-[1.3] font-medium whitespace-pre-line text-marker-black">{stat.caption}</span>
     </button>
   );
 }
@@ -227,7 +227,7 @@ export function WhiteboardScene() {
         <Magnets {...activeStat} className="absolute text-[1.181cqw]" style={boardLayout.magnets} />
         <BoardTitle className="absolute text-[2.2cqw]" style={boardLayout.title} />
         <BoardStats {...activeStat} layout="board" />
-        <BoardStory active={activeStat.active} className="absolute w-[40%] text-[1.18cqw] leading-[1.4]" style={boardLayout.story} />
+        <BoardStory active={activeStat.active} className="absolute w-[40%] text-[1cqw] leading-[1.45]" style={boardLayout.story} />
 
         {/* Meera points at the board; her colleague cheers beside her */}
         <PresentingMeera
@@ -273,7 +273,7 @@ export function WhiteboardMobile() {
             <Magnets {...activeStat} className="self-end text-[13px]" />
             <BoardTitle className="mt-4 text-[23px]" />
             <BoardStats {...activeStat} layout="list" />
-            <BoardStory active={activeStat.active} className="mt-10 text-[15.5px] leading-[1.45]" />
+            <BoardStory active={activeStat.active} className="mt-10 text-[14px] leading-[1.5]" />
           </div>
         </div>
       </div>

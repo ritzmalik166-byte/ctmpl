@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { kindWordsCopy, testimonials } from "../constants/kindWords.constants";
-import { TESTIMONIAL_SECONDS, useTestimonialCycle } from "../animations/KindWords.Testimonials";
+import { ROBOT_REPLY_SECONDS, TESTIMONIAL_SECONDS, useTestimonialCycle } from "../animations/KindWords.Testimonials";
 import { SpeechBubble } from "./KindWords.SpeechBubble";
 import { ArjunPuppet } from "./KindWords.Arjun";
-import { RobotPuppet } from "./KindWords.Robot";
+import { RobotPuppet, RobotReply } from "./KindWords.Robot";
 import { DeskStickers } from "./KindWords.DeskStickers";
 import { WaterBubbles } from "./KindWords.WaterBubbles";
 import { RoomStage } from "./KindWords.Stage";
@@ -49,9 +49,11 @@ export function WaterCooler() {
           </>
         }
       >
-        {/* the cardboard robot (Figma 175:1062), behind the notice board: it watches Arjun, then talks to itself */}
-        <RobotPuppet signal={told} seconds={TESTIMONIAL_SECONDS - 0.5} />
+        {/* the cardboard robot (Figma 175:1062), behind the notice board: it listens to Arjun's story, then talks it over */}
+        <RobotPuppet signal={told} listen={TESTIMONIAL_SECONDS} talk={ROBOT_REPLY_SECONDS} />
         <Image src={noticeBoard} alt="" fill sizes="(min-width: 1280px) 1440px, 100vw" className="pointer-events-none object-cover" />
+        {/* what the robot says back: its points from the story, in a bubble beside its head */}
+        <RobotReply points={testimonials[shown].points} signal={told} listen={TESTIMONIAL_SECONDS} talk={ROBOT_REPLY_SECONDS} />
         <WaterBubbles />
         {/* the stickers on the front of the robot's desk (they replace the old blank notes; see KindWords.StickyNotes) */}
         <DeskStickers />

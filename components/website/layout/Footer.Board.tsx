@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils/cn";
 import ctmLogo from "@/public/images/website/brand/ctm-logo.png";
 import { FOOTER_PEOPLE, FooterPerson } from "./Footer.People";
 import { FooterHoverNote } from "./Footer.HoverNote";
-import plant from "@/public/images/website/footer/board/plant.webp";
+import { useFooterScene } from "./Footer.Scene";
+import { FooterPlant } from "./Footer.Plant";
 
 const ART = "/images/website/footer/board";
 
@@ -309,6 +310,27 @@ function FloorShadow({ className }: { className?: string }) {
 }
 
 /**
+ * A speech bubble over one of the two by the board (shown, one line at a time,
+ * by useFooterScene): handwritten on paper, its tail pointing down at the speaker.
+ */
+function SpeechBubble({ id, tail = "left", children, className }: { id: string; tail?: "left" | "right"; children: ReactNode; className?: string }) {
+  return (
+    <p
+      data-bubble={id}
+      aria-hidden="true"
+      className={cn(
+        "invisible absolute z-10 w-max max-w-[150px] rounded-[14px] bg-[#fffaf0] px-3 py-1.5 font-caveat text-[15px] leading-[1.1] font-bold text-[#2b2420] opacity-0 shadow-[0_6px_14px_-4px_rgba(60,40,20,0.35)] xl:max-w-[200px] xl:px-4 xl:py-2 xl:text-[20px]",
+        tail === "left" ? "origin-bottom-left" : "origin-bottom-right",
+        className
+      )}
+    >
+      {children}
+      <span className={cn("absolute -bottom-[6px] size-[12px] rotate-45 rounded-br-[3px] bg-[#fffaf0]", tail === "left" ? "left-[16px]" : "right-[16px]")} />
+    </p>
+  );
+}
+
+/**
  * The site footer: the studio's pinboard (Figma 211:1226). A cork board in a
  * wooden frame on a paper wall, our logo, "Find us online", our numbers and
  * address and the link lists all pinned to it; two of the team stand either
@@ -321,7 +343,8 @@ function FloorShadow({ className }: { className?: string }) {
  */
 export function BoardFooter() {
   const ref = useScrollReveal();
-  const { copyright, privacy } = footerContent;
+  const sceneRef = useFooterScene();
+  const { copyright, privacy, scene } = footerContent;
   return (
     <footer ref={ref} className="relative isolate overflow-hidden">
       <div className="relative bg-[#dcc8a7] bg-[url(/images/website/footer/board/wall.webp)] bg-size-[320px] xl:h-[714px]">
@@ -337,20 +360,38 @@ export function BoardFooter() {
         </div>
 
         {/* the two of them: either side of the board (xl), else on the floor under it */}
-        <div className="relative mx-auto h-[230px] max-w-[979px] sm:h-[270px] xl:static xl:h-auto xl:max-w-none">
+        {/* (the two of them chat: useFooterScene) */}
+        <div ref={sceneRef} className="relative mx-auto h-[230px] max-w-[979px] sm:h-[270px] xl:static xl:h-auto xl:max-w-none">
           <div data-sr="slide-left" className="absolute bottom-[6px] left-[6%] h-[180px] sm:h-[220px] xl:bottom-[6px] xl:left-[max(8px,calc(50%-649.3px))] xl:h-[415.7px]">
-            <FloorShadow className="-bottom-[5px] left-[54%] w-[105%] -translate-x-1/2" />
-            <FooterPerson person={FOOTER_PEOPLE.lead} sizes="(min-width: 1280px) 125px, 75px" />
+            <div data-actor="lead" className="relative h-full">
+              <FloorShadow className="-bottom-[5px] left-[54%] w-[105%] -translate-x-1/2" />
+              <FooterPerson person={FOOTER_PEOPLE.lead} sizes="(min-width: 1280px) 125px, 75px" />
+              {/* her lines: high over her head, clear of his when he's beside her */}
+              {[...scene.leadIntro, scene.leadReply, scene.leadAfter].map((line, i) => (
+                <SpeechBubble key={line} id={["lead-0", "lead-1", "lead-reply", "lead-after"][i]} className="bottom-[112%] left-[42%]">
+                  {line}
+                </SpeechBubble>
+              ))}
+            </div>
           </div>
           <div data-sr="slide-right" className="absolute right-[12%] bottom-[6px] h-[198px] sm:right-[10%] sm:h-[242px] xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+473px),calc(100%-195px))] xl:h-[456.7px]">
-            <FloorShadow className="-bottom-[5px] left-[53%] w-[100%] -translate-x-1/2" />
-            <FooterPerson person={FOOTER_PEOPLE.producer} sizes="(min-width: 1280px) 141px, 80px" />
+            <div data-actor="producer" className="relative h-full">
+              <FloorShadow className="-bottom-[5px] left-[53%] w-[100%] -translate-x-1/2" />
+              <FooterPerson person={FOOTER_PEOPLE.producer} sizes="(min-width: 1280px) 141px, 80px" />
+              {/* his lines: opening to his left, toward her (he stands near the right edge) */}
+              <SpeechBubble id="producer-hello" tail="right" className="right-[45%] bottom-[103%]">
+                {scene.producerHello}
+              </SpeechBubble>
+              <SpeechBubble id="producer-bye" tail="right" className="right-[45%] bottom-[103%]">
+                {scene.producerBye}
+              </SpeechBubble>
+            </div>
             {/* below xl the plant stands at his feet, as in the design */}
-            <Image src={plant} alt="" sizes="40px" className="absolute bottom-0 left-[75.4%] h-[22.6%] w-auto xl:hidden" />
+            <FooterPlant sizes="40px" className="absolute bottom-0 left-[75.4%] h-[22.6%] xl:hidden" />
           </div>
           <div data-sr="rise" className="absolute bottom-[6px] max-xl:hidden xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+617px),calc(100%-80px))] xl:h-[103.3px]">
             <FloorShadow className="-bottom-[5px] left-1/2 w-[90%] -translate-x-1/2" />
-            <Image src={plant} alt="" sizes="72px" className="relative h-full w-auto" />
+            <FooterPlant sizes="72px" className="relative h-full" />
           </div>
         </div>
       </div>
