@@ -6,6 +6,8 @@ export const kindWordsCopy = {
   previous: "Previous testimonial",
   next: "Next testimonial",
   askArjun: "Ask Arjun for the next story",
+  /** The heading of the robot's reply bubble (it's from accounts: it logs what it heard). */
+  robotNoted: "Noted:",
   viewAll: "View all projects",
 };
 
@@ -15,6 +17,8 @@ export type Testimonial = {
   quote: string;
   name: string;
   role: string;
+  /** What the cardboard robot (from accounts) takes away from it, said back once Arjun has finished. */
+  points: string[];
 };
 
 /** One testimonial per client button. */
@@ -24,24 +28,28 @@ export const testimonials: Testimonial[] = [
     quote: "The team at Creative Thinks Media literally cannot do any more justice to the name of their company. I have been nothing other than astounded by their out-of-the-box ideas and superb creative thinking.",
     name: "Mahagun",
     role: "Marketing Head",
+    points: ["Out-of-the-box ideas", "Superb creative thinking", "Client: astounded"],
   },
   {
     client: "Escorts Tractor",
     quote: "I must admit that CTM and its team of professionals are always on my favourite list. They have always delivered the best services to me, even if they had to put in extra effort, and their team has always been available for extensive support.",
     name: "Escorts Tractor",
     role: "Chief Communication Officer",
+    points: ["Best service, every time", "Extra effort when needed", "Always there to support"],
   },
   {
     client: "Bullmen Realty",
     quote: "They not only make sure that they deliver on their promises, but also educate you on what exactly needs to be done for your brand, preventing you from under- or overspending your precious money.",
     name: "Bullmen Realty",
     role: "Managing Director",
+    points: ["Promises delivered", "Clear advice for the brand", "Not a rupee overspent"],
   },
   {
     client: "Madhusudan Ghee",
     quote: "To me, advertising my brand was merely a means to ensure my elongated presence in the market. Thanks to Creative Thinks Media, my advertisements not only ensured my brand's sustenance but have also got me a great number of quality leads.",
     name: "Madhusudan Ghee",
     role: "Managing Director",
+    points: ["A brand that lasts", "Quality leads coming in", "Ads that pay back"],
   },
 ];
 

@@ -105,6 +105,17 @@ export const footerContent = {
         "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.22059770138!2d77.411435!3d28.50301!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce45f27594419%3A0x77b8ce8d435dfbd1!2sCreative%20Thinks%20Media!5e0!3m2!1sen!2sin!4v1795676220933!5m2!1sen!2sin",
     },
   },
+  /**
+   * The little scene by the board (useFooterScene): she talks about the board,
+   * he walks over from the right and says hello, she answers, he heads back.
+   */
+  scene: {
+    leadIntro: ["Every idea starts on this board.", "This one goes live next week!"],
+    producerHello: "Hey! Good morning!",
+    leadReply: "Morning! Coffee at 11?",
+    producerBye: "Deal! See you there.",
+    leadAfter: "Now, where was I…",
+  },
   copyright: "© 2008–2026 Creative Thinks Media. All rights reserved.",
   privacy: "Privacy policy",
 };

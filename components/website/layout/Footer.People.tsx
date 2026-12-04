@@ -13,6 +13,13 @@ import producerBody from "@/public/images/website/footer/board-updated/producer-
 import producerHead from "@/public/images/website/footer/board-updated/producer-head.webp";
 import producerEyeLeft from "@/public/images/website/footer/board-updated/producer-eye-left.webp";
 import producerEyeRight from "@/public/images/website/footer/board-updated/producer-eye-right.webp";
+// her talking mouth, made from her own art: her lower lip drops from the line her lips part along (small, wide)
+import leadMouthSmall from "@/public/images/website/footer/board-updated/lead-mouth-small.webp";
+import leadMouthWide from "@/public/images/website/footer/board-updated/lead-mouth-wide.webp";
+// his, likewise, with no teeth showing as he talks: his lips closed over his grin (shut), and opening below it
+import producerMouthShut from "@/public/images/website/footer/board-updated/producer-mouth-shut.webp";
+import producerMouthSmall from "@/public/images/website/footer/board-updated/producer-mouth-small.webp";
+import producerMouthWide from "@/public/images/website/footer/board-updated/producer-mouth-wide.webp";
 
 type Person = {
   aspect: string;
@@ -22,6 +29,15 @@ type Person = {
   eyes: { src: StaticImageData; origin: string }[];
   /** Which way their head tips first (they look in towards the board). */
   lean: 1 | -1;
+  /** The artwork's size (px). */
+  art: [number, number];
+  /**
+   * Their talking mouth, as frames made from their own art and laid over their
+   * head as they talk (`data-part="mouth-shut" | "mouth-small" | "mouth-wide"`):
+   * the patch's box (px of the artwork), the two open frames, and (if their own
+   * mouth isn't closed) the mouth shut, shown the whole time they're talking.
+   */
+  mouthFrames: { box: [number, number, number, number]; shut?: StaticImageData; small: StaticImageData; wide: StaticImageData };
 };
 
 export const FOOTER_PEOPLE = {
@@ -32,6 +48,8 @@ export const FOOTER_PEOPLE = {
     headOrigin: "56.63% 16.75%",
     eyes: [{ src: leadEyeLeft, origin: "54.94% 8.79%" }, { src: leadEyeRight, origin: "70.12% 8.3%" }],
     lean: 1,
+    art: [415, 1445],
+    mouthFrames: { box: [226, 158, 84, 68], small: leadMouthSmall, wide: leadMouthWide },
   },
   producer: {
     aspect: "457/1481",
@@ -40,14 +58,38 @@ export const FOOTER_PEOPLE = {
     headOrigin: "43.76% 15.6%",
     eyes: [{ src: producerEyeLeft, origin: "34.79% 8.44%" }, { src: producerEyeRight, origin: "48.14% 8.58%" }],
     lean: -1,
+    art: [457, 1481],
+    mouthFrames: { box: [150, 152, 72, 54], shut: producerMouthShut, small: producerMouthSmall, wide: producerMouthWide },
   },
 } satisfies Record<string, Person>;
+
+/** Their talking mouth's frames (see Person.mouthFrames), hidden until they talk. */
+function Mouth({ person, sizes }: { person: Person; sizes: string }) {
+  const { art: [w, h], mouthFrames: f } = person;
+  const [x, y, bw, bh] = f.box;
+  const place = { left: `${(x / w) * 100}%`, top: `${(y / h) * 100}%`, width: `${(bw / w) * 100}%`, height: `${(bh / h) * 100}%` };
+  return (
+    <>
+      {(["shut", "small", "wide"] as const).map((k) => {
+        const src = f[k];
+        return (
+          src && (
+            <div key={k} data-part={`mouth-${k}`} aria-hidden="true" className="absolute opacity-0" style={place}>
+              <Image src={src} alt="" fill sizes={sizes} className="pointer-events-none" />
+            </div>
+          )
+        );
+      })}
+    </>
+  );
+}
 
 /**
  * One of the two people by the footer's board, as a paper puppet: they breathe
  * and shift their weight from their feet, blink now and then (their eyes squash
  * shut), and every few seconds tip their head towards the board and back, as
- * if reading the notes pinned on it. It fills its parent's height.
+ * if reading the notes pinned on it. It fills its parent's height. Their
+ * mouth moves as they talk in the footer's scene (useFooterScene).
  */
 export function FooterPerson({ person, sizes }: { person: Person; sizes: string }) {
   const ref = usePuppet((q) => {
@@ -72,6 +114,7 @@ export function FooterPerson({ person, sizes }: { person: Person; sizes: string 
         <Image src={person.body} alt="" fill sizes={sizes} className="pointer-events-none" />
         <div data-part="head" className="absolute inset-0" style={{ transformOrigin: person.headOrigin }}>
           <Image src={person.head} alt="" fill sizes={sizes} className="pointer-events-none" />
+          <Mouth person={person} sizes={sizes} />
           {person.eyes.map(({ src, origin }) => (
             <div key={src.src} data-part="eye" className="absolute inset-0" style={{ transformOrigin: origin }}>
               <Image src={src} alt="" fill sizes={sizes} className="pointer-events-none" />
