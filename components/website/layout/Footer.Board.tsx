@@ -372,7 +372,7 @@ function CallerBubble({ id, caller, children, className }: { id: string; caller:
 }
 
 /**
- * Her phone ringing, at her hip where she holds it (useFooterScene): ripples
+ * Her phone ringing, at her ear (useFooterScene): ripples
  * spreading from it and a little tag of who's calling.
  */
 function PhoneRing({ caller, calling, className }: { caller: string; calling: string; className?: string }) {
@@ -426,10 +426,10 @@ export function BoardFooter() {
           <div data-sr="slide-left" className="absolute bottom-[6px] left-[6%] h-[200px] sm:h-[240px] xl:bottom-[6px] xl:left-[max(8px,calc(50%-649.3px))] xl:h-[470px]">
             <div data-actor="lead" className="relative h-full">
               <FloorShadow className="-bottom-[5px] left-[50%] w-[70%] -translate-x-1/2" />
-              <FooterPerson person={FOOTER_PEOPLE.lead} sizes="(min-width: 1280px) 165px, 70px" />
+              <FooterPerson person={FOOTER_PEOPLE.lead} sizes="(min-width: 1280px) 187px, 80px" />
               {/* her lines: high over her head, clear of his when he's beside her */}
-              {[...scene.leadIntro, scene.leadReply, scene.leadContact.call, scene.leadContact.mail, scene.leadContact.visit].map((line, i) => (
-                <SpeechBubble key={line} id={["lead-0", "lead-1", "lead-reply", "lead-call", "lead-mail", "lead-visit"][i]} className="bottom-[102%] left-[30%]">
+              {[scene.leadReply, scene.leadContact.call, scene.leadContact.mail, scene.leadContact.visit].map((line, i) => (
+                <SpeechBubble key={line} id={["lead-reply", "lead-call", "lead-mail", "lead-visit"][i]} className="bottom-[102%] left-[30%]">
                   {line}
                 </SpeechBubble>
               ))}
@@ -440,19 +440,19 @@ export function BoardFooter() {
                     {line}
                   </SpeechBubble>
                 ) : (
-                  <CallerBubble key={line} id={`call-${i}`} caller={scene.caller} className="bottom-[93%] left-[30%]">
+                  <CallerBubble key={line} id={`call-${i}`} caller={scene.caller} className="bottom-[102%] left-[30%]">
                     {line}
                   </CallerBubble>
                 )
               )}
-              {/* her phone, where she holds it at her waist */}
-              <PhoneRing caller={scene.caller} calling={scene.calling} className="top-[33.8%] left-[43%]" />
+              {/* her phone, at her ear */}
+              <PhoneRing caller={scene.caller} calling={scene.calling} className="top-[12%] left-[22%]" />
             </div>
           </div>
           <div data-sr="slide-right" className="absolute right-[12%] bottom-[6px] h-[208px] sm:right-[10%] sm:h-[250px] xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+473px),calc(100%-215px))] xl:h-[490px]">
             <div data-actor="producer" className="relative h-full">
               <FloorShadow className="-bottom-[5px] left-[51%] w-[75%] -translate-x-1/2" />
-              <FooterPerson person={FOOTER_PEOPLE.producer} sizes="(min-width: 1280px) 199px, 68px" />
+              <FooterPerson person={FOOTER_PEOPLE.producer} sizes="(min-width: 1280px) 199px, 85px" />
               {/* his lines: opening to his left, toward her (he stands near the right edge) */}
               <SpeechBubble id="producer-hello" tail="right" className="right-[46%] bottom-[101%]">
                 {scene.producerHello}

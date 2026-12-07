@@ -106,13 +106,12 @@ export const footerContent = {
     },
   },
   /**
-   * The little scene by the board (useFooterScene): she talks about the board,
-   * he waves hello from where he stands, she waves back and answers; her phone
-   * rings (the CTM team) and she takes the call; then she points out the
-   * contact note: call us, mail us, come and see us.
+   * The little scene by the board (useFooterScene): her phone rings (the CTM
+   * team) and she takes the call; he waves hello from where he stands, she
+   * waves back and answers; then she points out the contact note: call us,
+   * mail us, come and see us.
    */
   scene: {
-    leadIntro: ["Every idea starts on this board.", "This one goes live next week!"],
     producerHello: "Hey! Good morning!",
     leadReply: "Morning! Coffee at 11?",
     producerBye: "Deal! See you there.",
