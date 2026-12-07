@@ -87,5 +87,14 @@ export const unifrakturCook = localFont({
   variable: "--font-unifraktur-face",
 });
 
+/** Tiro Devanagari Hindi (Devanagari + Latin subset), for the Hindi quotes on the About page. */
+export const tiroDevanagariHindi = localFont({
+  src: "../public/fonts/tiro-devanagari-hindi/TiroDevanagariHindi-Regular.woff2",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-tiro-devanagari-face",
+});
+
 /** Class string that registers every font variable on <html>. */
-export const fontVariables = `${instrumentSans.variable} ${inter.variable} ${caveat.variable} ${courierPrime.variable} ${plusJakartaSans.variable} ${rye.variable} ${instrumentSerif.variable} ${instrumentSerifRoman.variable} ${unifrakturCook.variable}`;
+export const fontVariables = `${instrumentSans.variable} ${inter.variable} ${caveat.variable} ${courierPrime.variable} ${plusJakartaSans.variable} ${rye.variable} ${instrumentSerif.variable} ${instrumentSerifRoman.variable} ${unifrakturCook.variable} ${tiroDevanagariHindi.variable}`;

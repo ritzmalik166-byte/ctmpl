@@ -1,0 +1,48 @@
+import Container from "@/components/ui/Container";
+import { DESKTOP_FIT } from "../constants/about.layout";
+import { bestOrNothingContent } from "../constants/about.constants";
+import { PaperWall } from "./Paper";
+import { BodyText, Eyebrow, SectionHeading } from "./SectionIntro";
+import ScaledStage from "./ScaledStage";
+import CaseFile from "./BestOrNothing.CaseFile";
+import Neha from "./BestOrNothing.Neha";
+
+/** 08 · Best or nothing: the TVC remade at our own cost, told as a case file (Figma 286:272). */
+function BestOrNothingSection() {
+  const { eyebrow, headline, paragraphs, closing } = bestOrNothingContent;
+
+  return (
+    <section id="best-or-nothing" className="relative overflow-hidden bg-paper-wall">
+      <PaperWall tint="beige" />
+
+      <Container className={`${DESKTOP_FIT} relative pt-20 pb-16 lg:pt-[94px] lg:h-[860px] lg:pb-0`}>
+        <div className="max-w-[640px] lg:w-[520px]">
+          <Eyebrow>{eyebrow}</Eyebrow>
+          <SectionHeading headline={headline} />
+          <BodyText className="mt-6">{paragraphs[0]}</BodyText>
+          <BodyText className="mt-4">{paragraphs[1]}</BodyText>
+          <p className="mt-4 font-inter text-base leading-[26px] font-medium tracking-[-0.2px] text-ink-warm sm:text-lg sm:leading-[28.5px] lg:mt-[16.5px]">
+            {closing}
+          </p>
+        </div>
+
+        {/* phones: the case file alone */}
+        <div className="mx-auto mt-12 max-w-[616px] md:hidden">
+          <ScaledStage width={616} height={430}>
+            <CaseFile />
+          </ScaledStage>
+        </div>
+
+        {/* tablets up: the case file with Neha beside it (870 × 630, from x 650 / y 200 on desktop) */}
+        <div className="mx-auto mt-12 hidden max-w-[870px] md:block lg:absolute lg:top-[200px] lg:left-[548px] lg:mt-0 lg:w-[870px] xl:w-[min(870px,60.4167vw)] lg:max-w-none">
+          <ScaledStage width={870} height={630}>
+            <CaseFile />
+            <Neha className="top-[70px] left-[500px]" />
+          </ScaledStage>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export default BestOrNothingSection;
