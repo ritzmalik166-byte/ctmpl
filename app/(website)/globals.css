@@ -28,6 +28,7 @@
   --font-serif-italic: var(--font-instrument-serif-face), Georgia, serif;
   --font-serif-roman: var(--font-instrument-serif-roman-face), Georgia, serif;
   --font-blackletter: var(--font-unifraktur-face), "Old English Text MT", serif;
+  --font-devanagari: var(--font-tiro-devanagari-face), "Nirmala UI", "Mangal", serif;
 }
 
 @theme {
@@ -64,6 +65,22 @@
   --color-paper-cream: #fcf2e6; /* brand button, hovered */
   --color-ivory: #fdf6e9; /* soft button paper (chunks) */
   --color-ink-soft: #363636; /* text on hovered brand button */
+
+  /* About page: paper notes and cards */
+  --color-paper-wall: #f6f1e7; /* section ground under the paper texture */
+  --color-ink-warm: #2a231d; /* text on notes and cards */
+  --color-notepaper: #fffaf0; /* quote cards, tags */
+  --color-index-card: #fffdf7; /* index cards, testimonials */
+  --color-note-yellow: #fbe7a1;
+  --color-note-pink: #f7cfc0;
+  --color-note-green: #cfe3c6;
+  --color-note-blue: #cfdff0;
+  --color-tape: rgb(244 236 216 / 0.82);
+  --color-board-green: #2f4a3a; /* "meeting room" call to action */
+  --color-board-cream: #e8d3a8; /* text on the green board */
+
+  --drop-shadow-note: 0 10px 12px rgb(61 41 20 / 0.13); /* notes and cards pinned to the wall */
+  --drop-shadow-tag: 0 4px 5px rgb(61 41 20 / 0.12);
 
   /* Surfaces */
   --color-cream: #fcefe6; /* hero wall */
