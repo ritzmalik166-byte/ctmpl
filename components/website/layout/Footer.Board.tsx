@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils/cn";
 import ctmLogo from "@/public/images/website/brand/ctm-logo.png";
 import { FOOTER_PEOPLE, FooterPerson } from "./Footer.People";
 import { FooterHoverNote } from "./Footer.HoverNote";
-import { useFooterScene } from "./Footer.Scene";
+import { SCENE_LINES, useFooterScene } from "./Footer.Scene";
 import { FooterPlant } from "./Footer.Plant";
 
 const ART = "/images/website/footer/board";
@@ -95,15 +95,10 @@ const ICONS = {
   ),
 };
 
-/**
- * One way to reach us on the contact note (call, mail, visit), with a stroke of
- * highlighter behind it that sweeps in while she points it out (useFooterScene).
- */
-function ContactItem({ kind, className, children }: { kind: "call" | "mail" | "visit"; className?: string; children: ReactNode }) {
+/** One way to reach us on the contact note (call, mail, visit). */
+function ContactItem({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cn("relative isolate", className)}>
-      {/* (folded away to its left edge until then: an inline transform, which GSAP takes over) */}
-      <span data-contact-mark={kind} aria-hidden="true" className="absolute -inset-x-[7px] -inset-y-[3px] -z-10 -rotate-[0.6deg] rounded-[3px] bg-[rgba(244,194,50,0.42)]" style={{ transform: "scaleX(0)", transformOrigin: "0% 50%" }} />
+    <div className={className}>
       {children}
     </div>
   );
@@ -117,7 +112,7 @@ function ContactNote({ className }: { className?: string }) {
     <Note tilt={1} cream delay={0.15} className={cn("pt-[27px] pr-6 pb-4 pl-[22px]", className)}>
       {/* the tape */}
       <span aria-hidden="true" className="absolute -top-[16px] left-1/2 h-[22px] w-[90px] -translate-x-1/2 -rotate-3 bg-[rgba(214,192,152,0.82)] shadow-[0_1px_1px_rgba(90,60,20,0.12)]" />
-      <ContactItem kind="call">
+      <ContactItem>
         <ScriptLabel icon={ICONS.phone}>{call.label}</ScriptLabel>
         <ul className="mt-[2px]">
           {call.numbers.map((n) => (
@@ -129,13 +124,13 @@ function ContactNote({ className }: { className?: string }) {
           ))}
         </ul>
       </ContactItem>
-      <ContactItem kind="mail" className="mt-[12px]">
+      <ContactItem className="mt-[12px]">
         <ScriptLabel icon={ICONS.mail}>{mail.label}</ScriptLabel>
         <a href={`mailto:${mail.email}`} data-note={`mail::${mail.email}`} className={cn(value, "mt-[3px] block break-all")}>
           {mail.email}
         </a>
       </ContactItem>
-      <ContactItem kind="visit" className="mt-[11px]">
+      <ContactItem className="mt-[11px]">
         <ScriptLabel icon={ICONS.pin}>{visit.label}</ScriptLabel>
         <a href={visit.mapUrl} target="_blank" rel="noopener noreferrer" data-note="map::visit" className={cn(value, "mt-[4px] block leading-[22px]")}>
           {visit.lines.map((line) => (
@@ -425,41 +420,34 @@ export function BoardFooter() {
         <div ref={sceneRef} className="relative mx-auto h-[250px] max-w-[979px] sm:h-[290px] xl:static xl:h-auto xl:max-w-none">
           <div data-sr="slide-left" className="absolute bottom-[6px] left-[6%] h-[200px] sm:h-[240px] xl:bottom-[6px] xl:left-[max(8px,calc(50%-649.3px))] xl:h-[470px]">
             <div data-actor="lead" className="relative h-full">
-              <FloorShadow className="-bottom-[5px] left-[50%] w-[70%] -translate-x-1/2" />
-              <FooterPerson person={FOOTER_PEOPLE.lead} sizes="(min-width: 1280px) 187px, 80px" />
-              {/* her lines: high over her head, clear of his when he's beside her */}
-              {[scene.leadReply, scene.leadContact.call, scene.leadContact.mail, scene.leadContact.visit].map((line, i) => (
-                <SpeechBubble key={line} id={["lead-reply", "lead-call", "lead-mail", "lead-visit"][i]} className="bottom-[102%] left-[30%]">
-                  {line}
-                </SpeechBubble>
-              ))}
-              {/* her phone call: her lines as hers, the caller's from her phone (by her ear, on her far side) */}
-              {scene.call.map(({ who, line }, i) =>
+              <FloorShadow className="-bottom-[5px] left-[36%] w-[66%] -translate-x-1/2" />
+              <FooterPerson person={FOOTER_PEOPLE.lead} sizes="(min-width: 1280px) 212px, 90px" />
+              {/* her lines, high over her head, and on her calls the caller's, as if from her phone */}
+              {SCENE_LINES.filter(({ who }) => who !== "producer").map(({ id, who, line }) =>
                 who === "lead" ? (
-                  <SpeechBubble key={line} id={`call-${i}`} className="bottom-[102%] left-[30%]">
+                  <SpeechBubble key={id} id={id} className="bottom-[102%] left-[30%]">
                     {line}
                   </SpeechBubble>
                 ) : (
-                  <CallerBubble key={line} id={`call-${i}`} caller={scene.caller} className="bottom-[102%] left-[30%]">
+                  <CallerBubble key={id} id={id} caller={scene.caller} className="bottom-[102%] left-[30%]">
                     {line}
                   </CallerBubble>
                 )
               )}
-              {/* her phone, at her ear */}
-              <PhoneRing caller={scene.caller} calling={scene.calling} className="top-[12%] left-[22%]" />
+              {/* her phone, ringing in her pocket (she takes it out to answer) */}
+              <PhoneRing caller={scene.caller} calling={scene.calling} className="top-[42%] left-[33%]" />
             </div>
           </div>
-          <div data-sr="slide-right" className="absolute right-[12%] bottom-[6px] h-[208px] sm:right-[10%] sm:h-[250px] xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+473px),calc(100%-215px))] xl:h-[490px]">
+          <div className="absolute right-[12%] bottom-[6px] h-[208px] sm:right-[10%] sm:h-[250px] xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+473px),calc(100%-215px))] xl:h-[490px]">
             <div data-actor="producer" className="relative h-full">
-              <FloorShadow className="-bottom-[5px] left-[51%] w-[75%] -translate-x-1/2" />
-              <FooterPerson person={FOOTER_PEOPLE.producer} sizes="(min-width: 1280px) 199px, 85px" />
+              <FloorShadow className="-bottom-[5px] left-[51%] w-[64%] -translate-x-1/2" />
+              <FooterPerson person={FOOTER_PEOPLE.producer} sizes="(min-width: 1280px) 233px, 99px" />
               {/* his lines: opening to his left, toward her (he stands near the right edge) */}
-              <SpeechBubble id="producer-hello" tail="right" className="right-[46%] bottom-[101%]">
-                {scene.producerHello}
-              </SpeechBubble>
-              <SpeechBubble id="producer-bye" tail="right" className="right-[46%] bottom-[101%]">
-                {scene.producerBye}
-              </SpeechBubble>
+              {SCENE_LINES.filter(({ who }) => who === "producer").map(({ id, line }) => (
+                <SpeechBubble key={id} id={id} tail="right" className="right-[46%] bottom-[101%]">
+                  {line}
+                </SpeechBubble>
+              ))}
             </div>
             {/* below xl the plant stands at his feet, as in the design */}
             <FooterPlant sizes="40px" className="absolute bottom-0 left-[75.4%] h-[22.6%] xl:hidden" />

@@ -3,13 +3,17 @@
 import Image, { type StaticImageData } from "next/image";
 import gsap from "gsap";
 import { usePuppet } from "@/features/home/animations/puppet";
-// the pair by the board, v5: the drawings in public/layout/footer, each pose lined up on the
-// others (same head and shoulders) and cropped alike; he is mirrored to face her.
-import leadCall from "@/public/images/website/footer/board-v5/lead-call.webp";
-import leadCall2 from "@/public/images/website/footer/board-v5/lead-call2.webp";
-import leadCall3 from "@/public/images/website/footer/board-v5/lead-call3.webp";
-import producerStand from "@/public/images/website/footer/board-v5/producer-stand.webp";
-import producerGreet from "@/public/images/website/footer/board-v5/producer-greet.webp";
+// the pair by the board, v6: the drawings in public/layout/footer/creatives, cut out of their
+// white ground (no floor shadow: the footer draws its own), each person's poses lined up on one
+// another and cropped alike; he already faces her (left), so no mirroring.
+import leadListening from "@/public/images/website/footer/board-v6/lead-listening.webp";
+import leadCalling from "@/public/images/website/footer/board-v6/lead-calling.webp";
+import leadGreeting from "@/public/images/website/footer/board-v6/lead-greeting.webp";
+import leadTalking from "@/public/images/website/footer/board-v6/lead-talking.webp";
+import producerListening from "@/public/images/website/footer/board-v6/producer-listening.webp";
+import producerWalking from "@/public/images/website/footer/board-v6/producer-walking.webp";
+import producerGreeting from "@/public/images/website/footer/board-v6/producer-greeting.webp";
+import producerTalking from "@/public/images/website/footer/board-v6/producer-talking.webp";
 
 type Person = {
   /** The artwork's size (px); every pose is drawn on it, so they stack exactly. */
@@ -19,10 +23,10 @@ type Person = {
 };
 
 export const FOOTER_PEOPLE = {
-  /** On the phone throughout: `call` (free hand at her waist), `call2` (hand open, talking), `call3` (waving). */
-  lead: { art: [397, 1000], poses: { call: leadCall, call2: leadCall2, call3: leadCall3 } },
-  /** `stand` (laptop under his arm), `greet` (waving hello). */
-  producer: { art: [406, 1000], poses: { stand: producerStand, greet: producerGreet } },
+  /** `listening` (hands in her pockets), `calling` (on the phone, free hand open), `greeting` (waving), `talking` (hand open, explaining). */
+  lead: { art: [451, 1000], poses: { listening: leadListening, calling: leadCalling, greeting: leadGreeting, talking: leadTalking } },
+  /** `listening` (hands in his pockets), `walking` (mid-stride), `greeting` (waving hello), `talking` (hands open, chatting). */
+  producer: { art: [475, 1000], poses: { listening: producerListening, walking: producerWalking, greeting: producerGreeting, talking: producerTalking } },
 } satisfies Record<string, Person>;
 
 /**

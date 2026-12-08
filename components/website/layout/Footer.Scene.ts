@@ -3,57 +3,80 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { afterIntro } from "@/lib/helpers/afterIntro";
-import { footerContent } from "@/config/footer";
+import { footerContent, type SceneLine } from "@/config/footer";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
+
+type Line = SceneLine & { id: string };
+const { greeting, stories } = footerContent.scene;
+const withIds = (lines: SceneLine[], prefix: string): Line[] => lines.map((l, i) => ({ ...l, id: `${prefix}-${i}` }));
+const GREETING = withIds(greeting, "greet");
+const STORIES = stories.map((s, i) => ({ talk: withIds(s.talk, `s${i}-talk`), call: withIds(s.call, `s${i}-call`) }));
+
+/** Every line of the scene, each with the id of its bubble (`data-bubble`): the footer renders them all. */
+export const SCENE_LINES: Line[] = [...GREETING, ...STORIES.flatMap((s) => [...s.talk, ...s.call])];
+
+/** Set once he has walked in and they've said hello: they don't do it again this session. */
+const ARRIVED_KEY = "ctm-footer-arrived";
+
+/** How long a bubble stays up for its line (s). */
+const lengthOf = (line: string) => Math.max(1.8, line.length * 0.065);
+/** The pause between one line and the next (s). */
+const GAP = 0.35;
 
 /**
- * The little scene by the footer's board, played on a loop (inside `ref`). Each
- * expression is one of their drawn poses (`data-pose`: hers call, call2, call3,
- * all on the phone; his stand, greet), swapped in with a quick dissolve:
- *  1. her phone rings (ripples from it, "CTM Team calling…"); she takes the
- *     call and talks with them a while (her lines, gesturing as she talks, and
- *     theirs from her phone);
- *  2. he waves hello ("Hey! Good morning!"); she waves back, still on the
- *     phone ("Morning! Coffee at 11?"); he answers;
- *  3. she talks us through the contact note, her hand open towards it, a
- *     stroke of highlighter sweeping behind each way to reach us in turn.
+ * The little scene by the footer's board (inside `ref`). Each expression is one
+ * of their drawn poses (`data-pose`: hers listening, calling, greeting, talking;
+ * his listening, walking, greeting, talking), swapped in with a quick dissolve.
+ *
+ *  - Once a session, when the footer scrolls into view: he walks in from the
+ *    right to his place by the board, and they greet each other.
+ *  - Then, round and round, one story per service (footerContent.scene.stories):
+ *    they talk it through, whoever's speaking `talking` and the other
+ *    `listening`; her phone rings in her pocket and she takes the call
+ *    (`calling`; the caller's lines from her phone) while he stands at ease;
+ *    after it they go on to the next service.
+ *
  * Also: `data-actor="lead" | "producer"` (each wraps one of them, their floor
  * shadow and their bubbles), her phone's ring (`data-part="phone-ring"`, its
- * `"ripple"`s), the bubbles (`data-bubble="<id>"`) and, on the contact note, the
- * highlighter strokes (`data-contact-mark="call" | "mail" | "visit"`). Waits for
- * the welcome gateway, pauses while off-screen, and doesn't play at all with
- * reduced motion.
+ * `"ripple"`s) and the bubbles (`data-bubble="<id>"`, SCENE_LINES). Waits for the
+ * welcome gateway, pauses while off-screen, and doesn't play at all with
+ * reduced motion (they just stand there).
  */
 export function useFooterScene() {
   const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(
-    () => {
+    (_, contextSafe) => {
       const el = ref.current;
-      if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!el || !contextSafe || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const all = <T extends Element = HTMLElement>(sel: string, scope: Element = el) => gsap.utils.toArray<T>(sel, scope);
       const [lead] = all('[data-actor="lead"]');
       const [producer] = all('[data-actor="producer"]');
       if (!lead || !producer) return;
-      const bubbles = all("[data-bubble]");
-      gsap.set(bubbles, { autoAlpha: 0, scale: 0.6 });
+      gsap.set(all("[data-bubble]"), { autoAlpha: 0, scale: 0.6 });
 
-      const t = gsap.timeline({ repeat: -1, repeatDelay: 3, delay: 1, paused: true });
+      let arrived = false;
+      try {
+        arrived = sessionStorage.getItem(ARRIVED_KEY) === "1";
+      } catch {
+        // storage blocked: he walks in each time
+      }
 
-      /** Into one of `who`'s poses (the others out): a quick dissolve. */
-      const pose = (who: HTMLElement, name: string, at: number, fade = 0.16) => {
-        const poses = all("[data-pose]", who);
+      const posesOf = (who: HTMLElement) => all("[data-pose]", who);
+      /** Into one of `who`'s poses (the others out), on timeline `t`: a quick dissolve. */
+      const pose = (t: gsap.core.Timeline, who: HTMLElement, name: string, at: number, fade = 0.16) => {
+        const poses = posesOf(who);
         t.to(poses.filter((p) => p.dataset.pose === name), { opacity: 1, duration: fade, ease: "power1.out" }, at).to(
           poses.filter((p) => p.dataset.pose !== name),
           { opacity: 0, duration: fade, ease: "power1.in" },
           at + fade * 0.25
         );
       };
-
-      /** A line in a bubble. */
-      const say = (id: string, at: number, length: number) => {
+      /** A line in its bubble, on timeline `t`. */
+      const say = (t: gsap.core.Timeline, id: string, at: number, length: number) => {
         const bubble = all(`[data-bubble="${id}"]`);
         t.fromTo(bubble, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, at).to(
           bubble,
@@ -61,68 +84,110 @@ export function useFooterScene() {
           at + length
         );
       };
-      const marks = (kind: string) => gsap.utils.toArray<HTMLElement>(`[data-contact-mark="${kind}"]`, el.closest("footer") ?? el);
-
-      // 1. her phone rings; she takes the call and talks with them a while, her free hand moving as she talks
+      const actor = (who: Line["who"]) => (who === "producer" ? producer : lead);
+      /** The two of them talking, a line at a time: the speaker in `speaking`, the other listening. Returns when it's over. */
+      const converse = (t: gsap.core.Timeline, lines: Line[], at: number, speaking = "talking") => {
+        lines.forEach(({ id, who, line }) => {
+          const speaker = actor(who);
+          pose(t, speaker, speaking, at);
+          pose(t, speaker === lead ? producer : lead, "listening", at);
+          say(t, id, at + 0.15, lengthOf(line));
+          at += lengthOf(line) + GAP;
+        });
+        pose(t, lead, "listening", at - GAP);
+        pose(t, producer, "listening", at - GAP);
+        return at;
+      };
+      /** Her phone rings in her pocket; she takes the call (he waits, at ease) and puts it away. Returns when it's over. */
       const ring = all('[data-part="phone-ring"]', lead);
       const ripples = all('[data-part="ripple"]', lead);
-      const RING = 0.4;
-      t.fromTo(ring, { autoAlpha: 0, y: 4 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, RING)
-        .fromTo(ripples, { scale: 0.5, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.9, ease: "power1.out", stagger: { each: 0.3, repeat: 1 } }, RING)
-        .to(ring, { autoAlpha: 0, duration: 0.2 }, RING + 1.9);
-      let at = RING + 2.2;
-      let hers = 0;
-      footerContent.scene.call.forEach(({ who, line }, i) => {
-        const length = Math.max(1.7, line.length * 0.065);
-        if (who === "lead") {
-          // every other line of hers, her hand opens as she says it
-          if (hers++ % 2 === 1) {
-            pose(lead, "call2", at);
-            pose(lead, "call", at + length);
+      const takeCall = (t: gsap.core.Timeline, lines: Line[], at: number) => {
+        t.fromTo(ring, { autoAlpha: 0, y: 4 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, at)
+          .fromTo(ripples, { scale: 0.5, opacity: 0.9 }, { scale: 2.4, opacity: 0, duration: 0.9, ease: "power1.out", stagger: { each: 0.3, repeat: 1 } }, at)
+          .to(ring, { autoAlpha: 0, duration: 0.2 }, at + 1.9);
+        pose(t, lead, "calling", at + 1.8, 0.22);
+        at += 2.2;
+        lines.forEach(({ id, line }) => {
+          say(t, id, at, lengthOf(line));
+          at += lengthOf(line) + GAP;
+        });
+        pose(t, lead, "listening", at, 0.22);
+        return at + 0.6;
+      };
+
+      // the stories, round and round: talk a service through, then her call, then the next
+      const loop = gsap.timeline({ repeat: -1, paused: true });
+      let at = 0.4;
+      STORIES.forEach(({ talk, call }) => {
+        at = converse(loop, talk, at);
+        at = takeCall(loop, call, at + 0.5);
+      });
+
+      // once a session: he walks in from the right (off the footer's edge) and they say hello
+      let intro: gsap.core.Timeline | null = null;
+      if (!arrived) {
+        const footer = el.closest("footer") ?? document.body;
+        const offstage = () => footer.getBoundingClientRect().right - producer.getBoundingClientRect().left + 30;
+        gsap.set(producer, { x: offstage() });
+        gsap.set(posesOf(producer), { opacity: (_: number, p: HTMLElement) => (p.dataset.pose === "walking" ? 1 : 0) });
+        intro = gsap.timeline({
+          paused: true,
+          onComplete: () => {
+            current = loop;
+            loop.paused(!visible);
+          },
+        });
+        intro.add(() => {
+          try {
+            sessionStorage.setItem(ARRIVED_KEY, "1");
+          } catch {
+            // nothing to remember it in
           }
-        }
-        say(`call-${i}`, at, length);
-        at += length + 0.4;
-      });
+        }, 0);
+        // (his distance in is measured as he sets off, so a resize before then is fine)
+        const walk = 3;
+        intro
+          .fromTo(producer, { x: () => offstage() }, { x: 0, duration: walk, ease: "power1.out", immediateRender: false }, 0)
+          .to(producer, { y: -3, duration: walk / 12, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0);
+        pose(intro, producer, "listening", walk, 0.2);
+        converse(intro, GREETING, walk + 0.4, "greeting");
+      }
 
-      // 2. he waves hello; she waves back, still on the phone; he answers
-      at += 0.4;
-      pose(producer, "greet", at);
-      say("producer-hello", at + 0.2, 2);
-      pose(producer, "stand", at + 2.4);
-      pose(lead, "call3", at + 2.3);
-      say("lead-reply", at + 2.5, 2.1);
-      pose(lead, "call", at + 4.7);
-      say("producer-bye", at + 4.9, 1.9);
-      at += 7.2;
-
-      // 3. she talks us through the contact note, her hand open towards it, the highlighter sweeping in
-      pose(lead, "call2", at);
-      (["call", "mail", "visit"] as const).forEach((kind, i) => {
-        const s = at + 0.3 + i * 2.8;
-        t.fromTo(marks(kind), { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.out" }, s + 0.2)
-          .to(marks(kind), { scaleX: 0, transformOrigin: "100% 50%", duration: 0.35, ease: "power1.in" }, s + 2.4)
-          .set(marks(kind), { transformOrigin: "0% 50%" }, s + 2.76);
-        say(`lead-${kind}`, s, 2.4);
-      });
-      pose(lead, "call", at + 0.3 + 3 * 2.8);
-
+      // playing: the walk-in first (if it's due), then the loop; paused while off-screen
+      let current: gsap.core.Timeline = intro ?? loop;
       let started = false;
+      let entered = false;
+      let introDone = false;
       let visible = false;
+      const start = contextSafe(() => {
+        if (started || !entered || !introDone) return;
+        started = true;
+        current.paused(!visible);
+      });
+      ScrollTrigger.create({
+        trigger: el,
+        start: "top 85%",
+        once: true,
+        onEnter: () => {
+          entered = true;
+          start();
+        },
+      });
       const observer = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        if (started) t.paused(!visible);
+        if (started) current.paused(!visible);
       });
       observer.observe(el);
       const stopWaiting = afterIntro(() => {
-        started = true;
-        t.paused(!visible);
+        introDone = true;
+        start();
       });
 
       return () => {
         stopWaiting();
         observer.disconnect();
-        t.kill();
+        intro?.kill();
+        loop.kill();
       };
     },
     { scope: ref }

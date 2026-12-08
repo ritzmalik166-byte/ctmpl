@@ -4,6 +4,16 @@ import youtube from "@/public/icons/social/youtube.svg";
 import facebook from "@/public/icons/social/facebook.svg";
 import x from "@/public/icons/social/x.svg";
 
+/** Who says a line in the footer's scene: her, him, or the caller on her phone. */
+export type SceneSpeaker = "lead" | "producer" | "caller";
+export type SceneLine = { who: SceneSpeaker; line: string };
+type FooterScene = {
+  greeting: SceneLine[];
+  caller: string;
+  calling: string;
+  stories: { service: string; talk: SceneLine[]; call: SceneLine[] }[];
+};
+
 /** Footer content (Figma 75:1251). Links point to "#" until the pages exist. */
 export const footerContent = {
   about: "A full-service creative and advertising agency in Noida, working across Delhi NCR since 2008. The lights on the seventh floor are usually ours.",
@@ -106,32 +116,145 @@ export const footerContent = {
     },
   },
   /**
-   * The little scene by the board (useFooterScene): her phone rings (the CTM
-   * team) and she takes the call; he waves hello from where he stands, she
-   * waves back and answers; then she points out the contact note: call us,
-   * mail us, come and see us.
+   * The little scene by the board (useFooterScene). Once a session he walks in
+   * from the right and they greet each other; then, round and round, they talk
+   * through one of our services (a story), her phone rings (the CTM team) and
+   * she takes the call while he waits, and after it they go on to the next.
+   * Lines are short: they're written in bubbles.
    */
   scene: {
-    producerHello: "Hey! Good morning!",
-    leadReply: "Morning! Coffee at 11?",
-    producerBye: "Deal! See you there.",
+    /** Played once a session, as he arrives. */
+    greeting: [
+      { who: "producer", line: "Hey! Good morning!" },
+      { who: "lead", line: "Morning! Good to see you!" },
+    ],
     /** Her phone ringing: who's calling. */
     caller: "CTM Team",
     calling: "calling…",
-    /** The call, a line at a time: hers (`lead`) and the caller's (`caller`), in turn. */
-    call: [
-      { who: "lead", line: "Hello! Hi team!" },
-      { who: "caller", line: "The client loved the new campaign!" },
-      { who: "lead", line: "That's wonderful news!" },
-      { who: "caller", line: "Can you join the review at 4?" },
-      { who: "lead", line: "Sure, I'll be there. Bye!" },
+    /** One per service, in turn: what the two of them say (`talk`), then her call (`call`: hers and the caller's lines). */
+    stories: [
+      {
+        service: "Digital marketing",
+        talk: [
+          { who: "producer", line: "Our new digital campaign is live!" },
+          { who: "lead", line: "Search and social, all of it?" },
+          { who: "producer", line: "Yes, and the leads are already coming in." },
+          { who: "lead", line: "That's good digital marketing!" },
+        ],
+        call: [
+          { who: "lead", line: "Hello! Hi team!" },
+          { who: "caller", line: "The client loved the digital campaign!" },
+          { who: "lead", line: "Wonderful! Send me the report." },
+          { who: "caller", line: "Sending it now. Bye!" },
+        ],
+      },
+      {
+        service: "Artist management",
+        talk: [
+          { who: "lead", line: "Sorry! So, the artist for the launch?" },
+          { who: "producer", line: "Signed! We're managing the whole collab." },
+          { who: "lead", line: "Contracts, shoots, schedules too?" },
+          { who: "producer", line: "Every detail. The artist just performs!" },
+        ],
+        call: [
+          { who: "lead", line: "Hello, CTM!" },
+          { who: "caller", line: "The artist has landed in Delhi!" },
+          { who: "lead", line: "Great, send the car to the hotel." },
+          { who: "caller", line: "On it. Bye!" },
+        ],
+      },
+      {
+        service: "Event management",
+        talk: [
+          { who: "lead", line: "Right! How's the brand launch event?" },
+          { who: "producer", line: "Venue's booked, the stage design is final." },
+          { who: "lead", line: "And the guest list?" },
+          { who: "producer", line: "Five hundred RSVPs and counting!" },
+        ],
+        call: [
+          { who: "lead", line: "Hi! Tell me." },
+          { who: "caller", line: "The venue wants the final layout." },
+          { who: "lead", line: "Mailing it in five minutes." },
+          { who: "caller", line: "Perfect, thanks!" },
+        ],
+      },
+      {
+        service: "Radio advertising",
+        talk: [
+          { who: "lead", line: "Okay! Heard our new jingle?" },
+          { who: "producer", line: "It's on air on six radio stations!" },
+          { who: "lead", line: "Catchy enough to hum all day." },
+          { who: "producer", line: "That's the idea with radio ads!" },
+        ],
+        call: [
+          { who: "lead", line: "Hello!" },
+          { who: "caller", line: "The RJ wants to mention the brand live!" },
+          { who: "lead", line: "Brilliant, let's do it." },
+          { who: "caller", line: "Booking the slot. Bye!" },
+        ],
+      },
+      {
+        service: "Print advertising",
+        talk: [
+          { who: "lead", line: "Back! Is the print ad ready?" },
+          { who: "producer", line: "A full page in tomorrow's paper." },
+          { who: "lead", line: "And the magazines and hoardings?" },
+          { who: "producer", line: "All going live this week!" },
+        ],
+        call: [
+          { who: "lead", line: "Hi team!" },
+          { who: "caller", line: "The newspaper needs the final artwork." },
+          { who: "lead", line: "It's approved. Send it today." },
+          { who: "caller", line: "Done. Bye!" },
+        ],
+      },
+      {
+        service: "AI creatives",
+        talk: [
+          { who: "lead", line: "So, the AI creatives for the campaign?" },
+          { who: "producer", line: "Fifty visuals, made in a day!" },
+          { who: "lead", line: "And our designers polished each one?" },
+          { who: "producer", line: "Of course. AI ideas, human touch." },
+        ],
+        call: [
+          { who: "lead", line: "Hello?" },
+          { who: "caller", line: "The client wants more AI visuals!" },
+          { who: "lead", line: "Tell them they're on the way." },
+          { who: "caller", line: "Will do. Bye!" },
+        ],
+      },
+      {
+        service: "Reels",
+        talk: [
+          { who: "lead", line: "Now, how did the new reel do?" },
+          { who: "producer", line: "A million views in two days!" },
+          { who: "lead", line: "Short, sharp and on brand." },
+          { who: "producer", line: "That's how reels keep people watching!" },
+        ],
+        call: [
+          { who: "lead", line: "Hey team!" },
+          { who: "caller", line: "The reel is trending on Instagram!" },
+          { who: "lead", line: "Yay! Plan two more like it." },
+          { who: "caller", line: "On it. Bye!" },
+        ],
+      },
+      {
+        service: "Brand films",
+        talk: [
+          { who: "lead", line: "Sorry! Where's the brand film at?" },
+          { who: "producer", line: "Script's locked, the shoot starts Monday." },
+          { who: "lead", line: "Concept to final cut, all ours." },
+          { who: "producer", line: "It's going to look cinematic!" },
+        ],
+        call: [
+          { who: "lead", line: "Hello!" },
+          { who: "caller", line: "The director confirmed Monday's shoot." },
+          { who: "lead", line: "Great, see everyone on set!" },
+          { who: "caller", line: "See you there. Bye!" },
+        ],
+      },
     ],
-    leadContact: {
-      call: "Want to talk? Just give us a call!",
-      mail: "Or mail us your enquiry.",
-      visit: "Better still, come meet us at the office!",
-    },
-  },
+  } satisfies FooterScene,
   copyright: "© 2008–2026 Creative Thinks Media. All rights reserved.",
   privacy: "Privacy policy",
 };
