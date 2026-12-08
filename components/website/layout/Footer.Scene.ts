@@ -123,38 +123,67 @@ export function useFooterScene() {
         at = takeCall(loop, call, at + 0.5);
       });
 
-      // once a session: he walks in from the right (off the footer's edge) and they say hello
+      // once a session: he walks in from the right (off the footer's edge), his walk cycle playing, and they say hello
       let intro: gsap.core.Timeline | null = null;
+      const footer = el.closest("footer") ?? document.body;
+      /** How far right he must be to stand just past the footer's edge (measured from his place, whatever he's shifted by now). */
+      const offstage = () => {
+        const left = producer.getBoundingClientRect().left - Number(gsap.getProperty(producer, "x"));
+        return footer.getBoundingClientRect().right - left + 30;
+      };
+      const [cycle] = posesOf(producer).filter((p) => p.dataset.pose === "walking");
       if (!arrived) {
-        const footer = el.closest("footer") ?? document.body;
-        const offstage = () => footer.getBoundingClientRect().right - producer.getBoundingClientRect().left + 30;
         gsap.set(producer, { x: offstage() });
         gsap.set(posesOf(producer), { opacity: (_: number, p: HTMLElement) => (p.dataset.pose === "walking" ? 1 : 0) });
-        intro = gsap.timeline({
+      }
+      /** Built as he sets off, so his distance in is measured then. */
+      const buildIntro = () => {
+        const t = gsap.timeline({
           paused: true,
           onComplete: () => {
             current = loop;
             loop.paused(!visible);
           },
         });
-        intro.add(() => {
+        t.add(() => {
           try {
             sessionStorage.setItem(ARRIVED_KEY, "1");
           } catch {
             // nothing to remember it in
           }
         }, 0);
-        // (his distance in is measured as he sets off, so a resize before then is fine)
-        const walk = 3;
-        intro
-          .fromTo(producer, { x: () => offstage() }, { x: 0, duration: walk, ease: "power1.out", immediateRender: false }, 0)
-          .to(producer, { y: -3, duration: walk / 12, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0);
-        pose(intro, producer, "listening", walk, 0.2);
-        converse(intro, GREETING, walk + 0.4, "greeting");
-      }
+        // an unhurried stroll that eases to a stop: two steps (one cycle) cover about half his height,
+        // and the frames follow the ground covered, so his feet keep pace as he slows
+        const distance = offstage();
+        const height = producer.offsetHeight;
+        const perCycle = height * 0.55;
+        const walk = gsap.utils.clamp(3.5, 9, distance / (height * 0.3));
+        const strip = cycle?.querySelector<HTMLElement>('[data-part="walk-strip"]');
+        const frames = Number(cycle?.dataset.frames) || 1;
+        let shown = -1;
+        t.fromTo(
+          producer,
+          { x: distance },
+          {
+            x: 0,
+            duration: walk,
+            ease: "sine.out",
+            onUpdate: () => {
+              if (!strip) return;
+              const travelled = distance - Number(gsap.getProperty(producer, "x"));
+              const frame = Math.floor((travelled / perCycle) * frames) % frames;
+              if (frame !== shown) gsap.set(strip, { xPercent: (-100 * (shown = frame)) / frames });
+            },
+          },
+          0
+        );
+        pose(t, producer, "listening", walk, 0.2);
+        converse(t, GREETING, walk + 0.4, "greeting");
+        return t;
+      };
 
       // playing: the walk-in first (if it's due), then the loop; paused while off-screen
-      let current: gsap.core.Timeline = intro ?? loop;
+      let current: gsap.core.Timeline = loop;
       let started = false;
       let entered = false;
       let introDone = false;
@@ -162,22 +191,31 @@ export function useFooterScene() {
       const start = contextSafe(() => {
         if (started || !entered || !introDone) return;
         started = true;
+        if (!arrived) current = intro = buildIntro();
         current.paused(!visible);
       });
+      // (the scene's own box has no height on wide screens, its people placed against the footer's
+      // wall: so it's them that are watched, her and his spot by the board, not the box)
+      const spots = [lead, producer.parentElement ?? producer];
       ScrollTrigger.create({
-        trigger: el,
-        start: "top 85%",
+        trigger: lead,
+        start: "top 90%",
         once: true,
+        refreshPriority: -1, // after the pinned sections above have taken their room
         onEnter: () => {
           entered = true;
           start();
         },
       });
-      const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
+      const seen = new Set<Element>();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+        visible = seen.size > 0;
+        if (visible) entered = true; // in case the trigger's measure is off: being seen is enough
         if (started) current.paused(!visible);
+        else start();
       });
-      observer.observe(el);
+      spots.forEach((spot) => observer.observe(spot));
       const stopWaiting = afterIntro(() => {
         introDone = true;
         start();
