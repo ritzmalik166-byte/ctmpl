@@ -439,7 +439,7 @@ export function BoardFooter() {
             </div>
           </div>
           <div className="absolute right-[12%] bottom-[6px] h-[208px] sm:right-[10%] sm:h-[250px] xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+473px),calc(100%-215px))] xl:h-[490px]">
-            <div data-actor="producer" className="relative h-full">
+            <div data-actor="producer" className="relative h-full will-change-transform">
               <FloorShadow className="-bottom-[5px] left-[51%] w-[64%] -translate-x-1/2" />
               <FooterPerson person={FOOTER_PEOPLE.producer} sizes="(min-width: 1280px) 233px, 99px" />
               {/* his lines: opening to his left, toward her (he stands near the right edge) */}
