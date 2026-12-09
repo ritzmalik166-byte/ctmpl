@@ -16,7 +16,7 @@ import { siteConfig } from "@/config/site";
 export const heroContent = {
   breadcrumb: [
     { label: "Home", href: "/" },
-    { label: "Services", href: "/service" },
+    { label: "Services", href: "/services" },
   ],
   eyebrow: "Our services",
   headline: { before: "Seven floors of marketing, ", highlight: "one roof", after: "." } satisfies Headline,

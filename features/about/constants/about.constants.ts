@@ -29,7 +29,7 @@ export const heroContent = {
   ],
   belief: "We believe good ideas deserve more than attention. They deserve the right strategy, execution and reach.",
   actions: [
-    { label: "Explore Our Services", href: "/service", variant: "gradient", width: 228 },
+    { label: "Explore Our Services", href: "/services", variant: "gradient", width: 228 },
     { label: "Let’s Discuss Your Brand", href: "#market-penetration", variant: "paper", width: 258 },
   ],
   board: { motto: "Best or nothing.", est: ["est. 16.08.2008", "Noida"] },

@@ -7,9 +7,12 @@ import { BodyText, Eyebrow, SectionHeading } from "@/features/about/components/S
 import { DESKTOP_FIT } from "../constants/service.layout";
 import { meetingRoomContent } from "../constants/service.constants";
 
-/** 05 · Start a conversation: the meeting room is free, with the green call / mail / visit card (Figma 292:532). */
-function MeetingRoomSection() {
-  const { eyebrow, headline, intro, card } = meetingRoomContent;
+/**
+ * 05 · Start a conversation: the meeting room is free, with the green call / mail / visit card (Figma 292:532).
+ * Also closes every service floor page (Figma 314:191), whose label names the floor: pass it as `eyebrow`.
+ */
+function MeetingRoomSection({ eyebrow = meetingRoomContent.eyebrow }: { eyebrow?: string }) {
+  const { headline, intro, card } = meetingRoomContent;
 
   return (
     <section id="meeting-room" className="relative overflow-hidden bg-paper-wall">
@@ -28,7 +31,7 @@ function MeetingRoomSection() {
             <Tape width={90} rotate={1} className="-top-px left-[calc(50%-39.5px)]" />
             <p className="font-typewriter text-[13px] leading-[14.5px] font-bold tracking-[1.6px] text-board-cream">{card.label}</p>
 
-            <p className="mt-[17.5px] text-[26px] leading-8 font-bold tracking-[-0.3px] text-[#fbf7ee] sm:text-[30px] sm:leading-[38px]">
+            <p className="mt-[17.5px] text-[26px] leading-8 font-bold text-[#fbf7ee] sm:text-[30px] sm:leading-[38px]">
               {card.phones.map((phone, index) => (
                 <Fragment key={phone.href}>
                   {index > 0 && <br />}
