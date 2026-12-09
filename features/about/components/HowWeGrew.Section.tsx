@@ -14,13 +14,16 @@ function HowWeGrewSection() {
     <section id="how-we-grew" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="peach" />
 
-      <Container className={`${DESKTOP_FIT} relative grid gap-y-14 pt-20 pb-20 lg:pt-[104px] lg:h-[780px] lg:grid-cols-[540px_606px] lg:items-start lg:gap-x-[78px] lg:pb-0`}>
+      <Container className={`${DESKTOP_FIT} relative grid gap-y-14 pt-20 pb-20 lg:pt-[104px] lg:min-h-[780px] lg:grid-cols-[540px_606px] lg:items-start lg:gap-x-[78px] lg:pb-24`}>
         <div className="lg:col-start-2 lg:row-start-1">
           <Eyebrow>{eyebrow}</Eyebrow>
           <SectionHeading headline={headline} />
-          <BodyText className="mt-6">{paragraphs[0]}</BodyText>
-          <BodyText className="mt-4">{paragraphs[1]}</BodyText>
-          <ButtonLink href={action.href} variant="gradient" style={{ "--w": `${action.width}px` } as CSSProperties} className="mt-6 max-sm:w-full sm:w-(--w) lg:mt-[4px]">
+          {paragraphs.map((text, index) => (
+            <BodyText key={index} className={index > 0 ? "mt-4" : "mt-6"}>
+              {text}
+            </BodyText>
+          ))}
+          <ButtonLink href={action.href} variant="gradient" style={{ "--w": `${action.width}px` } as CSSProperties} className="mt-8 max-sm:w-full sm:w-(--w)">
             {action.label}
           </ButtonLink>
         </div>

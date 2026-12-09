@@ -15,12 +15,15 @@ function BestOrNothingSection() {
     <section id="best-or-nothing" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="beige" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-20 pb-16 lg:pt-[94px] lg:h-[860px] lg:pb-0`}>
+      <Container className={`${DESKTOP_FIT} relative pt-20 pb-16 lg:pt-[94px] lg:min-h-[860px] lg:pb-24`}>
         <div className="max-w-[640px] lg:w-[520px]">
           <Eyebrow>{eyebrow}</Eyebrow>
           <SectionHeading headline={headline} />
-          <BodyText className="mt-6">{paragraphs[0]}</BodyText>
-          <BodyText className="mt-4">{paragraphs[1]}</BodyText>
+          {paragraphs.map((text, index) => (
+            <BodyText key={index} className={index > 0 ? "mt-4" : "mt-6"}>
+              {text}
+            </BodyText>
+          ))}
           <p className="mt-4 font-inter text-base leading-[26px] font-medium tracking-[-0.2px] text-ink-warm sm:text-lg sm:leading-[28.5px] lg:mt-[16.5px]">
             {closing}
           </p>

@@ -1,0 +1,114 @@
+import type { CSSProperties } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import Container from "@/components/ui/Container";
+import ButtonLink from "@/components/ui/ButtonLink";
+import { Note, PaperWall, Pin, Tape } from "@/features/about/components/Paper";
+import { BodyText, Eyebrow, HeadlineText } from "@/features/about/components/SectionIntro";
+import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
+import { cn } from "@/lib/utils/cn";
+import paperAirplane from "@/public/images/website/about/paper-airplane.png";
+import { floorLabel, getFloor, links } from "../constants/floors";
+import type { HeroProps } from "../types";
+
+/**
+ * 01 · Page hero (Figma 314:6 and its sisters): breadcrumb, floor label,
+ * headline, intro and two buttons on the left; the floor's paper-craft scene
+ * on a framed panel on the right, taped up, with a pinned caption.
+ * Desktop (lg+) is the Figma 1440 frame; below it the scene drops under the copy.
+ */
+function HeroSection({ floor, headline, headlineSize = "lg", intro, scene, caption }: HeroProps) {
+  const { name } = getFloor(floor);
+  const breadcrumb = [
+    { label: "Home", href: "/" },
+    { label: "Services", href: links.services },
+  ];
+  const panel = {
+    "--x": `${scene.x}px`,
+    "--w": `${scene.width}px`,
+    aspectRatio: `${scene.width} / ${scene.height}`,
+  } as CSSProperties;
+
+  return (
+    <section id="floor" className="relative overflow-hidden bg-paper-wall">
+      <PaperWall tint="beige" />
+
+      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-24 lg:h-[720px] lg:pt-[150px] lg:pb-0`}>
+        <div className="relative z-10 lg:w-[600px]">
+          <nav aria-label="Breadcrumb">
+            <ol className="flex flex-wrap font-typewriter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
+              {breadcrumb.map((crumb) => (
+                <li key={crumb.href}>
+                  <Link href={crumb.href} className="hover:underline">
+                    {crumb.label}
+                  </Link>
+                  <span aria-hidden="true">{"  /  "}</span>
+                </li>
+              ))}
+              <li aria-current="page">{name}</li>
+            </ol>
+          </nav>
+
+          <Eyebrow className="mt-[17px]">{floorLabel(floor)}</Eyebrow>
+
+          <h1
+            className={cn(
+              "mt-[11px] text-[38px] leading-[44px] font-semibold tracking-[-1px] text-ink sm:text-[48px] sm:leading-[54px]",
+              headlineSize === "lg" ? "lg:text-[58px] lg:leading-[61px]" : "lg:text-[56px] lg:leading-[59px]",
+            )}
+          >
+            <HeadlineText headline={headline} />
+          </h1>
+
+          <BodyText className="mt-[26px] max-w-[560px]">{intro}</BodyText>
+
+          <div className="mt-[34px] flex flex-col gap-3.5 sm:flex-row">
+            <ButtonLink href={links.contact} variant="gradient" className="max-sm:w-full sm:w-[185px]">
+              Start a project
+            </ButtonLink>
+            <ButtonLink href={links.services} variant="paper" className="max-sm:w-full sm:w-[159.2px]">
+              All services
+            </ButtonLink>
+          </div>
+        </div>
+
+        {/* the paper airplane gliding between the copy and the panel (desktop only) */}
+        <Image
+          src={paperAirplane}
+          alt=""
+          width={154}
+          height={90}
+          className="pointer-events-none absolute top-[89.3px] left-[460px] z-20 hidden h-[90px] w-[154px] -rotate-2 opacity-90 lg:block"
+        />
+
+        {/* the scene panel: Figma x varies by floor, always 132 px from the top */}
+        <div className="relative mx-auto mt-16 w-full max-w-(--w) lg:absolute lg:top-[132px] lg:left-(--x) lg:mt-0 lg:w-(--w)" style={panel}>
+          <div aria-hidden="true" className="absolute inset-0 translate-x-3.5 translate-y-4 rounded-[28px] bg-[#e8d9c2]" />
+          <div className="relative size-full overflow-hidden rounded-[28px] bg-[#efe6d6] shadow-[0_14px_30px_rgb(61_41_20/0.18)]">
+            <Image
+              src={scene.image}
+              alt={scene.alt}
+              fill
+              sizes={`(min-width: 1024px) ${scene.width}px, 100vw`}
+              loading="eager"
+              fetchPriority="high"
+              className="object-cover"
+            />
+            <span aria-hidden="true" className="absolute inset-0 rounded-[28px] border-10 border-white" />
+          </div>
+
+          <Tape width={90} rotate={3} className="top-[-7.5px] left-[calc(50%-40.5px)]" />
+
+          <div className="absolute top-[calc(100%-50px)] -left-2 z-10 sm:-left-[35.8px]" style={{ width: caption.width }}>
+            <Note color="notepaper" rotate={3} className="h-16 px-[18px] pt-3.5">
+              <p className="font-caveat text-2xl leading-[30.2px] font-bold whitespace-nowrap text-marker-navy">{caption.text}</p>
+            </Note>
+            <Pin color="red" className="-top-[15px] left-[calc(50%-5.2px)]" />
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+export default HeroSection;

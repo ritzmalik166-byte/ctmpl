@@ -14,7 +14,7 @@ type FooterScene = {
   stories: { service: string; talk: SceneLine[]; call: SceneLine[] }[];
 };
 
-/** Footer content (Figma 75:1251). Links point to "#" until the pages exist. */
+/** Footer content (Figma 75:1251). Column links without a page yet point to "#" (see `linkHrefs`). */
 export const footerContent = {
   about: "A full-service creative and advertising agency in Noida, working across Delhi NCR since 2008. The lights on the seventh floor are usually ours.",
   social: [
@@ -38,6 +38,15 @@ export const footerContent = {
       links: ["Blog", "E-books", "Podcasts", "Company video", "Company profile"],
     },
   ],
+  /** Where a column link goes, by its label; labels not listed stay "#" until their pages exist. */
+  linkHrefs: {
+    "Digital marketing": "/services/digital-marketing",
+    "Artist management": "/services/artist-management",
+    "Event management": "/services/event-management",
+    "Radio advertising": "/services/radio",
+    "Print advertising": "/services/print",
+    "Brand films": "/services/production",
+  } as Record<string, string>,
   /**
    * Desktop (lg+): the note that's written out beside a link as it's hovered, a
    * line on what's behind it. By column ("social" for "Find us online"), then link.

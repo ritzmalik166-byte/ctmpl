@@ -236,7 +236,7 @@ function LinkNote({ heading, links, color, tilt, delay, wide, className }: { hea
       <ul className={cn("mt-2 sm:mt-[10px]", wide && "max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-3")}>
         {links.map((label) => (
           <li key={label}>
-            <Link href="#" data-note={`${heading}::${label}`} className="font-instrument text-[13px] leading-[28px] whitespace-nowrap min-[400px]:text-[14px] sm:text-[15.5px] sm:leading-[30px] text-[#2a231d] transition-colors hover:text-[#a9472b]">
+            <Link href={footerContent.linkHrefs[label] ?? "#"} data-note={`${heading}::${label}`} className="font-instrument text-[13px] leading-[28px] whitespace-nowrap min-[400px]:text-[14px] sm:text-[15.5px] sm:leading-[30px] text-[#2a231d] transition-colors hover:text-[#a9472b]">
               {label}
             </Link>
           </li>

@@ -21,13 +21,13 @@ export const navigationLinks = [
 ];
 
 export const navigationServices = [
-  { title: "Print", text: "Press ads, brochures and hoardings: everything that has to look good on paper.", href: "/service#floor-01" },
-  { title: "Radio", text: "Jingles, spots and on-air campaigns people hum on the way to work.", href: "/service#floor-02" },
-  { title: "Production", text: "Films, ad shoots and reels, from the first storyboard to the final cut.", href: "/service#floor-03" },
-  { title: "Event Management", text: "Launches, activations and stage shows, planned down to the last cue.", href: "/service#floor-04" },
-  { title: "Artist Management", text: "The right faces and voices for your brand, booked and looked after.", href: "/service#floor-05" },
-  { title: "Digital Marketing", text: "Social, search and performance campaigns that turn scrolls into calls.", href: "/service#floor-06" },
-  { title: "Creative Agency", text: "Ideas, identities and campaigns, all made in-house in Noida.", href: "/service#floor-07" },
+  { title: "Print", text: "Press ads, brochures and hoardings: everything that has to look good on paper.", href: "/services/print" },
+  { title: "Radio", text: "Jingles, spots and on-air campaigns people hum on the way to work.", href: "/services/radio" },
+  { title: "Production", text: "Films, ad shoots and reels, from the first storyboard to the final cut.", href: "/services/production" },
+  { title: "Event Management", text: "Launches, activations and stage shows, planned down to the last cue.", href: "/services/event-management" },
+  { title: "Artist Management", text: "The right faces and voices for your brand, booked and looked after.", href: "/services/artist-management" },
+  { title: "Digital Marketing", text: "Social, search and performance campaigns that turn scrolls into calls.", href: "/services/digital-marketing" },
+  { title: "Creative Agency", text: "Ideas, identities and campaigns, all made in-house in Noida.", href: "/services/creative-agency" },
 ];
 
 /**

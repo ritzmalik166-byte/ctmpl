@@ -4,7 +4,7 @@ import AboutPage from "@/features/about/page/AboutPage"
 export const metadata: Metadata = {
   title: "About Us | Creative Thinks Media, Advertising Agency in Noida",
   description:
-    "Started over a cup of coffee on 16 August 2008, Creative Thinks Media is a full service advertising agency in Noida: 1800+ projects, 1000+ events and the motto of best or nothing.",
+    "Founded over a cup of coffee in Noida on 16 August 2008, Creative Thinks Media is an integrated creative and media agency: 18+ years, 2000+ happy clients and 1000+ events.",
 }
 
 export default function AboutUs() {
