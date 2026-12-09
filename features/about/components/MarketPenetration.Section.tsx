@@ -15,16 +15,19 @@ function MarketPenetrationSection() {
     <section id="market-penetration" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="blush" />
 
-      <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:pt-[94px] lg:h-[640px] lg:flex-row lg:items-start lg:justify-between lg:pb-0`}>
+      <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:pt-[94px] lg:min-h-[640px] lg:flex-row lg:items-start lg:justify-between lg:pb-24`}>
         <div className="w-full lg:w-[600px]">
           <Eyebrow>{eyebrow}</Eyebrow>
           <SectionHeading headline={headline} />
-          <BodyText className="mt-6">{paragraphs[0]}</BodyText>
-          <BodyText className="mt-4 lg:mt-[16.5px]">{paragraphs[1]}</BodyText>
+          {paragraphs.map((text, index) => (
+            <BodyText key={index} className={index > 0 ? "mt-4" : "mt-6"}>
+              {text}
+            </BodyText>
+          ))}
         </div>
 
         <div className="relative w-full max-w-[518px] lg:mt-[20.5px] lg:-mr-[3.6px] lg:w-[518px] lg:shrink-0">
-          <div className="rounded-[14px] bg-board-green px-6 pt-[44px] pb-[29px] drop-shadow-note sm:px-10 lg:h-[400px]" style={{ rotate: "-1.2deg" }}>
+          <div className="rounded-[14px] bg-board-green px-6 pt-[44px] pb-[29px] drop-shadow-note sm:px-10" style={{ rotate: "-1.2deg" }}>
             <p className="font-typewriter text-[13px] leading-[14.5px] font-bold tracking-[1.6px] text-board-cream">{cta.label}</p>
             <h2 className="mt-[17.5px] text-[28px] leading-[34px] font-bold text-[#fbf7ee] sm:text-4xl sm:leading-10">
               {cta.title[0]}
@@ -32,7 +35,14 @@ function MarketPenetrationSection() {
               {cta.title[1]}
             </h2>
 
-            <p className="mt-[30px] font-inter text-[15.5px] leading-[25px] font-medium text-[#e7e1d2]">
+            {cta.intro.map((text, index) => (
+              <p key={index} className={`${index > 0 ? "mt-2" : "mt-4"} font-inter text-[15.5px] leading-[24px] text-[#e7e1d2]`}>
+                {text}
+              </p>
+            ))}
+
+            <p className="mt-6 font-typewriter text-[11px] leading-[13px] font-bold tracking-[1.4px] text-board-cream uppercase">{cta.phonesLabel}</p>
+            <p className="mt-1.5 font-inter text-[15.5px] leading-[25px] font-medium text-[#e7e1d2]">
               {cta.phones.map((phone, index) => (
                 <Fragment key={phone.href}>
                   {index > 0 && <span aria-hidden="true" className="whitespace-pre">{"   ·   "}</span>}
@@ -41,13 +51,15 @@ function MarketPenetrationSection() {
                   </a>
                 </Fragment>
               ))}
-              <br />
+            </p>
+            <p className="mt-3 font-typewriter text-[11px] leading-[13px] font-bold tracking-[1.4px] text-board-cream uppercase">{cta.emailLabel}</p>
+            <p className="mt-1.5 font-inter text-[15.5px] leading-[25px] font-medium text-[#e7e1d2]">
               <a href={cta.email.href} className="hover:underline">
                 {cta.email.text}
               </a>
             </p>
 
-            <div className="mt-[34px] flex flex-col gap-3.5 sm:flex-row">
+            <div className="mt-[30px] flex flex-col gap-3.5 sm:flex-row">
               {cta.actions.map((action) => (
                 <ButtonLink
                   key={action.label}

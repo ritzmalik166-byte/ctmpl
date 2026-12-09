@@ -18,12 +18,19 @@ export const heroContent = {
     { label: "About us", href: "/about-us" },
   ],
   eyebrow: "About Creative Thinks Media",
-  headline: { before: "A decade of excellence, started over ", highlight: "coffee", after: "." } satisfies Headline,
-  intro:
-    "Two friends, one cup of coffee and a conversation about how ordinary people grow into entrepreneurs. On 16 August 2008 that conversation became Creative Thinks Media, a full service advertising agency in Noida.",
+  headline: {
+    before: "Started in Noida with Print and Radio. Eighteen Years On, Still the Same ",
+    highlight: "Curiosity",
+    after: ".",
+  } satisfies Headline,
+  intro: [
+    "What began with two friends, a cup of coffee and a shared passion for advertising has grown into an integrated creative and media agency.",
+    "Founded on 16 August 2008, Creative Thinks Media brings together creative thinking, advertising, media, production and digital expertise to help businesses build stronger brands and meaningful connections with their audiences.",
+  ],
+  belief: "We believe good ideas deserve more than attention. They deserve the right strategy, execution and reach.",
   actions: [
-    { label: "Explore services", href: "/#what-we-make", variant: "gradient", width: 193.6 },
-    { label: "Start a project", href: "/#start-a-conversation", variant: "paper", width: 185 },
+    { label: "Explore Our Services", href: "/service", variant: "gradient", width: 228 },
+    { label: "Let’s Discuss Your Brand", href: "#market-penetration", variant: "paper", width: 258 },
   ],
   board: { motto: "Best or nothing.", est: ["est. 16.08.2008", "Noida"] },
   caption: "Room 02 · The whiteboard",
@@ -35,11 +42,15 @@ export const heroContent = {
 /*  02 · Our story                                                            */
 /* -------------------------------------------------------------------------- */
 export const ourStoryContent = {
-  eyebrow: "Our story",
-  headline: { before: "It is amazing how much can happen over a ", highlight: "cup of coffee", after: "." } satisfies Headline,
+  eyebrow: "Our journey",
+  headline: { before: "Every Great Idea Has a Beginning. Ours Started Over ", highlight: "Coffee", after: "." } satisfies Headline,
   paragraphs: [
-    "It is indeed amazing how a lot can happen over a cup of coffee. And how exactly can we be so sure of this? Because we built one of the best advertising agencies in Noida out of a discussion that happened over a cup of coffee. And we mean no mockery!",
-    "In 2008, two friends and colleagues got together to discuss how an ordinary person grows to become an acknowledged entrepreneur like Steve Jobs, Dhirubhai Ambani or Bharti Mittal. The casual conversation turned into a full throttle brainstorming session, and a mere idea of helping fellow industrialists took the shape of a full service advertising agency on 16 August 2008.",
+    "In 2008, two friends and colleagues sat down over a cup of coffee with a simple thought: how can creative communication help businesses grow?",
+    "That conversation turned into brainstorming, ideas and eventually the foundation of Creative Thinks Media.",
+    "On 16 August 2008, we began our journey in Noida with print and radio advertising. What started as a small initiative gradually developed into a broader advertising and brand communication company.",
+    "As the media landscape evolved, so did we. We expanded our capabilities across creative development, branding, outdoor advertising, digital marketing, video production, events and integrated media campaigns.",
+    "Over the years, one thing has remained unchanged: our curiosity to explore new ideas and find better ways to communicate.",
+    "Today, we bring creative thinking, industry experience and multiple communication capabilities together to help brands move forward.",
   ],
   quote: {
     label: "Words we agree with · Dhirubhai Ambani",
@@ -56,6 +67,7 @@ export const ourStoryContent = {
 export type StatNote = {
   value: string;
   label: string;
+  text: string;
   color: PaperColor;
   pin: PinColor;
   rotate: number;
@@ -66,14 +78,15 @@ export type StatNote = {
 };
 
 export const numbersContent = {
-  eyebrow: "By the numbers",
-  headline: { before: "Since 2008, counted on ", highlight: "sticky notes", after: "." } satisfies Headline,
-  intro: "Pinned up on the studio wall, a few numbers we are proud of.",
+  eyebrow: "The journey so far",
+  headline: { before: "Eighteen Years of Ideas, Experiences and ", highlight: "Brand Stories", after: "." } satisfies Headline,
+  intro:
+    "Our journey is best reflected in the brands we have worked with, the campaigns we have delivered and the relationships we have built along the way.",
   stats: [
-    { value: "1800+", label: "Projects done", color: "yellow", pin: "red", rotate: 3, position: "lg:left-[32.76px] lg:top-[76.36px]", pinAt: { left: 125.24, top: -7.36 } },
-    { value: "1000+", label: "Events organised", color: "pink", pin: "navy", rotate: -2, position: "lg:left-[346.64px] lg:top-[65.56px]", pinAt: { left: 113.36, top: 3.44 } },
-    { value: "10000+", label: "Brainstorming sessions", color: "green", pin: "tan", rotate: 1.5, position: "lg:left-[640.42px] lg:top-[73.23px]", pinAt: { left: 121.58, top: -4.23 } },
-    { value: "2008", label: "The year it all began", color: "blue", pin: "green", rotate: -3, position: "lg:left-[952.9px] lg:top-[63.28px]", pinAt: { left: 111.11, top: 5.72 } },
+    { value: "18+", label: "Years of Experience", text: "Growing with the changing world of advertising.", color: "yellow", pin: "red", rotate: 3, position: "lg:left-[32.76px] lg:top-[76.36px]", pinAt: { left: 125.24, top: -7.36 } },
+    { value: "1000+", label: "Events Organised", text: "Experiences planned and brought to life.", color: "pink", pin: "navy", rotate: -2, position: "lg:left-[346.64px] lg:top-[65.56px]", pinAt: { left: 113.36, top: 3.44 } },
+    { value: "2000+", label: "Happy Clients", text: "Relationships built through collaboration.", color: "green", pin: "tan", rotate: 1.5, position: "lg:left-[640.42px] lg:top-[73.23px]", pinAt: { left: 121.58, top: -4.23 } },
+    { value: "2008", label: "Year Established", text: "Our journey began in Noida, India.", color: "blue", pin: "green", rotate: -3, position: "lg:left-[952.9px] lg:top-[63.28px]", pinAt: { left: 111.11, top: 5.72 } },
   ] satisfies readonly StatNote[],
 } as const;
 
@@ -82,10 +95,12 @@ export const numbersContent = {
 /* -------------------------------------------------------------------------- */
 export const howWeGrewContent = {
   eyebrow: "How we grew",
-  headline: { before: "The best of ", highlight: "conventional and digital", after: ", in one plan." } satisfies Headline,
+  headline: { before: "From Traditional Advertising to ", highlight: "Integrated Brand Communication", after: "." } satisfies Headline,
   paragraphs: [
-    "Our growth over the years has been closely encouraged by the thoughts of great Indian entrepreneurs. Over twelve years we have consistently astounded the advertising industry with unconventional methods and out of the box campaign strategies, combining the very best aspects of conventional and digital marketing to outperform the estimated results every time.",
-    "We have worked relentlessly to perfect our wide roster of marketing and advertising services through out of the box ideas, state of the art tech and creative implementation techniques. We combine conventional and new age marketing strategies into tactically superior plans that work every single time, and we implement them flawlessly.",
+    "Creative Thinks Media began its journey in Noida in 2008 with print and radio advertising. What started with a passion for creative ideas has gradually grown into an integrated advertising, media and marketing agency.",
+    "As the world of communication evolved, we evolved with it. We expanded our capabilities across branding, outdoor advertising, digital marketing, film production, events and creative communication to meet the changing needs of businesses and brands.",
+    "Over the years, we have learned that effective advertising is not about choosing between traditional and digital media. It is about understanding the audience, finding the right message and selecting the right platforms to make that message count.",
+    "Today, we bring together traditional media experience, modern marketing strategies and creative execution to help brands communicate consistently and connect with the people who matter.",
   ],
   quote: {
     label: "Words that shaped us · Azim Premji",
@@ -93,7 +108,7 @@ export const howWeGrewContent = {
     english: "Victory belongs to those who believe they will win. If not today then tomorrow, people hold the key to their own success.",
   },
   note: "Explore the world of integrated marketing and advertising with us!",
-  action: { label: "Explore services", href: "/#what-we-make", width: 193.6 },
+  action: { label: "Explore Our Journey", href: "#our-story", width: 218 },
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -101,20 +116,22 @@ export const howWeGrewContent = {
 /* -------------------------------------------------------------------------- */
 export const tacticalContent = {
   eyebrow: "Tactical expertise",
-  headline: { before: "Nobody is perfect. That is why we ", highlight: "keep upgrading", after: "." } satisfies Headline,
+  headline: { before: "Good Work Never Stands Still. We Keep Thinking, Learning and ", highlight: "Improving", after: "." } satisfies Headline,
   paragraphs: [
-    "Our team consists of proactive professionals driven by the urge to design, develop and strategise diversified marketing and advertising campaigns with higher than usual market penetration. As a creative advertising agency, we always strive to deliver aesthetically pleasing media outreach that meets the needs and demands of our clients.",
-    "We methodically reiterate and improve every aspect of our services until we are satisfied, and we base those changes on hard facts drawn from numbers and data. An in-house team of tech heads keeps brainstorming on every campaign we run and monitor, which lets us make real time changes that keep making our work better.",
+    "Creative Thinks Media brings together creative thinkers, marketing professionals and advertising specialists who understand that every brand has different goals and challenges. Our team works across creative development, advertising, media planning and digital marketing to develop campaigns that connect with the right audiences.",
+    "We believe effective advertising requires more than a good idea. It needs thoughtful planning, consistent execution and the ability to adapt. That’s why we continuously review our work, understand campaign performance and look for opportunities to make every activity more effective.",
+    "By combining creative thinking, industry experience and performance insights, we aim to deliver communication solutions that remain relevant to changing markets and audience expectations.",
   ],
-  fable: {
-    label: "Our take on the rabbit and the tortoise",
-    moral: "The rabbit did not lose only because of arrogance. It lost because it believed it was perfect.",
-    text: "Accepting that nothing is perfect pushes us past our limits and keeps us close to reality: a top agency needs regular upgrades.",
+  belief: {
+    label: "Our belief in continuous improvement",
+    quote: "“Great work is never finished. There is always a better idea, a smarter approach and another opportunity to improve.”",
+    text: "We believe that staying relevant means staying curious. We continuously explore new ideas, learn from experience and refine our approach to deliver better work for every brand.",
   },
+  stepsLabel: "Our working principles",
   steps: [
-    { number: "01", title: "Reiterate", text: "Every aspect of a service is reworked until we are satisfied.", color: "yellow", pin: "red", rotate: 2, offset: "lg:mt-[5.5px] lg:-ml-[4.05px]", pinAt: { left: 87.55, top: -4.1 } },
-    { number: "02", title: "Read the data", text: "Changes come from hard facts, numbers and data.", color: "green", pin: "navy", rotate: -1.5, offset: "lg:ml-[20.1px]", pinAt: { left: 81.4, top: 1.4 } },
-    { number: "03", title: "Adjust live", text: "Tech heads tweak running campaigns in real time.", color: "blue", pin: "tan", rotate: 1, offset: "lg:mt-[4px] lg:ml-[9.6px]", pinAt: { left: 85.76, top: -2.57 } },
+    { number: "01", title: "Think Creatively", text: "Every project begins with fresh thinking. We explore ideas and approaches that align with the brand’s identity and objectives.", color: "yellow", pin: "red", rotate: 2, offset: "lg:mt-[5.5px] lg:-ml-[4.05px]", pinAt: { left: 87.55, top: -4.1 } },
+    { number: "02", title: "Learn from Insights", text: "We use research, audience understanding and available campaign data to evaluate our work and identify opportunities.", color: "green", pin: "navy", rotate: -1.5, offset: "lg:ml-[20.1px]", pinAt: { left: 81.4, top: 1.4 } },
+    { number: "03", title: "Improve Continuously", text: "We review, refine and adapt our strategies to keep campaigns relevant and improve the quality of execution.", color: "blue", pin: "tan", rotate: 1, offset: "lg:mt-[4px] lg:ml-[9.6px]", pinAt: { left: 85.76, top: -2.57 } },
   ] satisfies readonly { number: string; title: string; text: string; color: PaperColor; pin: PinColor; rotate: number; offset: string; pinAt: { left: number; top: number } }[],
   lines: {
     label: "The lines that keep us going",
@@ -127,36 +144,36 @@ export const tacticalContent = {
 /* -------------------------------------------------------------------------- */
 export const pillarsContent = {
   eyebrow: "Why clients stay",
-  headline: { before: "Four things we ", highlight: "never compromise", after: " on." } satisfies Headline,
+  headline: { before: "Four Things We ", highlight: "Never Compromise", after: " On." } satisfies Headline,
   pillars: [
     {
       number: "01",
-      title: "Best services",
-      text: "Our services are backed by science, technology and data analysis. These logic based techniques, refined over many years, help us give our clients the best.",
+      title: "Quality That Matters",
+      text: "Every project deserves our best effort. From the first idea to the final execution, we focus on quality, attention to detail and solutions that meet our clients’ objectives.",
       rotate: 1,
       offset: "lg:translate-x-[-2.4px] lg:translate-y-[2.5px]",
       tape: { left: 113.83, top: -10.74, rotate: 3 },
     },
     {
       number: "02",
-      title: "Professional",
-      text: "Our very foundation is the notion of serving the best or nothing, and we have worked to live up to it for more than twelve years.",
+      title: "Professional Commitment",
+      text: "We value our clients’ time, trust and expectations. Our team believes in clear communication, responsible execution and maintaining professional relationships at every stage of a project.",
       rotate: -0.8,
       offset: "lg:translate-x-[2.55px] lg:translate-y-[-2px]",
       tape: { left: 109.54, top: -9.15, rotate: -2 },
     },
     {
       number: "03",
-      title: "Creative thinking",
-      text: "Creative is quite literally our first name. We create, develop and produce creative and target oriented solutions for all your marketing and advertising needs.",
+      title: "Creative Thinking",
+      text: "Creativity is at the heart of everything we do. We explore fresh ideas, understand different perspectives and develop thoughtful advertising and marketing solutions that help brands stand out.",
       rotate: 0.6,
       offset: "lg:translate-x-[-1.7px] lg:translate-y-[1.5px]",
       tape: { left: 112.87, top: -10.33, rotate: 2 },
     },
     {
       number: "04",
-      title: "Dedicated support",
-      text: "Our managerial team exists to make sure every client gets what they came for, even when that takes additional effort from us.",
+      title: "Dedicated Support",
+      text: "Our relationship with clients doesn’t end when a project is delivered. We believe in staying connected, understanding changing requirements and providing continued support whenever it matters.",
       rotate: -1.1,
       offset: "lg:translate-x-[2.85px] lg:translate-y-[-2.8px]",
       tape: { left: 108.84, top: -8.96, rotate: -3 },
@@ -171,29 +188,33 @@ export type WorkTag = { label: string; width: number; color: PaperColor; rotate:
 
 export const versatilityContent = {
   eyebrow: "Creative versatility & flexibility",
-  headline: { before: "One stop for ", highlight: "every", after: " corporate communication need." } satisfies Headline,
+  headline: { before: "One Creative Partner for ", highlight: "Every", after: " Brand Communication Need." } satisfies Headline,
   quote: {
-    label: "A great philosopher once said",
-    hindi: "यह मत सोचो की तुम्हें रोका नहीं जा सकता या तुम गलती नहीं कर सकते। यह मत सोचो की तुम्हारा बिज़नेस केवल परफेक्ट तरीके से काम करेगा। परफेक्शन को लक्ष्य मत बनाओ। सफलता को लक्ष्य बनाओ।",
+    label: "Our way of thinking",
+    quote: "“Different brands have different stories. Our job is to find the right way to bring each story to life.”",
+    text: "We believe every communication challenge deserves a thoughtful approach. The right idea, the right medium and the right execution can turn a simple message into a meaningful brand experience.",
   },
-  intro:
-    "This thought made us flexible and open minded in our approach. Over the years Creative Thinks Media has become a one stop solution for the diverse needs of corporate communication, and the bridge between conventional and new age digital marketing.",
-  tagsLabel: "Our integrated work includes",
+  paragraphs: [
+    "Creative Thinks Media brings together diverse advertising, media, production and creative capabilities to support the changing communication needs of businesses and brands.",
+    "From commercial production and documentaries to advertising campaigns, celebrity management and radio advertisements, we work across different formats and platforms to help brands communicate effectively.",
+    "Our experience across traditional media and modern marketing allows us to approach every project with flexibility. Rather than following the same formula for every client, we understand the requirements and identify the right combination of creative ideas, production resources and communication channels.",
+  ],
+  tagsLabel: "Our integrated capabilities include",
   tags: [
-    { label: "Commercial production", width: 210, color: "card", rotate: 1.5, position: "lg:left-[-0.6px] lg:top-[6.7px]" },
-    { label: "Political campaigns", width: 194, color: "yellow", rotate: -1, position: "lg:left-[222.35px] lg:top-[2.3px]" },
+    { label: "Commercial Production", width: 212, color: "card", rotate: 1.5, position: "lg:left-[-0.6px] lg:top-[6.7px]" },
+    { label: "Political Campaigns", width: 196, color: "yellow", rotate: -1, position: "lg:left-[222.35px] lg:top-[2.3px]" },
     { label: "Documentaries", width: 145, color: "pink", rotate: 0.5, position: "lg:left-[427.8px] lg:top-[4.6px]" },
-    { label: "Music videos", width: 137, color: "green", rotate: -1.5, position: "lg:left-[0.5px] lg:top-[60.2px]" },
-    { label: "Video brochures", width: 162, color: "card", rotate: 1.5, position: "lg:left-[148.4px] lg:top-[64.1px]" },
+    { label: "Music Videos", width: 139, color: "green", rotate: -1.5, position: "lg:left-[0.5px] lg:top-[60.2px]" },
+    { label: "Video Brochures", width: 164, color: "card", rotate: 1.5, position: "lg:left-[148.4px] lg:top-[64.1px]" },
     { label: "Infomercials", width: 137, color: "yellow", rotate: -1, position: "lg:left-[323.4px] lg:top-[60.8px]" },
-    { label: "Short & feature films", width: 210, color: "pink", rotate: 0.5, position: "lg:left-[-0.2px] lg:top-[120.9px]" },
-    { label: "Celebrity management", width: 202, color: "green", rotate: -1.5, position: "lg:left-[222.5px] lg:top-[117.4px]" },
-    { label: "Location scouting & recce", width: 243, color: "card", rotate: 1.5, position: "lg:left-[-0.6px] lg:top-[181.2px]" },
-    { label: "Studio & property hiring", width: 234, color: "yellow", rotate: -1, position: "lg:left-[255.4px] lg:top-[176px]" },
-    { label: "Talent casting", width: 153, color: "pink", rotate: 0.5, position: "lg:left-[-0.2px] lg:top-[236.7px]" },
-    { label: "Radio advertisements", width: 202, color: "green", rotate: -1.5, position: "lg:left-[165.5px] lg:top-[233.4px]" },
+    { label: "Short & Feature Films", width: 214, color: "pink", rotate: 0.5, position: "lg:left-[-0.2px] lg:top-[120.9px]" },
+    { label: "Celebrity Management", width: 204, color: "green", rotate: -1.5, position: "lg:left-[222.5px] lg:top-[117.4px]" },
+    { label: "Location Scouting & Recce", width: 247, color: "card", rotate: 1.5, position: "lg:left-[-0.6px] lg:top-[181.2px]" },
+    { label: "Studio & Property Hiring", width: 238, color: "yellow", rotate: -1, position: "lg:left-[255.4px] lg:top-[176px]" },
+    { label: "Talent Casting", width: 155, color: "pink", rotate: 0.5, position: "lg:left-[-0.2px] lg:top-[236.7px]" },
+    { label: "Radio Advertisements", width: 204, color: "green", rotate: -1.5, position: "lg:left-[165.5px] lg:top-[233.4px]" },
   ] satisfies readonly WorkTag[],
-  closing: "In short, we support any and all media marketing and management requirements.",
+  closing: "In short, we bring creative ideas, production capabilities and media solutions together to support diverse brand communication requirements.",
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -201,21 +222,23 @@ export const versatilityContent = {
 /* -------------------------------------------------------------------------- */
 export const bestOrNothingContent = {
   eyebrow: "From the case files",
-  headline: { before: "The TVC we remade at ", highlight: "our own cost", after: "." } satisfies Headline,
+  headline: { before: "The TVC We Remade at ", highlight: "Our Own Cost", after: "." } satisfies Headline,
   paragraphs: [
-    "In our early days we made a TVC for a client. The shoot wrapped within a few days and the client was happy with the rough cut. But when the final edit was done, our team did not find it appealing enough.",
-    "Driven by our motto of best or nothing, we asked the client for a little more time and remade the entire TVC without expecting anything in return. The second film left us and the client spellbound, and the client insisted on paying for the extra hours.",
+    "In our early days, we worked on a television commercial for a client. The shoot was completed within a few days, and the client was happy with the initial rough cut. However, when our team reviewed the final edit, we felt something was missing. The film could have been better, and we knew it.",
+    "Guided by our belief in delivering the best, we approached the client and requested a little more time. We decided to remake the entire commercial without asking for any additional payment.",
+    "The second version made all the difference. The client was impressed with the final film and appreciated the extra effort our team had put into the project. In fact, the client insisted on paying us for the additional hours.",
+    "For us, this was more than just another project. It reinforced a belief we have carried throughout our journey: good work should never be limited by the original brief.",
   ],
-  closing: "Experiences like this keep strengthening our resolve to be the best advertising agency in Delhi NCR.",
+  closing: "That commitment to quality and creative thinking continues to shape the way we work today.",
   motto: { label: "MOTTO", lines: ["Best", "or nothing."] },
-  /** The case sheet's rows (label, handwritten entry, its top on the sheet). */
+  /** The case sheet's rows (typed label, handwritten entry), stacked down the sheet. */
   caseFile: [
-    { label: "CASE FILE", value: "TVC remake", top: 47 },
-    { label: "BRIEF", value: "TV commercial for an early client", top: 92 },
-    { label: "FIRST CUT", value: "Client approved the rough edit", top: 159 },
-    { label: "OUR CALL", value: "Not good enough. Remake it.", top: 204 },
-    { label: "COST TO CLIENT", value: "Nothing extra", top: 249 },
-    { label: "RESULT", value: "Client paid for the extra hours", top: 294 },
+    { label: "CASE FILE", value: "TVC Remake" },
+    { label: "BRIEF", value: "Television commercial for a client" },
+    { label: "FIRST CUT", value: "Client approved the rough edit" },
+    { label: "OUR DECISION", value: "Not good enough. Let’s remake it." },
+    { label: "ADDITIONAL COST TO CLIENT", value: "Nothing extra" },
+    { label: "RESULT", value: "Client appreciated the final film and insisted on paying for the extra hours." },
   ],
 } as const;
 
@@ -299,23 +322,30 @@ export const testimonialsContent = {
 /* -------------------------------------------------------------------------- */
 export const marketContent = {
   eyebrow: "Enhanced brand market penetration",
-  headline: { before: "Relationships first. Then research. Then ", highlight: "reach", after: "." } satisfies Headline,
+  headline: { before: "Strong Relationships. Smart Research. Meaningful ", highlight: "Reach", after: "." } satisfies Headline,
   paragraphs: [
-    "More than a decade as a full service agency taught us the value of relationships. That is why we build well researched, custom strategies that move into the target market with ease.",
-    "Our multifaceted approach to every campaign, and our habit of building several user personas from real time data and in depth market research, further improves our ability to help brands penetrate their market.",
+    "Since 2008, our journey has taught us that successful brand communication begins with understanding people. We believe in building strong client relationships, understanding market dynamics and developing strategies that connect brands with the right audiences.",
+    "Every brand has different goals, challenges and opportunities. That’s why we take the time to understand the business, study its audience and identify the communication channels that can make the greatest impact.",
+    "By combining market insights, creative thinking and experience across traditional and digital media, we help brands strengthen their presence, reach relevant audiences and create meaningful connections.",
   ],
   cta: {
-    label: "THE MEETING ROOM IS FREE",
-    title: ["Got a brief?", "Let’s talk it over coffee."],
-    phones: [
-      { text: "+91 7290002168", href: "tel:+917290002168" },
-      { text: "+91 9811965550", href: "tel:+919811965550" },
+    label: "THE MEETING ROOM IS OPEN",
+    title: ["Got a Brief?", "Let’s Talk It Over Coffee."],
+    intro: [
+      "Have a campaign in mind, a brand to build or a new idea you’d like to explore?",
+      "We’d love to hear about it. Let’s start with a conversation and see what we can create together.",
     ],
+    phonesLabel: "Call us",
+    phones: [
+      { text: "+91 72900 02168", href: "tel:+917290002168" },
+      { text: "+91 98119 65550", href: "tel:+919811965550" },
+    ],
+    emailLabel: "Email",
     email: { text: "ritz@creativethinksmedia.com", href: "mailto:ritz@creativethinksmedia.com" },
     actions: [
-      { label: "Book the meeting room", href: "/#start-a-conversation", variant: "gradient", width: 230 },
-      { label: "WhatsApp us", href: siteConfig.contact.whatsappUrl, variant: "paper", width: 170, external: true },
+      { label: "Book a Meeting", href: "/#start-a-conversation", variant: "gradient", width: 180 },
+      { label: "WhatsApp Us", href: siteConfig.contact.whatsappUrl, variant: "paper", width: 170, external: true },
     ],
-    address: "7th Floor, Tower A2, Corporate Park, Sector 142, Noida",
+    address: "7th Floor, Tower A2, Corporate Park, Sector 142, Noida, Uttar Pradesh, India.",
   },
 } as const;

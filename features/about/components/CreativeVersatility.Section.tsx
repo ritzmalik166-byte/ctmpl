@@ -7,23 +7,34 @@ import { PaperWall, paperColors, QuoteCard, TypedLabel } from "./Paper";
 import { BodyText, Eyebrow, SectionHeading } from "./SectionIntro";
 import tagDot from "@/public/images/website/about/tag-dot.svg";
 
-/** 07 · Creative versatility: one stop for every corporate communication need, as a heap of paper tags (Figma 286:219). */
+/** 07 · Creative versatility: one creative partner for every brand communication need, as a heap of paper tags (Figma 286:219). */
 function CreativeVersatilitySection() {
-  const { eyebrow, headline, quote, intro, tagsLabel, tags, closing } = versatilityContent;
+  const { eyebrow, headline, quote, paragraphs, tagsLabel, tags, closing } = versatilityContent;
 
   return (
     <section id="creative-versatility" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="blue" />
 
-      <Container className={`${DESKTOP_FIT} relative grid gap-y-14 pt-20 pb-20 lg:grid-cols-[minmax(0,560px)_minmax(0,578px)] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:h-[860px] lg:pb-0`}>
+      <Container className={`${DESKTOP_FIT} relative grid gap-y-14 pt-20 pb-20 lg:grid-cols-[minmax(0,560px)_minmax(0,578px)] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:min-h-[860px] lg:pb-24`}>
         <div>
           <Eyebrow>{eyebrow}</Eyebrow>
           <SectionHeading headline={headline} />
-          <QuoteCard {...quote} size="md" rotate={1} tapeRotate={2} className="mt-12 w-full lg:mt-[48.9px] lg:-ml-[1.75px] lg:h-[252px]" />
+          <QuoteCard
+            label={quote.label}
+            quote={quote.quote}
+            english={quote.text}
+            rotate={1}
+            tapeRotate={2}
+            className="mt-12 w-full lg:mt-[48.9px] lg:-ml-[1.75px]"
+          />
         </div>
 
         <div className="lg:mt-6">
-          <BodyText>{intro}</BodyText>
+          {paragraphs.map((text, index) => (
+            <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
+              {text}
+            </BodyText>
+          ))}
 
           <TypedLabel className="mt-[30px] text-[13px] leading-[14.5px]">{tagsLabel}</TypedLabel>
           <ul className="mt-[13.5px] flex flex-wrap gap-x-3 gap-y-4 lg:relative lg:block lg:h-[284px]">

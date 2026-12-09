@@ -105,12 +105,14 @@ export function TypedLabel({ className, children }: { className?: string; childr
 }
 
 /**
- * A quote card: a typed label, a Hindi line and, optionally, its English
- * meaning. Padding and type follow Figma (34 px sides, Hindi 28/42 or 24/36).
+ * A quote card: a typed label, then a Hindi line or an English handwritten
+ * quote, and optionally a line of plain text below (its English meaning or
+ * a note). Padding and type follow Figma (34 px sides, Hindi 28/42 or 24/36).
  */
 export function QuoteCard({
   label,
   hindi,
+  quote,
   english,
   size = "lg",
   rotate = 0,
@@ -118,7 +120,9 @@ export function QuoteCard({
   className,
 }: {
   label: string;
-  hindi: string;
+  hindi?: string;
+  /** An English quote, handwritten (in place of `hindi`). */
+  quote?: string;
   english?: string;
   size?: "lg" | "md";
   rotate?: number;
@@ -130,15 +134,20 @@ export function QuoteCard({
     <Note color="notepaper" rotate={rotate} className={cn("px-6 pt-[30px] pb-8 sm:px-[34px]", className)}>
       {tapeRotate !== undefined && <Tape width={84} rotate={tapeRotate} className="-top-[8.5px] left-[calc(50%-40.4px)]" />}
       <TypedLabel>{label}</TypedLabel>
-      <p
-        lang="hi"
-        className={cn(
-          "mt-[18px] font-devanagari text-ink-warm",
-          size === "lg" ? "text-[22px] leading-[34px] sm:text-[28px] sm:leading-[42px]" : "text-xl leading-[32px] sm:text-2xl sm:leading-[36px]",
-        )}
-      >
-        {hindi}
-      </p>
+      {hindi && (
+        <p
+          lang="hi"
+          className={cn(
+            "mt-[18px] font-devanagari text-ink-warm",
+            size === "lg" ? "text-[22px] leading-[34px] sm:text-[28px] sm:leading-[42px]" : "text-xl leading-[32px] sm:text-2xl sm:leading-[36px]",
+          )}
+        >
+          {hindi}
+        </p>
+      )}
+      {quote && (
+        <p className="mt-4 font-caveat text-[28px] leading-8 font-bold text-marker-navy sm:text-[32px] sm:leading-9">{quote}</p>
+      )}
       {english && <p className="mt-3.5 font-inter text-[15px] leading-[23px] font-medium text-stone">{english}</p>}
     </Note>
   );

@@ -20,16 +20,12 @@ function CaseFile() {
       <Image src={paperclip} alt="" width={616} height={380} className="absolute top-0 -left-[0.2px] h-[380px] w-[616.4px] max-w-none" />
       <Image src={paperBlank} alt="" width={294} height={361} className="absolute top-[12.9px] left-[310.8px] h-[360.6px] w-[294.4px] max-w-none" />
 
-      {/* the case sheet */}
-      <dl>
+      {/* the case sheet, its rows stacked down the paper */}
+      <dl className="absolute top-[38px] left-[339px] flex w-[240px] flex-col gap-2">
         {caseFile.map((row) => (
           <div key={row.label}>
-            <dt className="absolute left-[339px] font-typewriter text-[10px] leading-normal font-bold tracking-[1px] whitespace-nowrap text-terracotta-deep" style={{ top: row.top }}>
-              {row.label}
-            </dt>
-            <dd className="absolute left-[339px] w-[236px] font-caveat text-[21px] leading-[22px] font-bold text-marker-navy" style={{ top: row.top + 13 }}>
-              {row.value}
-            </dd>
+            <dt className="font-typewriter text-[10px] leading-[13px] font-bold tracking-[1px] whitespace-nowrap text-terracotta-deep">{row.label}</dt>
+            <dd className="font-caveat text-[20px] leading-[21px] font-bold text-marker-navy">{row.value}</dd>
           </div>
         ))}
       </dl>
