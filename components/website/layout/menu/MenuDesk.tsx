@@ -66,7 +66,7 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
           <p className="absolute" style={{ left: 307, top: 20, width: 167, height: 29, fontFamily: "var(--font-serif-roman)", fontWeight: 400, fontSize: 22, lineHeight: "28.6px", color: "#b95534", whiteSpace: "pre", fontStyle: "italic" }}>Seven desks, one roof.</p>
           <div className="absolute" style={{ left: 26, top: 52, width: 448, height: 2, backgroundColor: "#2b2825" }} />
           <div className="absolute" style={{ left: 26, top: 57, width: 448, height: 0.75, backgroundColor: "#2b2825" }} />
-          <Link href="#" onClick={onNavigate} aria-label="Print: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 26, top: 78, width: 208, height: 150 }}>
+          <Link href="/services/print" onClick={onNavigate} aria-label="Print: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 26, top: 78, width: 208, height: 150 }}>
             <div className="absolute" style={{ left: 4, top: 4, width: 40, height: 40, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "#123f82", borderRadius: 8 }} />
             <div className="absolute" style={{ left: 0, top: 0, width: 40, height: 40, backgroundColor: "#1d5bb5", borderRadius: 8, boxShadow: "0px 2px 3px 0px rgba(64,41,20,0.2)" }}>
               <div className="absolute" style={{ left: 8, top: 8, width: 24, height: 24, overflow: "hidden" }}>
@@ -80,7 +80,7 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
             <p className="absolute" style={{ left: 0, top: 124, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
             <div className="absolute" style={{ left: 0, top: 143, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
           </Link>
-          <Link href="#" onClick={onNavigate} aria-label="Radio: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 266, top: 78, width: 208, height: 150 }}>
+          <Link href="/services/radio" onClick={onNavigate} aria-label="Radio: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 266, top: 78, width: 208, height: 150 }}>
             <div className="absolute" style={{ left: 4, top: 4, width: 40, height: 40, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "#b84a0c", borderRadius: 8 }} />
             <div className="absolute" style={{ left: 0, top: 0, width: 40, height: 40, backgroundColor: "#f26b1d", borderRadius: 8, boxShadow: "0px 2px 3px 0px rgba(64,41,20,0.2)" }}>
               <div className="absolute" style={{ left: 8, top: 8, width: 24, height: 24, overflow: "hidden" }}>
@@ -94,7 +94,7 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
             <p className="absolute" style={{ left: 0, top: 124, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
             <div className="absolute" style={{ left: 0, top: 143, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
           </Link>
-          <Link href="#" onClick={onNavigate} aria-label="Production: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 26, top: 246, width: 208, height: 150 }}>
+          <Link href="/services/production" onClick={onNavigate} aria-label="Production: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 26, top: 246, width: 208, height: 150 }}>
             <div className="absolute" style={{ left: 4, top: 4, width: 40, height: 40, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "#000000", borderRadius: 8 }} />
             <div className="absolute" style={{ left: 0, top: 0, width: 40, height: 40, backgroundColor: "#2b2825", borderRadius: 8, boxShadow: "0px 2px 3px 0px rgba(64,41,20,0.2)" }}>
               <div className="absolute" style={{ left: 8, top: 8, width: 24, height: 24, overflow: "hidden" }}>
@@ -108,7 +108,7 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
             <p className="absolute" style={{ left: 0, top: 124, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
             <div className="absolute" style={{ left: 0, top: 143, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
           </Link>
-          <Link href="#" onClick={onNavigate} aria-label="Event Management: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 266, top: 246, width: 208, height: 150 }}>
+          <Link href="/services/event-management" onClick={onNavigate} aria-label="Event Management: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 266, top: 246, width: 208, height: 150 }}>
             <div className="absolute" style={{ left: 4, top: 4, width: 40, height: 40, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "#11542a", borderRadius: 8 }} />
             <div className="absolute" style={{ left: 0, top: 0, width: 40, height: 40, backgroundColor: "#1f7a3d", borderRadius: 8, boxShadow: "0px 2px 3px 0px rgba(64,41,20,0.2)" }}>
               <div className="absolute" style={{ left: 8, top: 8, width: 24, height: 24, overflow: "hidden" }}>
@@ -121,7 +121,7 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
             <p className="absolute" style={{ left: 0, top: 124, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
             <div className="absolute" style={{ left: 0, top: 143, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
           </Link>
-          <Link href="#" onClick={onNavigate} aria-label="Artist Management: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 26, top: 414, width: 208, height: 150 }}>
+          <Link href="/services/artist-management" onClick={onNavigate} aria-label="Artist Management: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 26, top: 414, width: 208, height: 150 }}>
             <div className="absolute" style={{ left: 4, top: 4, width: 40, height: 40, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "#a87c05", borderRadius: 8 }} />
             <div className="absolute" style={{ left: 0, top: 0, width: 40, height: 40, backgroundColor: "#e2a90f", borderRadius: 8, boxShadow: "0px 2px 3px 0px rgba(64,41,20,0.2)" }}>
               <div className="absolute" style={{ left: 8, top: 8, width: 24, height: 24, overflow: "hidden" }}>
@@ -133,7 +133,7 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
             <p className="absolute" style={{ left: 0, top: 124, width: 88, height: 16, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 13, lineHeight: "15.73px", color: "#2b2825", whiteSpace: "pre" }}>Learn more →</p>
             <div className="absolute" style={{ left: 0, top: 143, width: 88, height: 1.5, backgroundColor: "#d16a42" }} />
           </Link>
-          <Link href="#" onClick={onNavigate} aria-label="Digital Marketing: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 266, top: 414, width: 208, height: 150 }}>
+          <Link href="/services/digital-marketing" onClick={onNavigate} aria-label="Digital Marketing: learn more" data-service="card" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 266, top: 414, width: 208, height: 150 }}>
             <div className="absolute" style={{ left: 4, top: 4, width: 40, height: 40, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "#55407a", borderRadius: 8 }} />
             <div className="absolute" style={{ left: 0, top: 0, width: 40, height: 40, backgroundColor: "#7b5ea7", borderRadius: 8, boxShadow: "0px 2px 3px 0px rgba(64,41,20,0.2)" }}>
               <div className="absolute" style={{ left: 8, top: 8, width: 24, height: 24, overflow: "hidden" }}>
@@ -156,7 +156,7 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
             <svg aria-hidden="true" className="absolute" viewBox="0 0 8.92 12" style={{ left: 6.08, top: 3, width: 8.92, height: 12, overflow: "visible" }}><path d="M0.477297 2.5977C0.213693 2.3341 -0.213693 2.3341 -0.477297 2.5977C-0.740901 2.86131 -0.740901 3.28869 -0.477297 3.5523L0 3.075L0.477297 2.5977ZM8.4477 12.4773C8.71131 12.7409 9.13869 12.7409 9.4023 12.4773C9.6659 12.2137 9.6659 11.7863 9.4023 11.5227L8.925 12L8.4477 12.4773ZM-0.477297 8.4477C-0.740901 8.71131 -0.740901 9.13869 -0.477297 9.4023C-0.213693 9.6659 0.213693 9.6659 0.477297 9.4023L0 8.925L-0.477297 8.4477ZM9.4023 0.477297C9.6659 0.213693 9.6659 -0.213693 9.4023 -0.477297C9.13869 -0.740901 8.71131 -0.740901 8.4477 -0.477297L8.925 0L9.4023 0.477297ZM0 3.075L-0.477297 3.5523L8.4477 12.4773L8.925 12L9.4023 11.5227L0.477297 2.5977L0 3.075ZM0 8.925L0.477297 9.4023L9.4023 0.477297L8.925 0L8.4477 -0.477297L-0.477297 8.4477L0 8.925Z" fill="#8a6a43" /></svg>
           </div>
           <div className="absolute" style={{ left: 30, top: 594, width: 444, height: 150, transformOrigin: "0 0", transform: "matrix(0.99978, 0.02094, -0.02094, 0.99978, 0, 0)", backgroundColor: "#b95534", borderRadius: 6 }} />
-          <Link href="#" onClick={onNavigate} aria-label="Creative Agency: learn more" data-service="feature" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 26, top: 588, width: 448, height: 150, backgroundImage: "url(/images/website/menu/paper-22.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#d16a42", borderRadius: 6, boxShadow: "0px 6px 12px 0px rgba(64,41,20,0.25)" }}>
+          <Link href="/services/creative-agency" onClick={onNavigate} aria-label="Creative Agency: learn more" data-service="feature" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 26, top: 588, width: 448, height: 150, backgroundImage: "url(/images/website/menu/paper-22.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#d16a42", borderRadius: 6, boxShadow: "0px 6px 12px 0px rgba(64,41,20,0.25)" }}>
             <div className="absolute" style={{ left: 22, top: 24, width: 52, height: 52, backgroundColor: "#fbf3e6", borderRadius: 10 }}>
               <div className="absolute" style={{ left: 11, top: 11, width: 30, height: 30, overflow: "hidden" }}>
                 <svg aria-hidden="true" className="absolute" viewBox="0 0 7.5 3.75" style={{ left: 11.25, top: 22.5, width: 7.5, height: 3.75, overflow: "visible" }}><path d="M0 -1.125C-0.62132 -1.125 -1.125 -0.62132 -1.125 0C-1.125 0.62132 -0.62132 1.125 0 1.125L0 0L0 -1.125ZM7.5 1.125C8.12132 1.125 8.625 0.62132 8.625 0C8.625 -0.62132 8.12132 -1.125 7.5 -1.125L7.5 0L7.5 1.125ZM1.25 2.625C0.62868 2.625 0.125 3.12868 0.125 3.75C0.125 4.37132 0.62868 4.875 1.25 4.875L1.25 3.75L1.25 2.625ZM6.25 4.875C6.87132 4.875 7.375 4.37132 7.375 3.75C7.375 3.12868 6.87132 2.625 6.25 2.625L6.25 3.75L6.25 4.875ZM0 0L0 1.125L7.5 1.125L7.5 0L7.5 -1.125L0 -1.125L0 0ZM1.25 3.75L1.25 4.875L6.25 4.875L6.25 3.75L6.25 2.625L1.25 2.625L1.25 3.75Z" fill="#d16a42" /></svg>

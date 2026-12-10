@@ -65,31 +65,29 @@ function HeroScene() {
             <Layer src={womanArm} box={{ left: 511.09, top: 130.94, width: 184.163, height: 326.531, rotate: -7 }} />
           </div>
 
-          {/* written on the whiteboard */}
-          <Tilted x={128.6} y={93.5} rotate={3}>
-            <p className="font-caveat text-[38px] leading-normal font-bold whitespace-nowrap text-terracotta-deep">{board.motto}</p>
-          </Tilted>
-          <Tilted x={104.48} y={148.48} rotate={2}>
-            <p className="font-caveat text-[26px] leading-7 font-bold whitespace-nowrap text-marker-navy">
+          {/* written on the whiteboard, anchored to its left edge so it stays on the board */}
+          <div className="absolute top-[70px] left-[22px] origin-left rotate-3">
+            <p className="font-instrument text-[32px] leading-normal font-bold whitespace-nowrap text-terracotta-deep">{board.motto}</p>
+          </div>
+          <div className="absolute top-[128px] left-6 origin-left rotate-2">
+            <p className="font-instrument text-2xl leading-7 font-bold whitespace-nowrap text-marker-navy">
               {board.est[0]}
               <br />
               {board.est[1]}
             </p>
-          </Tilted>
-          <Tilted x={104.9} y={186.1} rotate={2}>
-            <span className="block h-[3px] w-[150px] bg-[rgb(194_96_62/0.7)]" />
-          </Tilted>
+            <span className="mt-2.5 block h-[3px] w-[160px] bg-[rgb(194_96_62/0.7)]" />
+          </div>
         </div>
 
         <Tape width={90} rotate={3} style={{ left: 464.41, top: 66.34, translate: "-50% -50%" }} />
 
         {/* the caption tag, pinned under the frame */}
-        <Tilted x={229.15} y={516.5} rotate={3}>
-          <div className="relative h-16 w-[250px] rounded-[4px] bg-notepaper drop-shadow-note">
-            <p className="absolute top-3.5 left-[18px] font-caveat text-2xl leading-normal font-bold whitespace-nowrap text-marker-navy">{caption}</p>
+        <Tilted x={340} y={516.5} rotate={3}>
+          <div className="flex h-16 items-center rounded-[4px] bg-notepaper px-[22px] drop-shadow-note">
+            <p className="font-instrument text-2xl leading-normal font-bold whitespace-nowrap text-marker-navy">{caption}</p>
           </div>
         </Tilted>
-        <Pin color="red" style={{ left: 224, top: 469 }} />
+        <Pin color="red" style={{ left: 335, top: 469 }} />
 
         {/* a paper plane gliding in */}
         <Tilted x={78.52} y={48.29} rotate={-2}>

@@ -69,7 +69,7 @@ function FoundingDesk() {
 
       <Tilted x={341.37} y={197.44} rotate={-4}>
         <Note color="yellow" className="h-[190px] w-[210px]">
-          <p className="absolute top-7 left-5 w-[175px] font-caveat text-[27px] leading-[31px] font-bold text-marker-navy">
+          <p className="absolute top-7 left-5 w-[175px] font-instrument text-[27px] leading-[31px] font-bold text-marker-navy">
             {note.map((line) => (
               <span key={line} className="block">
                 {line}

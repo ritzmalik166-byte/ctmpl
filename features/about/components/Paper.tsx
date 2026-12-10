@@ -23,6 +23,7 @@ export const tints = {
   peach: "bg-[rgb(239_205_170/0.9)]",
   blue: "bg-[rgb(217_226_230/0.6)]",
   sage: "bg-[rgb(221_220_204/0.85)]",
+  reception: "bg-[rgb(252_239_230/0.75)]",
   none: "",
 } as const;
 
@@ -146,7 +147,7 @@ export function QuoteCard({
         </p>
       )}
       {quote && (
-        <p className="mt-4 font-caveat text-[28px] leading-8 font-bold text-marker-navy sm:text-[32px] sm:leading-9">{quote}</p>
+        <p className="mt-4 font-instrument text-[28px] leading-8 font-bold text-marker-navy sm:text-[32px] sm:leading-9">{quote}</p>
       )}
       {english && <p className="mt-3.5 font-inter text-[15px] leading-[23px] font-medium text-stone">{english}</p>}
     </Note>

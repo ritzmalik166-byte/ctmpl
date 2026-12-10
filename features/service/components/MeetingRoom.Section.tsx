@@ -2,21 +2,39 @@ import type { CSSProperties } from "react";
 import { Fragment } from "react";
 import Container from "@/components/ui/Container";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { PaperWall, Tape } from "@/features/about/components/Paper";
-import { BodyText, Eyebrow, SectionHeading } from "@/features/about/components/SectionIntro";
+import { PaperWall, Tape, type tints } from "@/features/about/components/Paper";
+import { BodyText, Eyebrow, SectionHeading, type Headline } from "@/features/about/components/SectionIntro";
 import { DESKTOP_FIT } from "../constants/service.layout";
 import { meetingRoomContent } from "../constants/service.constants";
 
+type MeetingRoomProps = {
+  eyebrow?: string;
+  headline?: Headline;
+  intro?: string;
+  /** The wall's wash (Figma: blush on the Service page, blue on Portfolio, Blog and Podcasts). */
+  tint?: keyof typeof tints;
+  /** The card's first button ("Book the meeting room"; "Suggest a topic" on the Blog page…). */
+  action?: { label: string; href: string };
+};
+
 /**
  * 05 · Start a conversation: the meeting room is free, with the green call / mail / visit card (Figma 292:532).
- * Also closes every service floor page (Figma 314:191), whose label names the floor: pass it as `eyebrow`.
+ * Also closes every service floor page (Figma 314:191), whose label names the floor: pass it as `eyebrow`,
+ * and the inner pages ("CTA · Meeting room", Figma 316:594 and its sisters), each with its own copy.
  */
-function MeetingRoomSection({ eyebrow = meetingRoomContent.eyebrow }: { eyebrow?: string }) {
-  const { headline, intro, card } = meetingRoomContent;
+function MeetingRoomSection({
+  eyebrow = meetingRoomContent.eyebrow,
+  headline = meetingRoomContent.headline,
+  intro = meetingRoomContent.intro,
+  tint = "blush",
+  action,
+}: MeetingRoomProps) {
+  const { card } = meetingRoomContent;
+  const actions = card.actions.map((item, index) => (index === 0 && action ? { ...item, ...action } : item));
 
   return (
     <section id="meeting-room" className="relative overflow-hidden bg-paper-wall">
-      <PaperWall tint="blush" />
+      <PaperWall tint={tint} />
 
       <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:h-[560px] lg:flex-row lg:items-start lg:justify-between lg:pt-[104px] lg:pb-0`}>
         <div className="w-full lg:w-[600px]">
@@ -48,7 +66,7 @@ function MeetingRoomSection({ eyebrow = meetingRoomContent.eyebrow }: { eyebrow?
             </p>
 
             <div className="mt-7 flex flex-col gap-3.5 sm:flex-row">
-              {card.actions.map((action) => (
+              {actions.map((action) => (
                 <ButtonLink
                   key={action.label}
                   href={action.href}
@@ -62,7 +80,7 @@ function MeetingRoomSection({ eyebrow = meetingRoomContent.eyebrow }: { eyebrow?
               ))}
             </div>
 
-            <p className="mt-9 font-caveat text-[22px] leading-[27px] font-bold text-board-cream">{card.address}</p>
+            <p className="mt-9 font-instrument text-[22px] leading-[27px] font-bold text-board-cream">{card.address}</p>
           </div>
         </div>
       </Container>

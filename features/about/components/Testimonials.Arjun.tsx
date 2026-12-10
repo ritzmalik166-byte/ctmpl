@@ -30,7 +30,7 @@ function TestimonialsArjun({ className }: { className?: string }) {
         <Layer src={eyeRight} left={4.66} top={13.33} rotate={1.4} />
       </div>
 
-      <p className="absolute top-[22px] left-[170px] h-24 w-[170px] rounded-[18px] bg-white px-4 pt-3.5 font-caveat text-[21px] leading-[23px] font-bold text-marker-navy drop-shadow-note">
+      <p className="absolute top-[22px] left-[170px] h-24 w-[170px] rounded-[18px] bg-white px-4 pt-3.5 font-instrument text-[21px] leading-[23px] font-bold text-marker-navy drop-shadow-note">
         {testimonialsContent.bubble}
       </p>
     </div>

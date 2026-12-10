@@ -33,7 +33,7 @@ function HowWeGrewSection() {
 
           <div className="relative mt-14 w-full max-w-[400px] lg:mt-[84.2px] lg:ml-[71.6px]">
             <Note color="pink" rotate={-2.5} className="min-h-[150px] px-6 pt-[26px] pb-6">
-              <p className="font-caveat text-[28px] leading-[31px] font-bold text-marker-navy">{note}</p>
+              <p className="font-instrument text-[28px] leading-[31px] font-bold text-marker-navy">{note}</p>
             </Note>
             <Pin color="terracotta" className="left-[calc(50%-10px)] top-[7.8px]" />
           </div>

@@ -47,7 +47,7 @@ function StatSticky({ stat }: { stat: StatNote }) {
         </p>
         <span aria-hidden="true" className="absolute top-[122px] left-[26px] h-[3px] w-[60px] bg-terracotta-deep" />
         <div className="absolute top-[138px] left-[26px] w-[205px]">
-          <p className="font-caveat text-[28px] leading-[30px] font-bold text-marker-navy">{stat.label}</p>
+          <p className="font-instrument text-[28px] leading-[30px] font-bold text-marker-navy">{stat.label}</p>
           <p className="mt-2 font-inter text-sm leading-5 text-stone">{stat.text}</p>
         </div>
       </Note>
