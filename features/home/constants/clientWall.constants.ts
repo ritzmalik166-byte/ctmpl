@@ -78,7 +78,6 @@ export const wallClients: WallClient[] = [
   { name: "MMR", logo: mmr },
   { name: "LandCraft", logo: landcraft },
   { name: "Krasa", logo: krasa },
-  { name: "", logo: upUndertaking },
 ];
 
 /** The two rows of frames on the wall: who's in each (every other client) and which way it glides. */

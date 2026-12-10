@@ -19,13 +19,13 @@ export const heroContent = {
   ],
   eyebrow: "About Creative Thinks Media",
   headline: {
-    before: "Started in Noida with Print and Radio. Eighteen Years On, Still the Same ",
+    before: "Started in Noida with Print and Radio. 18 On, Still the Same ",
     highlight: "Curiosity",
     after: ".",
   } satisfies Headline,
   intro: [
-    "What began with two friends, a cup of coffee and a shared passion for advertising has grown into an integrated creative and media agency.",
-    "Founded on 16 August 2008, Creative Thinks Media brings together creative thinking, advertising, media, production and digital expertise to help businesses build stronger brands and meaningful connections with their audiences.",
+    "Born from two friends and a shared passion for advertising, Creative Thinks Media has grown into an integrated creative and media agency.",
+    "Since 16 August 2008, we've been blending creativity, strategy and media to build stronger brands.",
   ],
   belief: "We believe good ideas deserve more than attention. They deserve the right strategy, execution and reach.",
   actions: [

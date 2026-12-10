@@ -46,7 +46,7 @@ function RosterSticky({ note }: { note: RosterNote }) {
       <Note color={note.color} rotate={note.rotate} className="size-full">
         <Pin color={note.pin} className="left-[128.5px]" style={{ top: note.pinTop }} />
         <TypedLabel className="absolute top-5 left-6 leading-[13px]">{note.label}</TypedLabel>
-        <ul className="absolute top-[47px] left-6 font-caveat text-[26px] leading-[31px] font-bold whitespace-nowrap text-marker-navy">
+        <ul className="absolute top-[47px] left-6 font-instrument text-[26px] leading-[31px] font-bold whitespace-nowrap text-marker-navy">
           {note.items.map((item) => (
             <li key={item}>{item}</li>
           ))}

@@ -25,7 +25,7 @@ function CaseFile() {
         {caseFile.map((row) => (
           <div key={row.label}>
             <dt className="font-typewriter text-[10px] leading-[13px] font-bold tracking-[1px] whitespace-nowrap text-terracotta-deep">{row.label}</dt>
-            <dd className="font-caveat text-[20px] leading-[21px] font-bold text-marker-navy">{row.value}</dd>
+            <dd className="font-instrument text-[20px] leading-[21px] font-bold text-marker-navy">{row.value}</dd>
           </div>
         ))}
       </dl>

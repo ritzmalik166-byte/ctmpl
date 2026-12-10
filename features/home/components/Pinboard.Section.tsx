@@ -123,11 +123,24 @@ function Note({ tag, title, href, paper, tilt, pin, image }: (typeof pinboardNot
  * notes are pinned up one by one and sway in a breeze (see usePinboardNotes).
  * On phones the notes stack, then two across, then four across from lg.
  */
-function PinboardSection() {
+type PinboardProps = {
+  label?: string;
+  heading?: string;
+  /** The button by the heading ("Read the blog"; "Older notes" on the Blog page). */
+  action?: { label: string; href: string };
+  id?: string;
+};
+
+function PinboardSection({
+  label = pinboardCopy.label,
+  heading = pinboardCopy.heading,
+  action = { label: pinboardCopy.readBlog, href: "/blog" },
+  id = "fresh-from-our-minds",
+}: PinboardProps) {
   const ref = useScrollReveal<HTMLElement>();
   const boardRef = usePinboardNotes();
   return (
-    <section ref={ref} id="fresh-from-our-minds" className="relative isolate overflow-hidden py-16 md:py-24 xl:py-[120px]">
+    <section ref={ref} id={id} className="relative isolate overflow-hidden py-16 md:py-24 xl:py-[120px]">
       {/* paper wall, washed a soft warm blush */}
       <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(233,220,210,0.62)]" />
@@ -136,15 +149,15 @@ function PinboardSection() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="flex flex-col gap-4">
             <div data-sr="label" data-sr-flight="left">
-              <SectionLabel>{pinboardCopy.label}</SectionLabel>
+              <SectionLabel>{label}</SectionLabel>
             </div>
             <h2 data-sr="words" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-tight font-bold text-ink-soft xl:leading-[normal]">
-              {pinboardCopy.heading}
+              {heading}
             </h2>
           </div>
           <div data-sr="rise">
-            <ButtonLink href="#" variant="folded">
-              {pinboardCopy.readBlog}
+            <ButtonLink href={action.href} variant="folded">
+              {action.label}
             </ButtonLink>
           </div>
         </div>

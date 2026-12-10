@@ -71,7 +71,7 @@ function HeroScene() {
               <Layer src={clerkMouth} />
               <Layer src={desk} />
               <p className="absolute top-[61.6%] left-[39%] flex h-[13.1%] w-[25.5%] flex-col items-center justify-center text-center leading-none text-[#fbf3e6] [text-shadow:0_1px_0_rgba(90,35,15,0.45)]">
-                <span className="font-caveat text-[2.3cqw] font-bold">{sign[0]}</span>
+                <span className="font-instrument text-[2.3cqw] font-bold">{sign[0]}</span>
                 <span className="mt-[0.4cqw] font-instrument text-[1.75cqw] font-bold tracking-[0.02em] uppercase">{sign[1]}</span>
               </p>
               <Layer src={woman} />
@@ -85,7 +85,7 @@ function HeroScene() {
         {/* the caption tag, pinned under the frame */}
         <Tilted x={229.15} y={516.5} rotate={3}>
           <div className="relative h-16 w-[250px] rounded-[4px] bg-notepaper drop-shadow-note">
-            <p className="absolute top-3.5 left-[18px] font-caveat text-2xl leading-normal font-bold whitespace-nowrap text-marker-navy">{caption}</p>
+            <p className="absolute top-3.5 left-[18px] font-instrument text-2xl leading-normal font-bold whitespace-nowrap text-marker-navy">{caption}</p>
           </div>
         </Tilted>
         <Pin color="red" style={{ left: 224, top: 469 }} />

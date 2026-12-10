@@ -50,7 +50,7 @@ function CreativeVersatilitySection() {
             ))}
           </ul>
 
-          <p className="mt-8 font-caveat text-2xl leading-[29px] font-bold tracking-[-0.2px] text-marker-navy sm:text-[27px] sm:leading-[31px] lg:mt-7">{closing}</p>
+          <p className="mt-8 font-instrument text-2xl leading-[29px] font-bold tracking-[-0.2px] text-marker-navy sm:text-[27px] sm:leading-[31px] lg:mt-7">{closing}</p>
         </div>
       </Container>
     </section>

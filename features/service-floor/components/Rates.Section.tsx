@@ -38,7 +38,7 @@ function RatesSection({ eyebrow, headline, paragraphs, action, note }: RatesProp
 
           <div className="relative mt-12 max-w-[360px] max-lg:mx-auto lg:mt-[47.8px] lg:ml-[55.6px]">
             <Note color="yellow" rotate={2.5} className="min-h-[102px] p-[22px]">
-              <p className="font-caveat text-[26px] leading-[29px] font-bold text-marker-navy">{note}</p>
+              <p className="font-instrument text-[26px] leading-[29px] font-bold text-marker-navy">{note}</p>
             </Note>
             <Pin color="terracotta" className="-top-[8.8px] left-[calc(50%-4.6px)]" />
           </div>

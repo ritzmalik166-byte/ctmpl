@@ -30,7 +30,7 @@ function IntroSection({ eyebrow, headline, quote, paragraphs, tags, height }: In
             <div className="relative mt-12 lg:mt-[49.8px] lg:-ml-[1.2px]">
               <Note color="notepaper" rotate={1.2} className="px-6 pt-7 pb-[30px] sm:px-[34px]">
                 <TypedLabel className="leading-[13.5px]">{quote.author}</TypedLabel>
-                <p className="mt-[14.5px] font-caveat text-[28px] leading-8 font-bold text-marker-navy sm:text-[32px] sm:leading-9">
+                <p className="mt-[14.5px] font-instrument text-[28px] leading-8 font-bold text-marker-navy sm:text-[32px] sm:leading-9">
                   {quote.text}
                 </p>
               </Note>

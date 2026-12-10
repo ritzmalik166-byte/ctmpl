@@ -101,7 +101,7 @@ function HeroSection({ floor, headline, headlineSize = "lg", intro, scene, capti
 
           <div className="absolute top-[calc(100%-50px)] -left-2 z-10 sm:-left-[35.8px]" style={{ width: caption.width }}>
             <Note color="notepaper" rotate={3} className="h-16 px-[18px] pt-3.5">
-              <p className="font-caveat text-2xl leading-[30.2px] font-bold whitespace-nowrap text-marker-navy">{caption.text}</p>
+              <p className="font-instrument text-2xl leading-[30.2px] font-bold whitespace-nowrap text-marker-navy">{caption.text}</p>
             </Note>
             <Pin color="red" className="-top-[15px] left-[calc(50%-5.2px)]" />
           </div>

@@ -23,7 +23,7 @@ function TacticalExpertiseSection() {
             <div className="relative mt-12 w-full max-w-[560px] lg:mt-[50.9px] lg:-ml-[1.8px]">
               <Note color="notepaper" rotate={1} className="px-6 pt-7 pb-[30px] sm:px-[30px]">
                 <TypedLabel>{belief.label}</TypedLabel>
-                <p className="mt-[16.4px] font-caveat text-[28px] leading-8 font-bold text-marker-navy sm:text-[32px] sm:leading-9">{belief.quote}</p>
+                <p className="mt-[16.4px] font-instrument text-[28px] leading-8 font-bold text-marker-navy sm:text-[32px] sm:leading-9">{belief.quote}</p>
                 <p className="mt-3.5 font-inter text-[15px] leading-[23px] font-medium text-stone">{belief.text}</p>
               </Note>
               <Tape width={80} rotate={-3} className="-top-[17px] left-[calc(50%-49.2px)]" />

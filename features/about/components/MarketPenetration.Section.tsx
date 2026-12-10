@@ -74,7 +74,7 @@ function MarketPenetrationSection() {
               ))}
             </div>
 
-            <p className="mt-[30px] font-caveat text-[22px] leading-[27px] font-bold text-board-cream">{cta.address}</p>
+            <p className="mt-[30px] font-instrument text-[22px] leading-[27px] font-bold text-board-cream">{cta.address}</p>
           </div>
           <Tape width={90} rotate={2} className="-top-[2.97px] left-[calc(50%-43.5px)]" />
         </div>
