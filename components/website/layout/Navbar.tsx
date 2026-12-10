@@ -62,7 +62,7 @@ function Navbar() {
             </ButtonLink>
 
             <div className="hidden sm:block">
-              <ButtonLink href="#contact" variant="primary">
+              <ButtonLink href="/contact-us" variant="primary">
                 Start a project
               </ButtonLink>
             </div>

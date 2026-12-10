@@ -1,7 +1,6 @@
 /**
  * The site menu (the newspaper-style menu edition, see SiteMenu): pages, services,
- * latest blogs and the quick contact form. Links point to "#" until the pages
- * exist (Home and Contact Us already work).
+ * latest blogs and the quick contact form.
  */
 // the blogs' pictures: the same placeholder photos as "Fresh from our minds" (see pinboard.constants), until the real ones exist
 import blogRealEstate from "@/public/images/website/home/pinboard/blogs/dummy-1.jpg";
@@ -12,12 +11,12 @@ import blogReels from "@/public/images/website/home/pinboard/blogs/dummy-5.jpg";
 
 export const navigationLinks = [
   { label: "What we make", href: "/#what-we-make" },
-  { label: "Our work", href: "/#creative-playground" },
-  { label: "Clients", href: "/#company-we-keep" },
-  { label: "Blog", href: "#" },
+  { label: "Our work", href: "/portfolio" },
+  { label: "Clients", href: "/clients" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about-us" },
-  { label: "Careers", href: "#" },
-  { label: "Contact", href: "/#start-a-conversation" },
+  { label: "Careers", href: "/careers" },
+  { label: "Contact", href: "/contact-us" },
 ];
 
 export const navigationServices = [
@@ -35,11 +34,11 @@ export const navigationServices = [
  * and date, title and a link to read it, on paper in its pin's colour (`paper`, `pin`).
  */
 export const navigationBlogs = [
-  { tag: "Real estate · 01 Nov 2026", title: "Creative marketing for real estate", href: "#", image: blogRealEstate, paper: "#fbe1d9", pin: "#d9472b" },
-  { tag: "Agency · 24 Oct 2026", title: "How to find the right creative digital marketing agency", href: "#", image: blogAgency, paper: "#dde8f7", pin: "#1d5bb5" },
-  { tag: "Radio · 17 Oct 2026", title: "Why a good jingle still beats a big budget", href: "#", image: blogRadio, paper: "#faedc2", pin: "#e2a90f" },
-  { tag: "Events · 09 Oct 2026", title: "What makes a product launch worth showing up for", href: "#", image: blogEvents, paper: "#dcefdc", pin: "#1f7a3d" },
-  { tag: "Digital · 02 Oct 2026", title: "Reels that sell: short videos for local brands", href: "#", image: blogReels, paper: "#fbe2cc", pin: "#f26b1d" },
+  { tag: "Real estate · 01 Nov 2026", title: "Creative marketing for real estate", href: "/blog", image: blogRealEstate, paper: "#fbe1d9", pin: "#d9472b" },
+  { tag: "Agency · 24 Oct 2026", title: "How to find the right creative digital marketing agency", href: "/blog", image: blogAgency, paper: "#dde8f7", pin: "#1d5bb5" },
+  { tag: "Radio · 17 Oct 2026", title: "Why a good jingle still beats a big budget", href: "/blog", image: blogRadio, paper: "#faedc2", pin: "#e2a90f" },
+  { tag: "Events · 09 Oct 2026", title: "What makes a product launch worth showing up for", href: "/blog", image: blogEvents, paper: "#dcefdc", pin: "#1f7a3d" },
+  { tag: "Digital · 02 Oct 2026", title: "Reels that sell: short videos for local brands", href: "/blog", image: blogReels, paper: "#fbe2cc", pin: "#f26b1d" },
 ];
 /** The preview paper's link. */
 export const blogPreviewCta = "Read the story";
