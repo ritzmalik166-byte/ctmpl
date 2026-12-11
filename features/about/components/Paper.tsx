@@ -129,6 +129,7 @@ export function QuoteCard({
   rotate = 0,
   tapeRotate,
   className,
+  ...data
 }: {
   label: string;
   hindi?: string;
@@ -140,9 +141,9 @@ export function QuoteCard({
   /** Tilt of the tape stuck across the middle of its top edge (none if omitted). */
   tapeRotate?: number;
   className?: string;
-}) {
+} & DataAttrs) {
   return (
-    <Note color="notepaper" rotate={rotate} className={cn("px-6 pt-[30px] pb-8 sm:px-[34px]", className)}>
+    <Note {...data} color="notepaper" rotate={rotate} className={cn("px-6 pt-[30px] pb-8 sm:px-[34px]", className)}>
       {tapeRotate !== undefined && <Tape width={84} rotate={tapeRotate} className="-top-[8.5px] left-[calc(50%-40.4px)]" />}
       <TypedLabel>{label}</TypedLabel>
       {hindi && (
@@ -168,9 +169,16 @@ export function QuoteCard({
  * Something tilted, placed by its centre in Figma px. (Figma gives the box
  * around a tilted shape; its centre is the shape's centre.)
  */
-export function Tilted({ x, y, rotate, className, children }: { x: number; y: number; rotate: number; className?: string; children: ReactNode }) {
+export function Tilted({
+  x,
+  y,
+  rotate,
+  className,
+  children,
+  ...data
+}: { x: number; y: number; rotate: number; className?: string; children: ReactNode } & DataAttrs) {
   return (
-    <div className={cn("absolute", className)} style={{ left: x, top: y, translate: "-50% -50%", rotate: `${rotate}deg` }}>
+    <div {...data} className={cn("absolute", className)} style={{ left: x, top: y, translate: "-50% -50%", rotate: `${rotate}deg` }}>
       {children}
     </div>
   );

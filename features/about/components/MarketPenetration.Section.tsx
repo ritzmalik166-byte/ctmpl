@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Fragment } from "react";
 import Container from "@/components/ui/Container";
+import AboutReveal from "./About.Reveal";
 import { DESKTOP_FIT } from "../constants/about.layout";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { marketContent } from "../constants/about.constants";
@@ -12,22 +13,29 @@ function MarketPenetrationSection() {
   const { eyebrow, headline, paragraphs, cta } = marketContent;
 
   return (
-    <section id="market-penetration" className="relative overflow-hidden bg-paper-wall">
+    <AboutReveal kind="market" id="market-penetration" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="blush" />
 
-      <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:pt-[94px] lg:min-h-[640px] lg:flex-row lg:items-start lg:justify-between lg:pb-24`}>
+      <Container
+        className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:pt-[94px] lg:min-h-[640px] lg:flex-row lg:items-start lg:justify-between lg:pb-24`}
+      >
         <div className="w-full lg:w-[600px]">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <SectionHeading headline={headline} />
+          <Eyebrow data-head="label">{eyebrow}</Eyebrow>
+          <SectionHeading data-head="heading" headline={headline} />
           {paragraphs.map((text, index) => (
-            <BodyText key={index} className={index > 0 ? "mt-4" : "mt-6"}>
+            <BodyText data-ab="body" key={index} className={index > 0 ? "mt-4" : "mt-6"}>
               {text}
             </BodyText>
           ))}
         </div>
 
         <div className="relative w-full max-w-[518px] lg:mt-[20.5px] lg:-mr-[3.6px] lg:w-[518px] lg:shrink-0">
-          <div className="rounded-[14px] bg-board-green px-6 pt-[44px] pb-[29px] drop-shadow-note sm:px-10" style={{ rotate: "-1.2deg" }}>
+          <div
+            data-ab="board"
+            data-ab-hover=""
+            className="rounded-[14px] bg-board-green px-6 pt-[44px] pb-[29px] drop-shadow-note sm:px-10"
+            style={{ rotate: "-1.2deg" }}
+          >
             <p className="font-typewriter text-[13px] leading-[14.5px] font-bold tracking-[1.6px] text-board-cream">{cta.label}</p>
             <h2 className="mt-[17.5px] text-[28px] leading-[34px] font-bold text-[#fbf7ee] sm:text-4xl sm:leading-10">
               {cta.title[0]}
@@ -45,7 +53,11 @@ function MarketPenetrationSection() {
             <p className="mt-1.5 font-inter text-[15.5px] leading-[25px] font-medium text-[#e7e1d2]">
               {cta.phones.map((phone, index) => (
                 <Fragment key={phone.href}>
-                  {index > 0 && <span aria-hidden="true" className="whitespace-pre">{"   ·   "}</span>}
+                  {index > 0 && (
+                    <span aria-hidden="true" className="whitespace-pre">
+                      {"   ·   "}
+                    </span>
+                  )}
                   <a href={phone.href} className="whitespace-nowrap hover:underline">
                     {phone.text}
                   </a>
@@ -76,10 +88,10 @@ function MarketPenetrationSection() {
 
             <p className="mt-[30px] font-instrument text-[22px] leading-[27px] font-bold text-board-cream">{cta.address}</p>
           </div>
-          <Tape width={90} rotate={2} className="-top-[2.97px] left-[calc(50%-43.5px)]" />
+          <Tape data-ab="tape" width={90} rotate={2} className="-top-[2.97px] left-[calc(50%-43.5px)]" />
         </div>
       </Container>
-    </section>
+    </AboutReveal>
   );
 }
 

@@ -1,5 +1,6 @@
 import HeroSection from "../components/Hero.Section"
 import OurStorySection from "../components/OurStory.Section"
+import FoundersSection from "../founders/Founders.Section"
 import ByTheNumbersSection from "../components/ByTheNumbers.Section"
 import HowWeGrewSection from "../components/HowWeGrew.Section"
 import TacticalExpertiseSection from "../components/TacticalExpertise.Section"
@@ -15,6 +16,7 @@ function AboutPage() {
         <>
             <HeroSection />
             <OurStorySection />
+            <FoundersSection />
             <ByTheNumbersSection />
             <HowWeGrewSection />
             <TacticalExpertiseSection />

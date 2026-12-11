@@ -22,6 +22,7 @@ function Layer({ src, left, top, rotate }: { src: StaticImageData; left: number;
 function Neha({ className }: { className?: string }) {
   return (
     <div
+      data-ab="neha"
       role="img"
       aria-label="Neha, in a green blazer, smiling and holding up a rubber stamp."
       className={`absolute h-[560px] w-[370px] overflow-clip ${className ?? ""}`}

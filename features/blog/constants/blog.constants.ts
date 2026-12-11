@@ -9,6 +9,10 @@ import realEstate from "@/public/images/website/home/pinboard/blogs/blog-real-es
 import reels from "@/public/images/website/home/pinboard/blogs/blog-reels.webp";
 import type { BlogPost, Topic } from "../types";
 
+/** Every note opens the one dummy post (features/blog-post/lib/samples.ts) until the blog has real posts. */
+export const DUMMY_POST_SLUG = "how-to-plan-an-integrated-marketing-campaign";
+export const DUMMY_POST_HREF = `/${DUMMY_POST_SLUG}`;
+
 /**
  * /blog: "The writers' room", an office floor where notes are typed, pinned
  * up and filed. The posts are dummy copy until the blog is wired to the CMS
@@ -35,7 +39,6 @@ export const blogHero = {
   alt: "Paper-craft writers' room: a typewriter on a wooden desk types the newest blog titles onto a sheet of paper, beside a desk lamp, a coffee mug and a wall of pinned notes.",
 } as const;
 
-const HREF = "#all-notes";
 
 /** Newest first. */
 export const posts: readonly BlogPost[] = [
@@ -50,7 +53,7 @@ export const posts: readonly BlogPost[] = [
     author: "The CTM design desk",
     cover: agency,
     reads: 2840,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
   {
     slug: "reels-that-sell-flats",
@@ -62,7 +65,7 @@ export const posts: readonly BlogPost[] = [
     author: "The production floor",
     cover: realEstate,
     reads: 3910,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
   {
     slug: "seo-in-2027-what-still-works",
@@ -74,7 +77,7 @@ export const posts: readonly BlogPost[] = [
     author: "The growth room",
     cover: reels,
     reads: 5120,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
   {
     slug: "radio-jingle-that-sticks",
@@ -86,7 +89,7 @@ export const posts: readonly BlogPost[] = [
     author: "On air, floor 02",
     cover: radio,
     reads: 1760,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
   {
     slug: "instagram-calendar-small-brands",
@@ -98,7 +101,7 @@ export const posts: readonly BlogPost[] = [
     author: "The social desk",
     cover: artists,
     reads: 4380,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
   {
     slug: "newspaper-ads-still-work",
@@ -110,7 +113,7 @@ export const posts: readonly BlogPost[] = [
     author: "The print desk",
     cover: print,
     reads: 2210,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
   {
     slug: "corporate-film-brief",
@@ -122,7 +125,7 @@ export const posts: readonly BlogPost[] = [
     author: "Now shooting, floor 03",
     cover: production,
     reads: 1490,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
   {
     slug: "google-ads-budget-real-estate",
@@ -134,7 +137,7 @@ export const posts: readonly BlogPost[] = [
     author: "The growth room",
     cover: realEstate,
     reads: 3330,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
   {
     slug: "brand-launch-event-checklist",
@@ -146,7 +149,7 @@ export const posts: readonly BlogPost[] = [
     author: "The creative floor",
     cover: events,
     reads: 1980,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
   {
     slug: "whatsapp-leads-follow-up",
@@ -158,7 +161,7 @@ export const posts: readonly BlogPost[] = [
     author: "The growth room",
     cover: agency,
     reads: 2670,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
   {
     slug: "logo-refresh-not-rebrand",
@@ -170,7 +173,7 @@ export const posts: readonly BlogPost[] = [
     author: "The CTM design desk",
     cover: artists,
     reads: 1340,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
   {
     slug: "local-seo-google-business-profile",
@@ -182,7 +185,7 @@ export const posts: readonly BlogPost[] = [
     author: "The growth room",
     cover: reels,
     reads: 3050,
-    href: HREF,
+    href: DUMMY_POST_HREF,
   },
 ];
 

@@ -1,4 +1,8 @@
 @import "tailwindcss";
+/* newer feature folders the dev server's scan can miss */
+@source "../../features/blog-post";
+@source "../../features/not-found";
+@source "../../features/about";
 
 /* Dark mode is switched by a `dark` class on <html> (used by the admin dashboard's theme toggle). */
 @custom-variant dark (&:where(.dark, .dark *));
