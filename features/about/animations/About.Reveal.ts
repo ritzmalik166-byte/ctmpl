@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 import { afterIntro } from "@/lib/helpers/afterIntro";
-import { headerParts, revealHeader, settleHeader } from "@/features/service-floor/animations/header";
+import { headerParts, revealHeader } from "@/features/service-floor/animations/header";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -102,7 +102,7 @@ function countUp(b: Beat, el: El, at: gsap.Position, stops: (() => void)[]) {
   const m = /^(\d+)(.*)$/.exec(text.trim());
   if (!m) return;
   const end = Number(m[1]);
-  const start = end >= 1900 && end < 2100 ? end - 18 : 0;
+  const start = !m[2] && end >= 1900 && end < 2100 ? end - 18 : 0;
   const n = { v: start };
   stops.push(() => {
     el.textContent = text;
@@ -529,10 +529,13 @@ export function useAboutReveal<T extends El>(kind: AboutKind) {
         {
           motion: "(prefers-reduced-motion: no-preference)",
           desktop: "(min-width: 1024px)",
+          wide: "(min-width: 1280px)",
         },
         (self) => {
           if (!self.conditions?.motion) return;
           const desktop = !!self.conditions.desktop;
+          /* no drift between lg and xl: the page is zoomed there (DESKTOP_FIT) and scrubbed triggers inside it mis-measure */
+          const wide = !!self.conditions.wide;
           const stops: (() => void)[] = [];
           const visible = (e: El) => e.getClientRects().length > 0;
           const q = (sel: string, scope?: El | null) => Array.from((scope ?? root).querySelectorAll<El>(sel)).filter(visible);
@@ -543,16 +546,18 @@ export function useAboutReveal<T extends El>(kind: AboutKind) {
           gsap.set(hidden, { autoAlpha: 0 });
           stops.push(() => gsap.set(hidden, { clearProps: CLEAR }));
 
+          /* fonts can resolve after this run was reverted (a remount): build nothing then */
+          let alive = true;
+          stops.push(() => {
+            alive = false;
+          });
           document.fonts.ready.then(() => {
+            if (!alive) return;
             stops.push(
               afterIntro(() =>
                 self.add(() => {
                   const beat = (trigger: El, start = "top 78%"): Beat => {
-                    const b: Beat = {
-                      tl: gsap.timeline(),
-                      done: [],
-                      splits: [],
-                    };
+                    const b = { done: [], splits: [] } as unknown as Beat;
                     b.tl = gsap.timeline({
                       scrollTrigger: { trigger, start, once: true },
                       onComplete: () => {
@@ -564,7 +569,7 @@ export function useAboutReveal<T extends El>(kind: AboutKind) {
                   };
                   sections[kind]({ root, desktop, q, beat, stops });
 
-                  if (desktop) {
+                  if (wide) {
                     q("[data-ab-drift]").forEach((el) => {
                       const px = Number(el.dataset.abDrift) || 30;
                       gsap.fromTo(

@@ -24,7 +24,7 @@ function FourPillarsSection() {
         <ul className="mt-14 grid items-stretch gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-[66px] lg:grid-cols-4">
           {pillars.map((pillar) => (
             <li data-ab="pillar" key={pillar.number} className={`relative ${pillar.offset}`}>
-              <Note data-ab-hover="" color="card" rotate={pillar.rotate} className="h-full min-h-[330px] overflow-hidden px-6 pt-[22px] pb-8">
+              <Note data-ab-hover="" color="card" rotate={pillar.rotate} className="h-full overflow-hidden px-6 sm:min-h-[330px] pt-[22px] pb-8">
                 <span data-ab="rule" aria-hidden="true" className="absolute inset-x-0 h-[1.5px] bg-[rgb(233_169_154/0.8)]" style={{ top: HEADER_RULE }} />
                 {WRITING_LINES.map((top) => (
                   <span data-ab="rule" key={top} aria-hidden="true" className="absolute inset-x-0 h-px bg-[rgb(183_205_224/0.6)]" style={{ top }} />
