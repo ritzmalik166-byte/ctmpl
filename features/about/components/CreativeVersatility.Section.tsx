@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Container from "@/components/ui/Container";
+import AboutReveal from "./About.Reveal";
 import { DESKTOP_FIT } from "../constants/about.layout";
 import { cn } from "@/lib/utils/cn";
 import { versatilityContent } from "../constants/about.constants";
@@ -12,14 +13,18 @@ function CreativeVersatilitySection() {
   const { eyebrow, headline, quote, paragraphs, tagsLabel, tags, closing } = versatilityContent;
 
   return (
-    <section id="creative-versatility" className="relative overflow-hidden bg-paper-wall">
+    <AboutReveal kind="versatility" id="creative-versatility" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="blue" />
 
-      <Container className={`${DESKTOP_FIT} relative grid gap-y-14 pt-20 pb-20 lg:grid-cols-[minmax(0,560px)_minmax(0,578px)] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:min-h-[860px] lg:pb-24`}>
+      <Container
+        className={`${DESKTOP_FIT} relative grid gap-y-14 pt-20 pb-20 lg:grid-cols-[minmax(0,560px)_minmax(0,578px)] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:min-h-[860px] lg:pb-24`}
+      >
         <div>
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <SectionHeading headline={headline} />
+          <Eyebrow data-head="label">{eyebrow}</Eyebrow>
+          <SectionHeading data-head="heading" headline={headline} />
           <QuoteCard
+            data-ab="quote"
+            data-ab-hover=""
             label={quote.label}
             quote={quote.quote}
             english={quote.text}
@@ -31,15 +36,19 @@ function CreativeVersatilitySection() {
 
         <div className="lg:mt-6">
           {paragraphs.map((text, index) => (
-            <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
+            <BodyText data-ab="body" key={index} className={index > 0 ? "mt-4" : undefined}>
               {text}
             </BodyText>
           ))}
 
-          <TypedLabel className="mt-[30px] text-[13px] leading-[14.5px]">{tagsLabel}</TypedLabel>
+          <TypedLabel data-ab="tags-label" className="mt-[30px] text-[13px] leading-[14.5px]">
+            {tagsLabel}
+          </TypedLabel>
           <ul className="mt-[13.5px] flex flex-wrap gap-x-3 gap-y-4 lg:relative lg:block lg:h-[284px]">
             {tags.map((tag) => (
               <li
+                data-ab="tag"
+                data-ab-hover=""
                 key={tag.label}
                 className={cn("relative h-[42px] shrink-0 rounded-[6px] drop-shadow-tag lg:absolute", paperColors[tag.color], tag.position)}
                 style={{ width: tag.width, rotate: `${tag.rotate}deg` }}
@@ -50,10 +59,15 @@ function CreativeVersatilitySection() {
             ))}
           </ul>
 
-          <p className="mt-8 font-instrument text-2xl leading-[29px] font-bold tracking-[-0.2px] text-marker-navy sm:text-[27px] sm:leading-[31px] lg:mt-7">{closing}</p>
+          <p
+            data-ab="closing"
+            className="mt-8 font-instrument text-2xl leading-[29px] font-bold tracking-[-0.2px] text-marker-navy sm:text-[27px] sm:leading-[31px] lg:mt-7"
+          >
+            {closing}
+          </p>
         </div>
       </Container>
-    </section>
+    </AboutReveal>
   );
 }
 

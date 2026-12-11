@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import heroScene from "@/public/images/website/services/print/hero-scene.webp";
 import { headline } from "../paper";
-import type { HeroProps, IntroProps, OfferProps, RatesProps } from "../../types";
+import type { FaqProps, HeroProps, IntroProps, OfferProps, RatesProps } from "../../types";
 
 /** Floor 01 · Print (Figma "Service · Print · Desktop", 314:5). */
 
@@ -18,7 +18,7 @@ export const printHero: HeroProps = {
     "Every print ad we make is written by a team of brilliant content curators, then placed with our acclaimed print partners such as The Times of India and Hindustan Times.",
   scene: {
     image: heroScene,
-    alt: "Paper-craft illustration of the CTM filing room: an open folder with a blank sheet and an Approved stamp, and a woman in a green blazer raising a rubber stamp beside the filing cabinet.",
+    alt: "Paper-cut print desk: a broadsheet of The Morning Paper pops open on the desk and its centre ad prints itself ink by ink in black, cyan, magenta and yellow before an APPROVED stamp thumps down. Around it sit a fanned magazine, a pinned GRAND OPENING flyer and a little billboard, and fresh copies fold into paper planes and glide away.",
     x: 648.5,
     width: 620,
     height: 500,
@@ -73,4 +73,37 @@ export const printRates: RatesProps = {
   ],
   action: { label: "Ask for a rate card", href: "/#start-a-conversation" },
   note: "Our employees bleed printing ink, not merely blood.",
+};
+
+/** FAQ. */
+export const printFaq: FaqProps = {
+  headline: headline("Questions about the [morning paper]."),
+  intro: "Planning a print campaign? Ask us anything and the print desk will answer within a working day.",
+  items: [
+    {
+      question: "Which newspapers can you book my ad in?",
+      answer:
+        "We book across the leading English, Hindi and regional dailies, including The Times of India and Hindustan Times, city by city or edition by edition.",
+    },
+    {
+      question: "What is the difference between classified and display ads?",
+      answer:
+        "Classifieds sit in their own section and are charged by the word or line, so they suit tight budgets. Display ads appear beside the news with design and pictures, and are charged by the column centimetre.",
+    },
+    {
+      question: "Do you write and design the ad as well?",
+      answer:
+        "Yes. Our copywriters and designers write the headline, lay out the ad to the paper's size and send you a proof to approve before anything is booked.",
+    },
+    {
+      question: "How far in advance should I book?",
+      answer:
+        "Classifieds can often go in within a day or two; display ads and inserts need more notice, especially on festival dates. Tell us your date and we will confirm what is possible.",
+    },
+    {
+      question: "How much does a newspaper ad cost?",
+      answer:
+        "It depends on the paper, edition, size, colour and day. Ask for a rate card and we will send a clear quote for your plan before you commit.",
+    },
+  ],
 };

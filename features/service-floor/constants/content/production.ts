@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import heroScene from "@/public/images/website/services/production/hero-scene.webp";
 import { headline } from "../paper";
-import type { HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
+import type { FaqProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
 /** Floor 03 · Production (Figma "Service · Production · Desktop", 314:707). */
 
@@ -18,7 +18,7 @@ export const productionHero: HeroProps = {
     "In times of social media and creative uproar, your product needs an imaginative production company behind it. Our team of innovative film makers takes your idea from concept to screen.",
   scene: {
     image: heroScene,
-    alt: "Paper-craft illustration of the third floor: a floor sign reading “Floor 03: ad films, TV commercials, corporate videos” beside an open lift where a cameraman films among lights, a director’s chair and film reels.",
+    alt: "Paper-cut film set: a cine camera on its tripod with two spinning reels and a blinking REC light, a spotlight sweeping the set, a monitor cutting between a sunrise, a city at night and a boat at sea, a clapperboard snapping the next take, and a shot list pinned under a running film strip.",
     x: 648.5,
     width: 590,
     height: 520,
@@ -76,4 +76,37 @@ export const productionReasons: ReasonsProps = {
     { title: "Editors", text: "Who blend every element together into the final film." },
   ],
   height: 592,
+};
+
+/** FAQ. */
+export const productionFaq: FaqProps = {
+  headline: headline("Questions before the [camera rolls]."),
+  intro: "Have a film in mind? Tell us about it and the production team will come back with ideas and a plan.",
+  items: [
+    {
+      question: "What kinds of videos do you make?",
+      answer:
+        "Ad films and TV commercials, corporate and brand films, product videos, social media reels and event coverage, from the script to the final edit.",
+    },
+    {
+      question: "Do you handle the script and the shoot?",
+      answer:
+        "Yes. We write the concept and script, storyboard it, arrange the crew, cast and locations, shoot, edit, grade and mix, so you have one team from start to finish.",
+    },
+    {
+      question: "How long does a production take?",
+      answer:
+        "A simple social video can be turned around quickly; a full ad film takes longer for pre-production, the shoot and post. We share a dated plan once the brief is clear.",
+    },
+    {
+      question: "Can you shoot at our office or factory?",
+      answer:
+        "Yes. We often shoot on location and plan the day around your work, so the shoot causes as little disruption as possible.",
+    },
+    {
+      question: "How much does a video cost?",
+      answer:
+        "It depends on the length, the number of shoot days, the cast, locations and post-production. After a short call we send a quote with each part listed.",
+    },
+  ],
 };

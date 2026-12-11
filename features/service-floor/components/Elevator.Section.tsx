@@ -4,37 +4,48 @@ import { PaperWall } from "@/features/about/components/Paper";
 import { Eyebrow, SectionHeading } from "@/features/about/components/SectionIntro";
 import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
 import { cn } from "@/lib/utils/cn";
-import { floorHref, floors } from "../constants/floors";
+import { floorHref, floors, getFloor } from "../constants/floors";
 import { headline as parseHeadline } from "../constants/paper";
 import type { ElevatorProps } from "../types";
+import ElevatorReveal from "./Elevator.Reveal";
+
+/** One brass lift door: brushed metal with a fine vertical grain and a recessed panel; the edge at the seam is trimmed in brass. */
+const DOOR =
+  "absolute inset-y-0 w-1/2 bg-[repeating-linear-gradient(90deg,rgb(255_255_255/0.035)_0_1px,transparent_1px_4px),linear-gradient(90deg,#43392e,#66563f_45%,#57483a_60%,#43392e)]";
 
 /**
  * Other floors · Elevator directory (Figma 314:144): the lift's dark board
  * with a brass frame, one plate per floor; this floor's plate is lit brass
- * ("You are here"), the others link to their floors.
+ * ("You are here"), the others link to their floors. Brass lift doors cover
+ * the board until it scrolls into view, and a floor display sits above it
+ * (both animated by Elevator.Reveal; without script the doors stay open).
  */
 function ElevatorSection({
   current,
   eyebrow = "Take the lift",
   headline = parseHeadline("Seven floors. [Ride up] to another one."),
 }: ElevatorProps) {
+  const here = getFloor(current).number;
   return (
-    <section className="relative overflow-hidden bg-paper-wall">
+    <ElevatorReveal current={here} className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="beige" />
 
       <Container className={`${DESKTOP_FIT} relative pt-20 pb-24 lg:h-[520px] lg:pt-[90px] lg:pb-0`}>
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <SectionHeading headline={headline} className="lg:max-w-[900px]" />
+        <Eyebrow data-head="label">{eyebrow}</Eyebrow>
+        <SectionHeading data-head="heading" headline={headline} className="lg:max-w-[900px]" />
 
-        <nav aria-label="Service floors" className="mt-12 rounded-xl bg-[#3a3128] p-2.5 shadow-[0_12px_26px_rgb(61_41_20/0.22)] lg:mt-14">
+        <nav data-lift="board" aria-label="Service floors" className="relative mt-[88px] rounded-xl bg-[#3a3128] p-2.5 shadow-[0_12px_26px_rgb(61_41_20/0.22)] lg:mt-14">
           <ul className="grid grid-cols-2 gap-3 rounded-lg border-[1.5px] border-[#c9a472] px-[8.5px] py-[10.5px] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
             {floors.map((floor) => {
               const isHere = floor.slug === current;
               const plate = (
                 <>
                   <span
+                    data-lift="button"
                     className={cn(
-                      "flex size-[34px] items-center justify-center rounded-full text-base leading-[19.5px] font-bold",
+                      "flex size-[34px] items-center justify-center rounded-full text-base leading-[19.5px] font-bold transition-shadow duration-300",
+                      // a lit call button under the pointer
+                      !isHere && "group-hover:shadow-[0_0_0_3px_rgb(201_164_114/0.55),0_0_16px_3px_rgb(255_214_150/0.5)]",
                       isHere ? "bg-[#3a3128] text-[#c9a472]" : "bg-[#c9a472] text-[#3a3128]",
                     )}
                   >
@@ -56,15 +67,17 @@ function ElevatorSection({
               return (
                 <li key={floor.slug}>
                   {isHere ? (
-                    <div aria-current="page" className={cn(plateClass, "bg-[#c9a472]")}>
+                    <div data-lift="plate" data-here="true" aria-current="page" className={cn(plateClass, "bg-[#c9a472]")}>
                       {plate}
                     </div>
                   ) : (
                     <Link
                       href={floorHref(floor.slug)}
+                      data-lift="plate"
+                      data-floor={floor.number}
                       className={cn(
                         plateClass,
-                        "bg-[#4a3f33] transition-colors duration-200 hover:bg-[#574a3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a472]",
+                        "group bg-[#4a3f33] transition-colors duration-200 hover:bg-[#574a3c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9a472]",
                       )}
                     >
                       {plate}
@@ -74,9 +87,40 @@ function ElevatorSection({
               );
             })}
           </ul>
+
+          {/* the floor display over the doors */}
+          <div
+            data-lift="display"
+            aria-hidden="true"
+            className="absolute -top-[46px] right-0 flex items-center gap-2 rounded-md border-[1.5px] border-[#c9a472] bg-[#2a231c] px-3 py-1.5 font-typewriter text-sm leading-4 font-bold text-[#ffcf7a] shadow-[0_6px_14px_rgb(61_41_20/0.2)]"
+          >
+            <span className="text-[9px] tracking-[1.5px] text-[#d8b98a]">FLOOR</span>
+            <span data-lift="arrow" className="inline-block text-[10px] [text-shadow:0_0_6px_rgb(255_207_122/0.8)]">
+              ▲
+            </span>
+            <span className="inline-block h-4 overflow-hidden">
+              <span data-lift="digits" className="inline-block [text-shadow:0_0_6px_rgb(255_207_122/0.8)]">
+                {String(here).padStart(2, "0")}
+              </span>
+            </span>
+          </div>
+
+          {/* the lift doors, shut until the board is seen (invisible in the markup, so without script it's open) */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-2.5 overflow-hidden rounded-lg">
+            <span data-lift="door-left" className={cn(DOOR, "invisible left-0 border-r-[1.5px] border-[#c9a472]")}>
+              <span className="absolute inset-x-[18%] inset-y-[16%] rounded-sm border border-[#c9a472]/35 shadow-[inset_0_1px_3px_rgb(0_0_0/0.35)]" />
+            </span>
+            <span data-lift="door-right" className={cn(DOOR, "invisible right-0 border-l-[1.5px] border-[#c9a472]")}>
+              <span className="absolute inset-x-[18%] inset-y-[16%] rounded-sm border border-[#c9a472]/35 shadow-[inset_0_1px_3px_rgb(0_0_0/0.35)]" />
+            </span>
+            <span
+              data-lift="seam"
+              className="invisible absolute inset-y-0 left-[calc(50%-1px)] w-0.5 bg-[#ffe0a8] shadow-[0_0_12px_3px_rgb(255_214_150/0.8)]"
+            />
+          </div>
         </nav>
       </Container>
-    </section>
+    </ElevatorReveal>
   );
 }
 

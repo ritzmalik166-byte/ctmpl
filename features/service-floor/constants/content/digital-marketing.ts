@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import heroScene from "@/public/images/website/services/digital-marketing/hero-scene.webp";
 import { headline } from "../paper";
-import type { HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
+import type { FaqProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
 /** Floor 06 · Digital marketing (Figma "Service · Digital marketing · Desktop", 314:1833). */
 
@@ -19,7 +19,7 @@ export const digitalMarketingHero: HeroProps = {
     "Our digital team places your ads on the best digital spaces across smartphones, tablets and computers, with modules such as SEO, SMM, SEM and content marketing.",
   scene: {
     image: heroScene,
-    alt: "Paper-craft illustration of the growth room: a woman on a phone call and a bearded man with a tablet stand either side of a “Leads this month” bar chart that rises up and up.",
+    alt: "Paper-cut growth room: a search card types a query and lands on the #1 result, its clicks drop through a paper funnel into a tray of leads, a phone post gathers likes as hearts and comments float out, a Leads this month chart climbs with an arrow breaking out of the card, and a dart hits the bullseye.",
     x: 648.5,
     width: 620,
     height: 500,
@@ -94,4 +94,37 @@ export const digitalMarketingReasons: ReasonsProps = {
     { title: "Better results", text: "Digital lets you see the stats of every ad, so you always know what is working." },
   ],
   height: 551,
+};
+
+/** FAQ. */
+export const digitalMarketingFaq: FaqProps = {
+  headline: headline("Questions about [growing online]."),
+  intro: "Not sure where to start? Book a short call and the growth room will suggest a first step for your budget.",
+  items: [
+    {
+      question: "What does a digital marketing agency do?",
+      answer:
+        "It helps people find and choose your brand online through search, social media, ads, content and email, and measures what each rupee brings back.",
+    },
+    {
+      question: "Which services do you offer?",
+      answer:
+        "SEO, Google and Meta ads, social media management, content and video, email and WhatsApp campaigns, and reporting that shows leads and sales, not just likes.",
+    },
+    {
+      question: "How soon will I see results?",
+      answer:
+        "Paid ads can bring enquiries within days of launch; SEO and social media build steadily over months. We set expectations for each channel before we start.",
+    },
+    {
+      question: "How do you report on results?",
+      answer:
+        "You get a regular report with the numbers that matter to you, such as leads, cost per lead and sales, with what we learned and what we will change next.",
+    },
+    {
+      question: "What budget do I need?",
+      answer:
+        "It depends on your goals, market and channels. We can start small, prove what works and then scale the budget where it pays back.",
+    },
+  ],
 };

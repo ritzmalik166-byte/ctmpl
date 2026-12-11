@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import HeroSection from "@/features/service-floor/components/Hero.Section";
+import DigitalScene from "@/features/service-floor/scenes/Digital.Scene";
 import IntroSection from "@/features/service-floor/components/Intro.Section";
 import OfferSection from "@/features/service-floor/components/Offer.Section";
+import DigitalStory from "@/features/service-floor/stories/Digital.Story";
 import ReasonsSection from "@/features/service-floor/components/Reasons.Section";
+import FaqSection from "@/features/service-floor/components/Faq.Section";
 import ElevatorSection from "@/features/service-floor/components/Elevator.Section";
 import MeetingRoomSection from "@/features/service/components/MeetingRoom.Section";
 import { floorLabel } from "@/features/service-floor/constants/floors";
 import {
+  digitalMarketingFaq,
   digitalMarketingHero,
   digitalMarketingIntro,
   digitalMarketingMetadata,
@@ -20,10 +24,12 @@ export const metadata: Metadata = digitalMarketingMetadata;
 export default function DigitalMarketingPage() {
   return (
     <>
-      <HeroSection {...digitalMarketingHero} />
+      <HeroSection {...digitalMarketingHero} live={<DigitalScene alt={digitalMarketingHero.scene.alt} />} />
       <IntroSection {...digitalMarketingIntro} />
       <OfferSection {...digitalMarketingOffer} />
+      <DigitalStory />
       <ReasonsSection {...digitalMarketingReasons} />
+      <FaqSection {...digitalMarketingFaq} />
       <ElevatorSection current="digital-marketing" />
       <MeetingRoomSection eyebrow={floorLabel("digital-marketing")} />
     </>

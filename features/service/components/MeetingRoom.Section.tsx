@@ -6,6 +6,11 @@ import { PaperWall, Tape, type tints } from "@/features/about/components/Paper";
 import { BodyText, Eyebrow, SectionHeading, type Headline } from "@/features/about/components/SectionIntro";
 import { DESKTOP_FIT } from "../constants/service.layout";
 import { meetingRoomContent } from "../constants/service.constants";
+import MeetingRoomReveal from "./MeetingRoom.Reveal";
+
+/** A chalk line drawn under a link on hover. */
+const CHALK_UNDERLINE =
+  "bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-position-[0_100%] bg-no-repeat transition-[background-size] duration-500 ease-out hover:bg-[length:100%_2px]";
 
 type MeetingRoomProps = {
   eyebrow?: string;
@@ -21,6 +26,7 @@ type MeetingRoomProps = {
  * 05 · Start a conversation: the meeting room is free, with the green call / mail / visit card (Figma 292:532).
  * Also closes every service floor page (Figma 314:191), whose label names the floor: pass it as `eyebrow`,
  * and the inner pages ("CTA · Meeting room", Figma 316:594 and its sisters), each with its own copy.
+ * The card is the meeting room's door, with a FREE / YOURS sign hanging on it (animated by MeetingRoom.Reveal).
  */
 function MeetingRoomSection({
   eyebrow = meetingRoomContent.eyebrow,
@@ -33,34 +39,53 @@ function MeetingRoomSection({
   const actions = card.actions.map((item, index) => (index === 0 && action ? { ...item, ...action } : item));
 
   return (
-    <section id="meeting-room" className="relative overflow-hidden bg-paper-wall">
+    <MeetingRoomReveal id="meeting-room" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint={tint} />
 
       <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:h-[560px] lg:flex-row lg:items-start lg:justify-between lg:pt-[104px] lg:pb-0`}>
-        <div className="w-full lg:w-[600px]">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <SectionHeading headline={headline} />
-          <BodyText className="mt-6 max-w-[560px]">{intro}</BodyText>
+        <div data-meet="copy" className="w-full lg:w-[600px]">
+          <Eyebrow data-meet="label">{eyebrow}</Eyebrow>
+          <SectionHeading data-meet="heading" headline={headline} />
+          <BodyText data-meet="intro" className="mt-6 max-w-[560px]">
+            {intro}
+          </BodyText>
         </div>
 
         {/* 518 × 370, from y 90 of the section, tilted -1.2° */}
-        <div className="relative w-full max-w-[518px] lg:-mt-3.5 lg:-mr-[2.8px] lg:w-[518px] lg:shrink-0">
-          <div className="relative rounded-[14px] bg-board-green px-6 pt-[45px] pb-10 drop-shadow-note sm:px-[41px] lg:h-[370px] lg:pb-0" style={{ rotate: "-1.2deg" }}>
-            <Tape width={90} rotate={1} className="-top-px left-[calc(50%-39.5px)]" />
-            <p className="font-typewriter text-[13px] leading-[14.5px] font-bold tracking-[1.6px] text-board-cream">{card.label}</p>
+        <div data-meet="door" className="relative w-full max-w-[518px] lg:-mt-3.5 lg:-mr-[2.8px] lg:w-[518px] lg:shrink-0">
+          <div data-meet="card" className="relative rounded-[14px] bg-board-green px-6 pt-[45px] pb-10 drop-shadow-note sm:px-[41px] lg:h-[370px] lg:pb-0" style={{ rotate: "-1.2deg" }}>
+            <Tape data-meet="tape" width={90} rotate={1} className="-top-px left-[calc(50%-39.5px)]" />
+
+            {/* the door sign on its string: FREE, flipping to YOURS */}
+            <div data-meet="sign" aria-hidden="true" className="absolute top-3.5 right-[30px] hidden w-[112px] flex-col items-center sm:flex">
+              <span className="size-2.5 rounded-full bg-[#c9a472] shadow-[0_1px_2px_rgb(0_0_0/0.4)]" />
+              <span className="h-5 w-px bg-board-cream/70" />
+              <span data-meet="flip" className="relative block h-[54px] w-full">
+                <span data-meet="front" className="absolute inset-0 flex flex-col items-center justify-center rounded-md bg-[#fbf7ee] shadow-[0_3px_8px_rgb(0_0_0/0.25)]">
+                  <span className="font-typewriter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-terracotta-deep">MEETING ROOM</span>
+                  <span className="text-[22px] leading-[26px] font-bold text-board-green">FREE</span>
+                </span>
+                <span data-meet="back" className="invisible absolute inset-0 flex flex-col items-center justify-center rounded-md bg-[#c9a472] shadow-[0_3px_8px_rgb(0_0_0/0.25)]">
+                  <span className="font-typewriter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-[#3a3128]">THE SIGN SAYS</span>
+                  <span className="text-[22px] leading-[26px] font-bold text-[#3a3128]">YOURS</span>
+                </span>
+              </span>
+            </div>
+
+            <p data-meet="card-label" className="font-typewriter text-[13px] leading-[14.5px] font-bold tracking-[1.6px] text-board-cream">{card.label}</p>
 
             <p className="mt-[17.5px] text-[26px] leading-8 font-bold text-[#fbf7ee] sm:text-[30px] sm:leading-[38px]">
               {card.phones.map((phone, index) => (
                 <Fragment key={phone.href}>
                   {index > 0 && <br />}
-                  <a href={phone.href} className="whitespace-nowrap hover:underline">
+                  <a data-meet="write" href={phone.href} className={`inline-block whitespace-nowrap ${CHALK_UNDERLINE}`}>
                     {phone.text}
                   </a>
                 </Fragment>
               ))}
             </p>
-            <p className="mt-2 font-inter text-base leading-[25px] font-medium break-all text-[#e7e1d2] sm:text-[17px] sm:break-normal">
-              <a href={card.email.href} className="hover:underline">
+            <p data-meet="write" className="mt-2 font-inter text-base leading-[25px] font-medium break-all text-[#e7e1d2] sm:text-[17px] sm:break-normal">
+              <a href={card.email.href} className={CHALK_UNDERLINE}>
                 {card.email.text}
               </a>
             </p>
@@ -69,6 +94,7 @@ function MeetingRoomSection({
               {actions.map((action) => (
                 <ButtonLink
                   key={action.label}
+                  data-meet="action"
                   href={action.href}
                   variant={action.variant}
                   {...("external" in action ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -80,11 +106,11 @@ function MeetingRoomSection({
               ))}
             </div>
 
-            <p className="mt-9 font-instrument text-[22px] leading-[27px] font-bold text-board-cream">{card.address}</p>
+            <p data-meet="write" className="mt-9 font-instrument text-[22px] leading-[27px] font-bold text-board-cream">{card.address}</p>
           </div>
         </div>
       </Container>
-    </section>
+    </MeetingRoomReveal>
   );
 }
 

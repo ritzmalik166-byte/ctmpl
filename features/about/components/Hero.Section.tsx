@@ -9,7 +9,7 @@ import { PaperWall } from "./Paper";
 import { Eyebrow, HeadlineText } from "./SectionIntro";
 import HeroScene from "./Hero.Scene";
 
-/** 01 · Page hero: breadcrumb, headline and intro beside the whiteboard room (Figma 286:3). */
+/** 01 · Page hero: breadcrumb, headline and intro beside the "look us up" search screen. */
 function HeroSection() {
   const { breadcrumb, eyebrow, headline, intro, belief, actions } = heroContent;
 
@@ -61,8 +61,8 @@ function HeroSection() {
           </div>
         </div>
 
-        {/* the scene starts at x 560 (142 px into the text column) and 64 px above it */}
-        <div className="mx-auto mt-12 max-w-[794px] lg:mx-0 lg:-mt-16 lg:-ml-[142px] lg:max-w-none lg:flex-1 lg:-mr-[15.5px]">
+        {/* the search screen: beside the copy from lg, under it below */}
+        <div className="mx-auto mt-12 max-w-[660px] lg:mx-0 lg:mt-0 lg:ml-[-24px] lg:max-w-none lg:flex-1">
           <HeroScene />
         </div>
       </Container>

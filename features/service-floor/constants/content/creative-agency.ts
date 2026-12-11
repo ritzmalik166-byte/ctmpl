@@ -19,7 +19,7 @@ export const creativeAgencyHero: HeroProps = {
     "A strong idea only goes as far as the creative behind it. We help businesses build identities, campaigns and visual stories that hold attention in a crowded market.",
   scene: {
     image: heroScene,
-    alt: "Paper-craft illustration of the idea wall: “Big idea → identity → campaign → copy” on a whiteboard, with a woman pointing at it and a colleague cheering.",
+    alt: "Paper-cut idea wall: a cork board with a big paper light bulb switching on, sticky notes tied to it with red thread, a type specimen card, a mood board of photo cards and a palette strip, paper scissors snipping a star, a pencil sketching a logo that gets inked in colour, and a swatch fan opening.",
     x: 618.5,
     width: 640,
     height: 480,
