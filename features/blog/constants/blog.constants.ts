@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import type { PageHeroProps } from "@/components/website/shared/PageHero";
-import heroScene from "@/public/images/website/blog/hero-scene.webp";
+import agency from "@/public/images/website/home/pinboard/blogs/blog-agency.webp";
+import artists from "@/public/images/website/home/pinboard/blogs/blog-artists.webp";
+import events from "@/public/images/website/home/pinboard/blogs/blog-events.webp";
+import print from "@/public/images/website/home/pinboard/blogs/blog-print.webp";
+import production from "@/public/images/website/home/pinboard/blogs/blog-production.webp";
+import radio from "@/public/images/website/home/pinboard/blogs/blog-radio.webp";
+import realEstate from "@/public/images/website/home/pinboard/blogs/blog-real-estate.webp";
+import reels from "@/public/images/website/home/pinboard/blogs/blog-reels.webp";
+import type { BlogPost, Topic } from "../types";
 
 /**
- * Blog (Figma "Blog · Desktop", 316:1332): the latest note, the notice board
- * and the pages. The posts are Figma's sample copy until the blog is wired to
- * the CMS (app/(website)/api/blogs).
+ * /blog: "The writers' room", an office floor where notes are typed, pinned
+ * up and filed. The posts are dummy copy until the blog is wired to the CMS
+ * (app/(website)/api/blogs); every link points at the board for now.
  */
 
 export const blogMetadata: Metadata = {
@@ -14,64 +21,208 @@ export const blogMetadata: Metadata = {
     "Ideas, how-tos and honest answers on marketing, advertising and brand building, written by the people at Creative Thinks Media who do the work every day.",
 };
 
-export const blogHero: PageHeroProps = {
+/** 01 · Hero: copy beside the typewriter desk. */
+export const blogHero = {
   crumb: "Blog",
-  eyebrow: "Fresh from our minds",
+  eyebrow: "The writers' room",
   headline: { before: "Notes from the ", highlight: "CTM desk", after: "." },
-  headlineSize: [64, 68],
-  intro: "Ideas, how-tos and honest answers on marketing, advertising and brand building, written by the people who do the work every day.",
+  intro: "Ideas, how-tos and honest answers on marketing, advertising and brand building, typed up by the people who do the work every day.",
   actions: [
-    { label: "Read the latest", href: "#latest-note", width: 185 },
-    { label: "Listen to podcasts", href: "/podcasts", width: 210.8 },
+    { label: "Read the latest", href: "#latest-note" },
+    { label: "Browse the board", href: "#all-notes" },
   ],
-  tint: "blush",
-  scene: {
-    image: heroScene,
-    alt: "Paper-craft illustration of the CTM notice board: a cork board with eight paper notes pinned up, each the title of a blog post.",
-    x: 700,
-    y: 150,
-    width: 640,
-    height: 460,
-  },
-  caption: { text: "Room 07 · The notice board", width: 260 },
-};
+  caption: "Room 07 · The writers' room",
+  alt: "Paper-craft writers' room: a typewriter on a wooden desk types the newest blog titles onto a sheet of paper, beside a desk lamp, a coffee mug and a wall of pinned notes.",
+} as const;
 
-/** 02 · Featured note, and the topics to browse by under it. */
-export const featuredNote = {
-  eyebrow: "Latest note",
-  post: {
-    category: "Design",
-    date: "4 Dec 2026",
+const HREF = "#all-notes";
+
+/** Newest first. */
+export const posts: readonly BlogPost[] = [
+  {
+    slug: "graphic-design-agency-delhi-founder-meeting",
+    topic: "Creative",
     title: "Graphic design agency in Delhi: what a founder learned in one meeting",
     excerpt:
-      "A few years ago, a founder walked into a meeting with a logo, a deadline and no brand. Here is what happened next, and what it means when you choose a graphic design agency in Delhi.",
-    href: "#",
-    byline: "Written by the CTM team  ·  6 min read",
+      "A founder walked in with a logo, a deadline and no brand. Here is what happened next, and what it means when you choose a design agency.",
+    date: "4 Dec 2026",
+    readTime: 6,
+    author: "The CTM design desk",
+    cover: agency,
+    reads: 2840,
+    href: HREF,
   },
-  readNote: "Read the note →",
-  topics: [
-    { label: "All", width: 70 },
-    { label: "Agency", width: 96 },
-    { label: "Digital", width: 104 },
-    { label: "Creative", width: 113 },
-    { label: "SEO", width: 70 },
-    { label: "Social media", width: 147 },
-    { label: "Real estate", width: 139 },
-  ],
+  {
+    slug: "reels-that-sell-flats",
+    topic: "Real estate",
+    title: "Reels that sell flats: six shots every project launch needs",
+    excerpt: "Buyers scroll before they visit. The six shots that make a site visit feel booked before anyone calls the sales team.",
+    date: "28 Nov 2026",
+    readTime: 5,
+    author: "The production floor",
+    cover: realEstate,
+    reads: 3910,
+    href: HREF,
+  },
+  {
+    slug: "seo-in-2027-what-still-works",
+    topic: "SEO",
+    title: "SEO in 2027: what still works when answers come from AI",
+    excerpt: "Search is turning into answers. Clean pages, honest FAQs and real expertise are how your brand gets quoted, not skipped.",
+    date: "21 Nov 2026",
+    readTime: 8,
+    author: "The growth room",
+    cover: reels,
+    reads: 5120,
+    href: HREF,
+  },
+  {
+    slug: "radio-jingle-that-sticks",
+    topic: "Agency",
+    title: "How to write a radio jingle people hum in the lift",
+    excerpt: "Seven seconds, one hook, your name twice. The rules we follow on the radio floor, with three jingles taken apart.",
+    date: "14 Nov 2026",
+    readTime: 4,
+    author: "On air, floor 02",
+    cover: radio,
+    reads: 1760,
+    href: HREF,
+  },
+  {
+    slug: "instagram-calendar-small-brands",
+    topic: "Social media",
+    title: "A 30-day Instagram calendar a small brand can actually keep",
+    excerpt: "Three posts a week, one reel, one story a day. A plan built for a team of one, with every slot already named.",
+    date: "7 Nov 2026",
+    readTime: 7,
+    author: "The social desk",
+    cover: artists,
+    reads: 4380,
+    href: HREF,
+  },
+  {
+    slug: "newspaper-ads-still-work",
+    topic: "Agency",
+    title: "Do newspaper ads still work? What our print desk sees every week",
+    excerpt: "Classifieds, display and inserts: who still reads the morning paper, and how to write an ad they will not turn past.",
+    date: "31 Oct 2026",
+    readTime: 6,
+    author: "The print desk",
+    cover: print,
+    reads: 2210,
+    href: HREF,
+  },
+  {
+    slug: "corporate-film-brief",
+    topic: "Production",
+    title: "The one-page brief that saves a corporate film shoot",
+    excerpt: "Most reshoots start with a vague brief. Here is the single page we ask every client to fill in before the camera rolls.",
+    date: "24 Oct 2026",
+    readTime: 5,
+    author: "Now shooting, floor 03",
+    cover: production,
+    reads: 1490,
+    href: HREF,
+  },
+  {
+    slug: "google-ads-budget-real-estate",
+    topic: "Digital",
+    title: "Google Ads for real estate: where the first ₹50,000 should go",
+    excerpt: "Brand terms, location searches and a landing page that loads in two seconds. How we split a launch budget, line by line.",
+    date: "17 Oct 2026",
+    readTime: 9,
+    author: "The growth room",
+    cover: realEstate,
+    reads: 3330,
+    href: HREF,
+  },
+  {
+    slug: "brand-launch-event-checklist",
+    topic: "Creative",
+    title: "Launch day checklist: 40 things to tick before the ribbon is cut",
+    excerpt: "Stage, sound, press kit, the backup mic nobody packs. Our launch checklist, sorted by the week each item is due.",
+    date: "10 Oct 2026",
+    readTime: 6,
+    author: "The creative floor",
+    cover: events,
+    reads: 1980,
+    href: HREF,
+  },
+  {
+    slug: "whatsapp-leads-follow-up",
+    topic: "Digital",
+    title: "From ad click to WhatsApp: following up a lead in five minutes",
+    excerpt: "Leads cool in minutes, not days. The replies, templates and routines that turn a form fill into a site visit.",
+    date: "3 Oct 2026",
+    readTime: 5,
+    author: "The growth room",
+    cover: agency,
+    reads: 2670,
+    href: HREF,
+  },
+  {
+    slug: "logo-refresh-not-rebrand",
+    topic: "Creative",
+    title: "Refresh, not rebrand: when your logo only needs a haircut",
+    excerpt: "Customers love what they recognise. How to tell if your brand needs a tidy-up or a full rethink, with five before-and-afters.",
+    date: "26 Sep 2026",
+    readTime: 4,
+    author: "The CTM design desk",
+    cover: artists,
+    reads: 1340,
+    href: HREF,
+  },
+  {
+    slug: "local-seo-google-business-profile",
+    topic: "SEO",
+    title: "Your Google Business Profile is your new shop front",
+    excerpt: "Photos, posts, answers and reviews: the weekly fifteen minutes that put a local business on the map, literally.",
+    date: "19 Sep 2026",
+    readTime: 5,
+    author: "The growth room",
+    cover: reels,
+    reads: 3050,
+    href: HREF,
+  },
+];
+
+/** The board's folder tabs ("All" first). */
+export const topics: readonly ("All" | Topic)[] = ["All", "Agency", "Digital", "Creative", "SEO", "Social media", "Real estate", "Production"];
+
+/** Paper colour per topic (cards, tabs and stamps). */
+export const topicPaper: Record<Topic, string> = {
+  Agency: "#fbe7a1",
+  Digital: "#cfdff0",
+  Creative: "#f7cfc0",
+  SEO: "#cfe3c6",
+  "Social media": "#e6d6ef",
+  "Real estate": "#f3dcc2",
+  Production: "#d9e4e8",
+};
+
+/** 03 · The board. */
+export const board = {
+  eyebrow: "The notice board",
+  headline: { before: "Every note, ", highlight: "pinned up", after: " for you." },
+  lead: "Pick a folder or search the board, then flip through it a sheet at a time with the arrows, the numbers or a swipe.",
+  searchPlaceholder: "Search the board…",
 } as const;
 
-/** 03 · All notes: the homepage's notice board, retitled. */
-export const allNotes = {
-  label: "The notice board",
-  heading: "All notes, newest first.",
-  action: { label: "Older notes", href: "?page=2" },
+/** 04 · The filing cabinet: most read this month. */
+export const cabinet = {
+  eyebrow: "Most read this month",
+  headline: { before: "Pulled from the ", highlight: "filing cabinet", after: " most." },
+  lead: "The notes people come back for. Open a drawer to see what is inside.",
 } as const;
 
-/** 04 · Pagination: Figma shows page 1 of 27. Each tile is tilted by hand. */
-export const pagination = {
-  current: 1,
-  pages: ["1", "2", "3", "4", "…", "27"],
-  tilts: [2, -1, 1, -2, 2, -1, 1, -2],
+/** 05 · The in-tray: newsletter (a demo for now; nothing is sent). */
+export const inTray = {
+  eyebrow: "The in-tray",
+  headline: { before: "New notes, straight to your ", highlight: "inbox", after: "." },
+  lead: "One email a fortnight with the newest notes from the desk. No spam, no forwards, unsubscribe in one click.",
+  placeholder: "you@company.com",
+  button: "Drop it in the tray",
+  thanks: "You're on the list. The next note lands in your inbox.",
 } as const;
 
 /** CTA · Meeting room. */

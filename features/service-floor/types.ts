@@ -26,7 +26,7 @@ export type HeroProps = {
     width: number;
     height: number;
   };
-  /** The pinned caption under the scene ("Floor 01 · The print desk") and its paper's width. */
+  /** The pinned caption under the scene ("Floor 01 · The print desk"); `width` is its paper's least width (the paper grows to fit the text). */
   caption: { text: string; width: number };
 };
 

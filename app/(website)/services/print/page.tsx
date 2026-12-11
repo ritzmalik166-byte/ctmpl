@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import HeroSection from "@/features/service-floor/components/Hero.Section";
+import PrintScene from "@/features/service-floor/scenes/Print.Scene";
 import IntroSection from "@/features/service-floor/components/Intro.Section";
 import OfferSection from "@/features/service-floor/components/Offer.Section";
+import PrintStory from "@/features/service-floor/stories/Print.Story";
 import RatesSection from "@/features/service-floor/components/Rates.Section";
+import FaqSection from "@/features/service-floor/components/Faq.Section";
 import ElevatorSection from "@/features/service-floor/components/Elevator.Section";
 import MeetingRoomSection from "@/features/service/components/MeetingRoom.Section";
 import { floorLabel } from "@/features/service-floor/constants/floors";
 import {
+  printFaq,
   printHero,
   printIntro,
   printMetadata,
@@ -20,10 +24,12 @@ export const metadata: Metadata = printMetadata;
 export default function PrintPage() {
   return (
     <>
-      <HeroSection {...printHero} />
+      <HeroSection {...printHero} live={<PrintScene alt={printHero.scene.alt} />} />
       <IntroSection {...printIntro} />
       <OfferSection {...printOffer} />
+      <PrintStory />
       <RatesSection {...printRates} />
+      <FaqSection {...printFaq} />
       <ElevatorSection current="print" />
       <MeetingRoomSection eyebrow={floorLabel("print")} />
     </>

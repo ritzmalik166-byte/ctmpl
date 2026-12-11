@@ -6,7 +6,7 @@ export const floors = [
   { slug: "print", number: 1, name: "Print" },
   { slug: "radio", number: 2, name: "Radio" },
   { slug: "production", number: 3, name: "Production" },
-  { slug: "event-management", number: 4, name: "Event management" },
+  { slug: "web-designing-and-development", number: 4, name: "Web design & development" },
   { slug: "artist-management", number: 5, name: "Artist management" },
   { slug: "digital-marketing", number: 6, name: "Digital marketing" },
   { slug: "creative-agency", number: 7, name: "Creative agency" },

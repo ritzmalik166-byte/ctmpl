@@ -31,7 +31,7 @@ export const footerContent = {
     },
     {
       heading: "What we make",
-      links: ["Digital marketing", "Artist management", "Event management", "Radio advertising", "Print advertising", "AI creatives", "Reels", "Brand films"],
+      links: ["Digital marketing", "Artist management", "Web design & development", "Radio advertising", "Print advertising", "AI creatives", "Reels", "Brand films"],
     },
     {
       heading: "Read and listen",
@@ -49,7 +49,7 @@ export const footerContent = {
     Podcasts: "/podcasts",
     "Digital marketing": "/services/digital-marketing",
     "Artist management": "/services/artist-management",
-    "Event management": "/services/event-management",
+    "Web design & development": "/services/web-designing-and-development",
     "Radio advertising": "/services/radio",
     "Print advertising": "/services/print",
     "Brand films": "/services/production",
@@ -77,7 +77,7 @@ export const footerContent = {
     "What we make": {
       "Digital marketing": "From search to social, we create digital campaigns that reach the right people and turn engagement into business growth.",
       "Artist management": "We connect brands with the right talent and manage every detail, from artist collaborations to impactful campaigns.",
-      "Event management": "From corporate events to brand launches, we bring ideas to life with seamless planning and memorable experiences.",
+      "Web design & development": "Fast, good-looking websites and web apps, from the first wireframe to launch day and every update after.",
       "Radio advertising": "From catchy jingles to impactful radio campaigns, we create memorable audio ads that connect brands with listeners.",
       "Print advertising": "Make your brand impossible to miss with creative newspaper, magazine and outdoor advertising campaigns that capture attention and stay memorable.",
       "AI creatives": "Ideas powered by AI, refined by human creativity, delivering fresh visuals, faster workflows and memorable brand experiences.",
@@ -180,17 +180,17 @@ export const footerContent = {
         ],
       },
       {
-        service: "Event management",
+        service: "Web design & development",
         talk: [
-          { who: "lead", line: "Right! How's the brand launch event?" },
-          { who: "producer", line: "Venue's booked, the stage design is final." },
-          { who: "lead", line: "And the guest list?" },
-          { who: "producer", line: "Five hundred RSVPs and counting!" },
+          { who: "lead", line: "Right! How's the new website coming?" },
+          { who: "producer", line: "Design's approved, the devs are coding." },
+          { who: "lead", line: "Will it work on phones too?" },
+          { who: "producer", line: "Every screen, and it loads in a blink!" },
         ],
         call: [
           { who: "lead", line: "Hi! Tell me." },
-          { who: "caller", line: "The venue wants the final layout." },
-          { who: "lead", line: "Mailing it in five minutes." },
+          { who: "caller", line: "The site's live! Check the link." },
+          { who: "lead", line: "Opening it right now." },
           { who: "caller", line: "Perfect, thanks!" },
         ],
       },

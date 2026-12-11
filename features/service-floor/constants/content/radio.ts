@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import heroScene from "@/public/images/website/services/radio/hero-scene.webp";
 import { headline } from "../paper";
-import type { HeroProps, IntroProps, OfferProps, RatesProps, ReasonsProps } from "../../types";
+import type { FaqProps, HeroProps, IntroProps, OfferProps, RatesProps, ReasonsProps } from "../../types";
 
 /** Floor 02 · Radio (Figma "Service · Radio · Desktop", 314:346). */
 
@@ -18,7 +18,7 @@ export const radioHero: HeroProps = {
     "Our founders have worked in radio advertising since FM was privatised in India in 2001. That head start is why we lead radio advertising across Delhi NCR, Noida and Gurgaon.",
   scene: {
     image: heroScene,
-    alt: "Paper-craft illustration of the CTM water cooler: a man with a coffee cup waves hello while a colleague, made of folded paper, listens in by the window.",
+    alt: "Paper-cut radio scene at dusk: a vintage cathedral radio tuned to 98.3 FM glows on a table under a hanging ON AIR sign, a mic stands beside it, music notes float from its speaker, and paper arcs of signal ripple from its aerial across a little town whose windows light up as the broadcast arrives.",
     x: 598.5,
     width: 650,
     height: 450,
@@ -93,4 +93,37 @@ export const radioRates: RatesProps = {
   ],
   action: { label: "Ask for radio rates", href: "/#start-a-conversation" },
   note: "On air since FM went private in 2001.",
+};
+
+/** FAQ. */
+export const radioFaq: FaqProps = {
+  headline: headline("Questions we hear [on air]."),
+  intro: "Want to sound out an idea first? Call us and someone from the radio floor will talk it through.",
+  items: [
+    {
+      question: "Which radio stations can you book?",
+      answer:
+        "We plan and book across the main FM stations in Delhi NCR and other cities, and pick the station and time bands that match your audience.",
+    },
+    {
+      question: "Do you write and record the radio spot?",
+      answer:
+        "Yes. We write the script, cast the voices, record in the studio and mix the final spot, then share it with you for approval before it goes on air.",
+    },
+    {
+      question: "How long should a radio ad be?",
+      answer:
+        "Most spots run 10, 20 or 30 seconds. Shorter spots repeat more often for the same budget; longer ones leave room for a story or a jingle.",
+    },
+    {
+      question: "When will my ad play?",
+      answer:
+        "We schedule your spots into the time bands your listeners tune in, such as morning and evening drive time, and share the plan with you before the campaign starts.",
+    },
+    {
+      question: "How much does radio advertising cost?",
+      answer:
+        "It depends on the station, city, time band, spot length and number of plays. Ask for a rate card and we will send a quote built around your budget.",
+    },
+  ],
 };

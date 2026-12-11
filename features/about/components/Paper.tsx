@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils/cn";
+import type { DataAttrs } from "./SectionIntro";
 import paperWall from "@/public/images/website/about/paper-wall.png";
 import pinRed from "@/public/images/website/about/pin-red.svg";
 import pinNavy from "@/public/images/website/about/pin-navy.svg";
@@ -38,9 +39,16 @@ export function PaperWall({ tint, className }: { tint: keyof typeof tints; class
 }
 
 /** A strip of masking tape, 20 px tall. Place it with `className`/`style`. */
-export function Tape({ width, rotate, className, style }: { width: number; rotate: number; className?: string; style?: CSSProperties }) {
+export function Tape({
+  width,
+  rotate,
+  className,
+  style,
+  ...data
+}: { width: number; rotate: number; className?: string; style?: CSSProperties } & DataAttrs) {
   return (
     <span
+      {...data}
       aria-hidden="true"
       className={cn("absolute block h-5 bg-tape shadow-[0_1px_3px_0_rgba(61,41,20,0.1)]", className)}
       style={{ width, rotate: `${rotate}deg`, ...style }}
@@ -52,9 +60,9 @@ const pins = { red: pinRed, navy: pinNavy, tan: pinTan, green: pinGreen, terraco
 export type PinColor = keyof typeof pins;
 
 /** A push pin (its 14 px head; the drawing's shadow spills past it). Place it with `className`/`style`. */
-export function Pin({ color, className, style }: { color: PinColor; className?: string; style?: CSSProperties }) {
+export function Pin({ color, className, style, ...data }: { color: PinColor; className?: string; style?: CSSProperties } & DataAttrs) {
   return (
-    <span aria-hidden="true" className={cn("absolute z-10 size-3.5", className)} style={style}>
+    <span {...data} aria-hidden="true" className={cn("absolute z-10 size-3.5", className)} style={style}>
       <Image src={pins[color]} alt="" width={20} height={20} className="absolute -top-px -left-[3px] size-5 max-w-none" />
       <Image src={pinHighlight} alt="" width={5} height={5} className="absolute top-0.5 left-1 size-[5px] max-w-none" />
     </span>
@@ -79,15 +87,17 @@ export function Note({
   className,
   style,
   children,
+  ...data
 }: {
   color: PaperColor;
   rotate?: number;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
-}) {
+} & DataAttrs) {
   return (
     <div
+      {...data}
       className={cn("relative rounded-[4px] drop-shadow-note", paperColors[color], className)}
       style={{ rotate: rotate ? `${rotate}deg` : undefined, ...style }}
     >
@@ -97,9 +107,9 @@ export function Note({
 }
 
 /** The small typed label on cards and notes ("WORDS WE AGREE WITH · …"). */
-export function TypedLabel({ className, children }: { className?: string; children: ReactNode }) {
+export function TypedLabel({ className, children, ...data }: { className?: string; children: ReactNode } & DataAttrs) {
   return (
-    <p className={cn("font-typewriter text-xs font-bold tracking-[1.2px] text-terracotta-deep uppercase", className)}>
+    <p {...data} className={cn("font-typewriter text-xs font-bold tracking-[1.2px] text-terracotta-deep uppercase", className)}>
       {children}
     </p>
   );

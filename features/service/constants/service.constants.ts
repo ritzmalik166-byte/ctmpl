@@ -26,10 +26,8 @@ export const heroContent = {
     { label: "Pick a floor", href: "#building-directory", variant: "gradient", width: 160 },
     { label: "Start a project", href: "/#start-a-conversation", variant: "paper", width: 185 },
   ],
-  sign: ["Welcome to", "Creative Thinks Media"],
   caption: "Reception · Pick a floor",
-  sceneAlt:
-    "Paper-craft illustration of the CTM reception: a woman in a terracotta blazer holds a book, the receptionist takes a call at the “Welcome to Creative Thinks Media” desk and a colleague leans on it, smiling.",
+  sceneAlt: "The Creative Thinks Media building, cut from paper: seven floors, one service on each. Hover or tap a floor to take the lift there.",
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -127,8 +125,8 @@ export const directoryContent = {
     },
     {
       number: "04",
-      title: "Event management",
-      text: "An event builds the perfect emotional bond and gives your audience a new perspective on your brand.",
+      title: "Web design & development",
+      text: "Fast, responsive websites and web apps, sketched on paper first and coded by our own team.",
       header: "bg-[#c9a472]",
       rotate: -1,
       tapeRotate: -1.2,
@@ -253,4 +251,45 @@ export const meetingRoomContent = {
     ],
     address: "7th Floor, Tower A2, Corporate Park, Sector 142, Noida",
   },
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/*  05 · FAQ                                                                  */
+/* -------------------------------------------------------------------------- */
+
+export const servicesFaq = {
+  headline: { before: "Questions we hear at the ", highlight: "front desk", after: "." } satisfies Headline,
+  intro: "Not sure which floor you need? Ask us and we will point you to the right team within a working day.",
+  items: [
+    {
+      question: "What services does Creative Thinks Media offer?",
+      answer:
+        "Seven floors under one roof: print advertising, radio, video production, web design and development, artist management, digital marketing and creative agency work such as branding and campaigns.",
+    },
+    {
+      question: "Can you run a campaign across print, radio and digital together?",
+      answer:
+        "Yes. That is what an integrated agency is for. One team plans the idea, then each floor adapts it for newspapers, radio, video, social media and search, so the message stays the same wherever people see it.",
+    },
+    {
+      question: "Do I have to use all your services?",
+      answer:
+        "No. Many clients start with one floor, such as a newspaper ad or a website, and add others later. We suggest only what fits your goal and budget.",
+    },
+    {
+      question: "How do we get started?",
+      answer:
+        "Book a short call or drop us a line. We listen to your goals, suggest a plan with the floors that suit it, and share a clear quote before any work begins.",
+    },
+    {
+      question: "Which areas do you work in?",
+      answer:
+        "We are based in Noida and work with brands across Delhi NCR and the rest of India, both in person and online.",
+    },
+    {
+      question: "How do you measure whether a campaign worked?",
+      answer:
+        "We agree on the numbers that matter before we start, such as enquiries, sales, reach or bookings, and report on them during and after the campaign with what we will change next.",
+    },
+  ],
 } as const;

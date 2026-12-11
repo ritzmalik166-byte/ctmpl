@@ -110,30 +110,32 @@ function talking(q: PartQuery, { part, mouth, own, lines, motion: k, delay, list
 
 /**
  * The reception, gently alive: everyone breathes and blinks; the receptionist
- * talks on the phone, and the woman on the left welcomes you in.
+ * talks on the phone, the woman on the left welcomes you in, and the man
+ * shifts his weight and nods along now and then.
  */
 export function useReception() {
   return usePuppet((q) => {
-    const [woman, clerk, man] = [q("woman"), q("clerk"), q("man")];
+    const [woman, man] = [q("woman"), q("man")];
 
-    const call = talking(q, { part: "clerk", mouth: "mouth", own: "mid", lines: CALL, motion: 1, delay: 0.8, listen: [1.8, 2.8] });
+    // (only her head moves, so it can move a little more than a whole figure)
+    const call = talking(q, { part: "clerk", mouth: "mouth", own: "closed", lines: CALL, motion: 1.1, delay: 0.8, listen: [1.8, 2.8] });
     // (she turns from her feet, so her movements are smaller; she starts once the receptionist has said hello)
     const welcome = talking(q, { part: "woman", mouth: "woman-mouth", own: "closed", lines: WELCOME, motion: 0.4, delay: 3.6, listen: [2.6, 3.8] });
 
-    // the man breaks into a broad smile (lips closed) every so often, holds it, and eases back
-    const smile = q("man-smile");
-    gsap.set(smile, { opacity: 0 });
-    // (a long run of smiles, each after its own wait and held its own while, so it never feels on a loop)
-    const grin = gsap.timeline({ repeat: -1, delay: 2.5 });
+    // the man shifts his weight and gives an easy nod every so often, then settles back
+    // (a long run of them, each after its own wait, so it never feels on a loop)
+    const easy = gsap.timeline({ repeat: -1, delay: 2.5 });
     for (let i = 0; i < 8; i++) {
-      grin
-        .to(smile, { opacity: 1, duration: 0.35, ease: "sine.out" }, `+=${gsap.utils.random(4, 8)}`)
-        .to(smile, { opacity: 0, duration: 0.5, ease: "sine.inOut" }, `+=${gsap.utils.random(2, 3.6)}`);
+      const lean = (i % 2 ? 1 : -1) * gsap.utils.random(0.5, 0.9);
+      easy
+        .to(man, { rotation: lean, duration: 0.9, ease: "sine.inOut" }, `+=${gsap.utils.random(3.5, 7)}`)
+        .to(man, { yPercent: 0.25, duration: 0.2, ease: "sine.inOut", yoyo: true, repeat: 1 }, "+=0.2")
+        .to(man, { rotation: 0, duration: 1.1, ease: "sine.inOut" }, `+=${gsap.utils.random(1.2, 2.4)}`);
     }
 
     // each blinks on their own, now and then
     const blinks = ["woman-eyes", "clerk-eyes", "man-eyes"].map((part) => blinkShut(q(part)));
 
-    return [call, welcome, grin, ...blinks, breathe(woman), breathe(clerk), breathe(man)];
+    return [call, welcome, easy, ...blinks, breathe(woman), breathe(man)];
   });
 }
