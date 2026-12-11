@@ -1,162 +1,85 @@
 "use client";
 
+import Image from "next/image";
 import { floorByNumber, LIFT } from "../constants/whatWeMake.constants";
 import { useLiftRide } from "../animations/WhatWeMake.Lift";
 import { FloorScene } from "./WhatWeMake.Floors";
-
-/** % of the lift (564 × 815 units). */
-const pctX = (px: number) => `${(px / LIFT.width) * 100}%`;
-const pctY = (px: number) => `${(px / LIFT.height) * 100}%`;
-/** cqw of the lift (1cqw = 1% of its width). */
-const cqw = (px: number) => `${(px / LIFT.width) * 100}cqw`;
-
-/** The stainless architrave's width round the door opening, in lift units. */
-const FRAME = 22;
+import landing from "@/public/images/website/home/what-we-make/lift/landing.webp";
 
 /**
- * One landing door: brushed stainless steel. A fine vertical grain, the soft
- * fall-off of light across the panel, faint warm reflections of the lobby and
- * a shadowed seam where the two doors meet.
+ * The landing picture (public/latest_lift.jpg, its white cut away and trimmed:
+ * landing.webp), 1008 × 1182 px. Everything on it is placed in these units.
  */
+const W = 1008;
+const H = 1182;
+/** The door opening in the picture: the doors slide here and the car is behind it. */
+const OPENING = { x: 269, y: 226, width: 469, height: 854 };
+/** The black display over the doors (its printed "▲ 1 ▼" is covered) and the call buttons on the right wall. */
+const DISPLAY = { x: 373, y: 91, width: 258, height: 57, cy: 120, up: 420, floor: 504, down: 592 };
+const CALL = { x: 881, up: 549, down: 609, r: 21 };
+
+/** % of the picture. */
+const pctX = (px: number) => `${(px / W) * 100}%`;
+const pctY = (px: number) => `${(px / H) * 100}%`;
+/** cqw of the picture (1cqw = 1% of its width). */
+const cqw = (px: number) => `${(px / W) * 100}cqw`;
+
+/**
+ * The car seen through the opening: the floor scenes were drawn for a car of
+ * LIFT.car (433 × 580) in a 564-wide lift (their sizes are in cqw of it), so
+ * they sit in a box of that lift's shape, scaled up to stand the full height
+ * of the opening under a slim ceiling strip (centred; the opening is narrower
+ * than the scene, so a little of each side wall falls behind the frame). Each
+ * scene keeps its own proportions, just bigger.
+ */
+const CEILING = 60;
+const SCALE = (OPENING.height - CEILING) / LIFT.car.height;
+const ceiling = CEILING;
+const sceneLeft = (OPENING.width - LIFT.car.width * SCALE) / 2;
+const virtualLift = {
+  left: (sceneLeft - LIFT.car.x * SCALE) / OPENING.width,
+  top: (ceiling - LIFT.car.y * SCALE) / OPENING.height,
+  width: (LIFT.width * SCALE) / OPENING.width,
+  height: (LIFT.height * SCALE) / OPENING.height,
+};
+const pct = (n: number) => `${n * 100}%`;
+
+/** One landing door: its half of the picture's own doors, so closed they're the photo, and they slide into the walls. */
 function Door({ side }: { side: "left" | "right" }) {
   const left = side === "left";
+  const half = OPENING.width / 2;
   return (
-    <div
-      data-lift={`door-${side}`}
-      className={`absolute inset-y-0 w-1/2 overflow-hidden ${left ? "left-0" : "right-0"}`}
-      style={{
-        background: [
-          // grain
-          "repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, rgba(0,0,0,0.035) 1px 2px, transparent 2px 3px)",
-          // reflections of the lobby: a soft warm band
-          `linear-gradient(90deg, transparent 0%, rgba(255,236,205,0.18) ${left ? 18 : 70}%, transparent ${left ? 30 : 82}%)`,
-          // light falling off from the top
-          "linear-gradient(180deg, rgba(255,255,255,0.16) 0%, transparent 30%, rgba(0,0,0,0.08) 100%)",
-          // the steel
-          `linear-gradient(90deg, ${left ? "#a9afb5, #d7dbdf 40%, #e9ecee 62%, #c3c8cd" : "#c3c8cd, #e9ecee 38%, #d7dbdf 60%, #a9afb5"})`,
-        ].join(", "),
-      }}
-    >
-      {/* the meeting edge: shadow in the gap, a highlight on the edge */}
-      <span className={`absolute inset-y-0 w-[0.35cqw] bg-[#3e4348]/70 ${left ? "right-0" : "left-0"}`} />
-      <span className={`absolute inset-y-0 w-[0.3cqw] bg-white/55 ${left ? "right-[0.35cqw]" : "left-[0.35cqw]"}`} />
-      {/* the outer edge, in the frame's shadow */}
-      <span className={`absolute inset-y-0 w-[2.5%] bg-linear-to-r ${left ? "left-0 from-black/20 to-transparent" : "right-0 from-transparent to-black/20"}`} />
+    <div data-lift={`door-${side}`} className={`absolute inset-y-0 w-1/2 overflow-hidden ${left ? "left-0" : "right-0"}`}>
+      <Image
+        src={landing}
+        alt=""
+        sizes="(min-width: 1280px) 440px, 60vw"
+        className="pointer-events-none absolute max-w-none select-none"
+        style={{
+          width: `${(W / half) * 100}%`,
+          height: `${(H / OPENING.height) * 100}%`,
+          left: `${(-(OPENING.x + (left ? 0 : half)) / half) * 100}%`,
+          top: `${(-OPENING.y / OPENING.height) * 100}%`,
+        }}
+        draggable={false}
+      />
+      {/* the meeting edge, catching a little light as it moves */}
+      <span className={`absolute inset-y-0 w-[1.5%] ${left ? "right-0 bg-linear-to-l" : "left-0 bg-linear-to-r"} from-black/25 to-transparent`} />
     </div>
   );
 }
 
-/** The landing round the doors: textured-paint wall, stainless architrave, indicator, call buttons, sill and polished floor. */
-function Landing() {
-  const { car } = LIFT;
-  const W = LIFT.width;
-  const H = LIFT.height;
-  const fx = car.x - FRAME;
-  const fy = car.y - FRAME;
-  const fw = car.width + FRAME * 2;
-  const fh = car.height + FRAME;
-  const sillY = car.y + car.height;
-  const open = `M${car.x} ${car.y}h${car.width}v${car.height}h${-car.width}Z`;
-  const wall = `M0 0h${W}v${sillY}H0Z ${open}`;
+/** The car's ceiling: dark panels with warm downlights, shading the top of the scene under it. */
+function CarCeiling() {
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 size-full" aria-hidden="true">
-      <defs>
-        {/* textured paint: a warm clay-beige, lightly mottled like a roller finish, with a fine grit */}
-        <linearGradient id="lift-wall" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e3d2bc" />
-          <stop offset="1" stopColor="#d6c2a7" />
-        </linearGradient>
-        <filter id="lift-paint" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035 0.03" numOctaves="3" seed="3" result="mottle" />
-          <feColorMatrix in="mottle" type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.26  0 0 0 -1.4 0.82" result="m" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="8" result="grit" />
-          <feColorMatrix in="grit" type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.2  0 0 0 -2.4 1.25" result="g" />
-          <feMerge>
-            <feMergeNode in="m" />
-            <feMergeNode in="g" />
-          </feMerge>
-        </filter>
-        <linearGradient id="lift-floor" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#d8d2c8" />
-          <stop offset="1" stopColor="#c4bcaf" />
-        </linearGradient>
-        <radialGradient id="lift-light" cx="0.5" cy="0" r="0.75">
-          <stop offset="0" stopColor="#fff3dc" stopOpacity="0.38" />
-          <stop offset="1" stopColor="#fff8ea" stopOpacity="0" />
-        </radialGradient>
-        {/* brushed stainless for the frame: lit edge, darker inner bevel */}
-        <linearGradient id="lift-steel-v" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#eef0f2" />
-          <stop offset="0.45" stopColor="#c9ced3" />
-          <stop offset="1" stopColor="#8f959b" />
-        </linearGradient>
-        <linearGradient id="lift-steel-v2" x1="1" y1="0" x2="0" y2="0">
-          <stop offset="0" stopColor="#dfe2e5" />
-          <stop offset="0.45" stopColor="#c2c7cc" />
-          <stop offset="1" stopColor="#8f959b" />
-        </linearGradient>
-        <linearGradient id="lift-steel-h" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f2f4f5" />
-          <stop offset="0.5" stopColor="#cdd2d6" />
-          <stop offset="1" stopColor="#8f959b" />
-        </linearGradient>
-        <linearGradient id="lift-plate" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#e9ecee" />
-          <stop offset="1" stopColor="#b3b9bf" />
-        </linearGradient>
-        <clipPath id="lift-wall-clip">
-          <path d={wall} fillRule="evenodd" clipRule="evenodd" />
-        </clipPath>
-        <filter id="lift-soft" x="-20%" y="-20%" width="140%" height="160%">
-          <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#2b2620" floodOpacity="0.28" />
-        </filter>
-      </defs>
-
-      {/* the wall: textured paint round the door opening, washed by a ceiling light */}
-      <path d={wall} fillRule="evenodd" fill="url(#lift-wall)" />
-      <g clipPath="url(#lift-wall-clip)">
-        <rect width={W} height={sillY} filter="url(#lift-paint)" opacity="0.32" />
-      </g>
-      <path d={wall} fillRule="evenodd" fill="url(#lift-light)" />
-
-      {/* the polished floor, with the doors' reflection fading into it */}
-      <rect x="0" y={sillY} width={W} height={H - sillY} fill="url(#lift-floor)" />
-      <rect x={car.x} y={sillY + 14} width={car.width} height={H - sillY - 14} fill="#c9ced3" opacity="0.28" />
-      <rect x="0" y={sillY} width={W} height="10" fill="#2b2620" opacity="0.12" />
-
-      {/* the stainless architrave: two jambs and a head, standing proud of the wall */}
-      <g filter="url(#lift-soft)">
-        <rect x={fx} y={fy} width={FRAME} height={fh} fill="url(#lift-steel-v)" />
-        <rect x={car.x + car.width} y={fy} width={FRAME} height={fh} fill="url(#lift-steel-v2)" />
-        <rect x={fx} y={fy} width={fw} height={FRAME} fill="url(#lift-steel-h)" />
-      </g>
-      {/* the reveal: a dark recess just inside the frame */}
-      <path d={`M${car.x} ${car.y}h${car.width}v4H${car.x + 4}v${car.height - 4}h-4Z`} fill="#1f2226" opacity="0.55" />
-      <path d={`M${car.x + car.width} ${car.y}v${car.height}h-3V${car.y}Z`} fill="#1f2226" opacity="0.35" />
-      {/* the sill: brushed stainless with a groove for the doors */}
-      <rect x={fx} y={sillY} width={fw} height="14" fill="url(#lift-steel-h)" />
-      <rect x={car.x} y={sillY + 5} width={car.width} height="2.2" fill="#5d6369" opacity="0.6" />
-
-      {/* the indicator over the doors: a stainless plate with a black glass display */}
-      <g filter="url(#lift-soft)">
-        <rect x="192" y="58" width="180" height="70" rx="6" fill="url(#lift-plate)" />
-      </g>
-      <rect x="203" y="68" width="158" height="50" rx="4" fill="#0d0d0e" />
-      <rect x="203" y="68" width="158" height="16" rx="4" fill="#fff" opacity="0.05" />
-
-      {/* the call buttons, on a stainless plate beside the doors */}
-      <g filter="url(#lift-soft)">
-        <rect x={W - 36} y="404" width="26" height="78" rx="4" fill="url(#lift-plate)" />
-      </g>
-      {[428, 458].map((cy) => (
-        <g key={cy}>
-          <circle cx={W - 23} cy={cy} r="8.5" fill="#9aa1a7" />
-          <circle cx={W - 23} cy={cy} r="7" fill="url(#lift-plate)" />
-        </g>
+    <div aria-hidden="true" className="absolute inset-x-0 top-0" style={{ height: pct(ceiling / OPENING.height) }}>
+      <div className="absolute inset-0 bg-linear-to-b from-[#1c1916] via-[#2f2924] to-[#4a4038]" />
+      {[22, 50, 78].map((x) => (
+        <span key={x} className="absolute top-[28%] h-[26%] w-[14%] -translate-x-1/2 rounded-[50%] bg-[#fff1d2] shadow-[0_0_2cqw_0.8cqw_rgba(255,226,170,0.55)]" style={{ left: `${x}%` }} />
       ))}
-      <path d={`M${W - 26.5} 430.5l3.5-5 3.5 5Z`} fill="#6a7076" />
-      <path d={`M${W - 26.5} 455.5l3.5 5 3.5-5Z`} fill="#6a7076" />
-    </svg>
+      {/* the handrail line where the ceiling meets the back wall */}
+      <span className="absolute inset-x-0 bottom-0 h-[10%] bg-linear-to-b from-[#b9a78f] to-[#6d5f50]" />
+    </div>
   );
 }
 
@@ -170,66 +93,118 @@ type LiftProps = {
   onArrive: (floor: number) => void;
   /** The doors start to open on the floor. */
   onDoorsOpen?: (floor: number) => void;
+  /** A call button on the right wall was pressed: up or down a floor. */
+  onCall?: (dir: "up" | "down") => void;
+  /** Whether there's a floor above / below the one picked (the button is off otherwise). */
+  canGoUp?: boolean;
+  canGoDown?: boolean;
 };
 
-/** An arrow on the indicator: dim, lit red while the lift travels its way (the root's data-dir). */
-function Arrow({ dir, x }: { dir: "up" | "down"; x: number }) {
+/** An arrow on the display: dim gold, lit while the lift travels its way (the root's data-dir). */
+function Arrow({ dir }: { dir: "up" | "down" }) {
   return (
     <span
       aria-hidden="true"
-      className={`absolute -translate-1/2 leading-none text-[#3a1512] transition-[color,text-shadow] duration-200 ${
+      className={`absolute -translate-1/2 leading-none text-[#6b5631] transition-[color,text-shadow] duration-200 ${
         dir === "up"
-          ? "group-data-[dir=up]/lift:text-[#ff4a3a] group-data-[dir=up]/lift:[text-shadow:0_0_1cqw_rgba(255,70,50,0.85)]"
-          : "group-data-[dir=down]/lift:text-[#ff4a3a] group-data-[dir=down]/lift:[text-shadow:0_0_1cqw_rgba(255,70,50,0.85)]"
+          ? "group-data-[dir=up]/lift:text-[#ffd889] group-data-[dir=up]/lift:[text-shadow:0_0_1cqw_rgba(255,206,110,0.9)]"
+          : "group-data-[dir=down]/lift:text-[#ffd889] group-data-[dir=down]/lift:[text-shadow:0_0_1cqw_rgba(255,206,110,0.9)]"
       }`}
-      style={{ left: pctX(x), top: pctY(93), fontSize: cqw(18) }}
+      style={{ left: pctX(DISPLAY[dir]), top: pctY(DISPLAY.cy), fontSize: cqw(30) }}
     >
       {dir === "up" ? "▲" : "▼"}
     </span>
   );
 }
 
+/** A call button over the picture's own: a ring that glows gold while the lift travels its way. */
+function CallButton({ dir, onCall, enabled }: { dir: "up" | "down"; onCall?: (dir: "up" | "down") => void; enabled: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onCall?.(dir)}
+      disabled={!enabled}
+      aria-label={dir === "up" ? "Take the lift up a floor" : "Take the lift down a floor"}
+      className={`absolute -translate-1/2 cursor-pointer rounded-full transition-[box-shadow,background-color] duration-200 outline-none hover:bg-[#ffd889]/15 hover:shadow-[0_0_0_0.25cqw_rgba(255,216,137,0.7)] focus-visible:shadow-[0_0_0_0.35cqw_#ffd889] active:bg-[#ffd889]/30 disabled:cursor-default disabled:hover:bg-transparent disabled:hover:shadow-none ${
+        dir === "up"
+          ? "group-data-[dir=up]/lift:bg-[#ffd889]/25 group-data-[dir=up]/lift:shadow-[0_0_1.4cqw_0.3cqw_rgba(255,206,110,0.9)]"
+          : "group-data-[dir=down]/lift:bg-[#ffd889]/25 group-data-[dir=down]/lift:shadow-[0_0_1.4cqw_0.3cqw_rgba(255,206,110,0.9)]"
+      }`}
+      style={{ left: pctX(CALL.x), top: pctY(CALL[dir]), width: pctX(CALL.r * 2), aspectRatio: "1" }}
+    />
+  );
+}
+
 /**
- * The lift, as a real lobby elevator: brushed stainless landing doors in a
- * stainless architrave on a wall of textured paint, a black-glass indicator over them (the
- * floor number in red LED, an up and a down arrow, lit the way it travels), a
- * call-button plate and a polished floor. When the doors open, the floor's studio
- * is inside. It fills its parent's width (368px wide on desktop); below xl its
- * parent is a size container and it's as big as fits in it. It scales as one piece.
+ * The lift, as the landing in public/latest_lift.jpg: its doors (cut from the
+ * photo) slide open on the floor's studio inside the car; the display over them
+ * shows the floor in gold between its arrows, lit the way it travels; and the
+ * up and down call buttons on the right wall ride it a floor up or down, just
+ * as the directory does. It fills its parent's width (440px wide on desktop);
+ * below xl its parent is a size container and it's as big as fits in it. It
+ * scales as one piece.
  */
-export function Lift({ target, initialFloor, sceneFloor, onSceneChange, onArrive, onDoorsOpen }: LiftProps) {
+export function Lift({ target, initialFloor, sceneFloor, onSceneChange, onArrive, onDoorsOpen, onCall, canGoUp = true, canGoDown = true }: LiftProps) {
   const ref = useLiftRide(target, initialFloor, { onSceneChange, onArrive, onDoorsOpen });
-  const { car } = LIFT;
 
   return (
     <div
       ref={ref}
-      className="group/lift @container relative aspect-[428/619] w-full shrink-0 overflow-clip rounded-[0.8cqw] bg-[#dccab2] max-xl:w-[min(100cqw,calc(100cqh*428/619))]"
+      className="group/lift @container relative aspect-[1008/1182] w-full shrink-0 max-xl:w-[min(100cqw,calc(100cqh*1008/1182))]"
       aria-live="polite"
     >
       <div data-lift="cabin" className="absolute inset-0">
-        {/* the car: the floor's studio (shaded under the car's ceiling) and the doors in front of it */}
-        <div className="absolute overflow-hidden" style={{ left: pctX(car.x), top: pctY(car.y), width: pctX(car.width), height: pctY(car.height) }}>
-          <div key={sceneFloor} data-lift="scene" className="absolute inset-0 overflow-hidden">
-            <FloorScene floor={sceneFloor} />
+        {/* the landing: wall, frame, display, call plate, plants and floor */}
+        <Image src={landing} alt="" fill sizes="(min-width: 1280px) 440px, 60vw" className="pointer-events-none select-none" draggable={false} priority={false} />
+
+        {/* the opening: the car (its ceiling, the floor's studio) behind the doors */}
+        <div
+          className="absolute overflow-hidden bg-[#2f2924]"
+          style={{ left: pctX(OPENING.x), top: pctY(OPENING.y), width: pctX(OPENING.width), height: pctY(OPENING.height) }}
+        >
+          <div
+            className="@container absolute"
+            style={{ left: pct(virtualLift.left), top: pct(virtualLift.top), width: pct(virtualLift.width), height: pct(virtualLift.height) }}
+          >
+            <div
+              className="absolute overflow-hidden"
+              style={{
+                left: pct(LIFT.car.x / LIFT.width),
+                top: pct(LIFT.car.y / LIFT.height),
+                width: pct(LIFT.car.width / LIFT.width),
+                height: pct(LIFT.car.height / LIFT.height),
+              }}
+            >
+              <div key={sceneFloor} data-lift="scene" className="absolute inset-0 overflow-hidden">
+                <FloorScene floor={sceneFloor} />
+              </div>
+            </div>
           </div>
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[10%] bg-linear-to-b from-black/25 to-transparent" />
+          <CarCeiling />
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bg-linear-to-b from-black/30 to-transparent" style={{ top: pct(ceiling / OPENING.height), height: "6%" }} />
           <Door side="left" />
           <Door side="right" />
         </div>
 
-        <Landing />
-
-        {/* the indicator: the floor in red LED between its arrows */}
-        <Arrow dir="up" x={228} />
+        {/* the display: covers the photo's printed "▲ 1 ▼", then the floor between its arrows */}
+        <span
+          aria-hidden="true"
+          className="absolute rounded-[0.4cqw] bg-[#14110e]"
+          style={{ left: pctX(DISPLAY.x), top: pctY(DISPLAY.y), width: pctX(DISPLAY.width), height: pctY(DISPLAY.height) }}
+        />
+        <Arrow dir="up" />
         <span
           data-lift="label"
-          className="absolute -translate-1/2 font-inter leading-none font-bold text-[#ff4a3a] tabular-nums [text-shadow:0_0_1.2cqw_rgba(255,70,50,0.8)]"
-          style={{ left: pctX(282), top: pctY(94), fontSize: cqw(32) }}
+          className="absolute -translate-1/2 font-inter leading-none font-bold text-[#ffd889] tabular-nums [text-shadow:0_0_1.2cqw_rgba(255,206,110,0.75)]"
+          style={{ left: pctX(DISPLAY.floor), top: pctY(DISPLAY.cy + 1), fontSize: cqw(46) }}
         >
           {initialFloor}
         </span>
-        <Arrow dir="down" x={336} />
+        <Arrow dir="down" />
+
+        {/* the call buttons on the right wall */}
+        <CallButton dir="up" onCall={onCall} enabled={canGoUp} />
+        <CallButton dir="down" onCall={onCall} enabled={canGoDown} />
       </div>
       <span className="sr-only">
         Lift at floor {sceneFloor}: {floorByNumber(sceneFloor).name}

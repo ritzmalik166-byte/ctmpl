@@ -40,6 +40,13 @@ export const footerContent = {
   ],
   /** Where a column link goes, by its label; labels not listed stay "#" until their pages exist. */
   linkHrefs: {
+    "About us": "/about-us",
+    Clients: "/clients",
+    Portfolio: "/portfolio",
+    Blog: "/blog",
+    Careers: "/careers",
+    "Contact us": "/contact-us",
+    Podcasts: "/podcasts",
     "Digital marketing": "/services/digital-marketing",
     "Artist management": "/services/artist-management",
     "Event management": "/services/event-management",

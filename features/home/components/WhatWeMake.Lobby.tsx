@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { INITIAL_FLOOR } from "../constants/whatWeMake.constants";
+import { floors, INITIAL_FLOOR } from "../constants/whatWeMake.constants";
 import { BuildingDirectory, FloorDetails, FloorSelect } from "./WhatWeMake.Directory";
 import { Lift } from "./WhatWeMake.Lift";
 import { FloorArtworkPreloader } from "./WhatWeMake.Floors";
@@ -29,6 +29,9 @@ import { scrollToElement, scrollToRange } from "@/lib/scroll/smoothScroll";
  * details if they aren't all on screen (phones and tablets: under the lift or
  * the directory).
  */
+const TOP_FLOOR = Math.max(...floors.map((f) => f.number));
+const BOTTOM_FLOOR = Math.min(...floors.map((f) => f.number));
+
 export function WhatWeMakeLobby() {
   const [requested, setRequested] = useState(INITIAL_FLOOR);
   const [scene, setScene] = useState(INITIAL_FLOOR);
@@ -59,6 +62,14 @@ export function WhatWeMakeLobby() {
     }
   };
 
+  // the call buttons on the lift's wall: a floor up or down from the one last picked
+  const call = (dir: "up" | "down") => {
+    const floor = requested + (dir === "up" ? 1 : -1);
+    if (floor < BOTTOM_FLOOR || floor > TOP_FLOOR) return;
+    picked.current = true;
+    setRequested(floor);
+  };
+
   return (
     <>
       {/* phones: the floors as a dropdown, above the lift */}
@@ -80,9 +91,14 @@ export function WhatWeMakeLobby() {
       <div
         ref={liftRef}
         data-wwm="lift"
-        className="flex w-full items-start justify-center max-md:order-2 max-md:h-[min(128vw,560px)] max-md:flex-none max-xl:[container-type:size] md:w-[45%] md:shrink-0 md:items-center md:justify-end md:max-lg:aspect-[428/619] md:max-lg:self-center lg:h-full lg:w-[30%] xl:absolute xl:top-[395px] xl:left-[955px] xl:block xl:h-auto xl:w-[368px]"
+        className="flex w-full items-start justify-center max-md:order-2 max-md:h-[min(128vw,560px)] max-md:flex-none max-xl:[container-type:size] md:w-[45%] md:shrink-0 md:items-center md:justify-end md:max-lg:aspect-[1008/1182] md:max-lg:self-center lg:h-full lg:w-[32%] xl:absolute xl:top-[390px] xl:left-[945px] xl:block xl:h-auto xl:w-[440px]"
       >
-        <Lift target={requested} initialFloor={INITIAL_FLOOR} sceneFloor={scene} onSceneChange={setScene} onArrive={setCurrent} onDoorsOpen={doorsOpening} />
+        <Lift
+          target={requested} initialFloor={INITIAL_FLOOR} sceneFloor={scene} onSceneChange={setScene} onArrive={setCurrent} onDoorsOpen={doorsOpening}
+          onCall={call}
+          canGoUp={requested < TOP_FLOOR}
+          canGoDown={requested > BOTTOM_FLOOR}
+        />
       </div>
     </>
   );
