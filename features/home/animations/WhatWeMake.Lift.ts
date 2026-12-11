@@ -20,11 +20,11 @@ const MAX_TRAVEL = 2.8;
 /**
  * Drives the lift: when `target` changes it closes the doors, travels (the
  * indicator counts through each floor it passes and lights its up or down
- * arrow, with a slight tremble), swaps the scene, "dings" and opens the doors.
+ * arrow), swaps the scene, "dings" and opens the doors.
  * A new floor picked mid-ride is taken straight after, without reopening.
  *
  * Markup contract inside the returned ref:
- *  [data-lift="door-left|door-right|label|cabin"] (and optional [data-lift-dot="n"]).
+ *  [data-lift="door-left|door-right|label"] (and optional [data-lift-dot="n"]).
  * While it travels the root carries data-dir="up" or "down".
  */
 /**
@@ -64,7 +64,7 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
     }
 
     const el = (name: string) => root.querySelector<HTMLElement>(`[data-lift="${name}"]`)!;
-    const [doorL, doorR, label, cabin] = ["door-left", "door-right", "label", "cabin"].map(el);
+    const [doorL, doorR, label] = ["door-left", "door-right", "label"].map(el);
     const dot = (n: number) => root.querySelector<HTMLElement>(`[data-lift-dot="${n}"]`);
     const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -99,7 +99,7 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
             root.dataset.doors = "closed";
           });
       }
-      // 2. ride: new scene behind the doors, the indicator counts floor by floor (its arrow lit), a slight tremble
+      // 2. ride: new scene behind the doors, the indicator counts floor by floor (its arrow lit)
       tl.add(() => callbacks.current.onSceneChange(to))
         .add(() => void (root.dataset.dir = to > from ? "up" : "down"))
         .addLabel("travel", "+=0.12")
@@ -112,7 +112,6 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
             if (label.textContent !== String(passing)) showFloor(passing);
           },
         }, "travel")
-        .fromTo(cabin, { y: 0 }, { y: 0.8, duration: 0.07, ease: "none", yoyo: true, repeat: Math.max(1, Math.round(travel / 0.14)) }, "travel")
         // 3. ding: the floor's light glows
         .add(() => {
           s.floor = to;
