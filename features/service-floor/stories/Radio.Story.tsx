@@ -218,7 +218,7 @@ function RadioStory() {
             <ol className="mt-[clamp(16px,3svh,32px)] space-y-0.5">
               {steps.map((step) => (
                 <li key={step.number} data-station-item className="group flex items-center gap-3 py-[clamp(2px,0.6svh,6px)]">
-                  <span className="w-[52px] font-typewriter text-sm font-bold text-stone/60 transition-colors duration-300 group-data-active:text-brand-red group-data-done:text-ink-soft/70">
+                  <span className="w-[52px] font-inter text-sm font-bold text-stone/60 transition-colors duration-300 group-data-active:text-brand-red group-data-done:text-ink-soft/70">
                     {step.freq}
                   </span>
                   <span className="h-[2px] w-5 rounded-full bg-[#c9b89c] transition-[width,background-color] duration-300 group-data-active:w-10 group-data-active:bg-brand-red" />
@@ -235,7 +235,7 @@ function RadioStory() {
                   data-blurb
                   className="absolute inset-x-0 top-0 translate-y-3 opacity-0 transition-[opacity,translate] duration-500 data-active:translate-y-0 data-active:opacity-100"
                 >
-                  <p className="font-typewriter text-xs font-bold tracking-[1.3px] text-brand-red uppercase">
+                  <p className="font-inter text-xs font-bold tracking-[1.3px] text-brand-red uppercase">
                     {step.freq} FM · {step.time}
                   </p>
                   <h3 className="mt-1 text-2xl font-bold text-ink-warm">{step.title}</h3>
@@ -283,13 +283,13 @@ function RadioStory() {
                 <div data-stack-freq aria-hidden="true" className="relative mb-4 h-8 overflow-hidden rounded-md bg-[#2a231c]">
                   <div className="absolute inset-x-2 top-1.5 h-3 bg-[repeating-linear-gradient(90deg,#c9a472_0_1px,transparent_1px_8px)] opacity-70" />
                   <span className="absolute top-0 bottom-0 w-[3px] bg-brand-red" style={{ left: `${8 + (i / LAST) * 84}%` }} />
-                  <span className="absolute right-2 bottom-1 font-typewriter text-[11px] font-bold text-[#ffcf7a]">{step.freq} FM</span>
+                  <span className="absolute right-2 bottom-1 font-inter text-[11px] font-bold text-[#ffcf7a]">{step.freq} FM</span>
                 </div>
                 <div data-stack-copy>
                   <div className="flex items-baseline gap-3">
-                    <span className="font-typewriter text-sm font-bold text-brand-red">{step.number}</span>
+                    <span className="font-inter text-sm font-bold text-brand-red">{step.number}</span>
                     <h3 className="text-2xl font-bold text-ink-warm">{step.title}</h3>
-                    <span className="ml-auto font-typewriter text-[11px] font-bold tracking-[1px] text-stone uppercase">{step.time}</span>
+                    <span className="ml-auto font-inter text-[11px] font-bold tracking-[1px] text-stone uppercase">{step.time}</span>
                   </div>
                   <BodyText className="mt-2">{step.text}</BodyText>
                 </div>
@@ -350,7 +350,7 @@ function RadioSet() {
         {steps.map((step, i) => {
           const a = (needleAngle(i) * Math.PI) / 180;
           return (
-            <text key={step.number} x={r2(320 + Math.sin(a) * 58)} y={r2(154 - Math.cos(a) * 58)} textAnchor="middle" className="font-typewriter" fontSize="11" fontWeight="700" fill="#5a3d26">
+            <text key={step.number} x={r2(320 + Math.sin(a) * 58)} y={r2(154 - Math.cos(a) * 58)} textAnchor="middle" className="font-inter" fontSize="11" fontWeight="700" fill="#5a3d26">
               {step.freq}
             </text>
           );
@@ -359,7 +359,7 @@ function RadioSet() {
           <line x1="320" y1="150" x2="320" y2="62" stroke="#e05a47" strokeWidth="3.5" strokeLinecap="round" />
         </g>
         <circle cx="320" cy="150" r="9" fill="#5a3d26" />
-        <text x="320" y="178" textAnchor="middle" className="font-typewriter" fontSize="12" fontWeight="700" fill="#fbe7c4" letterSpacing="3">
+        <text x="320" y="178" textAnchor="middle" className="font-inter" fontSize="12" fontWeight="700" fill="#fbe7c4" letterSpacing="3">
           FM · CTM
         </text>
       </g>
@@ -375,7 +375,7 @@ function RadioSet() {
           })}
           <rect x="497" y="62" width="6" height="22" rx="3" fill="#e05a47" />
         </g>
-        <text x="500" y="156" textAnchor="middle" className="font-typewriter" fontSize="10" fontWeight="700" fill="#fbe7c4" letterSpacing="2">
+        <text x="500" y="156" textAnchor="middle" className="font-inter" fontSize="10" fontWeight="700" fill="#fbe7c4" letterSpacing="2">
           TUNING
         </text>
 
@@ -385,7 +385,7 @@ function RadioSet() {
           <rect x="582" y="49" width="4" height="12" rx="2" fill="#3a3128" />
         </g>
         <circle data-live-dot cx="584" cy="118" r="7" fill="#e05a47" />
-        <text x="584" y="142" textAnchor="middle" className="font-typewriter" fontSize="9" fontWeight="700" fill="#fbe7c4">
+        <text x="584" y="142" textAnchor="middle" className="font-inter" fontSize="9" fontWeight="700" fill="#fbe7c4">
           LIVE
         </text>
       </g>
@@ -406,7 +406,7 @@ function Panel({ index }: { index: number }) {
       {/* the station tag */}
       <rect x="22" y="20" width="138" height="30" rx="15" fill="#2a231c" />
       <circle cx="40" cy="35" r="5" fill="#e05a47" />
-      <text x="54" y="40" className="font-typewriter" fontSize="13" fontWeight="700" fill="#ffcf7a" letterSpacing="1">
+      <text x="54" y="40" className="font-inter" fontSize="13" fontWeight="700" fill="#ffcf7a" letterSpacing="1">
         {step.freq} FM
       </text>
       <PanelArt index={index} />
@@ -423,7 +423,7 @@ function PanelArt({ index }: { index: number }) {
           <rect x="150" y="56" width="300" height="320" rx="12" fill="#a7774d" />
           <rect x="250" y="44" width="100" height="26" rx="6" fill="#8a8077" />
           <rect x="168" y="78" width="264" height="282" fill="#fffaf0" />
-          <text x="186" y="108" className="font-typewriter" fontSize="13" fontWeight="700" fill="#e05a47">
+          <text x="186" y="108" className="font-inter" fontSize="13" fontWeight="700" fill="#e05a47">
             :30 SPOT · &quot;SUNDAY SALE&quot;
           </text>
           {[
@@ -435,10 +435,10 @@ function PanelArt({ index }: { index: number }) {
             ["VO:", "Sharma Stores. See you there!"],
           ].map(([who, line], i) => (
             <g key={i} data-type-line>
-              <text x="186" y={142 + i * 32} className="font-typewriter" fontSize="12.5" fontWeight="700" fill="#8a8077">
+              <text x="186" y={142 + i * 32} className="font-inter" fontSize="12.5" fontWeight="700" fill="#8a8077">
                 {who}
               </text>
-              <text x="226" y={142 + i * 32} className="font-typewriter" fontSize="12.5" fill={INK}>
+              <text x="226" y={142 + i * 32} className="font-inter" fontSize="12.5" fill={INK}>
                 {line}
               </text>
             </g>
@@ -446,7 +446,7 @@ function PanelArt({ index }: { index: number }) {
           <circle cx="528" cy="290" r="48" fill="#fffaf0" stroke="#3a3128" strokeWidth="6" />
           <rect x="520" y="230" width="16" height="14" rx="3" fill="#3a3128" />
           <path d="M528 290 V256" stroke="#e05a47" strokeWidth="4" strokeLinecap="round" />
-          <text x="528" y="318" textAnchor="middle" className="font-typewriter" fontSize="13" fontWeight="700" fill="#3a3128">
+          <text x="528" y="318" textAnchor="middle" className="font-inter" fontSize="13" fontWeight="700" fill="#3a3128">
             0:30
           </text>
         </g>
@@ -483,7 +483,7 @@ function PanelArt({ index }: { index: number }) {
         <g>
           <rect x="460" y="22" width="150" height="40" rx="8" fill="#3a3128" />
           <rect data-onair-lamp x="466" y="28" width="138" height="28" rx="5" fill="#e05a47" />
-          <text x="535" y="48" textAnchor="middle" className="font-typewriter" fontSize="15" fontWeight="700" fill="#fff" letterSpacing="2">
+          <text x="535" y="48" textAnchor="middle" className="font-inter" fontSize="15" fontWeight="700" fill="#fff" letterSpacing="2">
             ON AIR
           </text>
           <rect x="86" y="96" width="64" height="110" rx="32" fill="#3a3128" />
@@ -504,7 +504,7 @@ function PanelArt({ index }: { index: number }) {
             }
             return <path key={k} data-wave d={d} pathLength={1} strokeDasharray="1" fill="none" stroke={w.c} strokeWidth="3" strokeLinejoin="round" />;
           })}
-          <text x="210" y="352" className="font-typewriter" fontSize="12" fontWeight="700" fill="#8a8077">
+          <text x="210" y="352" className="font-inter" fontSize="12" fontWeight="700" fill="#8a8077">
             TAKE 4 · VOICE + MUSIC
           </text>
         </g>
@@ -527,7 +527,7 @@ function PanelArt({ index }: { index: number }) {
                   <rect x={x - 22} y="176" width="44" height="26" rx="5" fill="#e8d3a8" />
                   <path d={`M${x - 14} 189 H${x + 14}`} stroke={i === 4 ? "#e05a47" : "#3a3128"} strokeWidth="3" />
                 </g>
-                <text x={x} y="330" textAnchor="middle" className="font-typewriter" fontSize="11" fontWeight="700" fill="#e8d3a8">
+                <text x={x} y="330" textAnchor="middle" className="font-inter" fontSize="11" fontWeight="700" fill="#e8d3a8">
                   {name}
                 </text>
               </g>
@@ -561,7 +561,7 @@ function PanelArt({ index }: { index: number }) {
           <circle cx="220" cy="214" r="10" fill="#3a3128" />
           <rect x="400" y="96" width="200" height="220" rx="8" fill="#fffaf0" transform="rotate(3 500 206)" />
           <g transform="rotate(3 500 206)">
-            <text x="418" y="128" className="font-typewriter" fontSize="13" fontWeight="700" fill="#e05a47">
+            <text x="418" y="128" className="font-inter" fontSize="13" fontWeight="700" fill="#e05a47">
               BOOKED SLOTS
             </text>
             {[
@@ -576,7 +576,7 @@ function PanelArt({ index }: { index: number }) {
                 </text>
               </g>
             ))}
-            <text x="418" y="296" className="font-typewriter" fontSize="12" fill="#8a8077">
+            <text x="418" y="296" className="font-inter" fontSize="12" fill="#8a8077">
               x 42 plays / week
             </text>
           </g>

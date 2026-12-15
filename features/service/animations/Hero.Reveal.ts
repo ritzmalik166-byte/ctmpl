@@ -5,15 +5,16 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { afterIntro } from "@/lib/helpers/afterIntro";
+import { floors } from "@/features/service-floor/constants/floors";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-/** Floor rows are 50 px tall (stage px). Index -1 is the ground floor. */
-export const FLOOR_H = 50;
-export const FLOORS = 7;
+export const FLOORS = floors.length;
+/** Floor rows share 400 stage px with the ground floor (36 px for ten floors). Index -1 is the ground floor. */
+export const FLOOR_H = Math.floor(400 / (FLOORS + 1));
 /** The car's y for a floor (floor 01 = index 0, at the bottom; ground = -1). */
 export const carY = (index: number) => (FLOORS - 1 - index) * FLOOR_H;
-/** The dial's needle: ground far left, floor 07 far right. */
+/** The dial's needle: ground far left, the top floor far right. */
 export const needle = (index: number) => -80 + ((index + 1) * 160) / FLOORS;
 /** How long the lift waits at each floor on its own rounds. */
 const DWELL = 1.6;
@@ -43,7 +44,7 @@ const FX: Record<string, (els: Element[], tl: gsap.core.Timeline) => void> = {
  * The CTM building in the services hero.
  *
  * Entrance (after the welcome screen and fonts): the ground floor rises, then
- * the seven floors drop onto it one by one with a paper bounce, each room's
+ * the floors drop onto it one by one with a paper bounce, each room's
  * prop pops in, the roof lands and its flag unfurls, and the lift shaft
  * appears. Then the lift goes on its rounds: up and down the building, a
  * floor at a time; at each stop the room lights up, its prop does its thing

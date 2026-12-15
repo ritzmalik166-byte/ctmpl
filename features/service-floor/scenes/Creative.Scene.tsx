@@ -337,7 +337,7 @@ function CreativeScene({ alt }: { alt: string }) {
                     </g>
                     <path d={`M${n.x} ${n.y + n.h - 14} L${n.x + 14} ${n.y + n.h} L${n.x} ${n.y + n.h} Z`} fill="#000" opacity="0.06" />
                     {n.text.map((line, i) => (
-                      <text key={line} x={n.x + n.w / 2} y={n.y + 56 + i * 28 - (n.text.length - 1) * 12} textAnchor="middle" fontFamily={HANDWRITING} fontSize="26" fontWeight="700" fill={C.navyDark}>
+                      <text key={line} x={n.x + n.w / 2} y={n.y + 56 + i * 28 - (n.text.length - 1) * 12} textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="26" fontWeight="700" fill={C.navyDark}>
                         {line}
                       </text>
                     ))}
@@ -353,14 +353,14 @@ function CreativeScene({ alt }: { alt: string }) {
               <g filter={lift}>
                 <rect x="52" y="290" width="134" height="110" rx="6" fill={C.cream} />
               </g>
-              <text x="64" y="350" fontFamily="Georgia, 'Times New Roman', serif" fontSize="54" fontWeight="700" fill={C.navy}>
+              <text x="64" y="350" style={{ fontFamily: "var(--font-instrument)" }} fontSize="54" fontWeight="700" fill={C.navy}>
                 Aa
               </text>
               <circle cx="166" cy="312" r="7" fill={C.red} />
               <circle cx="166" cy="330" r="7" fill={C.mustard} />
               <circle cx="166" cy="348" r="7" fill={C.sage} />
               <rect x="66" y="364" width="86" height="1.5" fill={C.creamDark} />
-              <text x="66" y="383" className="font-typewriter" fontSize="8.5" fontWeight="700" letterSpacing="1" fill="#7a6e5e">
+              <text x="66" y="383" className="font-inter" fontSize="8.5" fontWeight="700" letterSpacing="1" fill="#7a6e5e">
                 TYPE · BOLD 54
               </text>
             </g>
@@ -456,13 +456,13 @@ function CreativeScene({ alt }: { alt: string }) {
             </g>
             <path data-sketch-ring d={SKETCH_RING} pathLength={1} strokeDasharray="1" fill="none" stroke="#6b6458" strokeWidth="2" strokeLinecap="round" />
             <path data-sketch-star d={SKETCH_STAR} pathLength={1} strokeDasharray="1" fill="none" stroke="#6b6458" strokeWidth="2" strokeLinejoin="round" />
-            <text x="372" y="408" textAnchor="end" className="font-typewriter" fontSize="8" fontWeight="700" letterSpacing="1" fill="#7a6e5e">
+            <text x="372" y="408" textAnchor="end" className="font-inter" fontSize="8" fontWeight="700" letterSpacing="1" fill="#7a6e5e">
               LOGO · V3
             </text>
             <g data-approved>
               <g transform="rotate(-8 352 309)">
                 <rect x="326" y="300" width="52" height="18" rx="3" fill="none" stroke={C.green} strokeWidth="2" />
-                <text x="352" y="313" textAnchor="middle" className="font-typewriter" fontSize="8.5" fontWeight="700" letterSpacing="1" fill={C.green}>
+                <text x="352" y="313" textAnchor="middle" className="font-inter" fontSize="8.5" fontWeight="700" letterSpacing="1" fill={C.green}>
                   YES!
                 </text>
               </g>

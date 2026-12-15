@@ -20,7 +20,7 @@ function HeroSection() {
       <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-16 lg:flex lg:h-[720px] lg:items-start lg:pt-[150px] lg:pb-0`}>
         <div className="relative z-10 lg:w-[600px] lg:shrink-0">
           <nav aria-label="Breadcrumb">
-            <ol className="flex font-typewriter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
+            <ol className="flex font-inter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               {breadcrumb.map((crumb, index) => (
                 <Fragment key={crumb.href}>
                   {index > 0 && <li aria-hidden="true">{"  /  "}</li>}

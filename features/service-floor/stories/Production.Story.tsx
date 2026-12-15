@@ -316,13 +316,13 @@ function ProductionStory() {
             <ol className="mt-6 space-y-0.5 [@media(min-height:820px)]:mt-8">
               {stages.map((stage) => (
                 <li key={stage.key} data-step className="group flex items-center gap-3 py-1 [@media(min-height:820px)]:py-1.5">
-                  <span className="flex h-7 w-11 shrink-0 items-center justify-center rounded-[4px] border-2 border-[#c9b89c] font-typewriter text-xs font-bold text-stone transition-all duration-300 group-data-active:border-brand-red group-data-active:bg-brand-red group-data-active:text-white group-data-done:border-ink-warm/40 group-data-done:text-ink-warm">
+                  <span className="flex h-7 w-11 shrink-0 items-center justify-center rounded-[4px] border-2 border-[#c9b89c] font-inter text-xs font-bold text-stone transition-all duration-300 group-data-active:border-brand-red group-data-active:bg-brand-red group-data-active:text-white group-data-done:border-ink-warm/40 group-data-done:text-ink-warm">
                     {stage.number}
                   </span>
                   <span className="text-lg font-bold text-ink-soft/40 transition-colors duration-300 group-data-active:text-ink-warm group-data-done:text-ink-soft/70">
                     {stage.title}
                   </span>
-                  <span className="ml-auto font-typewriter text-[10.5px] font-bold tracking-[1px] text-stone/55 uppercase transition-colors group-data-active:text-brand-red">
+                  <span className="ml-auto font-inter text-[10.5px] font-bold tracking-[1px] text-stone/55 uppercase transition-colors group-data-active:text-brand-red">
                     {stage.when}
                   </span>
                 </li>
@@ -346,7 +346,7 @@ function ProductionStory() {
             <div aria-hidden="true" className="absolute inset-0 translate-x-3 translate-y-3.5 rounded-[20px] bg-[#d6c8ae]" />
             <div className="relative rounded-[20px] bg-[#2a231c] p-3.5 shadow-[0_18px_36px_rgb(61_41_20/0.3)]">
               {/* the viewer */}
-              <div className="mb-2 flex items-center justify-between px-1 font-typewriter text-[11px] font-bold tracking-[1.2px] text-[#d8b98a] uppercase">
+              <div className="mb-2 flex items-center justify-between px-1 font-inter text-[11px] font-bold tracking-[1.2px] text-[#d8b98a] uppercase">
                 <span className="flex items-center gap-2">
                   <span className="size-2 rounded-full bg-brand-red" /> Program · CTM_floor03_final
                 </span>
@@ -373,7 +373,7 @@ function ProductionStory() {
               <div aria-hidden="true" className="mt-3 rounded-lg bg-[#3a3128] p-2.5">
                 <div className="flex">
                   <div className="w-16 shrink-0" />
-                  <div className="grid flex-1 grid-cols-6 font-typewriter text-[9px] font-bold tracking-[1px] text-[#d8b98a]/70 uppercase">
+                  <div className="grid flex-1 grid-cols-6 font-inter text-[9px] font-bold tracking-[1px] text-[#d8b98a]/70 uppercase">
                     {stages.map((stage) => (
                       <span key={stage.key} className="truncate border-l border-[#d8b98a]/25 pl-1">
                         {stage.number} {stage.title}
@@ -384,7 +384,7 @@ function ProductionStory() {
                 <div className="relative mt-1.5 space-y-1.5">
                   {TRACKS.map((track, t) => (
                     <div key={track.name} className="flex items-center">
-                      <span className="w-16 shrink-0 font-typewriter text-[10px] font-bold text-[#d8b98a]">
+                      <span className="w-16 shrink-0 font-inter text-[10px] font-bold text-[#d8b98a]">
                         {track.name} <span className="text-[#d8b98a]/55">{track.label}</span>
                       </span>
                       <div className="relative h-6 flex-1 rounded-[3px] bg-[#2a231c]">
@@ -446,9 +446,9 @@ function ProductionStory() {
             {stages.map((stage, i) => (
               <li key={stage.key} data-stage-card>
                 <div data-card-in className="flex items-baseline gap-3">
-                  <span className="font-typewriter text-sm font-bold text-brand-red">{stage.number}</span>
+                  <span className="font-inter text-sm font-bold text-brand-red">{stage.number}</span>
                   <h3 className="text-2xl font-bold text-ink-warm">{stage.title}</h3>
-                  <span className="ml-auto font-typewriter text-[11px] font-bold tracking-[1px] text-stone uppercase">{stage.when}</span>
+                  <span className="ml-auto font-inter text-[11px] font-bold tracking-[1px] text-stone uppercase">{stage.when}</span>
                 </div>
                 <BodyText className="mt-2">
                   <span data-card-in className="block">
@@ -508,7 +508,7 @@ function Scene({ id }: { id: StageKey }) {
           <path data-fx="draw" {...sketch} d="M262 300 H350 M276 300 V250 H336 V300 M286 262 H326 M286 274 H326 M286 286 H316" />
           <path data-fx="draw" {...sketch} stroke="#c75f3c" d="M470 225 L560 225 L560 285 L470 285 Z M505 240 L535 255 L505 270 Z" />
           {[0, 1, 2, 3, 4, 5].map((k) => (
-            <text key={k} x={48 + (k % 3) * 195} y={k < 3 ? 172 : 332} fontSize="12" fontFamily="monospace" fontWeight="700" fill="#c2603e">
+            <text key={k} x={48 + (k % 3) * 195} y={k < 3 ? 172 : 332} fontSize="12" style={{ fontFamily: "var(--font-inter)" }} fontWeight="700" fill="#c2603e">
               SHOT {k + 1}
             </text>
           ))}
@@ -522,7 +522,7 @@ function Scene({ id }: { id: StageKey }) {
           <rect x="60" y="30" width="250" height="310" rx="12" fill="#b98a5c" />
           <rect x="78" y="58" width="214" height="268" rx="3" fill="#fffdf7" />
           <rect x="140" y="20" width="90" height="28" rx="8" fill="#c9a472" />
-          <text x="96" y="90" fontSize="16" fontFamily="monospace" fontWeight="700" fill="#c2603e">
+          <text x="96" y="90" fontSize="16" style={{ fontFamily: "var(--font-inter)" }} fontWeight="700" fill="#c2603e">
             CALL SHEET · DAY 1
           </text>
           {[0, 1, 2, 3, 4, 5, 6].map((k) => (
@@ -542,7 +542,7 @@ function Scene({ id }: { id: StageKey }) {
               <circle cx={380 + k * 62} cy="268" r="24" fill={["#fbe7a1", "#f7cfc0", "#cfdff0", "#e6d6ef"][k]} stroke="#2a231d" strokeWidth="2" />
               <circle cx={380 + k * 62} cy="262" r="8" fill="#2a231d" />
               <path d={`M${366 + k * 62} 284 q14 -14 28 0`} fill="#2a231d" />
-              <text x={380 + k * 62} y="312" fontSize="10" fontFamily="monospace" fontWeight="700" textAnchor="middle" fill="#2a231d">
+              <text x={380 + k * 62} y="312" fontSize="10" style={{ fontFamily: "var(--font-inter)" }} fontWeight="700" textAnchor="middle" fill="#2a231d">
                 {role}
               </text>
             </g>
@@ -557,13 +557,13 @@ function Scene({ id }: { id: StageKey }) {
           {/* the clapper */}
           <g>
             <rect x="120" y="170" width="190" height="120" rx="6" fill="#2a231d" stroke="#fffaf0" strokeWidth="3" />
-            <text x="136" y="210" fontSize="15" fontFamily="monospace" fontWeight="700" fill="#fffaf0">
+            <text x="136" y="210" fontSize="15" style={{ fontFamily: "var(--font-inter)" }} fontWeight="700" fill="#fffaf0">
               SCENE 03
             </text>
-            <text x="136" y="236" fontSize="15" fontFamily="monospace" fontWeight="700" fill="#fffaf0">
+            <text x="136" y="236" fontSize="15" style={{ fontFamily: "var(--font-inter)" }} fontWeight="700" fill="#fffaf0">
               TAKE 1
             </text>
-            <text x="136" y="270" fontSize="12" fontFamily="monospace" fill="#d8b98a">
+            <text x="136" y="270" fontSize="12" style={{ fontFamily: "var(--font-inter)" }} fill="#d8b98a">
               CTM · FLOOR 03
             </text>
             <g data-clap>
@@ -583,7 +583,7 @@ function Scene({ id }: { id: StageKey }) {
             <path d="M465 240 L430 330 M465 240 L500 330 M465 240 V330" stroke="#c9a472" strokeWidth="5" />
           </g>
           <circle data-fx="pop" cx="525" cy="166" r="7" fill="#e53926" />
-          <text data-fx="pop" x="560" y="40" fontSize="16" fontFamily="monospace" fontWeight="700" fill="#e53926">
+          <text data-fx="pop" x="560" y="40" fontSize="16" style={{ fontFamily: "var(--font-inter)" }} fontWeight="700" fill="#e53926">
             ● REC
           </text>
           {/* frame guides */}
@@ -618,7 +618,7 @@ function Scene({ id }: { id: StageKey }) {
             <circle cx="340" cy="306" r="14" fill="none" stroke="#2a231d" strokeWidth="5" />
             <path d="M310 296 L360 262 M330 296 L280 262" stroke="#2a231d" strokeWidth="5" strokeLinecap="round" />
           </g>
-          <text x="20" y="50" fontSize="16" fontFamily="monospace" fontWeight="700" fill="#c2603e">
+          <text x="20" y="50" fontSize="16" style={{ fontFamily: "var(--font-inter)" }} fontWeight="700" fill="#c2603e">
             CUT 4 · 00:30
           </text>
         </g>
@@ -638,7 +638,7 @@ function Scene({ id }: { id: StageKey }) {
               <circle cx={130 + k * 190} cy="120" r="66" fill="url(#ps-wheel)" />
               <circle cx={130 + k * 190} cy="120" r="66" fill="none" stroke={["#e05a47", "#3e805f", "#2b6391"][k]} strokeWidth="6" opacity="0.7" />
               <circle data-fx="pop" cx={130 + k * 190 + [14, -10, 8][k]} cy={120 + [-12, 10, -6][k]} r="8" fill="#2a231d" stroke="#fffaf0" strokeWidth="3" />
-              <text x={130 + k * 190} y="214" fontSize="13" fontFamily="monospace" fontWeight="700" textAnchor="middle" fill="#d8b98a">
+              <text x={130 + k * 190} y="214" fontSize="13" style={{ fontFamily: "var(--font-inter)" }} fontWeight="700" textAnchor="middle" fill="#d8b98a">
                 {label.toUpperCase()}
               </text>
             </g>
@@ -660,7 +660,7 @@ function Scene({ id }: { id: StageKey }) {
             <circle cx="320" cy="150" r="46" fill="#e53926" />
             <path d="M306 126 L346 150 L306 174 Z" fill="#fffaf0" />
           </g>
-          <text x="320" y="30" fontSize="16" fontFamily="monospace" fontWeight="700" textAnchor="middle" fill="#ffcf7a">
+          <text x="320" y="30" fontSize="16" style={{ fontFamily: "var(--font-inter)" }} fontWeight="700" textAnchor="middle" fill="#ffcf7a">
             ★ PREMIERE TONIGHT ★
           </text>
           {/* the seats */}

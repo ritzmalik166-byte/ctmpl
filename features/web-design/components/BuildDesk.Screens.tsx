@@ -118,7 +118,7 @@ function DesignScreen() {
       </div>
       {/* palette */}
       <div data-pop className="absolute top-[4cqw] right-[4cqw] w-[22cqw] rotate-2 rounded-[0.5cqw] bg-index-card p-[1.6cqw] shadow-[0_0.4cqw_0.8cqw_rgb(61_41_20/0.2)]">
-        <p className="font-typewriter text-[1.5cqw] font-bold tracking-[0.2cqw] text-terracotta-deep uppercase">Palette</p>
+        <p className="font-inter text-[1.5cqw] font-bold tracking-[0.2cqw] text-terracotta-deep uppercase">Palette</p>
         <div className="mt-[1.2cqw] grid grid-cols-2 gap-[1cqw]">
           {["bg-brand-red", "bg-royal-blue", "bg-ink-warm", "bg-note-yellow"].map((swatch) => (
             <span key={swatch} className={cn("h-[5cqw] rounded-[0.4cqw]", swatch)} />
@@ -127,7 +127,7 @@ function DesignScreen() {
       </div>
       {/* type */}
       <div data-pop className="absolute right-[5cqw] bottom-[5cqw] w-[20cqw] -rotate-3 rounded-[0.5cqw] bg-note-pink p-[1.6cqw] shadow-[0_0.4cqw_0.8cqw_rgb(61_41_20/0.2)]">
-        <p className="font-typewriter text-[1.5cqw] font-bold tracking-[0.2cqw] text-terracotta-deep uppercase">Type</p>
+        <p className="font-inter text-[1.5cqw] font-bold tracking-[0.2cqw] text-terracotta-deep uppercase">Type</p>
         <p className="mt-[0.6cqw] text-[8cqw] leading-none font-bold tracking-[-0.3cqw] text-ink-warm">Aa</p>
         <p className="text-[1.6cqw] text-stone">Instrument Sans</p>
       </div>
@@ -140,7 +140,7 @@ const TOKEN = { k: "text-[#e7a49a]", p: "text-[#d8cfc3]", f: "text-[#fbe7a1]", t
 /** 04 · The editor: the page as code, typed in line by line. */
 function CodeScreen() {
   return (
-    <div className="relative flex size-full flex-col bg-[#2a231d] font-typewriter">
+    <div className="relative flex size-full flex-col bg-[#2a231d] font-inter">
       <div className="flex h-[6cqw] items-center gap-[1.5cqw] border-b border-white/10 px-[3cqw] text-[1.7cqw] text-[#a99d90]">
         <span className="rounded-t-[0.5cqw] bg-[#3a3128] px-[2cqw] py-[0.8cqw] text-[#f3f1ea]">page.tsx</span>
         <span>styles.css</span>
@@ -186,7 +186,7 @@ function LaunchScreen() {
 
       {/* checklist */}
       <div className="absolute top-[4cqw] right-[4cqw] w-[34cqw] -rotate-1 rounded-[0.5cqw] bg-index-card px-[2.4cqw] py-[2cqw] shadow-[0_0.4cqw_0.8cqw_rgb(61_41_20/0.2)]">
-        <p className="font-typewriter text-[1.6cqw] font-bold tracking-[0.2cqw] text-terracotta-deep uppercase">Launch checklist</p>
+        <p className="font-inter text-[1.6cqw] font-bold tracking-[0.2cqw] text-terracotta-deep uppercase">Launch checklist</p>
         <ul className="mt-[1.2cqw] space-y-[1.1cqw]">
           {checklist.map((item) => (
             <li key={item} className="flex items-center gap-[1.4cqw] text-[1.9cqw] font-medium text-ink-warm">
@@ -208,7 +208,7 @@ function LaunchScreen() {
             <span className="flex size-[8cqw] items-center justify-center rounded-full border-[0.7cqw] border-[#3e805f] bg-index-card text-[2.6cqw] font-bold text-[#3e805f] shadow-[0_0.3cqw_0.6cqw_rgb(61_41_20/0.2)]">
               {score.value}
             </span>
-            <span className="mt-[0.6cqw] font-typewriter text-[1.4cqw] font-bold text-stone uppercase">{score.label}</span>
+            <span className="mt-[0.6cqw] font-inter text-[1.4cqw] font-bold text-stone uppercase">{score.label}</span>
           </div>
         ))}
       </div>
@@ -216,7 +216,7 @@ function LaunchScreen() {
       {/* the stamp */}
       <span
         data-stamp
-        className="absolute top-[24cqw] left-[18cqw] rotate-[-12deg] rounded-[1cqw] border-[0.8cqw] border-brand-red px-[3cqw] py-[0.6cqw] font-typewriter text-[7cqw] leading-none font-bold tracking-[0.6cqw] text-brand-red uppercase mix-blend-multiply"
+        className="absolute top-[24cqw] left-[18cqw] rotate-[-12deg] rounded-[1cqw] border-[0.8cqw] border-brand-red px-[3cqw] py-[0.6cqw] font-inter text-[7cqw] leading-none font-bold tracking-[0.6cqw] text-brand-red uppercase mix-blend-multiply"
       >
         {stamp}
       </span>

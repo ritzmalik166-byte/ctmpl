@@ -59,7 +59,7 @@ function DevicesSection() {
       <Container className="relative pt-20 pb-24 lg:pt-[94px] lg:pb-[110px]">
         <SectionHeader eyebrow={eyebrow} headline={headline} lead={lead} />
 
-        <div data-stage className="relative mx-auto mt-16 aspect-[1237/620] w-full max-w-[1237px] max-md:aspect-[4/3.6] lg:mt-20">
+        <div data-stage className="relative mx-auto mt-16 aspect-[1237/620] w-full max-w-(--container-site) max-md:aspect-[4/3.6] lg:mt-20">
           {/* laptop */}
           <div data-device="laptop" className="absolute top-0 left-0 w-[62%] max-md:w-[86%]">
             <div className="relative rounded-t-[2.2%_3.5%] bg-[#2f2a26] p-[2.2%] pb-[3%] shadow-[0_14px_26px_rgb(61_41_20/0.22)]">

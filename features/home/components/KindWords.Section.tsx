@@ -52,7 +52,7 @@ function KindWordsSection() {
 
       <div className="xl:absolute xl:top-0 xl:left-1/2 xl:h-full xl:w-[1440px] xl:-translate-x-1/2">
         {/* heading + intro */}
-        <div className="max-xl:site-container relative z-20 flex flex-col gap-5 xl:absolute xl:top-[107px] xl:left-[136px] xl:flex-row xl:items-center xl:gap-[49px]">
+        <div className="max-xl:site-container relative z-20 flex flex-col gap-5 xl:absolute xl:top-[107px] xl:left-[calc((1440px-min(100vw-2*var(--gutter),var(--container-site)))/2)] xl:flex-row xl:items-center xl:gap-[49px]">
           <div className="flex flex-col gap-4 xl:w-[545px]">
             <div data-sr="label">
               <SectionLabel>{kindWordsCopy.label}</SectionLabel>

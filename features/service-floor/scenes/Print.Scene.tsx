@@ -269,7 +269,7 @@ function PrintScene({ alt }: { alt: string }) {
             ].map((cover, i) => (
               <g key={cover.title} transform={`rotate(${cover.r} 40 215)`} filter={liftSm}>
                 <rect x="26" y="40" width="112" height="160" rx="3" fill={cover.fill} />
-                <text x="82" y="68" textAnchor="middle" className="font-typewriter" fontSize="15" fontWeight="700" fill={C.cream} letterSpacing="2">
+                <text x="82" y="68" textAnchor="middle" className="font-inter" fontSize="15" fontWeight="700" fill={C.cream} letterSpacing="2">
                   {cover.title}
                 </text>
                 {i === 2 && (
@@ -277,7 +277,7 @@ function PrintScene({ alt }: { alt: string }) {
                     <circle cx="82" cy="122" r="30" fill={C.mustard} />
                     <rect x="52" y="160" width="60" height="4" rx="2" fill={C.cream} opacity="0.85" />
                     <rect x="60" y="170" width="44" height="3" rx="1.5" fill={C.cream} opacity="0.6" />
-                    <text x="124" y="190" textAnchor="end" className="font-typewriter" fontSize="8" fill={C.cream}>
+                    <text x="124" y="190" textAnchor="end" className="font-inter" fontSize="8" fill={C.cream}>
                       №07
                     </text>
                   </>
@@ -306,15 +306,15 @@ function PrintScene({ alt }: { alt: string }) {
 
               {/* masthead */}
               <g data-masthead>
-                <text x="310" y="92" textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontSize="31" fontWeight="700" fill={C.ink}>
+                <text x="310" y="92" textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="31" fontWeight="700" fill={C.ink}>
                   The Morning Paper
                 </text>
                 <rect x="134" y="102" width="352" height="2" fill={C.ink} />
                 <rect x="134" y="106" width="352" height="0.8" fill={C.ink} />
-                <text x="134" y="118" className="font-typewriter" fontSize="7.5" fontWeight="700" fill={C.ink} letterSpacing="1">
+                <text x="134" y="118" className="font-inter" fontSize="7.5" fontWeight="700" fill={C.ink} letterSpacing="1">
                   NOIDA · EARLY EDITION
                 </text>
-                <text x="486" y="118" textAnchor="end" className="font-typewriter" fontSize="7.5" fontWeight="700" fill={C.red} letterSpacing="1">
+                <text x="486" y="118" textAnchor="end" className="font-inter" fontSize="7.5" fontWeight="700" fill={C.red} letterSpacing="1">
                   FLOOR 01 · PRINT
                 </text>
               </g>
@@ -351,7 +351,7 @@ function PrintScene({ alt }: { alt: string }) {
                 {[0.75, 0.5, 0.25].map((o, i) => (
                   <rect key={o} x={192 + i * 14} y="414" width="11" height="9" fill={C.ink} opacity={o} />
                 ))}
-                <text x="486" y="422" textAnchor="end" className="font-typewriter" fontSize="7" fill={C.ink} opacity="0.6" letterSpacing="1">
+                <text x="486" y="422" textAnchor="end" className="font-inter" fontSize="7" fill={C.ink} opacity="0.6" letterSpacing="1">
                   K · C · M · Y
                 </text>
               </g>
@@ -369,26 +369,26 @@ function PrintScene({ alt }: { alt: string }) {
                     <path d="M250 248 v-22 q0 -8 8 -8 h82 q8 0 8 8 v22 z" />
                     <rect x="242" y="230" width="14" height="20" rx="4" />
                     <rect x="342" y="230" width="14" height="20" rx="4" />
-                    <text x="310" y="288" textAnchor="middle" fontFamily="'Arial Black', Arial, sans-serif" fontSize="20" fontWeight="900" textLength="150" lengthAdjust="spacingAndGlyphs">
+                    <text x="310" y="288" textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="20" fontWeight="900" textLength="150" lengthAdjust="spacingAndGlyphs">
                       FESTIVE SALE
                     </text>
                   </g>
                   <g data-ink="y" style={{ mixBlendMode: "multiply" }} fill={INKS[3].color}>
                     <circle cx="258" cy="168" r="14" />
                     <circle cx="362" cy="174" r="22" />
-                    <text x="310" y="288" textAnchor="middle" fontFamily="'Arial Black', Arial, sans-serif" fontSize="20" fontWeight="900" textLength="150" lengthAdjust="spacingAndGlyphs">
+                    <text x="310" y="288" textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="20" fontWeight="900" textLength="150" lengthAdjust="spacingAndGlyphs">
                       FESTIVE SALE
                     </text>
                     <rect x="226" y="300" width="168" height="10" opacity="0.8" />
                   </g>
                   <g data-ink="k" fill={INKS[0].color}>
-                    <text x="362" y="174" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="13" fontWeight="800">
+                    <text x="362" y="174" textAnchor="middle" style={{ fontFamily: "var(--font-inter)" }} fontSize="13" fontWeight="800">
                       40%
                     </text>
-                    <text x="362" y="185" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="7" fontWeight="700">
+                    <text x="362" y="185" textAnchor="middle" style={{ fontFamily: "var(--font-inter)" }} fontSize="7" fontWeight="700">
                       OFF
                     </text>
-                    <text x="310" y="324" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="8">
+                    <text x="310" y="324" textAnchor="middle" style={{ fontFamily: "var(--font-inter)" }} fontSize="8">
                       MG Road showroom · 10 am – 9 pm
                     </text>
                   </g>
@@ -398,7 +398,7 @@ function PrintScene({ alt }: { alt: string }) {
                 <g transform="rotate(-12 330 305)">
                   <g data-mark>
                     <rect x="282" y="291" width="96" height="28" rx="4" fill="none" stroke={C.red} strokeWidth="3" />
-                    <text x="330" y="310" textAnchor="middle" className="font-typewriter" fontSize="14" fontWeight="700" fill={C.red} letterSpacing="1.5">
+                    <text x="330" y="310" textAnchor="middle" className="font-inter" fontSize="14" fontWeight="700" fill={C.red} letterSpacing="1.5">
                       APPROVED
                     </text>
                   </g>
@@ -415,10 +415,10 @@ function PrintScene({ alt }: { alt: string }) {
               <g transform="rotate(6 555 110)" filter={liftSm}>
                 <rect x="508" y="40" width="96" height="138" rx="2" fill={C.mustard} />
                 <circle cx="556" cy="96" r="30" fill={C.cream} />
-                <text x="556" y="92" textAnchor="middle" className="font-typewriter" fontSize="10" fontWeight="700" fill={C.red}>
+                <text x="556" y="92" textAnchor="middle" className="font-inter" fontSize="10" fontWeight="700" fill={C.red}>
                   GRAND
                 </text>
-                <text x="556" y="105" textAnchor="middle" className="font-typewriter" fontSize="10" fontWeight="700" fill={C.red}>
+                <text x="556" y="105" textAnchor="middle" className="font-inter" fontSize="10" fontWeight="700" fill={C.red}>
                   OPENING
                 </text>
                 <rect x="522" y="140" width="68" height="4" rx="2" fill={C.ink} opacity="0.7" />
@@ -438,7 +438,7 @@ function PrintScene({ alt }: { alt: string }) {
             </g>
             <g data-poster>
               <rect x="505" y="295" width="102" height="70" fill={C.red} />
-              <text x="556" y="324" textAnchor="middle" fontFamily="'Arial Black', Arial, sans-serif" fontSize="14" fontWeight="900" fill={C.cream}>
+              <text x="556" y="324" textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="14" fontWeight="900" fill={C.cream}>
                 SALE
               </text>
               <rect x="520" y="334" width="72" height="4" rx="2" fill={C.cream} opacity="0.8" />
@@ -447,10 +447,10 @@ function PrintScene({ alt }: { alt: string }) {
             <g data-poster>
               <rect x="505" y="295" width="102" height="70" fill={C.sage} />
               <circle cx="530" cy="330" r="15" fill={C.mustard} />
-              <text x="580" y="326" textAnchor="middle" className="font-typewriter" fontSize="10" fontWeight="700" fill={C.ink}>
+              <text x="580" y="326" textAnchor="middle" className="font-inter" fontSize="10" fontWeight="700" fill={C.ink}>
                 NEW
               </text>
-              <text x="580" y="339" textAnchor="middle" className="font-typewriter" fontSize="10" fontWeight="700" fill={C.ink}>
+              <text x="580" y="339" textAnchor="middle" className="font-inter" fontSize="10" fontWeight="700" fill={C.ink}>
                 LAUNCH
               </text>
             </g>

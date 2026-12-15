@@ -93,6 +93,7 @@
   --color-paper: rgb(251 247 240 / 0.69); /* soft button gradient end */
 
   /* Layout */
+  /* 1237px (the Figma 1440 frame's column); 1320px from 1400px screens (see below) */
   --container-site: 1237px;
 
   /* Hero headline, fluid on small screens; scales with the scene from lg */
@@ -120,8 +121,14 @@
     --gutter: 2.5rem;
   }
 }
+/* Large desktops: a slightly wider column (font sizes stay as they are), always centred */
+@media (min-width: 87.5rem) {
+  :root {
+    --container-site: 1320px;
+  }
+}
 
-/* Centered content column: 1237px max, never touching the screen edge */
+/* Centered content column: 1237px (1320px from 1400px screens), never touching the screen edge */
 @utility site-container {
   width: min(100% - 2 * var(--gutter), var(--container-site));
   margin-inline: auto;
@@ -632,9 +639,9 @@ html.plane-cursor [contenteditable="true"] {
     /* 5 · radio: the mic bobs, waves ripple out */
     & .fh-mic { transform-origin: center bottom; animation: fh-bob 1.2s ease-in-out infinite; }
     & .fh-wave { opacity: 0; transform-origin: left center; animation: fh-wave 1.2s ease-out infinite; }
-    /* 6 · events: the date clips on, the run-of-show is ticked off */
-    & .fh-date { transform-origin: center top; animation: fh-clip-on 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    & .fh-tick { stroke-dasharray: 100; animation: fh-draw 0.35s ease-out both; }
+    /* 6 · web: the code types in line by line (fh-block), the caret blinks, the gear turns */
+    & .fh-caret { animation: fh-caret 0.8s steps(1) infinite; }
+    & .fh-gear { animation: fh-spin 3s linear infinite; }
     /* 7 · artists: the signature writes itself, then the seal is pressed */
     & .fh-sign { stroke-dasharray: 100; animation: fh-draw 0.9s 0.1s ease-in-out both; }
     & .fh-seal { animation: fh-stamp 0.35s 1s cubic-bezier(0.5, 0, 0.75, 0) both; }
@@ -646,9 +653,6 @@ html.plane-cursor [contenteditable="true"] {
     & .fh-d2 { animation-delay: 0.2s; }
     & .fh-d3 { animation-delay: 0.4s; }
     & .fh-d4 { animation-delay: 0.6s; }
-    & .fh-tick.fh-d1 { animation-delay: 0.45s; }
-    & .fh-tick.fh-d2 { animation-delay: 0.75s; }
-    & .fh-tick.fh-d3 { animation-delay: 1.05s; }
   }
 }
 
@@ -688,4 +692,5 @@ html.plane-cursor [contenteditable="true"] {
 }
 @keyframes fh-compose { from { transform: scaleX(0.2); opacity: 0; } }
 @keyframes fh-chip { 50% { filter: brightness(1.25); transform: translateY(-0.6px); } }
-@keyframes fh-clip-on { from { transform: translateY(-8px) rotate(-6deg); opacity: 0; } }
+@keyframes fh-caret { 50% { opacity: 0; } }
+@keyframes fh-spin { to { transform: rotate(360deg); } }

@@ -291,7 +291,7 @@ function HeroDesk() {
                   <g filter={lift}>
                     <rect x={n.x} y={n.y} width="66" height="40" rx="2" fill={n.fill} />
                   </g>
-                  <text x={n.x + 33} y={n.y + 26} textAnchor="middle" fontFamily={HANDWRITING} fontSize="16" fontWeight="700" fill={C.navyDark}>
+                  <text x={n.x + 33} y={n.y + 26} textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="16" fontWeight="700" fill={C.navyDark}>
                     {n.label}
                   </text>
                 </g>
@@ -309,18 +309,18 @@ function HeroDesk() {
                 <rect x="384" y="30" width="206" height="132" rx="10" fill={C.navyDark} />
               </g>
               <path d="M384 40 Q384 30 394 30 H470 V50 H384 Z" fill={C.navy} />
-              <text x="394" y="44" className="font-typewriter" fontSize="9" fontWeight="700" fill={C.cream} letterSpacing="0.5">
+              <text x="394" y="44" className="font-inter" fontSize="9" fontWeight="700" fill={C.cream} letterSpacing="0.5">
                 index.html
               </text>
               <rect x="546" y="38" width="34" height="18" rx="4" fill={C.mustard} />
-              <text x="563" y="51" textAnchor="middle" className="font-typewriter" fontSize="10" fontWeight="700" fill={C.ink}>
+              <text x="563" y="51" textAnchor="middle" className="font-inter" fontSize="10" fontWeight="700" fill={C.ink}>
                 {"</>"}
               </text>
               {CODE.map((line, i) => {
                 let x = 400 + line.indent;
                 return (
                   <g key={i} data-code>
-                    <text x="392" y={72 + i * 14} className="font-typewriter" fontSize="7" fill="#7f93b3">
+                    <text x="392" y={72 + i * 14} className="font-inter" fontSize="7" fill="#7f93b3">
                       {i + 1}
                     </text>
                     {line.parts.map(([w, color], k) => {
@@ -343,7 +343,7 @@ function HeroDesk() {
               <g filter={lift}>
                 <rect x="30" y="182" width="104" height="112" rx="10" fill={C.cream} />
               </g>
-              <text x="82" y="202" textAnchor="middle" className="font-typewriter" fontSize="8.5" fontWeight="700" letterSpacing="1.2" fill="#7a6e5e">
+              <text x="82" y="202" textAnchor="middle" className="font-inter" fontSize="8.5" fontWeight="700" letterSpacing="1.2" fill="#7a6e5e">
                 SPEED
               </text>
               <path d="M48 252 A34 34 0 0 1 116 252" fill="none" stroke={C.creamDark} strokeWidth="9" strokeLinecap="round" />
@@ -352,7 +352,7 @@ function HeroDesk() {
                 <rect x="80.5" y="222" width="3" height="31" rx="1.5" fill={C.ink} transform="rotate(76 82 252)" />
               </g>
               <circle cx="82" cy="252" r="5" fill={C.red} />
-              <text data-score x="82" y="280" textAnchor="middle" fontSize="17" fontWeight="800" fill={C.green} fontFamily="Arial, sans-serif">
+              <text data-score x="82" y="280" textAnchor="middle" fontSize="17" fontWeight="800" fill={C.green} style={{ fontFamily: "var(--font-inter)" }}>
                 100
               </text>
             </g>
@@ -386,7 +386,7 @@ function HeroDesk() {
               <circle cx="190" cy="152" r="4" fill={C.sage} />
               <rect x="210" y="144" width="150" height="16" rx="8" fill={C.cream} opacity="0.95" />
               <rect x="219" y="149" width="5" height="6" rx="1" fill={C.green} />
-              <text x="230" y="155.5" className="font-typewriter" fontSize="8.5" fontWeight="700" fill={C.ink}>
+              <text x="230" y="155.5" className="font-inter" fontSize="8.5" fontWeight="700" fill={C.ink}>
                 {screen.url}
               </text>
               {/* nav */}
@@ -400,16 +400,16 @@ function HeroDesk() {
               {/* the colour layer, block by block */}
               <g data-fill>
                 <rect x="162" y="196" width="170" height="96" rx="6" fill="#fff4d6" />
-                <text x="172" y="224" fontFamily="Georgia, 'Times New Roman', serif" fontSize="19" fontWeight="700" fill={C.navyDark}>
+                <text x="172" y="224" style={{ fontFamily: "var(--font-instrument)" }} fontSize="19" fontWeight="700" fill={C.navyDark}>
                   {screen.title.split(",")[0]},
                 </text>
-                <text x="172" y="246" fontFamily="Georgia, 'Times New Roman', serif" fontSize="19" fontWeight="700" fill={C.red}>
+                <text x="172" y="246" style={{ fontFamily: "var(--font-instrument)" }} fontSize="19" fontWeight="700" fill={C.red}>
                   {screen.title.split(",")[1]?.trim() ?? ""}
                 </text>
                 <rect x="172" y="254" width="96" height="3.5" rx="1.7" fill="#cfc5b4" />
                 <g data-cta>
                   <rect x="172" y="266" width="68" height="18" rx="9" fill={C.red} />
-                  <text x="206" y="278" textAnchor="middle" fontSize="8" fontWeight="700" fill="#fff" fontFamily="Arial, sans-serif">
+                  <text x="206" y="278" textAnchor="middle" fontSize="8" fontWeight="700" fill="#fff" style={{ fontFamily: "var(--font-inter)" }}>
                     Get started
                   </text>
                 </g>
@@ -437,7 +437,7 @@ function HeroDesk() {
               <g filter={lift}>
                 <rect x="380" y="108" width="84" height="42" rx="2" fill="#fbe7a1" />
               </g>
-              <text x="422" y="134" textAnchor="middle" fontFamily={HANDWRITING} fontSize="13" fontWeight="700" fill={C.navyDark}>
+              <text x="422" y="134" textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="13" fontWeight="700" fill={C.navyDark}>
                 {stickyNote}
               </text>
             </g>
@@ -468,10 +468,10 @@ function HeroDesk() {
               {PHONE_BLOCKS.map((b, i) => wire(b, `m${i}`))}
               <g data-mfill>
                 <rect x="478" y="218" width="84" height="66" rx="5" fill="#fff4d6" />
-                <text x="484" y="238" fontFamily="Georgia, 'Times New Roman', serif" fontSize="11" fontWeight="700" fill={C.navyDark}>
+                <text x="484" y="238" style={{ fontFamily: "var(--font-instrument)" }} fontSize="11" fontWeight="700" fill={C.navyDark}>
                   {screen.title.split(",")[0]},
                 </text>
-                <text x="484" y="252" fontFamily="Georgia, 'Times New Roman', serif" fontSize="11" fontWeight="700" fill={C.red}>
+                <text x="484" y="252" style={{ fontFamily: "var(--font-instrument)" }} fontSize="11" fontWeight="700" fill={C.red}>
                   {screen.title.split(",")[1]?.trim() ?? ""}
                 </text>
                 <rect x="484" y="264" width="44" height="12" rx="6" fill={C.red} />

@@ -77,7 +77,7 @@ function FaqList({ items, className }: { items: FaqProps["items"]; className?: s
                 onClick={() => setOpen(isOpen ? null : index)}
                 className="flex w-full cursor-pointer items-start pt-5 pr-4 pb-4 pl-4 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue sm:pr-[22px] sm:pl-[26px]"
               >
-                <span data-faq="number" className="w-8 shrink-0 pt-1 font-typewriter text-sm leading-[15.7px] font-bold text-terracotta-deep sm:w-10">
+                <span data-faq="number" className="w-8 shrink-0 pt-1 font-inter text-sm leading-[15.7px] font-bold text-terracotta-deep sm:w-10">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span data-faq="question" className="flex-1 text-lg leading-[24px] font-bold text-ink-warm sm:text-xl sm:leading-[26px]">{item.question}</span>

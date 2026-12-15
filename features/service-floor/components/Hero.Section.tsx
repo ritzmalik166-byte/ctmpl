@@ -40,7 +40,7 @@ function HeroSection({ floor, headline, headlineSize = "lg", intro, scene, capti
       <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-24 lg:h-[720px] lg:pt-[150px] lg:pb-0`}>
         <div className="relative z-10 lg:w-[600px]">
           <nav data-hero="crumbs" aria-label="Breadcrumb">
-            <ol className="flex flex-wrap font-typewriter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
+            <ol className="flex flex-wrap font-inter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               {breadcrumb.map((crumb) => (
                 <li key={crumb.href}>
                   <Link href={crumb.href} className="hover:underline">

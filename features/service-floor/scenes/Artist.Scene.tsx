@@ -443,7 +443,7 @@ function ArtistScene({ alt }: { alt: string }) {
                 </g>
                 <circle cx={TAG_X + 10} cy={tag.y + 40} r="4" fill={C.wall} stroke={C.kraft} strokeWidth="1.5" />
                 <BrandArt kind={i} x={TAG_X + 22} y={tag.y + 10} />
-                <text x={TAG_X + 76} y={tag.y + 76} textAnchor="middle" className="font-typewriter" fontSize="9.5" fontWeight="700" fill={C.ink} letterSpacing="0.8">
+                <text x={TAG_X + 76} y={tag.y + 76} textAnchor="middle" className="font-inter" fontSize="9.5" fontWeight="700" fill={C.ink} letterSpacing="0.8">
                   {tag.label.toUpperCase()}
                 </text>
                 <g data-stamp style={i < TAGS.length - 1 ? { opacity: 0 } : undefined}>
@@ -473,14 +473,14 @@ function ArtistScene({ alt }: { alt: string }) {
             <g transform="rotate(-6 112 306)" filter={lift}>
               <rect x="40" y="248" width="150" height="112" rx="3" fill={C.cream} />
               <rect x="40" y="248" width="150" height="18" rx="3" fill={C.navy} />
-              <text x="115" y="261" textAnchor="middle" className="font-typewriter" fontSize="8.5" fontWeight="700" fill={C.cream} letterSpacing="1.2">
+              <text x="115" y="261" textAnchor="middle" className="font-inter" fontSize="8.5" fontWeight="700" fill={C.cream} letterSpacing="1.2">
                 TALENT AGREEMENT
               </text>
               {[0, 1, 2, 3].map((k) => (
                 <rect key={k} x="50" y={276 + k * 9} width={k === 3 ? 74 : 128} height="3" rx="1.5" fill={C.creamDark} />
               ))}
               <rect x="50" y="340" width="90" height="1.5" fill={C.navyDark} opacity="0.6" />
-              <text x="50" y="352" className="font-typewriter" fontSize="7" fill={C.navyDark} opacity="0.7">
+              <text x="50" y="352" className="font-inter" fontSize="7" fill={C.navyDark} opacity="0.7">
                 ARTIST · BRAND
               </text>
               <path
@@ -511,7 +511,7 @@ function ArtistScene({ alt }: { alt: string }) {
             <rect x="500" y="384" width="80" height="26" rx="6" fill={C.ink} />
             <rect x="500" y="402" width="80" height="8" fill={C.ink} />
             <rect x="530" y="380" width="20" height="8" rx="2" fill={C.grey} />
-            <text x="540" y="401" textAnchor="middle" className="font-typewriter" fontSize="9" fontWeight="700" fill={C.mustard} letterSpacing="1.5">
+            <text x="540" y="401" textAnchor="middle" className="font-inter" fontSize="9" fontWeight="700" fill={C.mustard} letterSpacing="1.5">
               BACKSTAGE
             </text>
             <polygon points={starPoints(540, 436, 16, 7)} fill={C.mustard} />

@@ -145,29 +145,36 @@ function Radio() {
   );
 }
 
-/** 6 · Event management: the planner's clipboard: the event date is clipped on and the run-of-show is ticked off line by line. */
-function Events() {
+/** 6 · Web design & development: a browser window: the code types in line by line, the caret blinks and the settings gear turns. */
+function Web() {
+  const gear = Array.from({ length: 8 }, (_, i) => {
+    const a = (i * Math.PI) / 4;
+    return `M${(55 + Math.cos(a) * 6.2).toFixed(2)} ${(11 + Math.sin(a) * 6.2).toFixed(2)}`;
+  });
   return (
     <>
-      {/* the clipboard and its sheet */}
-      <rect x="14" y="5" width="36" height="37" rx="2.4" fill={C.inkSoft} />
-      <rect x="17" y="9" width="30" height="31" rx="1" fill={C.cream} />
-      <rect x="25" y="2.5" width="14" height="5" rx="1.6" fill={C.ink} />
-      {/* the run-of-show: three items, ticked one by one */}
-      {[15, 23, 31].map((y, i) => (
-        <g key={y}>
-          <rect x="20" y={y - 2.6} width="5" height="5" rx="1" fill="none" stroke={C.inkSoft} strokeWidth="1" />
-          <path className={`fh-tick fh-d${i + 1}`} d={`M20.8 ${y} l1.6 1.8 3-3.6`} pathLength={100} fill="none" stroke={C.forest} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          <rect x="28" y={y - 1} width={[15, 12, 14][i]} height="2" rx="1" fill={C.inkSoft} opacity="0.5" />
-        </g>
-      ))}
-      {/* the date, clipped on */}
-      <g className="fh-date">
-        <rect x="44" y="14" width="18" height="20" rx="1.8" fill="#fff" />
-        <rect x="44" y="14" width="18" height="6" rx="1.8" fill={C.red} />
-        <rect x="44" y="18" width="18" height="2" fill={C.red} />
-        <text x="53" y="30.4" textAnchor="middle" fontSize="9" fontWeight="800" fill={C.ink} className="font-inter">24</text>
+      {/* the settings gear, behind the window */}
+      <g className="fh-gear">
+        {gear.map((d, i) => (
+          <path key={i} d={`${d} l0 0`} stroke={C.terra} strokeWidth="4.2" strokeLinecap="round" />
+        ))}
+        <circle cx="55" cy="11" r="6.4" fill={C.terra} />
+        <circle cx="55" cy="11" r="2.6" fill={C.cream} />
       </g>
+      {/* the browser window */}
+      <rect x="8" y="9" width="46" height="31" rx="2.4" fill={C.ink} />
+      <rect x="8" y="9" width="46" height="6" rx="2.4" fill={C.mustard} />
+      <rect x="8" y="12.5" width="46" height="2.5" fill={C.mustard} />
+      {[12, 16, 20].map((x) => (
+        <circle key={x} cx={x} cy="12" r="1.1" fill={C.cream} />
+      ))}
+      {/* the code: </> and lines typing in */}
+      <text x="12" y="23.4" fontSize="6.4" fontWeight="800" fill={C.mustard} className="font-inter">{"</>"}</text>
+      <rect className="fh-block fh-d1" x="27" y="19.4" width="20" height="2" rx="1" fill={C.terra} />
+      <rect className="fh-block fh-d2" x="12" y="26" width="26" height="2" rx="1" fill={C.cream} opacity="0.75" />
+      <rect className="fh-block fh-d3" x="15" y="30.5" width="20" height="2" rx="1" fill={C.sage} />
+      <rect className="fh-block fh-d4" x="12" y="35" width="14" height="2" rx="1" fill={C.cream} opacity="0.6" />
+      <rect className="fh-caret" x="28" y="34.4" width="1.3" height="3.2" fill={C.cream} />
     </>
   );
 }
@@ -218,7 +225,7 @@ function Digital() {
   );
 }
 
-const SCENES: Record<number, ComponentType> = { 1: Films, 2: Reels, 3: AiCreatives, 4: Print, 5: Radio, 6: Events, 7: Artists, 8: Digital };
+const SCENES: Record<number, ComponentType> = { 1: Films, 2: Reels, 3: AiCreatives, 4: Print, 5: Radio, 6: Web, 7: Artists, 8: Digital };
 
 /** The hover scene for one floor (by its number), placed at the right of its row. */
 export function FloorHoverArt({ floor, className }: { floor: number; className?: string }) {

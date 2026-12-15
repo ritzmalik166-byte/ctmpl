@@ -62,17 +62,17 @@ function MeetingRoomSection({
               <span className="h-5 w-px bg-board-cream/70" />
               <span data-meet="flip" className="relative block h-[54px] w-full">
                 <span data-meet="front" className="absolute inset-0 flex flex-col items-center justify-center rounded-md bg-[#fbf7ee] shadow-[0_3px_8px_rgb(0_0_0/0.25)]">
-                  <span className="font-typewriter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-terracotta-deep">MEETING ROOM</span>
+                  <span className="font-inter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-terracotta-deep">MEETING ROOM</span>
                   <span className="text-[22px] leading-[26px] font-bold text-board-green">FREE</span>
                 </span>
                 <span data-meet="back" className="invisible absolute inset-0 flex flex-col items-center justify-center rounded-md bg-[#c9a472] shadow-[0_3px_8px_rgb(0_0_0/0.25)]">
-                  <span className="font-typewriter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-[#3a3128]">THE SIGN SAYS</span>
+                  <span className="font-inter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-[#3a3128]">THE SIGN SAYS</span>
                   <span className="text-[22px] leading-[26px] font-bold text-[#3a3128]">YOURS</span>
                 </span>
               </span>
             </div>
 
-            <p data-meet="card-label" className="font-typewriter text-[13px] leading-[14.5px] font-bold tracking-[1.6px] text-board-cream">{card.label}</p>
+            <p data-meet="card-label" className="font-inter text-[13px] leading-[14.5px] font-bold tracking-[1.6px] text-board-cream">{card.label}</p>
 
             <p className="mt-[17.5px] text-[26px] leading-8 font-bold text-[#fbf7ee] sm:text-[30px] sm:leading-[38px]">
               {card.phones.map((phone, index) => (

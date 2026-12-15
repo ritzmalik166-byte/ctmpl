@@ -2,18 +2,17 @@
 
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
-import { useAiCreativesStudio, useArtistsCarpet, useDigitalGrowth, useEventsStage, useFilmStudio, usePrintStudio, useRadioStudio, useReelsStudio } from "../animations/WhatWeMake.Floors";
+import { useAiCreativesStudio, useArtistsCarpet, useDigitalGrowth, useFilmStudio, usePrintStudio, useRadioStudio, useReelsStudio, useWebStudio } from "../animations/WhatWeMake.Floors";
 import { floorByNumber, whatWeMakeCopy } from "../constants/whatWeMake.constants";
-import { STAGE_CONFETTI } from "../constants/stageConfetti.constants";
 import { Layer } from "./Puppet";
 import { AiRoom } from "./WhatWeMake.AiRoom";
 import { ArtistRoom } from "./WhatWeMake.ArtistRoom";
 import { DigitalRoom } from "./WhatWeMake.DigitalRoom";
-import { EventRoom } from "./WhatWeMake.EventRoom";
 import { FilmRoom } from "./WhatWeMake.FilmRoom";
 import { PrintRoom } from "./WhatWeMake.PrintRoom";
 import { RadioRoom, type RadioPanel } from "./WhatWeMake.RadioRoom";
 import { TabletVideo } from "./WhatWeMake.TabletVideo";
+import { WebRoom } from "./WhatWeMake.WebRoom";
 // floors 3-8: the new characters (floorN-updated), each cut into a puppet laid out on the 880 x 1180 car (the old floorN art is kept)
 import floor3Body from "@/public/images/website/home/what-we-make/lift/floor3-new/body.webp";
 import floor3Head from "@/public/images/website/home/what-we-make/lift/floor3-new/head.webp";
@@ -31,11 +30,11 @@ import floor5Head from "@/public/images/website/home/what-we-make/lift/floor5-ne
 import floor5EyeLeft from "@/public/images/website/home/what-we-make/lift/floor5-new/eye-left.webp";
 import floor5EyeRight from "@/public/images/website/home/what-we-make/lift/floor5-new/eye-right.webp";
 import floor5Arm from "@/public/images/website/home/what-we-make/lift/floor5-new/arm.webp";
-import floor6Body from "@/public/images/website/home/what-we-make/lift/floor6-new/body.webp";
-import floor6Head from "@/public/images/website/home/what-we-make/lift/floor6-new/head.webp";
-import floor6EyeLeft from "@/public/images/website/home/what-we-make/lift/floor6-new/eye-left.webp";
-import floor6EyeRight from "@/public/images/website/home/what-we-make/lift/floor6-new/eye-right.webp";
-import floor6Arm from "@/public/images/website/home/what-we-make/lift/floor6-new/arm.webp";
+// floor 6: the web developer (floor6-web, cut from its "Paper-cut web developer.png" into a puppet on the 880 x 1180 car)
+import floor6Body from "@/public/images/website/home/what-we-make/lift/floor6-web/body.webp";
+import floor6Head from "@/public/images/website/home/what-we-make/lift/floor6-web/head.webp";
+import floor6EyeLeft from "@/public/images/website/home/what-we-make/lift/floor6-web/eye-left.webp";
+import floor6EyeRight from "@/public/images/website/home/what-we-make/lift/floor6-web/eye-right.webp";
 import floor7Body from "@/public/images/website/home/what-we-make/lift/floor7-new/body.webp";
 import floor7Head from "@/public/images/website/home/what-we-make/lift/floor7-new/head.webp";
 import floor7EyeLeft from "@/public/images/website/home/what-we-make/lift/floor7-new/eye-left.webp";
@@ -81,20 +80,12 @@ import printSignNew from "@/public/images/website/home/what-we-make/lift/floor4/
 import printSignSale from "@/public/images/website/home/what-we-make/lift/floor4/sign-sale.png";
 import printSignOpen from "@/public/images/website/home/what-we-make/lift/floor4/sign-open.png";
 import radioWall from "@/public/images/website/home/what-we-make/lift/floor5/wall.webp";
-import stageBackground from "@/public/images/website/home/what-we-make/lift/floor6/stage.webp";
-import stageValance from "@/public/images/website/home/what-we-make/lift/floor6/valance.webp";
 import artistsBackground from "@/public/images/website/home/what-we-make/lift/floor7/floor7-bg.webp";
 import artistsStar from "@/public/images/website/home/what-we-make/lift/floor7/star.png";
 import digitalWall from "@/public/images/website/home/what-we-make/lift/floor8/wall.webp";
 import digitalTrend from "@/public/images/website/home/what-we-make/lift/floor8/trend-line.png";
 import digitalHeart from "@/public/images/website/home/what-we-make/lift/floor8/heart.png";
 import digitalStar from "@/public/images/website/home/what-we-make/lift/floor8/star.png";
-import stageCurtain1 from "@/public/images/website/home/what-we-make/lift/floor6/curtains/curtain-1.webp";
-import stageCurtain2 from "@/public/images/website/home/what-we-make/lift/floor6/curtains/curtain-2.webp";
-import stageCurtain3 from "@/public/images/website/home/what-we-make/lift/floor6/curtains/curtain-3.webp";
-import stageCurtain4 from "@/public/images/website/home/what-we-make/lift/floor6/curtains/curtain-4.webp";
-import stageCurtain5 from "@/public/images/website/home/what-we-make/lift/floor6/curtains/curtain-5.webp";
-import stageCurtain6 from "@/public/images/website/home/what-we-make/lift/floor6/curtains/curtain-6.webp";
 import radioPanel11 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-1-1.webp";
 import radioPanel15 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-1-5.webp";
 import radioPanel21 from "@/public/images/website/home/what-we-make/lift/floor5/panels/panel-2-1.webp";
@@ -427,56 +418,20 @@ export function RadioStudioFloor() {
   );
 }
 
-/** The curtain strips (three each side), each hanging from the valance, in % of the 880 × 1180 stage. */
-const STAGE_CURTAINS = [
-  { src: stageCurtain1, left: 0, width: 4.886 }, { src: stageCurtain2, left: 4.205, width: 9.773 }, { src: stageCurtain3, left: 13.295, width: 9.773 },
-  { src: stageCurtain4, left: 75.795, width: 6.364 }, { src: stageCurtain5, left: 81.364, width: 10 }, { src: stageCurtain6, left: 90.568, width: 9.432 },
-];
-
 /**
- * Floor 6 · Events: a singer on stage between red curtains. He sings into
- * the mic (his mouth follows the notes), opens his free arm to the audience
- * from the shoulder, sways and blinks. The curtains sway gently, and as the lift doors open a
- * shower of confetti falls once from the top of the stage and stays on the floor.
- * Background 880 × 1180 (fills the car), cut into the stage, six curtain strips
- * and 55 confetti pieces; he is a puppet cut from his own art (741 × 1105).
+ * Floor 6 · Web design & development: a developer with his laptop, in a web
+ * studio drawn whole (WebRoom). On the wall a website builds itself: the code
+ * types in, the page drops into place on the browser and the phone, the cursor
+ * clicks the button and it goes LIVE; he nods along. The gear turns; he blinks,
+ * breathes and sways. He is a puppet cut from his own art (1024 × 1536).
  */
-export function EventsStageFloor() {
-  const ref = useEventsStage();
-  const sizes = "330px";
+export function WebStudioFloor() {
+  const ref = useWebStudio();
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden">
-      <Image src={stageBackground} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
-      {/* the event production: lighting truss and moving heads, the gala banner and its lights, the stage front */}
-      <EventRoom />
-
-      {STAGE_CONFETTI.map(({ left, top, width, height, rotate, color }, i) => (
-        <span
-          key={i}
-          data-part="confetti"
-          className="pointer-events-none absolute"
-          style={{ left: `${left}%`, top: `${top}%`, width: `${width}%`, height: `${height}%`, background: color, transform: `rotate(${rotate}deg)` }}
-        />
-      ))}
-
-      {/* the valance: confetti drops out from behind it */}
-      <div className="absolute inset-x-0 top-0 h-[6.1%]">
-        <Image src={stageValance} alt="" fill sizes={sizes} className="pointer-events-none" />
-      </div>
-
-      {STAGE_CURTAINS.map(({ src, left, width }) => (
-        <div
-          key={src.src}
-          data-part="curtain"
-          className="absolute top-0 h-[85%]"
-          style={{ left: `${left}%`, width: `${width}%`, transformOrigin: "50% 0%" }}
-        >
-          <Image src={src} alt="" fill sizes="40px" className="pointer-events-none" />
-        </div>
-      ))}
-
-      {/* the emcee, centre stage: mic in one hand, welcoming everyone in with the other */}
-      <CutCharacter part="singer" feet="50.00% 96.86%" body={floor6Body} head={floor6Head} headOrigin="50.98% 34.14%" eyes={[{ src: floor6EyeLeft, origin: "49.76% 28.35%" }, { src: floor6EyeRight, origin: "53.88% 27.75%" }]} parts={[{ name: "arm", src: floor6Arm, origin: "40.39% 38.97%" }]} />
+      <WebRoom />
+      {/* the developer, laptop in one arm, a thumbs-up with the other */}
+      <CutCharacter part="developer" feet="51.14% 97.12%" body={floor6Body} head={floor6Head} headOrigin="48.87% 34.23%" eyes={[{ src: floor6EyeLeft, origin: "46.42% 28.45%" }, { src: floor6EyeRight, origin: "50.89% 28.14%" }]} parts={[]} />
     </div>
   );
 }
@@ -622,13 +577,11 @@ export function FloorArtworkPreloader() {
     ...[printWall, printSignNew, printSignSale, printSignOpen].map((src) => ({ src, sizes: "330px" })),
     ...[radioWall].map((src) => ({ src, sizes: "330px" })),
     ...RADIO_PANELS.map(({ src }) => ({ src, sizes: "64px" })),
-    ...[stageBackground, stageValance].map((src) => ({ src, sizes: "330px" })),
-    ...STAGE_CURTAINS.map(({ src }) => ({ src, sizes: "40px" })),
     ...[artistsBackground].map((src) => ({ src, sizes: "330px" })),
     { src: artistsStar, sizes: "150px" },
     ...[digitalWall].map((src) => ({ src, sizes: "330px" })),
     { src: digitalTrend, sizes: "250px" }, { src: digitalHeart, sizes: "48px" }, { src: digitalStar, sizes: "48px" },
-    ...[floor3Body, floor3Head, floor3EyeLeft, floor3EyeRight, floor3Forearm, floor3Screen, floor4Body, floor4Head, floor4EyeLeft, floor4EyeRight, floor4Paper, floor5Body, floor5Head, floor5EyeLeft, floor5EyeRight, floor5Arm, floor6Body, floor6Head, floor6EyeLeft, floor6EyeRight, floor6Arm, floor7Body, floor7Head, floor7EyeLeft, floor7EyeRight, floor7Forearm, floor8Body, floor8Head, floor8EyeLeft, floor8EyeRight, floor8Forearm].map((src) => ({ src, sizes: "330px" })),
+    ...[floor3Body, floor3Head, floor3EyeLeft, floor3EyeRight, floor3Forearm, floor3Screen, floor4Body, floor4Head, floor4EyeLeft, floor4EyeRight, floor4Paper, floor5Body, floor5Head, floor5EyeLeft, floor5EyeRight, floor5Arm, floor6Body, floor6Head, floor6EyeLeft, floor6EyeRight, floor7Body, floor7Head, floor7EyeLeft, floor7EyeRight, floor7Forearm, floor8Body, floor8Head, floor8EyeLeft, floor8EyeRight, floor8Forearm].map((src) => ({ src, sizes: "330px" })),
   ];
   return (
     <div aria-hidden="true" className="pointer-events-none absolute size-px overflow-hidden opacity-0">
@@ -646,7 +599,7 @@ export function FloorScene({ floor }: { floor: number }) {
   if (floor === 3) return <AiCreativesFloor />;
   if (floor === 4) return <PrintStudioFloor />;
   if (floor === 5) return <RadioStudioFloor />;
-  if (floor === 6) return <EventsStageFloor />;
+  if (floor === 6) return <WebStudioFloor />;
   if (floor === 7) return <ArtistsCarpetFloor />;
   if (floor === 8) return <DigitalGrowthFloor />;
   return <ComingSoonFloor floor={floor} />;

@@ -8,7 +8,7 @@ import { floorHref, floors } from "@/features/service-floor/constants/floors";
 import { directoryContent, type Floor } from "../constants/service.constants";
 import DirectoryReveal from "./Directory.Reveal";
 
-/** 03 · The building directory: seven floors, one service each, as taped-up index cards (Figma 292:532). */
+/** 03 · The building directory: ten floors, one service each, as taped-up index cards (Figma 292:532). */
 function BuildingDirectorySection() {
   const { eyebrow, headline, floors } = directoryContent;
 
@@ -16,13 +16,13 @@ function BuildingDirectorySection() {
     <DirectoryReveal id="building-directory" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="peach" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:h-[1180px] lg:pt-[94px] lg:pb-0`}>
+      <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:pt-[94px] lg:pb-[110px]`}>
         <div className="lg:w-[700px]">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
           <SectionHeading data-head="heading" headline={headline} />
         </div>
 
-        {/* 290 px cards: four to a row on desktop (filling the 1237 px column), the last three centred under them */}
+        {/* 290 px cards: four to a row on desktop (filling the 1237 px column), the last row centred under them */}
         <ul data-dir="grid" className="mt-14 flex flex-wrap justify-center gap-x-[25.67px] gap-y-10 lg:mt-[62px]">
           {floors.map((floor) => (
             <FloorCard key={floor.number} floor={floor} />
@@ -33,7 +33,7 @@ function BuildingDirectorySection() {
   );
 }
 
-/** The floor page a directory card leads to ("01" → /services/print). */
+/** The floor page a directory card leads to ("01" → /services/newspaper-ad-services). */
 function floorPage(number: string) {
   const floor = floors.find((f) => String(f.number).padStart(2, "0") === number);
   return floor ? floorHref(floor.slug) : directoryContent.linkHref;
@@ -57,7 +57,7 @@ function FloorCard({ floor }: { floor: Floor }) {
       <div data-dir="float" className="relative size-full">
         <article data-dir="card" className="relative flex size-full flex-col overflow-hidden rounded-[8px] bg-index-card drop-shadow-note">
           <header data-dir="band" className={`relative h-[120px] shrink-0 text-white ${floor.header}`}>
-            <p className="absolute top-[22px] left-6 font-typewriter text-[11px] leading-3 font-bold tracking-[2.8px] text-white/85 uppercase">{floorLabel}</p>
+            <p className="absolute top-[22px] left-6 font-inter text-[11px] leading-3 font-bold tracking-[2.8px] text-white/85 uppercase">{floorLabel}</p>
             <p data-dir="num" data-final={floor.number} className="absolute top-[44px] left-6 text-[56px] leading-[56px] font-bold tracking-[-1.5px] tabular-nums">
               {floor.number}
             </p>
@@ -99,7 +99,7 @@ function FloorCard({ floor }: { floor: Floor }) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-[#c9a77c] bg-[repeating-linear-gradient(135deg,rgb(255_255_255/0.07)_0_6px,transparent_6px_14px)] opacity-0"
           >
-            <span className="rounded-full border-2 border-dashed border-white/55 px-4 py-2 font-typewriter text-xs font-bold tracking-[2.8px] text-white/80 uppercase">
+            <span className="rounded-full border-2 border-dashed border-white/55 px-4 py-2 font-inter text-xs font-bold tracking-[2.8px] text-white/80 uppercase">
               {floorLabel} {floor.number}
             </span>
           </span>

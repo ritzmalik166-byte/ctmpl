@@ -1,15 +1,20 @@
 /**
- * The building's seven service floors, in lift order. Each has its own page
- * under /services (app/(website)/services/<slug>).
+ * The building's ten service floors, in lift order. Each has its own page
+ * under /services (app/(website)/services/<slug>). Retired pages (print,
+ * production, artist management, event management) are 301-redirected in
+ * next.config.ts.
  */
 export const floors = [
-  { slug: "print", number: 1, name: "Print" },
+  { slug: "newspaper-ad-services", number: 1, name: "Newspaper ads" },
   { slug: "radio", number: 2, name: "Radio" },
-  { slug: "production", number: 3, name: "Production" },
+  { slug: "content-marketing", number: 3, name: "Content marketing" },
   { slug: "web-designing-and-development", number: 4, name: "Web design & development" },
-  { slug: "artist-management", number: 5, name: "Artist management" },
+  { slug: "celebrity-endorsements", number: 5, name: "Celebrity endorsements" },
   { slug: "digital-marketing", number: 6, name: "Digital marketing" },
   { slug: "creative-agency", number: 7, name: "Creative agency" },
+  { slug: "influencer-marketing-agency", number: 8, name: "Influencer marketing" },
+  { slug: "3d-rendering-services", number: 9, name: "3D rendering" },
+  { slug: "ai-services", number: 10, name: "AI services" },
 ] as const;
 
 export type Floor = (typeof floors)[number];
@@ -21,7 +26,7 @@ export function getFloor(slug: FloorSlug): Floor {
   return floors.find((floor) => floor.slug === slug)!;
 }
 
-/** "Floor 01 · Print" */
+/** "Floor 01 · Newspaper ads" */
 export function floorLabel(slug: FloorSlug) {
   const floor = getFloor(slug);
   return `Floor ${String(floor.number).padStart(2, "0")} · ${floor.name}`;

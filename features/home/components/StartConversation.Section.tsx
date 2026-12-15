@@ -28,7 +28,7 @@ function StartConversationSection() {
 
       <div className="xl:relative xl:left-1/2 xl:h-[1110px] xl:w-[1440px] xl:-translate-x-1/2">
         {/* heading + intro */}
-        <div className="max-xl:site-container flex flex-col gap-5 xl:absolute xl:top-[107px] xl:left-[136px] xl:h-[180px] xl:flex-row xl:items-center xl:gap-[49px]">
+        <div className="max-xl:site-container flex flex-col gap-5 xl:absolute xl:top-[107px] xl:left-[calc((1440px-min(100vw-2*var(--gutter),var(--container-site)))/2)] xl:h-[180px] xl:flex-row xl:items-center xl:gap-[49px]">
           <div className="flex flex-col gap-4 xl:w-[545px]">
             <div data-sr="label">
               <SectionLabel>{startConversationCopy.label}</SectionLabel>

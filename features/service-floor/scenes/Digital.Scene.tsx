@@ -327,7 +327,7 @@ function DigitalScene({ alt }: { alt: string }) {
               <circle cx="29" cy="52" r="5.5" fill="none" stroke={C.navy} strokeWidth="2" />
               <path d="M33 56 L37 60" stroke={C.navy} strokeWidth="2.2" strokeLinecap="round" />
               <g clipPath={`url(#${uid}-type)`}>
-                <text x="44" y="57" className="font-typewriter" fontSize="11" fontWeight="700" fill={C.ink}>
+                <text x="44" y="57" className="font-inter" fontSize="11" fontWeight="700" fill={C.ink}>
                   best ad agency near me
                 </text>
               </g>
@@ -337,7 +337,7 @@ function DigitalScene({ alt }: { alt: string }) {
                 <rect x="10" y="76" width="242" height="42" rx="7" fill="#fff4d2" stroke={C.mustard} strokeWidth="1.8" />
                 <g data-rank>
                   <circle cx="30" cy="97" r="12" fill={C.red} />
-                  <text x="30" y="101" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" fontFamily="Arial, sans-serif">
+                  <text x="30" y="101" textAnchor="middle" fontSize="11" fontWeight="800" fill="#fff" style={{ fontFamily: "var(--font-inter)" }}>
                     #1
                   </text>
                 </g>
@@ -363,10 +363,10 @@ function DigitalScene({ alt }: { alt: string }) {
               <g filter={lift}>
                 <rect width="236" height="166" rx="12" fill={C.cream} />
               </g>
-              <text x="14" y="24" className="font-typewriter" fontSize="9.5" fontWeight="700" letterSpacing="1" fill="#7a6e5e">
+              <text x="14" y="24" className="font-inter" fontSize="9.5" fontWeight="700" letterSpacing="1" fill="#7a6e5e">
                 LEADS THIS MONTH
               </text>
-              <text x="222" y="26" textAnchor="end" fontSize="15" fontWeight="800" fill={C.green} fontFamily="Arial, sans-serif">
+              <text x="222" y="26" textAnchor="end" fontSize="15" fontWeight="800" fill={C.green} style={{ fontFamily: "var(--font-inter)" }}>
                 ▲ 248%
               </text>
               {[60, 90, 120].map((y) => (
@@ -389,7 +389,7 @@ function DigitalScene({ alt }: { alt: string }) {
         {/* ---------------- the funnel: clicks in, leads out ---------------- */}
         <g data-depth="0.6">
           <g data-pop>
-            <text x="125" y="250" textAnchor="middle" className="font-typewriter" fontSize="9.5" fontWeight="700" letterSpacing="1.2" fill="#7a6e5e">
+            <text x="125" y="250" textAnchor="middle" className="font-inter" fontSize="9.5" fontWeight="700" letterSpacing="1.2" fill="#7a6e5e">
               CLICKS
             </text>
             <g data-funnel filter={lift}>
@@ -403,7 +403,7 @@ function DigitalScene({ alt }: { alt: string }) {
               <path d="M70 402 H180 L172 428 H78 Z" fill={C.navy} />
               <rect x="66" y="398" width="118" height="8" rx="3" fill={C.navyDark} />
             </g>
-            <text x="125" y="421" textAnchor="middle" className="font-typewriter" fontSize="9" fontWeight="700" letterSpacing="0.8" fill="#fff">
+            <text x="125" y="421" textAnchor="middle" className="font-inter" fontSize="9" fontWeight="700" letterSpacing="0.8" fill="#fff">
               LEADS ·{" "}
               <tspan data-lead-count fontSize="10.5">
                 126
@@ -475,14 +475,14 @@ function DigitalScene({ alt }: { alt: string }) {
                 <path d="M14 150 Q 44 118 74 140 T 142 132 V174 Q142 182 134 182 H22 Q14 182 14 174 Z" fill={C.sageDark} />
                 <path d="M14 166 Q 60 146 100 162 T 142 158 V174 Q142 182 134 182 H22 Q14 182 14 174 Z" fill="#6c8768" />
                 <rect x="22" y="70" width="58" height="18" rx="3" fill={C.red} />
-                <text x="51" y="82.5" textAnchor="middle" className="font-typewriter" fontSize="8.5" fontWeight="700" letterSpacing="0.6" fill="#fff">
+                <text x="51" y="82.5" textAnchor="middle" className="font-inter" fontSize="8.5" fontWeight="700" letterSpacing="0.6" fill="#fff">
                   LIVE NOW
                 </text>
 
                 <g data-heart-btn>
                   <path d="M26 202 C 18 196 17 190 21 188 C 24 186.5 26 189 26 190.5 C 26 189 28 186.5 31 188 C 35 190 34 196 26 202 Z" fill={C.red} />
                 </g>
-                <text data-count x="40" y="199" fontSize="11" fontWeight="800" fill={C.ink} fontFamily="Arial, sans-serif">
+                <text data-count x="40" y="199" fontSize="11" fontWeight="800" fill={C.ink} style={{ fontFamily: "var(--font-inter)" }}>
                   2,480
                 </text>
                 <path d="M92 189 h16 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 h-9 l-5 4 v-4 h-2 a4 4 0 0 1 -4 -4 v-6 a4 4 0 0 1 4 -4 Z" fill="none" stroke={C.navy} strokeWidth="2" />
@@ -499,7 +499,7 @@ function DigitalScene({ alt }: { alt: string }) {
             {/* a notification badge */}
             <g data-notify>
               <circle cx="382" cy="118" r="14" fill={C.red} stroke={C.cream} strokeWidth="2.5" />
-              <text x="382" y="122" textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff" fontFamily="Arial, sans-serif">
+              <text x="382" y="122" textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff" style={{ fontFamily: "var(--font-inter)" }}>
                 +24
               </text>
             </g>

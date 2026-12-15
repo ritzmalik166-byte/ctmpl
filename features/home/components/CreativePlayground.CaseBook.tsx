@@ -29,33 +29,34 @@ function CasePage({ index, open = false, sizer = false }: { index: number; open?
     >
       {!sizer && <Image src={paperBlank} alt="" fill sizes="(min-width: 768px) 420px, 340px" className="pointer-events-none object-cover" />}
       <div className="relative flex flex-col px-[7%] pt-[7%] pb-[6%]">
-        <p className="font-typewriter text-[10px] leading-none font-bold tracking-[1.8px] text-[#a17351] uppercase">
+        <p className="font-inter text-[10px] leading-none font-semibold tracking-[1.8px] text-[#a17351] uppercase">
           {caseFileLabels.title}
         </p>
-        {/* the photo, in a polaroid with a paperclip (tablets; phones have just the details) */}
-        <div className="relative mx-auto mt-[7%] w-[86%] -rotate-2 bg-white p-[3%] pb-[4%] shadow-[0_3px_8px_rgba(60,44,20,0.25)] max-md:hidden">
-          <div className="relative aspect-[270/166.5] overflow-hidden">
+        {/* the photo, a 4:3 print taped in (tablets; phones have just the details) */}
+        <div className="relative mx-auto mt-[7%] w-[86%] -rotate-2 bg-[#fdfbf6] p-[3.5%] pb-[4%] shadow-[0_6px_12px_-4px_rgba(60,44,20,0.4)] max-md:hidden">
+          <div className="relative aspect-[4/3] overflow-hidden bg-[#2a2622]">
             {!sizer && <CreativeShot client={client} creative={creative} open={open} sizes="380px" />}
           </div>
           <CreativeCaption client={client} services={file.services} className="mt-[4%]" />
-          <span aria-hidden="true" className="absolute -top-2.5 left-[14%] h-7 w-2.5 rounded-full border-2 border-[#9aa1a8] bg-transparent" />
+          <span aria-hidden="true" className="absolute -top-2 -left-4 h-5 w-16 -rotate-[38deg] bg-[rgba(232,180,76,0.72)]" />
+          <span aria-hidden="true" className="absolute -top-2 -right-4 h-5 w-16 rotate-[36deg] bg-[rgba(201,113,79,0.6)]" />
         </div>
         {/* the typed details */}
-        <dl className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-3 font-typewriter md:mt-[7%]">
+        <dl className="mt-6 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-3 font-inter md:mt-[7%]">
           {[
             [caseFileLabels.client, file.client],
             [caseFileLabels.campaign, file.campaign],
             [caseFileLabels.services, file.services],
           ].map(([label, value]) => (
             <div key={label} className="contents">
-              <dt className="pt-[3px] text-[9px] leading-none font-bold tracking-[1.2px] text-[#625d58] uppercase">{label}</dt>
-              <dd className="text-[14px] leading-[1.3] break-words text-[#3f3b38]">{value}</dd>
+              <dt className="pt-[4px] text-[9px] leading-none font-semibold tracking-[1.2px] text-[#625d58] uppercase">{label}</dt>
+              <dd className="font-instrument text-[15px] leading-[1.3] font-semibold break-words text-ink-soft">{value}</dd>
             </div>
           ))}
         </dl>
         {/* the brief */}
-        <p className="mt-5 font-typewriter text-[9px] leading-none font-bold tracking-[1.2px] text-[#625d58] uppercase">{caseFileLabels.brief}</p>
-        <p className="mt-2 font-typewriter text-[12.5px] leading-[1.55] break-words text-[#3f3b38]">{file.brief}</p>
+        <p className="mt-5 font-inter text-[9px] leading-none font-semibold tracking-[1.2px] text-[#625d58] uppercase">{caseFileLabels.brief}</p>
+        <p className="mt-2 font-inter text-[13.5px] leading-[1.55] break-words text-stone">{file.brief}</p>
         {/* APPROVED, stamped at the foot of the page (clear of the text) */}
         <div data-book={sizer ? undefined : "stamp"} className="pointer-events-none relative mt-4 aspect-[214/88] w-[42%] max-w-[150px] -rotate-6 self-end">
           {!sizer && <Image src={stampApproved} alt="Approved" fill sizes="150px" className="pointer-events-none" />}

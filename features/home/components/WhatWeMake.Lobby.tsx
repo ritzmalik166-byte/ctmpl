@@ -82,7 +82,7 @@ export function WhatWeMakeLobby() {
           onSelect={select}
           className="max-md:hidden md:min-h-0 md:shrink lg:w-[clamp(290px,36%,400px)] lg:flex-none lg:shrink-0 xl:absolute xl:top-[402px] xl:left-[101px] xl:w-[440px]"
         />
-        <div ref={cardRef} data-wwm="card" className="lg:min-w-0 lg:flex-1 lg:self-center xl:absolute xl:top-[472px] xl:left-[601px] xl:w-[325px]">
+        <div ref={cardRef} data-wwm="card" className="lg:min-w-0 lg:flex-1 lg:self-center xl:absolute xl:top-[472px] xl:left-[calc(601px+var(--wide,0px)/2)] xl:w-[325px]">
           <FloorDetails floor={current} onSelect={select} />
         </div>
       </div>
@@ -91,7 +91,7 @@ export function WhatWeMakeLobby() {
       <div
         ref={liftRef}
         data-wwm="lift"
-        className="flex w-full items-start justify-center max-md:order-2 max-md:h-[min(128vw,560px)] max-md:flex-none max-xl:[container-type:size] md:w-[45%] md:shrink-0 md:items-center md:justify-end md:max-lg:aspect-[1008/1182] md:max-lg:self-center lg:h-full lg:w-[32%] xl:absolute xl:top-[390px] xl:left-[945px] xl:block xl:h-auto xl:w-[440px]"
+        className="flex w-full items-start justify-center max-md:order-2 max-md:h-[min(128vw,560px)] max-md:flex-none max-xl:[container-type:size] md:w-[45%] md:shrink-0 md:items-center md:justify-end md:max-lg:aspect-[1008/1182] md:max-lg:self-center lg:h-full lg:w-[32%] xl:absolute xl:top-[390px] xl:left-[calc(945px+var(--wide,0px))] xl:block xl:h-auto xl:w-[440px]"
       >
         <Lift
           target={requested} initialFloor={INITIAL_FLOOR} sceneFloor={scene} onSceneChange={setScene} onArrive={setCurrent} onDoorsOpen={doorsOpening}

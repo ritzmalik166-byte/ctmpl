@@ -22,7 +22,7 @@ import manShut from "@/public/images/website/home/hero/front-desk/man-eyes-close
 /**
  * The reception: a woman holding her book, the receptionist on the phone
  * behind the desk, and a man standing by it. Each is its own picture
- * (public/left_side_girl.png, home_desk_girl.png, right_side_man.png, cropped)
+ * (public/left_side_girl.png, hero/Professional Reception Desk Scene.png, right_side_man.png, cropped)
  * placed in a 1224 × 816 frame; over each lie same-size layers painted from
  * it (closed eyes, open-mouth shapes) that the animation shows in turn. The
  * receptionist's head is cut out of her picture (soft edge at the neck) so it
@@ -52,9 +52,9 @@ export function HeroReception({ style }: { style: Placement }) {
   return (
     <div ref={ref} className="@container absolute aspect-[612/408]" style={style}>
       {/* behind the desk, on the phone; her head moves on its own */}
-      <Figure part="desk" style={{ left: "26.08%", top: "24.83%", width: "50.02%", aspectRatio: "1113/1022" }} origin="50% 66%">
+      <Figure part="desk" style={{ left: "28.55%", top: "27.62%", width: "45.07%", aspectRatio: "1029/1009" }} origin="50% 66%">
         <Layer src={desk} sizes={SIZES.desk} />
-        <div data-part="clerk" className="absolute inset-0 origin-[51.8%_26%]">
+        <div data-part="clerk" className="absolute inset-0 origin-[52.7%_23.5%]">
           <Layer src={clerkHead} sizes={SIZES.desk} />
           {/* her mouth shapes as she talks (her own, a closed smile, is the one at rest) */}
           <Layer src={mouthSmall} sizes={SIZES.desk} part="mouth-small" hidden />
@@ -64,9 +64,9 @@ export function HeroReception({ style }: { style: Placement }) {
           <Layer src={clerkShut} sizes={SIZES.desk} part="clerk-eyes" hidden />
         </div>
         {/* the welcome sign on the desk's terracotta panel */}
-        <p className="absolute top-[66.6%] left-[14.8%] flex h-[18.1%] w-[69.6%] flex-col items-center justify-center text-center leading-none text-[#fbf3e6] [text-shadow:0_1px_0_rgba(90,35,15,0.45)]">
-          <span className="font-caveat text-[2.3cqw] font-bold">{RECEPTION_SIGN[0]}</span>
-          <span className="mt-[0.4cqw] font-instrument text-[1.75cqw] font-bold tracking-[0.02em] uppercase">{RECEPTION_SIGN[1]}</span>
+        <p className="absolute top-[61.8%] left-[15.6%] flex h-[19.2%] w-[69.1%] flex-col items-center justify-center text-center leading-none text-[#fbf3e6] [text-shadow:0_1px_0_rgba(90,35,15,0.45)]">
+          <span className="font-caveat text-[2.07cqw] font-bold">{RECEPTION_SIGN[0]}</span>
+          <span className="mt-[0.36cqw] font-instrument text-[1.575cqw] font-bold tracking-[0.02em] uppercase">{RECEPTION_SIGN[1]}</span>
         </p>
       </Figure>
       {/* in front of the desk's left end, reading */}

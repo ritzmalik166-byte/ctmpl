@@ -20,7 +20,7 @@ function ReasonsSection({ eyebrow, headline, lead, columns = 3, items, height }:
   const layout = {
     "--h": height ? `${height}px` : undefined,
     "--note": `${width}px`,
-    "--gap": `${(1237 - columns * width) / (columns - 1)}px`,
+    "--gap": `calc((100% - ${columns * width}px) / ${columns - 1})`, // rows fill the column (1237 px, wider on large screens)
   } as CSSProperties;
 
   return (

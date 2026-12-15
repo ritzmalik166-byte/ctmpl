@@ -38,8 +38,8 @@ export const floors: Floor[] = [
   },
   {
     number: 6,
-    name: "Event management",
-    description: "End-to-end events, from the first idea to the last guest leaving. We have organised more than 1000 of them, and we plan each one down to the detail.",
+    name: "Web design & development",
+    description: "Websites, e-commerce stores, landing pages and web apps, designed to look like your brand and built to load fast on every screen. Sketched, designed and coded by our in-house web team.",
   },
   {
     number: 5,

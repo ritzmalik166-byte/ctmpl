@@ -299,11 +299,11 @@ function ArtistStory() {
             <ol className="mt-6 space-y-0.5 [@media(min-height:820px)]:mt-8">
               {steps.map((step) => (
                 <li key={step.key} data-step className="group flex items-center gap-3 py-1 [@media(min-height:820px)]:py-1.5">
-                  <span className="flex h-7 w-11 shrink-0 items-center justify-center rounded-[4px] border-2 border-[#c9b89c] font-typewriter text-xs font-bold text-stone transition-all duration-300 group-data-active:border-brand-red group-data-active:bg-brand-red group-data-active:text-white group-data-done:border-ink-warm/40 group-data-done:text-ink-warm">
+                  <span className="flex h-7 w-11 shrink-0 items-center justify-center rounded-[4px] border-2 border-[#c9b89c] font-inter text-xs font-bold text-stone transition-all duration-300 group-data-active:border-brand-red group-data-active:bg-brand-red group-data-active:text-white group-data-done:border-ink-warm/40 group-data-done:text-ink-warm">
                     {step.number}
                   </span>
                   <span className="text-lg font-bold text-ink-soft/40 transition-colors duration-300 group-data-active:text-ink-warm group-data-done:text-ink-soft/70">{step.title}</span>
-                  <span className="ml-auto font-typewriter text-[10.5px] font-bold tracking-[1px] text-stone/55 uppercase transition-colors group-data-active:text-brand-red">{step.when}</span>
+                  <span className="ml-auto font-inter text-[10.5px] font-bold tracking-[1px] text-stone/55 uppercase transition-colors group-data-active:text-brand-red">{step.when}</span>
                 </li>
               ))}
             </ol>
@@ -353,7 +353,7 @@ function ArtistStory() {
                     <PaperGrain className="opacity-30" />
                   </div>
                   <div className="px-3 pt-4 pb-3">
-                    <p data-card-in className="font-typewriter text-xs font-bold tracking-[1.3px] text-brand-red uppercase">
+                    <p data-card-in className="font-inter text-xs font-bold tracking-[1.3px] text-brand-red uppercase">
                       {step.number} · {step.when}
                     </p>
                     <h3 data-card-in className="mt-1.5 text-[22px] leading-7 font-bold text-ink-warm">
@@ -376,7 +376,7 @@ function ArtistStory() {
 
 /* ------------------------------------------------------------------ drawing */
 
-const TYPE = "font-typewriter";
+const TYPE = "font-inter";
 
 /** The wall, the desk and every station. `only`: just that station (a phone card). */
 function TalentDesk({ uid, viewBox, className, style, only }: { uid: string; viewBox: string; className?: string; style?: CSSProperties; only?: StepKey }) {
@@ -1162,10 +1162,10 @@ function Showtime({ lift, glow }: Lift & { glow: string }) {
           THE DAILY · REVIEWS
         </text>
         <rect x={cx + 104} y="122" width="114" height="1" fill={C.ink} />
-        <text x={cx + 161} y="142" textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontSize="14" fontWeight="700" fill={C.ink}>
+        <text x={cx + 161} y="142" textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="14" fontWeight="700" fill={C.ink}>
           A night to
         </text>
-        <text x={cx + 161} y="158" textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontSize="14" fontWeight="700" fill={C.ink}>
+        <text x={cx + 161} y="158" textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="14" fontWeight="700" fill={C.ink}>
           remember
         </text>
         {[0, 1, 2, 3, 4].map((k) => (

@@ -3,14 +3,14 @@
 import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { heroContent } from "../constants/service.constants";
-import { carY, FLOOR_H, needle, useHeroBuilding } from "../animations/Hero.Reveal";
+import { carY, FLOOR_H, FLOORS, needle, useHeroBuilding } from "../animations/Hero.Reveal";
 import { Pin, Tape } from "@/features/about/components/Paper";
 import ScaledStage from "@/features/about/components/ScaledStage";
 import { floorHref, floorLabel, floors, type FloorSlug } from "@/features/service-floor/constants/floors";
 
 /**
  * The services hero's picture: the CTM building cut from paper, one service
- * on each of its seven floors, with a lift running up its side. Drawn in
+ * on each of its floors, with a lift running up its side. Drawn in
  * stage px (794 × 555) and shrunk to fit smaller screens. Every floor is a
  * link to its page; hovering one calls the lift there. The motion lives in
  * `useHeroBuilding`.
@@ -31,7 +31,7 @@ const C = {
   sky: "#dfe9ef",
 };
 
-const TOP = 90; // the top of floor 07
+const TOP = 90; // the top of the top floor
 const LEFT = 230; // the building's left edge (and the shaft's)
 const SHAFT = 54;
 const WIDTH = 470;
@@ -76,24 +76,6 @@ function RadioProp() {
   );
 }
 
-function ProductionProp() {
-  return (
-    <>
-      <rect x="6" y="24" width="32" height="16" rx="1.5" fill={C.ink} {...s} />
-      <path d="M12 24v16M20 24v16M28 24v16" stroke={C.cream} strokeWidth={1.2} opacity={0.5} />
-      <g data-fx="clap">
-        <rect x="6" y="15" width="32" height="7" rx="1" fill={C.cream} {...s} />
-        <path d="M12 15l-3 7M20 15l-3 7M28 15l-3 7M36 15l-3 7" stroke={C.ink} strokeWidth={2.4} />
-      </g>
-      <rect x="48" y="18" width="30" height="20" rx="3" fill={C.navy} {...s} />
-      <path d="M78 24l12-6v20l-12-6z" fill={C.kraft} {...s} />
-      <circle cx="56" cy="13" r="6" fill={C.cream} {...s} />
-      <circle cx="70" cy="13" r="6" fill={C.cream} {...s} />
-      <circle data-fx="blink" cx="54" cy="24" r="2.4" fill={C.red} />
-    </>
-  );
-}
-
 function WebProp() {
   return (
     <>
@@ -110,7 +92,7 @@ function WebProp() {
   );
 }
 
-function ArtistProp() {
+function CelebrityProp() {
   return (
     <>
       <path data-fx="beam" d="M60 0 L40 40 H82 Z" fill={C.mustard} opacity={0.2} />
@@ -160,14 +142,81 @@ function CreativeProp() {
   );
 }
 
+function ContentProp() {
+  return (
+    <>
+      <rect x="10" y="4" width="40" height="37" rx="2" fill={C.card} {...s} />
+      <rect data-fx="type" x="15" y="10" width="26" height="3.5" rx="1.5" fill={C.red} />
+      <rect data-fx="type" x="15" y="18" width="30" height="3" rx="1.5" fill={C.navy} />
+      <rect data-fx="type" x="15" y="25" width="24" height="3" rx="1.5" fill={C.navy} />
+      <rect data-fx="type" x="15" y="32" width="28" height="3" rx="1.5" fill={C.sage} />
+      <g data-fx="slide">
+        <path d="M60 38 L82 10 L88 15 L66 42 L58 44 Z" fill={C.mustard} {...s} />
+        <path d="M80 12.5 L86 17.5" {...s} />
+      </g>
+    </>
+  );
+}
+
+function InfluencerProp() {
+  return (
+    <>
+      <rect x="10" y="4" width="22" height="38" rx="4" fill={C.navy} {...s} />
+      <rect x="13" y="9" width="16" height="26" rx="1.5" fill={C.cream} />
+      <circle cx="21" cy="18" r="4" fill={C.kraft} {...s} strokeWidth={1.2} />
+      <path d="M15 31c1-5 11-5 12 0" fill={C.rose} {...s} strokeWidth={1.2} />
+      <path data-fx="wave" d="M48 30 c-4-2.8-5.2-4.8-4-6.6 1-1.4 3-1.3 4 .3 1-1.6 3-1.7 4-.3 1.2 1.8 0 3.8-4 6.6z" fill={C.red} />
+      <path data-fx="wave" d="M64 20 c-5-3.5-6.5-6-5-8.2 1.3-1.8 3.8-1.6 5 .4 1.2-2 3.7-2.2 5-.4 1.5 2.2 0 4.7-5 8.2z" fill={C.rose} {...s} strokeWidth={1} />
+      <path data-fx="wave" d="M82 12 c-4-2.8-5.2-4.8-4-6.6 1-1.4 3-1.3 4 .3 1-1.6 3-1.7 4-.3 1.2 1.8 0 3.8-4 6.6z" fill={C.red} />
+      <rect x="62" y="28" width="26" height="12" rx="6" fill={C.card} {...s} />
+      <path d="M69 34h12" {...s} strokeWidth={1.2} />
+    </>
+  );
+}
+
+function RenderProp() {
+  return (
+    <>
+      <ellipse cx="34" cy="40" rx="24" ry="3.5" fill={C.kraft} opacity={0.6} />
+      <g data-fx="spin">
+        <path d="M34 6 L54 16 L34 26 L14 16 Z" fill={C.cream} {...s} />
+        <path d="M14 16 L34 26 V40 L14 30 Z" fill={C.sage} {...s} />
+        <path d="M54 16 L34 26 V40 L54 30 Z" fill={C.navy} {...s} />
+      </g>
+      <path d="M66 38 V14 M66 38 H90 M66 38 L82 26" {...s} />
+      <circle cx="66" cy="14" r="2" fill={C.sage} />
+      <circle cx="90" cy="38" r="2" fill={C.red} />
+      <circle cx="82" cy="26" r="2" fill={C.mustard} />
+    </>
+  );
+}
+
+function AiProp() {
+  return (
+    <>
+      <path d="M22 4v6M32 4v6M42 4v6M22 36v6M32 36v6M42 36v6M10 16h6M10 30h6M48 16h6M48 30h6" {...s} />
+      <rect x="16" y="10" width="32" height="26" rx="4" fill={C.navy} {...s} />
+      <text x="32" y="28" textAnchor="middle" fontSize="12" fontWeight="700" fill={C.cream} fontFamily="var(--font-instrument)">
+        AI
+      </text>
+      <path data-fx="blink" d="M74 6 l2.4 6.6 6.6 2.4 -6.6 2.4 -2.4 6.6 -2.4 -6.6 -6.6 -2.4 6.6 -2.4z" fill={C.mustard} {...s} strokeWidth={1.2} />
+      <path data-fx="glow" d="M86 26 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6z" fill={C.red} />
+      <circle data-fx="blink" cx="66" cy="34" r="2.4" fill={C.sage} />
+    </>
+  );
+}
+
 const PROPS: Record<FloorSlug, () => ReactNode> = {
-  print: PrintProp,
+  "newspaper-ad-services": PrintProp,
   radio: RadioProp,
-  production: ProductionProp,
+  "content-marketing": ContentProp,
   "web-designing-and-development": WebProp,
-  "artist-management": ArtistProp,
+  "celebrity-endorsements": CelebrityProp,
   "digital-marketing": DigitalProp,
   "creative-agency": CreativeProp,
+  "influencer-marketing-agency": InfluencerProp,
+  "3d-rendering-services": RenderProp,
+  "ai-services": AiProp,
 };
 
 /** Alternating paper for the rooms, top floor first. */
@@ -238,7 +287,7 @@ function HeroScene() {
             data-shaft
             aria-hidden="true"
             className="absolute overflow-clip"
-            style={{ left: LEFT, top: TOP, width: SHAFT, height: FLOOR_H * 8, background: "#e4d3b8", borderRight: `3px solid ${C.kraftDark}` }}
+            style={{ left: LEFT, top: TOP, width: SHAFT, height: FLOOR_H * (FLOORS + 1), background: "#e4d3b8", borderRight: `3px solid ${C.kraftDark}` }}
           >
             <span className="absolute inset-y-0 left-[14px] w-[2px]" style={{ background: C.kraftDark }} />
             <span className="absolute inset-y-0 right-[14px] w-[2px]" style={{ background: C.kraftDark }} />
@@ -252,7 +301,7 @@ function HeroScene() {
             </div>
           </div>
 
-          {/* the seven floors, 07 at the top */}
+          {/* the floors, the highest number at the top */}
           {top.map((floor, i) => {
             const index = floor.number - 1;
             const Prop = PROPS[floor.slug];
@@ -288,7 +337,8 @@ function HeroScene() {
                 <span aria-hidden="true" className="relative ml-3 font-instrument text-[17px] leading-none font-bold whitespace-nowrap" style={{ color: C.ink }}>
                   {floor.name}
                 </span>
-                <svg data-prop viewBox="0 0 96 44" aria-hidden="true" className="relative mr-3 ml-auto h-[42px] w-[92px] shrink-0 overflow-visible">
+                <svg data-prop viewBox="0 0 96 44" aria-hidden="true" className="relative mr-3 ml-auto shrink-0 overflow-visible"
+                  style={{ height: FLOOR_H - 8, width: Math.round(((FLOOR_H - 8) * 92) / 42) }}>
                   <Prop />
                 </svg>
               </Link>
@@ -300,19 +350,19 @@ function HeroScene() {
             data-ground
             aria-hidden="true"
             className="absolute flex items-end"
-            style={{ left: LEFT + SHAFT, top: TOP + FLOOR_H * 7, width: WIDTH - SHAFT, height: FLOOR_H, background: "#efd9b8", borderRight: `6px solid ${C.navy}` }}
+            style={{ left: LEFT + SHAFT, top: TOP + FLOOR_H * FLOORS, width: WIDTH - SHAFT, height: FLOOR_H, background: "#efd9b8", borderRight: `6px solid ${C.navy}` }}
           >
-            <span className="mb-[10px] ml-4 font-instrument text-[15px] leading-none font-bold" style={{ color: C.ink }}>
+            <span className="mb-[8px] ml-4 font-instrument text-[15px] leading-none font-bold" style={{ color: C.ink }}>
               Reception
             </span>
-            <span className="absolute bottom-0 left-1/2 h-[40px] w-[44px] -translate-x-1/2 rounded-t-[6px]" style={{ background: C.navy, border: `3px solid ${C.ink}` }}>
+            <span className="absolute bottom-0 left-1/2 h-[30px] w-[38px] -translate-x-1/2 rounded-t-[6px]" style={{ background: C.navy, border: `3px solid ${C.ink}` }}>
               <span className="absolute inset-y-[4px] left-1/2 w-[2px] -translate-x-1/2" style={{ background: C.cream }} />
             </span>
-            <svg viewBox="0 0 30 36" className="absolute right-8 bottom-0 w-[24px]">
+            <svg viewBox="0 0 30 36" className="absolute right-8 bottom-0 w-[20px]">
               <path d="M15 22 C4 18 6 6 15 2 C24 6 26 18 15 22z" fill={C.sage} stroke={C.ink} strokeWidth={1.6} />
               <rect x="8" y="22" width="14" height="14" rx="2" fill={C.red} stroke={C.ink} strokeWidth={1.6} />
             </svg>
-            <span className="absolute right-[76px] bottom-[16px] h-[18px] w-[54px] rounded-[3px]" style={{ background: "#cfe1ea", border: `2.5px solid ${C.ink}` }} />
+            <span className="absolute right-[76px] bottom-[12px] h-[16px] w-[50px] rounded-[3px]" style={{ background: "#cfe1ea", border: `2.5px solid ${C.ink}` }} />
           </div>
         </div>
 
