@@ -277,11 +277,11 @@ function CreativeStory() {
               <span data-progress aria-hidden="true" className="absolute top-3.5 bottom-3.5 left-[15px] w-[3px] origin-top scale-y-0 rounded-full bg-brand-red" />
               {steps.map((step) => (
                 <li key={step.number} data-step className="group relative flex items-center gap-3.5 py-1">
-                  <span className="relative z-10 flex size-[33px] shrink-0 items-center justify-center rounded-full border-2 border-[#d8bb9b] bg-paper-wall font-typewriter text-xs font-bold text-stone transition-all duration-300 group-data-active:scale-115 group-data-active:border-brand-red group-data-active:bg-brand-red group-data-active:text-white group-data-done:border-brand-red group-data-done:text-brand-red">
+                  <span className="relative z-10 flex size-[33px] shrink-0 items-center justify-center rounded-full border-2 border-[#d8bb9b] bg-paper-wall font-inter text-xs font-bold text-stone transition-all duration-300 group-data-active:scale-115 group-data-active:border-brand-red group-data-active:bg-brand-red group-data-active:text-white group-data-done:border-brand-red group-data-done:text-brand-red">
                     {step.number}
                   </span>
                   <span className="text-lg font-bold text-ink-soft/45 transition-colors duration-300 group-data-active:text-ink-warm group-data-done:text-ink-soft/70">{step.title}</span>
-                  <span className="ml-auto font-typewriter text-[10.5px] font-bold tracking-[1px] text-stone/60 uppercase transition-colors group-data-active:text-brand-red">{step.tag}</span>
+                  <span className="ml-auto font-inter text-[10.5px] font-bold tracking-[1px] text-stone/60 uppercase transition-colors group-data-active:text-brand-red">{step.tag}</span>
                 </li>
               ))}
             </ol>
@@ -329,9 +329,9 @@ function CreativeStory() {
                   </Frame>
                 </div>
                 <div data-m-text className="mt-6 flex items-baseline gap-3">
-                  <span className="font-typewriter text-sm font-bold text-brand-red">{step.number}</span>
+                  <span className="font-inter text-sm font-bold text-brand-red">{step.number}</span>
                   <h3 className="text-[22px] leading-7 font-bold text-ink-warm">{step.title}</h3>
-                  <span className="ml-auto font-typewriter text-[10.5px] font-bold tracking-[1px] whitespace-nowrap text-stone uppercase">{step.tag}</span>
+                  <span className="ml-auto font-inter text-[10.5px] font-bold tracking-[1px] whitespace-nowrap text-stone uppercase">{step.tag}</span>
                 </div>
                 <BodyText data-m-text className="mt-2">
                   {step.text}
@@ -397,7 +397,7 @@ function Scene({ index }: { index: number }) {
       return (
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="relative h-[82%] w-[50%] rotate-[-2deg] rounded-[4px] bg-notepaper p-[3cqw] shadow-[0_8px_18px_rgb(61_41_20/0.2)]">
-            <p className="font-typewriter text-[1.8cqw] font-bold tracking-[0.2cqw] text-terracotta-deep uppercase">Creative brief</p>
+            <p className="font-inter text-[1.8cqw] font-bold tracking-[0.2cqw] text-terracotta-deep uppercase">Creative brief</p>
             <p className="mt-[0.8cqw] text-[2.6cqw] leading-tight font-bold text-ink-warm">Make the city notice us</p>
             <div className="mt-[2cqw] space-y-[1.4cqw]">
               {[92, 78, 86, 60, 84, 70].map((w, i) => (
@@ -460,11 +460,11 @@ function Scene({ index }: { index: number }) {
         <div className="absolute inset-0 flex items-center justify-center gap-[5cqw]">
           <Mark drawn className="h-[52%] overflow-visible" />
           <div className="flex flex-col gap-[1.6cqw]">
-            <p data-z="type" className="font-jakarta text-[5.4cqw] leading-none font-extrabold tracking-tight text-ink-warm">LUMA</p>
-            <p data-z="type" className="font-typewriter text-[1.7cqw] font-bold tracking-[0.3cqw] text-stone uppercase">Aa · Plus Jakarta</p>
+            <p data-z="type" className="font-inter text-[5.4cqw] leading-none font-extrabold tracking-tight text-ink-warm">LUMA</p>
+            <p data-z="type" className="font-inter text-[1.7cqw] font-bold tracking-[0.3cqw] text-stone uppercase">Aa · Plus Jakarta</p>
             <div className="mt-[1cqw] flex gap-[1.2cqw]">
               {["#e53926", "#fbe7a1", "#2a231c", "#2b6391"].map((c) => (
-                <span key={c} data-z="swatch" className="flex size-[6cqw] items-end justify-center rounded-[4px] pb-[0.4cqw] font-typewriter text-[1cqw] text-white/90 shadow-[0_3px_6px_rgb(61_41_20/0.2)] mix-blend-normal" style={{ backgroundColor: c }}>
+                <span key={c} data-z="swatch" className="flex size-[6cqw] items-end justify-center rounded-[4px] pb-[0.4cqw] font-inter text-[1cqw] text-white/90 shadow-[0_3px_6px_rgb(61_41_20/0.2)] mix-blend-normal" style={{ backgroundColor: c }}>
                   <span className={c === "#fbe7a1" ? "text-ink-warm" : undefined}>{c.slice(1)}</span>
                 </span>
               ))}
@@ -480,7 +480,7 @@ function Scene({ index }: { index: number }) {
           <div data-z="mock" className="absolute top-[9%] left-[5%] w-[52%]">
             <div className="flex aspect-[16/8] items-center gap-[2cqw] rounded-[4px] border-[0.6cqw] border-[#3a3128] bg-brand-red px-[2.4cqw] shadow-[0_8px_16px_rgb(61_41_20/0.25)]">
               <Mark className="h-[70%]" />
-              <p className="font-jakarta text-[3.2cqw] leading-[1.05] font-extrabold text-white">Light up<br />the city.</p>
+              <p className="font-inter text-[3.2cqw] leading-[1.05] font-extrabold text-white">Light up<br />the city.</p>
             </div>
             <div className="mx-auto flex w-[60%] justify-between">
               <span className="h-[6cqw] w-[0.9cqw] bg-[#3a3128]" />
@@ -492,12 +492,12 @@ function Scene({ index }: { index: number }) {
             <div className="aspect-[9/17] rounded-[2.2cqw] border-[0.6cqw] border-[#2a231c] bg-notepaper p-[0.8cqw] shadow-[0_8px_16px_rgb(61_41_20/0.25)]">
               <div className="flex items-center gap-[0.6cqw]">
                 <span className="size-[2.2cqw] rounded-full bg-note-yellow" />
-                <span className="font-typewriter text-[1.2cqw] font-bold text-ink-warm">@luma</span>
+                <span className="font-inter text-[1.2cqw] font-bold text-ink-warm">@luma</span>
               </div>
               <div className="mt-[0.8cqw] flex aspect-square items-center justify-center rounded-[1cqw] bg-note-yellow">
                 <Mark className="h-[64%]" />
               </div>
-              <p className="mt-[0.8cqw] font-typewriter text-[1.3cqw] font-bold text-brand-red">♥ 12.4k</p>
+              <p className="mt-[0.8cqw] font-inter text-[1.3cqw] font-bold text-brand-red">♥ 12.4k</p>
               <span className="mt-[0.6cqw] block h-[0.6cqw] w-[80%] rounded-full bg-[#d9ccb6]" />
               <span className="mt-[0.5cqw] block h-[0.6cqw] w-[55%] rounded-full bg-[#d9ccb6]" />
             </div>
@@ -530,7 +530,7 @@ function Scene({ index }: { index: number }) {
           <div className="relative flex flex-col items-center">
             <Mark className="h-[16cqw]" />
             <span data-z="ribbon" className="relative mt-[2cqw] flex items-center justify-center bg-brand-red px-[5cqw] py-[1.2cqw] shadow-[0_6px_14px_rgb(61_41_20/0.25)] [clip-path:polygon(0_0,100%_0,96%_50%,100%_100%,0_100%,4%_50%)]">
-              <span data-z="launch-word" className="font-jakarta text-[4.6cqw] leading-none font-extrabold tracking-[0.4cqw] text-white">LAUNCHED</span>
+              <span data-z="launch-word" className="font-inter text-[4.6cqw] leading-none font-extrabold tracking-[0.4cqw] text-white">LAUNCHED</span>
             </span>
             <p className={cn("mt-[1.6cqw] text-[2.4cqw] font-bold text-ink-warm", HANDWRITING)}>and the city noticed.</p>
           </div>

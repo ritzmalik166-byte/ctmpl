@@ -109,7 +109,7 @@ export function Note({
 /** The small typed label on cards and notes ("WORDS WE AGREE WITH · …"). */
 export function TypedLabel({ className, children, ...data }: { className?: string; children: ReactNode } & DataAttrs) {
   return (
-    <p {...data} className={cn("font-typewriter text-xs font-bold tracking-[1.2px] text-terracotta-deep uppercase", className)}>
+    <p {...data} className={cn("font-inter text-xs font-bold tracking-[1.2px] text-terracotta-deep uppercase", className)}>
       {children}
     </p>
   );

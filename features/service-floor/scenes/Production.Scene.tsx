@@ -330,7 +330,7 @@ function ProductionScene({ alt }: { alt: string }) {
             <g transform="rotate(3 280 118)" filter={`url(#${id("lift")})`}>
               <rect x="226" y="88" width="104" height="62" rx="3" fill={C.cream} />
               <rect x="226" y="88" width="104" height="13" rx="3" fill={C.mustard} />
-              <text x="278" y="98" textAnchor="middle" className="font-typewriter" fontSize="7.5" fontWeight="700" fill={C.ink} letterSpacing="1">
+              <text x="278" y="98" textAnchor="middle" className="font-inter" fontSize="7.5" fontWeight="700" fill={C.ink} letterSpacing="1">
                 SHOT LIST
               </text>
               {SHOT_LIST.map((s, i) => (
@@ -407,10 +407,10 @@ function ProductionScene({ alt }: { alt: string }) {
               <rect data-flash x="336" y="126" width="196" height="128" fill="#fff" opacity="0" />
               {/* the operator's overlay: REC, the timecode, the frame guides */}
               <circle data-rec cx="348" cy="138" r="4.5" fill={C.red} />
-              <text data-rec x="357" y="141.5" className="font-typewriter" fontSize="9.5" fontWeight="700" fill="#fff">
+              <text data-rec x="357" y="141.5" className="font-inter" fontSize="9.5" fontWeight="700" fill="#fff">
                 REC
               </text>
-              <text data-tc x="524" y="141.5" textAnchor="end" className="font-typewriter" fontSize="9.5" fontWeight="700" fill="#fff">
+              <text data-tc x="524" y="141.5" textAnchor="end" className="font-inter" fontSize="9.5" fontWeight="700" fill="#fff">
                 00:01:12:00
               </text>
               <g fill="none" stroke="#fff" strokeWidth="1.5" opacity="0.7">
@@ -419,7 +419,7 @@ function ProductionScene({ alt }: { alt: string }) {
               </g>
             </g>
             <rect x="388" y="272" width="92" height="15" rx="2" fill={C.cream} />
-            <text x="434" y="283" textAnchor="middle" className="font-typewriter" fontSize="8" fontWeight="700" fill={C.ink} letterSpacing="1.2">
+            <text x="434" y="283" textAnchor="middle" className="font-inter" fontSize="8" fontWeight="700" fill={C.ink} letterSpacing="1.2">
               MONITOR · CAM A
             </text>
           </g>
@@ -471,7 +471,7 @@ function ProductionScene({ alt }: { alt: string }) {
                 <ellipse cx="313" cy="263" rx="1.6" ry="5" fill="#fff" opacity="0.7" />
                 <circle data-rec cx="268" cy="246" r="4" fill={C.red} />
                 <rect x="208" y="262" width="58" height="17" rx="2" fill={C.cream} />
-                <text x="237" y="274" textAnchor="middle" className="font-typewriter" fontSize="8.5" fontWeight="700" fill={C.ink} letterSpacing="1.4">
+                <text x="237" y="274" textAnchor="middle" className="font-inter" fontSize="8.5" fontWeight="700" fill={C.ink} letterSpacing="1.4">
                   CAM A
                 </text>
               </g>
@@ -490,19 +490,19 @@ function ProductionScene({ alt }: { alt: string }) {
                 <text x="392" y="373" className="font-instrument" fontSize="12" fontWeight="700" fill={C.cream}>
                   PROD · CTM FILMS
                 </text>
-                <text x="392" y="390" className="font-typewriter" fontSize="7" fontWeight="700" fill={C.cream} opacity="0.8" letterSpacing="1">
+                <text x="392" y="390" className="font-inter" fontSize="7" fontWeight="700" fill={C.cream} opacity="0.8" letterSpacing="1">
                   SCENE
                 </text>
                 <text x="392" y="410" className="font-instrument" fontSize="18" fontWeight="700" fill={C.mustard}>
                   03
                 </text>
-                <text x="466" y="390" className="font-typewriter" fontSize="7" fontWeight="700" fill={C.cream} opacity="0.8" letterSpacing="1">
+                <text x="466" y="390" className="font-inter" fontSize="7" fontWeight="700" fill={C.cream} opacity="0.8" letterSpacing="1">
                   TAKE
                 </text>
                 <text data-take x="466" y="410" className="font-instrument" fontSize="18" fontWeight="700" fill={C.mustard}>
                   1
                 </text>
-                <text x="392" y="433" className="font-typewriter" fontSize="7.5" fontWeight="700" fill={C.cream} opacity="0.8" letterSpacing="1">
+                <text x="392" y="433" className="font-inter" fontSize="7.5" fontWeight="700" fill={C.cream} opacity="0.8" letterSpacing="1">
                   ROLL A12 · DAY 2
                 </text>
                 {/* the fixed bottom bar */}

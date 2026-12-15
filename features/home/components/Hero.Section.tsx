@@ -16,7 +16,7 @@ function HeroSection() {
     >   
       <Container className="relative z-10 pt-28 sm:pt-36 md:absolute md:inset-x-0 md:top-0 md:pt-[15.486vw] xl:pt-[calc(100cqh_-_0.7243*min(100cqh,56.18cqw))]">
 
-      <div className="md:-translate-x-[max(0px,calc(9.097vw-131.5px))]">
+      <div className="md:-translate-x-[max(0px,calc(9.097vw-131.5px))] min-[87.5rem]:translate-x-0">
           <h1 className="text-ink capitalize md:w-[36.25vw] md:max-w-[522px]">
             <span className="block h-[1.0575em] text-hero-xl leading-[1.382] font-semibold md:text-hero-xl-scene">
               {heroHeadline.lead}

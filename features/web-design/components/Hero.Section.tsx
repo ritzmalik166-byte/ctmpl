@@ -31,7 +31,7 @@ function HeroSection() {
       <Container className="relative grid items-center gap-16 pt-[120px] pb-28 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:gap-12 lg:pt-[150px] lg:pb-32">
         <div className="relative z-10">
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap font-typewriter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
+            <ol className="flex flex-wrap font-inter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               {breadcrumb.map((crumb) => (
                 <li key={crumb.href}>
                   <Link href={crumb.href} className="hover:underline">

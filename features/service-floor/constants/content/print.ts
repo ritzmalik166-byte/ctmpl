@@ -3,7 +3,7 @@ import heroScene from "@/public/images/website/services/print/hero-scene.webp";
 import { headline } from "../paper";
 import type { FaqProps, HeroProps, IntroProps, OfferProps, RatesProps } from "../../types";
 
-/** Floor 01 · Print (Figma "Service · Print · Desktop", 314:5). */
+/** Floor 01 · Newspaper ads, /services/newspaper-ad-services (Figma "Service · Print · Desktop", 314:5). */
 
 export const printMetadata: Metadata = {
   title: "Newspaper Advertising Agency in Noida, Delhi | Creative Thinks Media",
@@ -12,7 +12,7 @@ export const printMetadata: Metadata = {
 };
 
 export const printHero: HeroProps = {
-  floor: "print",
+  floor: "newspaper-ad-services",
   headline: headline("[Newspaper] advertising agency in Noida, Delhi."),
   intro:
     "Every print ad we make is written by a team of brilliant content curators, then placed with our acclaimed print partners such as The Times of India and Hindustan Times.",

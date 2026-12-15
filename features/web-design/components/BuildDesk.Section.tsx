@@ -124,11 +124,11 @@ function BuildDeskSection() {
               <span data-progress aria-hidden="true" className="absolute top-4 bottom-4 left-[17px] w-[3px] origin-top scale-y-0 rounded-full bg-terracotta-deep" />
               {steps.map((step) => (
                 <li key={step.number} data-step className="group relative flex items-center gap-4 py-1.5">
-                  <span className="relative z-10 flex size-[37px] shrink-0 items-center justify-center rounded-full border-2 border-[#c9b89c] bg-paper-wall font-typewriter text-sm font-bold text-stone transition-all duration-300 group-data-active:scale-110 group-data-active:border-terracotta-deep group-data-active:bg-terracotta-deep group-data-active:text-white group-data-done:border-terracotta-deep group-data-done:text-terracotta-deep">
+                  <span className="relative z-10 flex size-[37px] shrink-0 items-center justify-center rounded-full border-2 border-[#c9b89c] bg-paper-wall font-inter text-sm font-bold text-stone transition-all duration-300 group-data-active:scale-110 group-data-active:border-terracotta-deep group-data-active:bg-terracotta-deep group-data-active:text-white group-data-done:border-terracotta-deep group-data-done:text-terracotta-deep">
                     {step.number}
                   </span>
                   <span className="text-xl font-bold text-ink-soft/45 transition-colors duration-300 group-data-active:text-ink-warm group-data-done:text-ink-soft/70">{step.title}</span>
-                  <span className="ml-auto font-typewriter text-[11px] font-bold tracking-[1px] text-stone/60 uppercase transition-colors group-data-active:text-terracotta-deep">
+                  <span className="ml-auto font-inter text-[11px] font-bold tracking-[1px] text-stone/60 uppercase transition-colors group-data-active:text-terracotta-deep">
                     {step.duration}
                   </span>
                 </li>
@@ -170,9 +170,9 @@ function BuildDeskSection() {
             {steps.map((step) => (
               <li key={step.number}>
                 <div className="flex items-baseline gap-3">
-                  <span className="font-typewriter text-sm font-bold text-terracotta-deep">{step.number}</span>
+                  <span className="font-inter text-sm font-bold text-terracotta-deep">{step.number}</span>
                   <h3 className="text-2xl font-bold text-ink-warm">{step.title}</h3>
-                  <span className="ml-auto font-typewriter text-[11px] font-bold tracking-[1px] text-stone uppercase">{step.duration}</span>
+                  <span className="ml-auto font-inter text-[11px] font-bold tracking-[1px] text-stone uppercase">{step.duration}</span>
                 </div>
                 <BodyText className="mt-2">{step.text}</BodyText>
                 <BrowserWindow className="mt-6">
@@ -199,7 +199,7 @@ function BrowserWindow({ className, children }: { className?: string; children: 
           <span className="size-2.5 rounded-full bg-[#e05a47]" />
           <span className="size-2.5 rounded-full bg-[#e2a90f]" />
           <span className="size-2.5 rounded-full bg-[#3e805f]" />
-          <span className="ml-3 flex h-5 flex-1 items-center rounded-full bg-notepaper px-3 font-typewriter text-[11px] text-stone">yourbrand.in</span>
+          <span className="ml-3 flex h-5 flex-1 items-center rounded-full bg-notepaper px-3 font-inter text-[11px] text-stone">yourbrand.in</span>
         </div>
         <div className="relative @container aspect-[16/11]">
           {children}

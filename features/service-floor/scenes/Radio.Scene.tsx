@@ -382,7 +382,7 @@ function RadioScene({ alt }: { alt: string }) {
               <rect x="130" y="50" width="140" height="36" rx="6" fill={C.red} />
               <ellipse cx="200" cy="68" rx="110" ry="40" fill={`url(#${uid}-glow)`} opacity="0.5" />
             </g>
-            <text x="200" y="77" textAnchor="middle" className="font-typewriter" fontSize="24" fontWeight="700" fill={C.cream} letterSpacing="5">
+            <text x="200" y="77" textAnchor="middle" className="font-inter" fontSize="24" fontWeight="700" fill={C.cream} letterSpacing="5">
               ON AIR
             </text>
             <circle cx="150" cy="44" r="3" fill={C.mustard} />
@@ -419,7 +419,7 @@ function RadioScene({ alt }: { alt: string }) {
                 <rect key={i} x={r2(needleX(88 + i) - 0.6)} y={i % 5 === 0 ? 240 : 246} width="1.2" height={i % 5 === 0 ? 16 : 10} fill={C.ink} opacity="0.7" />
               ))}
               {[88, 93, 98, 103, 108].map((f) => (
-                <text key={f} x={needleX(f)} y="234" textAnchor="middle" className="font-typewriter" fontSize="8.5" fontWeight="700" fill={C.ink}>
+                <text key={f} x={needleX(f)} y="234" textAnchor="middle" className="font-inter" fontSize="8.5" fontWeight="700" fill={C.ink}>
                   {f}
                 </text>
               ))}
@@ -427,7 +427,7 @@ function RadioScene({ alt }: { alt: string }) {
             </g>
             {/* the frequency readout */}
             <rect x="214" y="276" width="92" height="26" rx="4" fill={C.ink} />
-            <text data-readout x="260" y="294" textAnchor="middle" className="font-typewriter" fontSize="13" fontWeight="700" fill={C.glow} letterSpacing="1">
+            <text data-readout x="260" y="294" textAnchor="middle" className="font-inter" fontSize="13" fontWeight="700" fill={C.glow} letterSpacing="1">
               98.3 FM
             </text>
             {/* the static that crackles when you retune */}
@@ -448,10 +448,10 @@ function RadioScene({ alt }: { alt: string }) {
               <circle cx="288" cy="332" r="12" fill="#3a3f4b" />
               <rect x="286.8" y="316" width="2.6" height="11" rx="1.2" fill={C.mustard} />
             </g>
-            <text x="232" y="362" textAnchor="middle" className="font-typewriter" fontSize="6.5" fontWeight="700" fill={C.ink} opacity="0.6" letterSpacing="1">
+            <text x="232" y="362" textAnchor="middle" className="font-inter" fontSize="6.5" fontWeight="700" fill={C.ink} opacity="0.6" letterSpacing="1">
               VOL
             </text>
-            <text x="288" y="362" textAnchor="middle" className="font-typewriter" fontSize="6.5" fontWeight="700" fill={C.ink} opacity="0.6" letterSpacing="1">
+            <text x="288" y="362" textAnchor="middle" className="font-inter" fontSize="6.5" fontWeight="700" fill={C.ink} opacity="0.6" letterSpacing="1">
               TUNE
             </text>
             {/* feet */}

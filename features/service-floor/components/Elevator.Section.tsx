@@ -23,19 +23,19 @@ const DOOR =
 function ElevatorSection({
   current,
   eyebrow = "Take the lift",
-  headline = parseHeadline("Seven floors. [Ride up] to another one."),
+  headline = parseHeadline("Ten floors. [Ride up] to another one."),
 }: ElevatorProps) {
   const here = getFloor(current).number;
   return (
     <ElevatorReveal current={here} className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="beige" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-20 pb-24 lg:h-[520px] lg:pt-[90px] lg:pb-0`}>
+      <Container className={`${DESKTOP_FIT} relative pt-20 pb-24 lg:h-[688px] lg:pt-[90px] lg:pb-0`}>
         <Eyebrow data-head="label">{eyebrow}</Eyebrow>
         <SectionHeading data-head="heading" headline={headline} className="lg:max-w-[900px]" />
 
         <nav data-lift="board" aria-label="Service floors" className="relative mt-[88px] rounded-xl bg-[#3a3128] p-2.5 shadow-[0_12px_26px_rgb(61_41_20/0.22)] lg:mt-14">
-          <ul className="grid grid-cols-2 gap-3 rounded-lg border-[1.5px] border-[#c9a472] px-[8.5px] py-[10.5px] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+          <ul className="grid grid-cols-2 gap-3 rounded-lg border-[1.5px] border-[#c9a472] px-[8.5px] py-[10.5px] sm:grid-cols-3 md:grid-cols-5">
             {floors.map((floor) => {
               const isHere = floor.slug === current;
               const plate = (
@@ -54,7 +54,7 @@ function ElevatorSection({
                   <span className={cn("mt-3.5 text-[17px] leading-5 font-bold", isHere ? "text-ink-warm" : "text-[#fbf7ee]")}>{floor.name}</span>
                   <span
                     className={cn(
-                      "mt-auto font-typewriter text-[10.5px] leading-[11.8px] font-bold tracking-[1px] uppercase",
+                      "mt-auto font-inter text-[10.5px] leading-[11.8px] font-bold tracking-[1px] uppercase",
                       isHere ? "text-ink-warm" : "text-[#d8b98a]",
                     )}
                   >
@@ -92,7 +92,7 @@ function ElevatorSection({
           <div
             data-lift="display"
             aria-hidden="true"
-            className="absolute -top-[46px] right-0 flex items-center gap-2 rounded-md border-[1.5px] border-[#c9a472] bg-[#2a231c] px-3 py-1.5 font-typewriter text-sm leading-4 font-bold text-[#ffcf7a] shadow-[0_6px_14px_rgb(61_41_20/0.2)]"
+            className="absolute -top-[46px] right-0 flex items-center gap-2 rounded-md border-[1.5px] border-[#c9a472] bg-[#2a231c] px-3 py-1.5 font-inter text-sm leading-4 font-bold text-[#ffcf7a] shadow-[0_6px_14px_rgb(61_41_20/0.2)]"
           >
             <span className="text-[9px] tracking-[1.5px] text-[#d8b98a]">FLOOR</span>
             <span data-lift="arrow" className="inline-block text-[10px] [text-shadow:0_0_6px_rgb(255_207_122/0.8)]">

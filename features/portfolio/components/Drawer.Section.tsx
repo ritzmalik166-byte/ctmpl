@@ -57,7 +57,7 @@ const COLUMN_X = 101.5;
  */
 export function framePosition(x: number, y: number, rotate: number, width?: number) {
   return {
-    "--x": `${x - COLUMN_X}px`,
+    "--x": `${((x - COLUMN_X) / 1237) * 100}%`, // (a share of the column, so pieces spread with it on large screens)
     "--y": `${y}px`,
     "--w": width ? `${width}px` : undefined,
     rotate: `${rotate}deg`,

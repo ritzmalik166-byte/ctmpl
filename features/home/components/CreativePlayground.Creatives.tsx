@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import type { Creative } from "../constants/creativePlayground.constants";
 
@@ -8,7 +8,7 @@ import type { Creative } from "../constants/creativePlayground.constants";
 const WIDE = 1.6;
 
 /**
- * A client's work in the case file's polaroid (fills the photo area it's put
+ * A client's work in the case file's print (fills the photo area it's put
  * in). A site screenshot or video fills a paper browser window; a
  * campaign picture fills the photo. A video plays (muted, looping) only while
  * its file is open (`open`).
@@ -55,7 +55,7 @@ export function CreativeShot({ client, creative, open, sizes }: { client: string
                 aria-label={`${client}: ${creative.label}`}
                 className="absolute inset-0 size-full object-cover object-top"
               />
-              <span className="absolute top-[7%] right-[3%] flex items-center gap-1 rounded-full bg-[#b96245] px-1.5 py-[2px] font-typewriter text-[7px] leading-none font-bold tracking-[1px] text-[#fbf3e6] uppercase shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
+              <span className="absolute top-[7%] right-[3%] flex items-center gap-1 rounded-full bg-[#b96245] px-1.5 py-[2px] font-inter text-[7px] leading-none font-bold tracking-[1px] text-[#fbf3e6] uppercase shadow-[0_1px_2px_rgba(0,0,0,0.35)]">
                 <span className="size-[5px] animate-pulse rounded-full bg-[#fbf3e6]" />
                 Video
               </span>
@@ -67,12 +67,12 @@ export function CreativeShot({ client, creative, open, sizes }: { client: string
   );
 }
 
-/** Written on the polaroid under the work: the client's name, and the services we gave them. */
-export function CreativeCaption({ client, services, className = "" }: { client: string; services: string; className?: string }) {
+/** Under the work: the client's name (heading font) and the services we gave them (body font). */
+export function CreativeCaption({ client, services, className = "", style }: { client: string; services: string; className?: string; style?: CSSProperties }) {
   return (
-    <div className={`flex flex-col items-center gap-[3px] text-center ${className}`}>
-      <p className="font-caveat text-[22px] leading-none font-bold text-[#33302d]">{client}</p>
-      <p className="font-typewriter text-[8.5px] leading-[1.35] tracking-[1.2px] text-[#a17351] uppercase">{services}</p>
+    <div className={`flex flex-col items-center gap-[4px] text-center ${className}`} style={style}>
+      <p className="font-instrument text-[19px] leading-none font-bold tracking-[-0.01em] text-ink-soft">{client}</p>
+      <p className="font-inter text-[8px] leading-[1.4] font-medium tracking-[1.1px] text-[#a17351] uppercase">{services}</p>
     </div>
   );
 }

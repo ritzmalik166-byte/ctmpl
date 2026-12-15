@@ -23,7 +23,7 @@ function OfferSection({ eyebrow = "What we offer", headline, lead, markers = "le
   const layout = {
     "--h": height ? `${height}px` : undefined,
     "--card": `${width}px`,
-    "--gap": `${(1237 - columns * width) / (columns - 1)}px`,
+    "--gap": `calc((100% - ${columns * width}px) / ${columns - 1})`, // rows fill the column (1237 px, wider on large screens)
   } as CSSProperties;
 
   return (
@@ -45,7 +45,7 @@ function OfferSection({ eyebrow = "What we offer", headline, lead, markers = "le
                     className="relative flex w-full flex-col overflow-hidden rounded-[4px] bg-index-card px-6 pt-[22px] pb-[29px] drop-shadow-note"
                     style={{ rotate: `${look.rotate}deg` }}
                   >
-                    <p data-offer="marker" className="font-typewriter text-[15px] leading-[17px] font-bold tracking-[1px] text-terracotta-deep">{marker(markers, index)}</p>
+                    <p data-offer="marker" className="font-inter text-[15px] leading-[17px] font-bold tracking-[1px] text-terracotta-deep">{marker(markers, index)}</p>
                     <h3 data-offer="title" className="mt-[5px] text-[21px] leading-[26px] font-bold text-ink-warm">{item.title}</h3>
                     <span data-offer="rule" aria-hidden="true" className="-mx-6 mt-2 block h-[1.5px] bg-[rgb(233_169_154/0.8)]" />
                     {/* a pale blue rule under every line of text */}

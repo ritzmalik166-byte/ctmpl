@@ -75,7 +75,7 @@ export const printDrawer: Drawer & { samples: readonly WorkSample[] } = {
     "Print advertising may be one of the oldest forms of marketing, but it is nowhere near extinction. India became the largest market for print advertising in 2013, publishing and distributing more than 100 million newspaper copies in a single day.",
     "We have helped countless organisations get their message in print at the right time and in the right context. We take print very seriously, and there is an internal joke that our employees bleed printing ink, not merely blood.",
   ],
-  action: { label: "View more", href: "/services/print" },
+  action: { label: "View more", href: "/services/newspaper-ad-services" },
   tint: "cream",
   height: 890,
   samples: [
@@ -115,7 +115,7 @@ export const filmDrawer: Drawer & { samples: readonly WorkSample[] } = {
     "Ad films reach the largest section of the masses, so every frame needs utmost audio visual creativity.",
     "Script writers chart the magic on paper, actors breathe life into it, musicians score it and editors blend it all into the final film. Working with versatile clients has sharpened our skills in producing astounding advertisements.",
   ],
-  action: { label: "View more", href: "/services/production" },
+  action: { label: "View more", href: "/services" },
   tint: "sage",
   height: 820,
   samples: [

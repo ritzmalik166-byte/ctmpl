@@ -19,7 +19,7 @@ export const heroContent = {
     { label: "Services", href: "/services" },
   ],
   eyebrow: "Our services",
-  headline: { before: "Seven floors of marketing, ", highlight: "one roof", after: "." } satisfies Headline,
+  headline: { before: "Ten floors of marketing, ", highlight: "one roof", after: "." } satisfies Headline,
   intro:
     "With growing competition, a great product alone no longer wins the market. It takes brilliantly devised and executed integrated marketing, and that is exactly where we come in.",
   actions: [
@@ -27,7 +27,7 @@ export const heroContent = {
     { label: "Start a project", href: "/#start-a-conversation", variant: "paper", width: 185 },
   ],
   caption: "Reception · Pick a floor",
-  sceneAlt: "The Creative Thinks Media building, cut from paper: seven floors, one service on each. Hover or tap a floor to take the lift there.",
+  sceneAlt: "The Creative Thinks Media building, cut from paper: ten floors, one service on each. Hover or tap a floor to take the lift there.",
 } as const;
 
 /* -------------------------------------------------------------------------- */
@@ -98,8 +98,8 @@ export const directoryContent = {
   floors: [
     {
       number: "01",
-      title: "Print",
-      text: "Alluring ad copies and creative illustrations that tell the story of your brand, products and services.",
+      title: "Newspaper ads",
+      text: "Alluring ad copies and creative illustrations in India's leading newspapers, planned, designed and booked.",
       header: "bg-terracotta-deep",
       rotate: 0.75,
       tapeRotate: 2.2,
@@ -116,8 +116,8 @@ export const directoryContent = {
     },
     {
       number: "03",
-      title: "Production",
-      text: "We understand every detail of commercial production and work miracles within a short span of time.",
+      title: "Content marketing",
+      text: "Blogs, videos, newsletters and social content your customers actually want to read and share.",
       header: "bg-[#8d957b]",
       rotate: 0.5,
       tapeRotate: 1.5,
@@ -134,8 +134,8 @@ export const directoryContent = {
     },
     {
       number: "05",
-      title: "Artist management",
-      text: "The bridge between artists and the corporations that need their endorsements.",
+      title: "Celebrity endorsements",
+      text: "The right famous face for your brand, from shortlist and contract to the shoot.",
       header: "bg-terracotta-deep",
       rotate: 0.75,
       tapeRotate: 2.2,
@@ -158,6 +158,33 @@ export const directoryContent = {
       rotate: 0.5,
       tapeRotate: 1.5,
       nudge: "-2.7px 2px",
+    },
+    {
+      number: "08",
+      title: "Influencer marketing",
+      text: "Creators your audience already follows, matched to your brand and measured post by post.",
+      header: "bg-[#c9a472]",
+      rotate: -1,
+      tapeRotate: -1.2,
+      nudge: "1.3px -2px",
+    },
+    {
+      number: "09",
+      title: "3D rendering",
+      text: "Photoreal renders, walkthroughs and product visuals that show it before it is built.",
+      header: "bg-terracotta-deep",
+      rotate: 0.75,
+      tapeRotate: 2.2,
+      nudge: "-1.9px 2.5px",
+    },
+    {
+      number: "10",
+      title: "AI services",
+      text: "AI creatives, videos, chatbots and automation, guided and polished by our creative team.",
+      header: "bg-marker-navy",
+      rotate: -0.5,
+      tapeRotate: -1.5,
+      nudge: "1.6px -1px",
     },
   ] satisfies readonly Floor[],
 } as const;
@@ -264,7 +291,7 @@ export const servicesFaq = {
     {
       question: "What services does Creative Thinks Media offer?",
       answer:
-        "Seven floors under one roof: print advertising, radio, video production, web design and development, artist management, digital marketing and creative agency work such as branding and campaigns.",
+        "Ten floors under one roof: newspaper advertising, radio, content marketing, web design and development, celebrity endorsements, digital marketing, creative agency work, influencer marketing, 3D rendering and AI services.",
     },
     {
       question: "Can you run a campaign across print, radio and digital together?",

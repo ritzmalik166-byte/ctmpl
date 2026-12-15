@@ -19,15 +19,23 @@ export const navigationLinks = [
   { label: "Contact", href: "/contact-us" },
 ];
 
+/**
+ * The menu's service desks (MenuServiceGrid), in lift order; Creative Agency has the feature card under them.
+ * `icon` picks the drawing in MenuServiceIcon; `color` / `shade` paint its tile and the tile's shadow.
+ */
 export const navigationServices = [
-  { title: "Print", text: "Press ads, brochures and hoardings: everything that has to look good on paper.", href: "/services/print" },
-  { title: "Radio", text: "Jingles, spots and on-air campaigns people hum on the way to work.", href: "/services/radio" },
-  { title: "Production", text: "Films, ad shoots and reels, from the first storyboard to the final cut.", href: "/services/production" },
-  { title: "Web Design & Development", text: "Websites and web apps, sketched on paper and built to load fast.", href: "/services/web-designing-and-development" },
-  { title: "Artist Management", text: "The right faces and voices for your brand, booked and looked after.", href: "/services/artist-management" },
-  { title: "Digital Marketing", text: "Social, search and performance campaigns that turn scrolls into calls.", href: "/services/digital-marketing" },
-  { title: "Creative Agency", text: "Ideas, identities and campaigns, all made in-house in Noida.", href: "/services/creative-agency" },
-];
+  { title: "Newspaper Ads", text: "Press ads that get read over morning tea.", href: "/services/newspaper-ad-services", icon: "newspaper", color: "#1d5bb5", shade: "#123f82" },
+  { title: "Radio", text: "Jingles and spots people hum all day.", href: "/services/radio", icon: "radio", color: "#d16a42", shade: "#9c4527" },
+  { title: "Content Marketing", text: "Stories worth reading.", href: "/services/content-marketing", icon: "content", color: "#1f7a3d", shade: "#14552a" },
+  { title: "Web Design & Development", text: "Fast sites, built in-house.", href: "/services/web-designing-and-development", icon: "web", color: "#f26b1d", shade: "#b84c0e" },
+  { title: "Celebrity Endorsements", text: "The right famous face.", href: "/services/celebrity-endorsements", icon: "star", color: "#e2a90f", shade: "#a87c05" },
+  { title: "Digital Marketing", text: "Search and social leads.", href: "/services/digital-marketing", icon: "digital", color: "#7b5ea7", shade: "#55407a" },
+  { title: "Influencer Marketing", text: "Creators people trust.", href: "/services/influencer-marketing-agency", icon: "influencer", color: "#c2185b", shade: "#8a0f3f" },
+  { title: "3D Rendering", text: "See it before it is built.", href: "/services/3d-rendering-services", icon: "cube", color: "#00838f", shade: "#005a62" },
+  { title: "AI Services", text: "AI speed with a human touch.", href: "/services/ai-services", icon: "ai", color: "#3d3026", shade: "#1e1712" },
+] as const;
+
+export type NavigationService = (typeof navigationServices)[number];
 
 /**
  * The menu's latest blogs. Desktop: hovering one opens its preview paper (MenuBlogPreview): its picture, topic

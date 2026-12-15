@@ -280,11 +280,11 @@ function PrintStory() {
             <ol className="mt-6 space-y-0.5 [@media(min-height:820px)]:mt-8">
               {steps.map((step) => (
                 <li key={step.number} data-step className="group flex items-center gap-3 py-1 [@media(min-height:820px)]:py-1.5">
-                  <span className="flex h-7 w-11 shrink-0 items-center justify-center rounded-[4px] border-2 border-[#c9b89c] font-typewriter text-xs font-bold text-stone transition-all duration-300 group-data-active:border-brand-red group-data-active:bg-brand-red group-data-active:text-white group-data-done:border-ink-warm/40 group-data-done:text-ink-warm">
+                  <span className="flex h-7 w-11 shrink-0 items-center justify-center rounded-[4px] border-2 border-[#c9b89c] font-inter text-xs font-bold text-stone transition-all duration-300 group-data-active:border-brand-red group-data-active:bg-brand-red group-data-active:text-white group-data-done:border-ink-warm/40 group-data-done:text-ink-warm">
                     {step.number}
                   </span>
                   <span className="text-lg font-bold text-ink-soft/40 transition-colors duration-300 group-data-active:text-ink-warm group-data-done:text-ink-soft/70">{step.title}</span>
-                  <span className="ml-auto font-typewriter text-[10.5px] font-bold tracking-[1px] text-stone/55 uppercase transition-colors group-data-active:text-brand-red">{step.time}</span>
+                  <span className="ml-auto font-inter text-[10.5px] font-bold tracking-[1px] text-stone/55 uppercase transition-colors group-data-active:text-brand-red">{step.time}</span>
                 </li>
               ))}
             </ol>
@@ -310,8 +310,8 @@ function PrintStory() {
                 <PaperGrain className="opacity-30" />
                 <AdCard uid={`${uid}a`} className="absolute bottom-3 left-3 z-10 w-[92px] -rotate-2 xl:w-[108px]" />
                 <div className="absolute top-3 right-3 z-10 rotate-2 rounded-[3px] bg-index-card px-3 py-1.5 text-right shadow-[0_4px_10px_rgb(61_41_20/0.18)]">
-                  <p className="font-typewriter text-[9.5px] font-bold tracking-[1.2px] text-stone uppercase">Copies printed</p>
-                  <p data-counter className="font-typewriter text-lg leading-6 font-bold text-ink-warm tabular-nums">
+                  <p className="font-inter text-[9.5px] font-bold tracking-[1.2px] text-stone uppercase">Copies printed</p>
+                  <p data-counter className="font-inter text-lg leading-6 font-bold text-ink-warm tabular-nums">
                     0
                   </p>
                 </div>
@@ -342,7 +342,7 @@ function PrintStory() {
                     {step.stage === "press" && <AdCard uid={`${uid}ma`} compact className="absolute top-2.5 right-2.5 z-10 w-[84px] rotate-2 sm:w-[110px]" />}
                   </div>
                   <div className="px-3 pt-4 pb-3">
-                    <p data-card-in className="font-typewriter text-xs font-bold tracking-[1.3px] text-brand-red uppercase">
+                    <p data-card-in className="font-inter text-xs font-bold tracking-[1.3px] text-brand-red uppercase">
                       {step.number} · {step.time}
                     </p>
                     <h3 data-card-in className="mt-1.5 text-[22px] leading-7 font-bold text-ink-warm">
@@ -455,7 +455,7 @@ function playStage(tl: gsap.core.Timeline, P: Hall, stage: StageKey, at: number,
 
 /* ------------------------------------------------------------------ drawing */
 
-const TYPE = "font-typewriter";
+const TYPE = "font-inter";
 
 /** The whole press hall, cut from card. `viewBox` picks the part shown (the hall on desktop, one stage on phones). */
 function PressHall({ uid, viewBox, className, style }: { uid: string; viewBox: string; className?: string; style?: CSSProperties }) {
@@ -892,7 +892,7 @@ function AdArt() {
     <>
       <rect width="200" height="270" fill="#f8f3e8" />
       <g data-ad-ink="k" fill={INKS[0].color}>
-        <text x="100" y="24" textAnchor="middle" fontFamily="Georgia, 'Times New Roman', serif" fontSize="19" fontWeight="700">
+        <text x="100" y="24" textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="19" fontWeight="700">
           The Morning Paper
         </text>
         <rect x="12" y="31" width="176" height="1.6" />
@@ -903,13 +903,13 @@ function AdArt() {
         <rect x="104" y="44" width="84" height="66" fill="none" stroke={INKS[0].color} strokeWidth="0.8" />
         <rect x="104" y="114" width="70" height="2" opacity="0.5" />
         <rect x="12" y="130" width="176" height="128" fill="none" stroke={INKS[0].color} strokeWidth="1.2" />
-        <text x="160" y="165" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="11" fontWeight="800">
+        <text x="160" y="165" textAnchor="middle" style={{ fontFamily: "var(--font-inter)" }} fontSize="11" fontWeight="800">
           40%
         </text>
-        <text x="160" y="174" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="6.5" fontWeight="700">
+        <text x="160" y="174" textAnchor="middle" style={{ fontFamily: "var(--font-inter)" }} fontSize="6.5" fontWeight="700">
           OFF
         </text>
-        <text x="100" y="246" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="8">
+        <text x="100" y="246" textAnchor="middle" style={{ fontFamily: "var(--font-inter)" }} fontSize="8">
           MG Road showroom · Open 10 am – 9 pm
         </text>
       </g>
@@ -920,7 +920,7 @@ function AdArt() {
         <circle cx="160" cy="166" r="18" />
       </g>
       <g data-ad-ink="m" fill={INKS[2].color} style={multiply}>
-        <text x="100" y="226" textAnchor="middle" fontFamily="'Arial Black', Arial, sans-serif" fontSize="20" fontWeight="900">
+        <text x="100" y="226" textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="20" fontWeight="900">
           FESTIVE SALE
         </text>
         <path d="M34 196 v-18 q0 -6 6 -6 h70 q6 0 6 6 v18 z" />
@@ -928,7 +928,7 @@ function AdArt() {
         <rect x="110" y="182" width="12" height="16" rx="3" />
       </g>
       <g data-ad-ink="y" fill={INKS[3].color} style={multiply}>
-        <text x="100" y="226" textAnchor="middle" fontFamily="'Arial Black', Arial, sans-serif" fontSize="20" fontWeight="900">
+        <text x="100" y="226" textAnchor="middle" style={{ fontFamily: "var(--font-instrument)" }} fontSize="20" fontWeight="900">
           FESTIVE SALE
         </text>
         <path d="M34 196 v-18 q0 -6 6 -6 h70 q6 0 6 6 v18 z" />
@@ -948,7 +948,7 @@ const CAPTIONS = ["Proof · approved", "Plates · imaged", "Paper · threaded", 
 function AdCard({ uid, className, compact = false }: { uid: string; className?: string; compact?: boolean }) {
   return (
     <div data-ad aria-hidden="true" className={cn("pointer-events-none rounded-[4px] bg-index-card p-1.5 shadow-[0_8px_18px_rgb(61_41_20/0.22)]", className)}>
-      <p className="font-typewriter text-[8.5px] font-bold tracking-[1.1px] text-ink-warm uppercase sm:text-[9.5px]">Your ad</p>
+      <p className="font-inter text-[8.5px] font-bold tracking-[1.1px] text-ink-warm uppercase sm:text-[9.5px]">Your ad</p>
       <svg viewBox="0 0 200 270" className="mt-1 block w-full">
         <defs>
           <linearGradient id={`${uid}-fold`} x1="0" y1="0" x2="1" y2="0">
@@ -985,7 +985,7 @@ function AdCard({ uid, className, compact = false }: { uid: string; className?: 
       {!compact && (
         <div className="relative mt-1 h-3.5">
           {CAPTIONS.map((cap) => (
-            <p key={cap} data-ad-cap className="absolute inset-0 font-typewriter text-[8px] font-bold tracking-[0.6px] whitespace-nowrap text-stone uppercase xl:text-[8.5px]">
+            <p key={cap} data-ad-cap className="absolute inset-0 font-inter text-[8px] font-bold tracking-[0.6px] whitespace-nowrap text-stone uppercase xl:text-[8.5px]">
               {cap}
             </p>
           ))}

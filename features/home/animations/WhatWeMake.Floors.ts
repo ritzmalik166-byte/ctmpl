@@ -2,7 +2,6 @@
 
 import gsap from "gsap";
 import { usePuppet, type PartQuery } from "./puppet";
-import { LIFT_DOORS_OPEN } from "./WhatWeMake.Lift";
 
 /**
  * A blink for characters whose eyes are cut out on their own (`eye` parts):
@@ -317,80 +316,56 @@ export function useRadioStudio() {
 }
 
 /**
- * Floor 6 · Events. The singer sings in phrases: his mouth follows the notes,
- * his free arm opens out to the audience from the shoulder and drifts with the
- * melody, his head sways and lifts on the long notes, and he takes a breath
- * (lips closed) between phrases. He blinks, breathes and sways from the feet.
- * The curtains sway in a soft ripple, and as the lift doors open a shower of
- * confetti falls once and stays on the stage floor.
+ * Floor 6 · Web design & development. On the wall a website builds itself:
+ * the code types in line by line, the page's blocks drop into place (and the
+ * phone follows), the cursor glides over and clicks the button, and the LIVE
+ * tag pops; the developer nods along with a little bounce. It holds, clears
+ * and builds again. The settings gear turns all the time; he blinks, breathes
+ * and sways from the feet.
  */
-export function useEventsStage() {
+export function useWebStudio() {
   return usePuppet((q) => {
-    const [singer, head, arm, eyes, curtains, confetti] = [
-      q("singer"), q("head"), q("arm"), q("eye"), q("curtain"), q("confetti"),
+    const [developer, head, eyes, gear, code, site, phoneSite, pointer, cta, live] = [
+      q("developer"), q("head"), q("eye"), q("gear"), q("code"), q("site"), q("phone-site"), q("pointer"), q("cta"), q("live"),
     ];
-    const [beams, bulbs] = [q("beam"), q("bulb")];
 
-    // the song: two phrases, each followed by a breath
-    const song = gsap.timeline({ repeat: -1, delay: 0.4 });
-    const phrase = (at: number, length: number, reach: number) => {
-      const end = at + length;
-      song
-        // the arm rises out to the audience (+ = up), floats on the melody, then settles
-        .to(arm, { rotation: reach, duration: 0.9, ease: "sine.inOut" }, at)
-        .to(arm, { rotation: reach - 3, duration: 0.7, ease: "sine.inOut" }, at + 1.1)
-        .to(arm, { rotation: reach - 1, duration: 0.6, ease: "sine.inOut" }, at + 1.8)
-        .to(arm, { rotation: 0, duration: 0.8, ease: "sine.inOut" }, end - 0.3)
-        // the head sways with the line and lifts a little into it
-        .to(head, { rotation: -1.4, duration: 0.8, ease: "sine.inOut" }, at)
-        .to(head, { rotation: 1, duration: 0.9, ease: "sine.inOut" }, at + 1)
-        .to(head, { rotation: 0, duration: 0.6, ease: "sine.inOut" }, end - 0.2);
-      return end + 0.6;
-    };
-    // (his welcoming arm opens out further, from the shoulder: + = up)
-    const second = phrase(0, 3.4, 5);
-    phrase(second, 3, 3.5);
+    gsap.set(code, { scaleX: 0, transformOrigin: "0% 50%" });
+    gsap.set([...site, ...phoneSite], { opacity: 0, y: -14 });
+    gsap.set(live, { scale: 0, transformOrigin: "50% 50%" });
+    gsap.set(pointer, { opacity: 0, x: -170, y: -110 });
 
-    // the whole figure sways gently to the music, from his feet
-    const sway = gsap.fromTo(singer, { rotation: -0.5 }, { rotation: 0.5, duration: 1.7, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    const build = gsap.timeline({ repeat: -1, delay: 0.5 });
+    build
+      // the code types in, line by line
+      .to(code, { scaleX: 1, duration: 0.3, ease: "power1.out", stagger: 0.22 }, 0)
+      // the page drops into place, block by block, and the phone follows
+      .to(site, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.8)", stagger: 0.2 }, 1)
+      .to(phoneSite, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)", stagger: 0.12 }, 1.8)
+      // the cursor glides over and clicks the button
+      .to(pointer, { opacity: 1, duration: 0.2 }, 3)
+      .to(pointer, { x: 0, y: 0, duration: 0.8, ease: "power2.inOut" }, 3)
+      .to(pointer, { scale: 0.85, transformOrigin: "0% 0%", duration: 0.1, yoyo: true, repeat: 1 }, 3.85)
+      .to(cta, { scale: 0.9, transformOrigin: "50% 50%", duration: 0.1, yoyo: true, repeat: 1 }, 3.85)
+      // it's live: the tag pops, he nods with a little bounce
+      .to(live, { scale: 1, duration: 0.45, ease: "back.out(2.4)" }, 4.05)
+      .to(developer, { yPercent: -0.5, duration: 0.22, ease: "sine.inOut", yoyo: true, repeat: 1 }, 4.05)
+      .to(head, { rotation: 2.4, duration: 0.25, ease: "sine.inOut" }, 4)
+      .to(head, { rotation: -1, duration: 0.3, ease: "sine.inOut" }, 4.25)
+      .to(head, { rotation: 0, duration: 0.4, ease: "sine.inOut" }, 4.6)
+      .to(pointer, { opacity: 0, duration: 0.3 }, 4.6)
+      // hold, then clear the wall for the next build
+      .to([...site, ...phoneSite, ...live], { opacity: 0, duration: 0.4, ease: "power1.in" }, 6.8)
+      .to(code, { scaleX: 0, duration: 0.4, ease: "power1.in" }, 6.8)
+      .set(live, { scale: 0, opacity: 1 }, 7.3)
+      .set([...site, ...phoneSite], { y: -14 }, 7.3)
+      .set(pointer, { x: -170, y: -110 }, 7.3)
+      .to({}, { duration: 0.4 }, 7.3);
 
-    // curtains: a soft ripple from the top, strip by strip
-    const curtainSway = gsap.fromTo(
-      curtains,
-      { skewX: -0.6 },
-      { skewX: 0.6, duration: 2.2, ease: "sine.inOut", stagger: { each: 0.25, yoyo: true, repeat: -1 } }
-    );
-
-    // confetti: waits behind the valance, then showers down once as the lift doors
-    // open, each piece fluttering down on its own, and stays lying on the stage floor
-    gsap.set(confetti, { top: () => `${gsap.utils.random(0.5, 3)}%` });
-    const shower = () => {
-      confetti.forEach((piece) => {
-        const start = gsap.utils.random(0, 1.4); // a gentle shower, not a burst
-        const fall = gsap.utils.random(2.4, 3.2);
-        gsap
-          .timeline({ delay: start })
-          .to(piece, { top: `${gsap.utils.random(86, 96)}%`, rotation: `+=${gsap.utils.random(180, 540)}`, duration: fall, ease: "sine.in" }, 0)
-          .to(piece, { x: gsap.utils.random(6, 14) * (Math.random() < 0.5 ? -1 : 1), duration: fall / 4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0)
-          .to(piece, { scaleY: -1, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: Math.round(fall / 0.25) - 1 }, 0)
-          .to(piece, { scaleY: 0.45, duration: 0.2, ease: "power2.out" }, fall); // lands flat on the floor
-      });
-    };
-    const scene = confetti[0]?.closest('[data-lift="scene"]');
-    const doorsOpen = scene?.closest<HTMLElement>("[data-doors]")?.dataset.doors !== "closed";
-    if (doorsOpen) shower(); // already standing open (e.g. the lift started on this floor)
-    else scene?.addEventListener(LIFT_DOORS_OPEN, shower, { once: true });
-
+    const turning = gsap.to(gear, { rotation: 360, svgOrigin: "742 92", duration: 9, ease: "none", repeat: -1 });
+    const sway = gsap.fromTo(developer, { rotation: -0.4 }, { rotation: 0.4, duration: 2, ease: "sine.inOut", yoyo: true, repeat: -1 });
     const blinking = squashBlink(eyes);
-    const breathing = gsap.to(singer, { scaleY: 1.006, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
-    // the production: the moving heads sweep their beams, each on its own beat; the gala lights twinkle
-    const sweeping = beams.map((b, i) =>
-      gsap.fromTo(b, { rotation: i % 2 ? 12 : -12 }, { rotation: i % 2 ? -12 : 12, transformOrigin: "50% 0%", duration: 2.4 + i * 0.4, ease: "sine.inOut", yoyo: true, repeat: -1 })
-    );
-    const twinkling = bulbs.map((b) =>
-      gsap.to(b, { opacity: 0.35, duration: gsap.utils.random(0.5, 1.2), ease: "sine.inOut", yoyo: true, repeat: -1, delay: gsap.utils.random(0, 1.5) })
-    );
-    return [song, sway, curtainSway, blinking, breathing, ...sweeping, ...twinkling];
+    const breathing = gsap.to(developer, { scaleY: 1.006, duration: 1.9, ease: "sine.inOut", yoyo: true, repeat: -1 });
+    return [build, turning, sway, blinking, breathing];
   });
 }
 

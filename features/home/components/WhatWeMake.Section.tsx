@@ -38,7 +38,7 @@ function WhatWeMakeSection() {
       <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(250,247,242,0.84)]" />
 
-      <div className="site-container flex min-h-0 flex-1 flex-col xl:absolute xl:top-0 xl:left-1/2 xl:h-full xl:w-[1440px] xl:max-w-none xl:-translate-x-1/2 xl:px-0">
+      <div className="site-container flex min-h-0 flex-1 flex-col xl:absolute xl:top-0 xl:left-1/2 xl:h-full xl:w-[calc(1440px+var(--wide))] xl:max-w-none xl:[--wide:0px] min-[87.5rem]:[--wide:83px] xl:-translate-x-1/2 xl:px-0">
         {/* heading */}
         <div className="flex shrink-0 flex-col items-start xl:absolute xl:top-[110px] xl:left-[100px]">
           <div data-wwm="label">

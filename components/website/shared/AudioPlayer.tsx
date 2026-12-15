@@ -56,7 +56,7 @@ function AudioPlayer({ title, length, bars = BARS.length, className }: AudioPlay
               />
             ))}
           </div>
-          <span className="shrink-0 font-typewriter text-xs leading-[13.5px] font-bold text-stone">{length}</span>
+          <span className="shrink-0 font-inter text-xs leading-[13.5px] font-bold text-stone">{length}</span>
         </div>
       </div>
     </div>

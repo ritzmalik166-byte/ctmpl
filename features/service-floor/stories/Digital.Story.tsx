@@ -264,11 +264,11 @@ function DigitalStory() {
               <span data-progress aria-hidden="true" className="absolute top-3.5 bottom-3.5 left-[15px] w-[3px] origin-top scale-y-0 rounded-full bg-marker-green" />
               {steps.map((step) => (
                 <li key={step.number} data-step className="group relative flex items-center gap-3.5 py-1">
-                  <span className="relative z-10 flex size-[33px] shrink-0 items-center justify-center rounded-md border-2 border-[#b9c6cf] bg-paper-wall font-typewriter text-xs font-bold text-stone transition-all duration-300 group-data-active:scale-110 group-data-active:rotate-[-4deg] group-data-active:border-marker-green group-data-active:bg-marker-green group-data-active:text-white group-data-done:border-marker-green group-data-done:text-marker-green">
+                  <span className="relative z-10 flex size-[33px] shrink-0 items-center justify-center rounded-md border-2 border-[#b9c6cf] bg-paper-wall font-inter text-xs font-bold text-stone transition-all duration-300 group-data-active:scale-110 group-data-active:rotate-[-4deg] group-data-active:border-marker-green group-data-active:bg-marker-green group-data-active:text-white group-data-done:border-marker-green group-data-done:text-marker-green">
                     {step.number}
                   </span>
                   <span className="text-lg font-bold text-ink-soft/45 transition-colors duration-300 group-data-active:text-ink-warm group-data-done:text-ink-soft/70">{step.title}</span>
-                  <span className="ml-auto font-typewriter text-[10.5px] font-bold tracking-[1px] text-stone/60 uppercase transition-colors group-data-active:text-marker-green">
+                  <span className="ml-auto font-inter text-[10.5px] font-bold tracking-[1px] text-stone/60 uppercase transition-colors group-data-active:text-marker-green">
                     {step.tag}
                   </span>
                 </li>
@@ -306,9 +306,9 @@ function DigitalStory() {
               <li key={step.number} data-m-step>
                 <MiniPart index={i} />
                 <div data-m-text className="mt-5 flex items-baseline gap-3">
-                  <span className="font-typewriter text-sm font-bold text-marker-green">{step.number}</span>
+                  <span className="font-inter text-sm font-bold text-marker-green">{step.number}</span>
                   <h3 className="text-[22px] leading-7 font-bold text-ink-warm">{step.title}</h3>
-                  <span className="ml-auto font-typewriter text-[10.5px] font-bold tracking-[1px] whitespace-nowrap text-stone uppercase">{step.tag}</span>
+                  <span className="ml-auto font-inter text-[10.5px] font-bold tracking-[1px] whitespace-nowrap text-stone uppercase">{step.tag}</span>
                 </div>
                 <BodyText data-m-text className="mt-2">
                   {step.text}
@@ -364,7 +364,7 @@ function FunnelMachine() {
         </svg>
 
         {/* the LIVE light */}
-        <span data-live className="absolute flex items-center justify-center rounded-full bg-brand-red font-typewriter text-[2cqw] font-bold tracking-[0.2cqw] text-white shadow-[0_0_14px_3px_rgb(229_57_38/0.55)]" style={box(400, 110, 64, 24)}>
+        <span data-live className="absolute flex items-center justify-center rounded-full bg-brand-red font-inter text-[2cqw] font-bold tracking-[0.2cqw] text-white shadow-[0_0_14px_3px_rgb(229_57_38/0.55)]" style={box(400, 110, 64, 24)}>
           LIVE
         </span>
 
@@ -374,16 +374,16 @@ function FunnelMachine() {
           <span data-dial className="absolute inset-0">
             <span className="absolute top-[10%] left-[calc(50%-2px)] h-[42%] w-1 rounded-full bg-brand-red" />
           </span>
-          <span className="absolute -bottom-[34%] w-full text-center font-typewriter text-[1.6cqw] font-bold text-stone">BID</span>
+          <span className="absolute -bottom-[34%] w-full text-center font-inter text-[1.6cqw] font-bold text-stone">BID</span>
         </div>
 
         {/* the filter layers inside the funnel */}
         <div data-layer="keywords" className="absolute flex items-center justify-center rounded-md bg-[repeating-linear-gradient(90deg,#fffdf7_0_10px,#e7dcc6_10px_12px)] shadow-[0_3px_6px_rgb(61_41_20/0.2)]" style={box(98, 184, 344, 30)}>
-          <span className="rounded-sm bg-[#30435c] px-[1cqw] font-typewriter text-[1.8cqw] font-bold tracking-[0.15cqw] text-white">KEYWORD SIEVE</span>
+          <span className="rounded-sm bg-[#30435c] px-[1cqw] font-inter text-[1.8cqw] font-bold tracking-[0.15cqw] text-white">KEYWORD SIEVE</span>
         </div>
         <div data-layer="ads" className="absolute flex items-center justify-center gap-[1.2cqw]" style={box(150, 240, 240, 36)}>
           {["Search ad", "Reel", "Post"].map((ad, i) => (
-            <span key={ad} className="flex h-full flex-1 items-center justify-center rounded-[4px] bg-note-yellow font-typewriter text-[1.6cqw] font-bold text-ink-warm shadow-[0_2px_5px_rgb(61_41_20/0.2)]" style={{ rotate: `${[-3, 2, -2][i]}deg` }}>
+            <span key={ad} className="flex h-full flex-1 items-center justify-center rounded-[4px] bg-note-yellow font-inter text-[1.6cqw] font-bold text-ink-warm shadow-[0_2px_5px_rgb(61_41_20/0.2)]" style={{ rotate: `${[-3, 2, -2][i]}deg` }}>
               {ad}
             </span>
           ))}
@@ -395,7 +395,7 @@ function FunnelMachine() {
             ))}
           </div>
           <div className="flex items-center justify-between px-[1.2cqw] pt-[0.8cqw]">
-            <span className="font-typewriter text-[1.5cqw] font-bold text-ink-warm">Landing page</span>
+            <span className="font-inter text-[1.5cqw] font-bold text-ink-warm">Landing page</span>
             <span className="rounded-full bg-terracotta px-[0.9cqw] text-[1.3cqw] font-bold text-white">Enquire</span>
           </div>
         </div>
@@ -406,7 +406,7 @@ function FunnelMachine() {
             <span
               key={t.label + t.x}
               data-token
-              className="absolute rounded-[4px] px-[1cqw] py-[0.4cqw] font-typewriter text-[1.7cqw] font-bold whitespace-nowrap text-ink-warm shadow-[0_2px_4px_rgb(61_41_20/0.22)]"
+              className="absolute rounded-[4px] px-[1cqw] py-[0.4cqw] font-inter text-[1.7cqw] font-bold whitespace-nowrap text-ink-warm shadow-[0_2px_4px_rgb(61_41_20/0.22)]"
               style={{ left: `${(t.x / STAGE.w) * 100}%`, top: `${(t.y / STAGE.h) * 100}%`, backgroundColor: t.paper, rotate: `${t.r}deg` }}
             >
               {t.label}
@@ -416,7 +416,7 @@ function FunnelMachine() {
             <span
               key={t.label + t.x}
               data-token-b
-              className="absolute rounded-[4px] px-[1cqw] py-[0.4cqw] font-typewriter text-[1.7cqw] font-bold whitespace-nowrap text-ink-warm shadow-[0_2px_4px_rgb(61_41_20/0.22)]"
+              className="absolute rounded-[4px] px-[1cqw] py-[0.4cqw] font-inter text-[1.7cqw] font-bold whitespace-nowrap text-ink-warm shadow-[0_2px_4px_rgb(61_41_20/0.22)]"
               style={{ left: `${(t.x / STAGE.w) * 100}%`, top: `${(t.y / STAGE.h) * 100}%`, backgroundColor: t.paper, rotate: `${t.r}deg` }}
             >
               {t.label}
@@ -425,7 +425,7 @@ function FunnelMachine() {
         </div>
 
         {/* leads landing in the tray */}
-        <span className="absolute font-typewriter text-[2.2cqw] font-bold tracking-[0.3cqw] text-white/80" style={box(250, 486, 60, 24)}>
+        <span className="absolute font-inter text-[2.2cqw] font-bold tracking-[0.3cqw] text-white/80" style={box(250, 486, 60, 24)}>
           IN
         </span>
         <div className="absolute" style={box(178, 400, 184, 60)}>
@@ -433,7 +433,7 @@ function FunnelMachine() {
             <span
               key={l}
               data-lead
-              className="absolute left-[6%] w-[88%] rounded-[3px] bg-index-card px-[1cqw] py-[0.5cqw] font-typewriter text-[1.5cqw] font-bold whitespace-nowrap text-ink-warm shadow-[0_2px_4px_rgb(0_0_0/0.25)]"
+              className="absolute left-[6%] w-[88%] rounded-[3px] bg-index-card px-[1cqw] py-[0.5cqw] font-inter text-[1.5cqw] font-bold whitespace-nowrap text-ink-warm shadow-[0_2px_4px_rgb(0_0_0/0.25)]"
               style={{ top: `${36 - i * 9}%` }}
             >
               <span className="text-marker-green">●</span> {l}
@@ -443,15 +443,15 @@ function FunnelMachine() {
 
         {/* the counter */}
         <div className="absolute rounded-lg bg-[#2a231c] p-[1.4cqw] shadow-[0_6px_14px_rgb(0_0_0/0.25)]" style={box(476, 170, 128, 84)}>
-          <p className="font-typewriter text-[1.5cqw] font-bold tracking-[0.15cqw] text-[#d8b98a] uppercase">Leads this month</p>
-          <p data-counter className="mt-[0.6cqw] font-typewriter text-[5.6cqw] leading-none font-bold text-[#ffcf7a] [text-shadow:0_0_8px_rgb(255_207_122/0.6)]">
+          <p className="font-inter text-[1.5cqw] font-bold tracking-[0.15cqw] text-[#d8b98a] uppercase">Leads this month</p>
+          <p data-counter className="mt-[0.6cqw] font-inter text-[5.6cqw] leading-none font-bold text-[#ffcf7a] [text-shadow:0_0_8px_rgb(255_207_122/0.6)]">
             {digitalStory.leads[1]}
           </p>
         </div>
 
         {/* the growth chart */}
         <div className="absolute rounded-lg bg-index-card p-[1.4cqw] shadow-[0_6px_14px_rgb(61_41_20/0.18)]" style={box(476, 270, 128, 150)}>
-          <p className="font-typewriter text-[1.5cqw] font-bold tracking-[0.15cqw] text-stone uppercase">Growth</p>
+          <p className="font-inter text-[1.5cqw] font-bold tracking-[0.15cqw] text-stone uppercase">Growth</p>
           <div className="absolute inset-x-[10%] bottom-[10%] flex h-[62%] items-end gap-[6%]">
             {[0, 1, 2, 3, 4, 5].map((b) => (
               <span key={b} data-bar className="flex-1 rounded-t-[2px] bg-note-green" style={{ height: `${[42, 58, 60, 78, 90, 100][b]}%` }} />
@@ -466,7 +466,7 @@ function FunnelMachine() {
         <div data-report className="absolute" style={box(430, 118, 176, 330)}>
           <div className="absolute inset-0 rounded-lg bg-[#b98a5c] p-[1.6cqw] pt-[4cqw] shadow-[0_12px_24px_rgb(61_41_20/0.3)]">
             <div className="h-full rounded-[3px] bg-index-card p-[1.6cqw]">
-              <p className="font-typewriter text-[1.6cqw] font-bold tracking-[0.15cqw] text-terracotta-deep uppercase">Monthly report</p>
+              <p className="font-inter text-[1.6cqw] font-bold tracking-[0.15cqw] text-terracotta-deep uppercase">Monthly report</p>
               <p className="mt-[0.6cqw] text-[2.4cqw] leading-tight font-bold text-ink-warm">November</p>
               {[
                 ["Spend", "₹1.2L"],
@@ -485,7 +485,7 @@ function FunnelMachine() {
           <span data-report-clip className="absolute top-[-2%] left-[calc(50%-14%)] h-[8%] w-[28%] rounded-t-lg rounded-b-sm bg-[linear-gradient(180deg,#d9c39a,#b09066)] shadow-[0_3px_6px_rgb(0_0_0/0.25)]" />
           <span
             data-stamp
-            className="absolute right-[-6%] bottom-[16%] rounded-md border-[0.5cqw] border-marker-green bg-notepaper/90 px-[1.4cqw] py-[0.6cqw] font-typewriter text-[2.8cqw] font-bold text-marker-green shadow-[0_3px_8px_rgb(61_41_20/0.2)]"
+            className="absolute right-[-6%] bottom-[16%] rounded-md border-[0.5cqw] border-marker-green bg-notepaper/90 px-[1.4cqw] py-[0.6cqw] font-inter text-[2.8cqw] font-bold text-marker-green shadow-[0_3px_8px_rgb(61_41_20/0.2)]"
           >
             ▲ {digitalStory.growth}
           </span>
@@ -509,7 +509,7 @@ function MiniPart({ index }: { index: number }) {
       {index === 0 && (
         <div className="absolute inset-0 flex flex-wrap content-center items-center justify-center gap-[2cqw] p-[6cqw]">
           {["⌕ flats in noida", "⌕ seo agency", "⌕ 2bhk price", "⌕ near me", "⌕ best reels"].map((k, i) => (
-            <span key={k} data-m-pop className="rounded-[4px] bg-note-blue px-[2.4cqw] py-[1cqw] font-typewriter text-[3.6cqw] font-bold text-ink-warm shadow-[0_2px_4px_rgb(61_41_20/0.2)]" style={{ rotate: `${[-4, 3, -2, 5, -3][i]}deg` }}>
+            <span key={k} data-m-pop className="rounded-[4px] bg-note-blue px-[2.4cqw] py-[1cqw] font-inter text-[3.6cqw] font-bold text-ink-warm shadow-[0_2px_4px_rgb(61_41_20/0.2)]" style={{ rotate: `${[-4, 3, -2, 5, -3][i]}deg` }}>
               {k}
             </span>
           ))}
@@ -518,7 +518,7 @@ function MiniPart({ index }: { index: number }) {
       {index === 1 && (
         <div className="absolute inset-0 flex items-center justify-center gap-[3cqw] p-[6cqw]">
           {["Search ad", "Reel", "Landing page"].map((ad, i) => (
-            <span key={ad} data-m-slide className="flex aspect-[3/4] flex-1 items-end rounded-md bg-notepaper p-[2cqw] font-typewriter text-[3.4cqw] font-bold text-ink-warm shadow-[0_3px_6px_rgb(61_41_20/0.2)]" style={{ rotate: `${[-3, 2, -2][i]}deg`, backgroundColor: ["#fbe7a1", "#f7cfc0", "#fffaf0"][i] }}>
+            <span key={ad} data-m-slide className="flex aspect-[3/4] flex-1 items-end rounded-md bg-notepaper p-[2cqw] font-inter text-[3.4cqw] font-bold text-ink-warm shadow-[0_3px_6px_rgb(61_41_20/0.2)]" style={{ rotate: `${[-3, 2, -2][i]}deg`, backgroundColor: ["#fbe7a1", "#f7cfc0", "#fffaf0"][i] }}>
               {ad}
             </span>
           ))}
@@ -526,11 +526,11 @@ function MiniPart({ index }: { index: number }) {
       )}
       {index === 2 && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <span data-m-pop className="rounded-full bg-brand-red px-[6cqw] py-[3cqw] font-typewriter text-[6cqw] font-bold tracking-[0.6cqw] text-white shadow-[0_0_24px_6px_rgb(229_57_38/0.45)]">
+          <span data-m-pop className="rounded-full bg-brand-red px-[6cqw] py-[3cqw] font-inter text-[6cqw] font-bold tracking-[0.6cqw] text-white shadow-[0_0_24px_6px_rgb(229_57_38/0.45)]">
             LIVE
           </span>
           {["click", "♥", "▶", "share", "★"].map((t, i) => (
-            <span key={t} data-m-drop className="absolute rounded-[4px] bg-note-yellow px-[2cqw] py-[0.8cqw] font-typewriter text-[3.4cqw] font-bold text-ink-warm shadow-[0_2px_4px_rgb(61_41_20/0.2)]" style={{ left: `${[10, 26, 70, 80, 46][i]}%`, top: `${[16, 70, 14, 66, 8][i]}%` }}>
+            <span key={t} data-m-drop className="absolute rounded-[4px] bg-note-yellow px-[2cqw] py-[0.8cqw] font-inter text-[3.4cqw] font-bold text-ink-warm shadow-[0_2px_4px_rgb(61_41_20/0.2)]" style={{ left: `${[10, 26, 70, 80, 46][i]}%`, top: `${[16, 70, 14, 66, 8][i]}%` }}>
               {t}
             </span>
           ))}
@@ -539,7 +539,7 @@ function MiniPart({ index }: { index: number }) {
       {index === 3 && (
         <div className="absolute inset-0 flex flex-col items-center justify-end gap-[1.4cqw] px-[14cqw] pb-[8cqw]">
           {LEADS.slice(0, 4).map((l) => (
-            <span key={l} data-m-drop className="w-full rounded-[3px] bg-index-card px-[2.4cqw] py-[1.2cqw] font-typewriter text-[3.4cqw] font-bold text-ink-warm shadow-[0_2px_4px_rgb(0_0_0/0.2)]">
+            <span key={l} data-m-drop className="w-full rounded-[3px] bg-index-card px-[2.4cqw] py-[1.2cqw] font-inter text-[3.4cqw] font-bold text-ink-warm shadow-[0_2px_4px_rgb(0_0_0/0.2)]">
               <span className="text-marker-green">●</span> {l}
             </span>
           ))}
@@ -559,13 +559,13 @@ function MiniPart({ index }: { index: number }) {
       {index === 5 && (
         <div className="absolute inset-0 flex items-center justify-center">
           <div data-m-pop className="relative w-[54%] rounded-md bg-index-card p-[3cqw] shadow-[0_6px_14px_rgb(61_41_20/0.25)]">
-            <p className="font-typewriter text-[3cqw] font-bold text-terracotta-deep uppercase">Monthly report</p>
+            <p className="font-inter text-[3cqw] font-bold text-terracotta-deep uppercase">Monthly report</p>
             {["Spend ₹1.2L", `Leads ${digitalStory.leads[1]}`, "Cost / lead ₹811"].map((r) => (
               <p key={r} className="mt-[1.6cqw] border-b border-dashed border-[#d9ccb6] pb-[0.8cqw] font-inter text-[3.2cqw] text-stone">
                 {r}
               </p>
             ))}
-            <span data-m-stamp className="absolute -right-[18%] bottom-[8%] rounded-md border-[0.8cqw] border-marker-green bg-notepaper/90 px-[2cqw] py-[1cqw] font-typewriter text-[5cqw] font-bold text-marker-green">
+            <span data-m-stamp className="absolute -right-[18%] bottom-[8%] rounded-md border-[0.8cqw] border-marker-green bg-notepaper/90 px-[2cqw] py-[1cqw] font-inter text-[5cqw] font-bold text-marker-green">
               ▲ {digitalStory.growth}
             </span>
           </div>

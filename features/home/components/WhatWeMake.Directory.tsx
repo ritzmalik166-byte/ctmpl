@@ -28,12 +28,10 @@ function AiTag({ className }: { className?: string }) {
 }
 
 /**
- * Where each floor's cursor clicks (px of its 64 × 64 picture). Each cursor is a tool of that trade, unlike
- * its row's hover scene: a cinema camera (its lens), a ring light (its top), an AI chip (its corner pin), an
- * office printer (the page's corner), studio headphones (the band), an event pass (its clip), a stage
- * spotlight (its lens) and a target (the bullseye).
+ * Each floor's cursor: its service's paper-cut sticker (64 × 64, made from the creatives in
+ * public/images/website/custom-cursor), clicking at its centre.
  */
-const CURSOR_TIPS: Record<number, [number, number]> = { 1: [5, 33], 2: [32, 4], 3: [10, 10], 4: [19, 4], 5: [32, 7], 6: [32, 5], 7: [48, 40], 8: [27, 37] };
+const CURSOR_TIP = "32 32";
 
 type FloorRowProps = { floor: Floor; current: boolean; pending: boolean; onSelect: (floor: number) => void };
 
@@ -50,8 +48,8 @@ function FloorRow({ floor, current, pending, onSelect }: FloorRowProps) {
         onClick={() => onSelect(floor.number)}
         aria-current={current ? "true" : undefined}
         aria-label={`Ride to floor ${floor.number}: ${floor.name}`}
-        // its own cursor: a tool of the floor's trade, clicking at its tip (falls back to the usual hand)
-        style={{ cursor: `url(/images/website/home/what-we-make/cursors/floor-${floor.number}.svg) ${CURSOR_TIPS[floor.number]?.join(" ") ?? "6 6"}, pointer` }}
+        // its own cursor: the floor's sticker (falls back to the usual hand)
+        style={{ cursor: `url(/images/website/home/what-we-make/cursors/floor-${floor.number}.png) ${CURSOR_TIP}, pointer` }}
         className={cn(
           "group relative flex h-14 w-full cursor-pointer items-center gap-4 rounded-[4px] pr-[15px] pl-3 text-left outline-none transition-colors duration-300 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#b84530] md:h-[52px] md:gap-[clamp(10px,1.6vw,16px)] lg:h-full md:pl-[15px] xl:h-[63px] xl:gap-[19px]",
           current ? "bg-[#eee2ca]" : pending ? "bg-[#eee2ca]/55" : "hover:bg-[#eee2ca]/45"

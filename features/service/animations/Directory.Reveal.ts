@@ -16,7 +16,7 @@ const DEAL_GAP = 0.16;
 const DEPTH = [34, 14, 26, 18];
 
 /**
- * /services · 03 The building directory: seven floor cards dealt onto the wall.
+ * /services · 03 The building directory: ten floor cards dealt onto the wall.
  *
  * Entrance, once, as the section scrolls into view:
  *  1. the header: label and plane, headline words in a wave;

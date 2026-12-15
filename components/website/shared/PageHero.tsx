@@ -49,7 +49,8 @@ const COLUMN_X = 101.5;
 function PageHero({ crumb, eyebrow, headline, headlineSize, intro, actions, tint, scene, caption }: PageHeroProps) {
   const [size, leading] = headlineSize;
   const panel = {
-    "--x": `${scene.x - COLUMN_X}px`,
+    // (from the column's right edge, so the scene stays at the right of a wider column on large screens)
+    "--x": `calc(100% - ${1237 - (scene.x - COLUMN_X)}px)`,
     "--y": `${scene.y}px`,
     "--w": `${scene.width}px`,
     aspectRatio: `${scene.width} / ${scene.height}`,
@@ -62,7 +63,7 @@ function PageHero({ crumb, eyebrow, headline, headlineSize, intro, actions, tint
       <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-24 lg:h-[720px] lg:pt-[150px] lg:pb-0`}>
         <div className="relative z-10 lg:w-[600px]">
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap font-typewriter text-xs leading-[13.5px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
+            <ol className="flex flex-wrap font-inter text-xs leading-[13.5px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               <li>
                 <Link href="/" className="hover:underline">
                   Home
