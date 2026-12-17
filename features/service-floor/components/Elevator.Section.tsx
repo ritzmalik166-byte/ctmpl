@@ -8,6 +8,7 @@ import { floorHref, floors, getFloor } from "../constants/floors";
 import { headline as parseHeadline } from "../constants/paper";
 import type { ElevatorProps } from "../types";
 import ElevatorReveal from "./Elevator.Reveal";
+import ElevatorSlider from "./Elevator.Slider";
 
 /** One brass lift door: brushed metal with a fine vertical grain and a recessed panel; the edge at the seam is trimmed in brass. */
 const DOOR =
@@ -30,12 +31,12 @@ function ElevatorSection({
     <ElevatorReveal current={here} className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="beige" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-20 pb-24 lg:h-[688px] lg:pt-[90px] lg:pb-0`}>
+      <Container className={`${DESKTOP_FIT} relative pt-20 pb-24 lg:pt-[90px] lg:pb-[110px]`}>
         <Eyebrow data-head="label">{eyebrow}</Eyebrow>
         <SectionHeading data-head="heading" headline={headline} className="lg:max-w-[900px]" />
 
-        <nav data-lift="board" aria-label="Service floors" className="relative mt-[88px] rounded-xl bg-[#3a3128] p-2.5 shadow-[0_12px_26px_rgb(61_41_20/0.22)] lg:mt-14">
-          <ul className="grid grid-cols-2 gap-3 rounded-lg border-[1.5px] border-[#c9a472] px-[8.5px] py-[10.5px] sm:grid-cols-3 md:grid-cols-5">
+        <nav data-lift="board" aria-label="Service floors" className="relative mt-[88px] rounded-xl bg-[#3a3128] p-2.5 shadow-[0_12px_26px_rgb(61_41_20/0.22)] lg:mt-[84px]">
+          <ElevatorSlider>
             {floors.map((floor) => {
               const isHere = floor.slug === current;
               const plate = (
@@ -65,7 +66,7 @@ function ElevatorSection({
               const plateClass = "flex h-[156px] flex-col rounded-lg px-3.5 pt-3.5 pb-4";
 
               return (
-                <li key={floor.slug}>
+                <li key={floor.slug} className="shrink-0 basis-[44%] snap-start sm:basis-[30%] md:basis-[calc((100%-36px)/4.4)] lg:basis-[calc((100%-48px)/5.4)]">
                   {isHere ? (
                     <div data-lift="plate" data-here="true" aria-current="page" className={cn(plateClass, "bg-[#c9a472]")}>
                       {plate}
@@ -86,7 +87,7 @@ function ElevatorSection({
                 </li>
               );
             })}
-          </ul>
+          </ElevatorSlider>
 
           {/* the floor display over the doors */}
           <div

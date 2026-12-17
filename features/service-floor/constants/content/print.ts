@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import heroScene from "@/public/images/website/services/print/hero-scene.webp";
+import heroScene from "@/public/inner-services/print-service-page.png";
 import { headline } from "../paper";
 import type { FaqProps, HeroProps, IntroProps, OfferProps, RatesProps } from "../../types";
 
@@ -18,10 +18,11 @@ export const printHero: HeroProps = {
     "Every print ad we make is written by a team of brilliant content curators, then placed with our acclaimed print partners such as The Times of India and Hindustan Times.",
   scene: {
     image: heroScene,
-    alt: "Paper-cut print desk: a broadsheet of The Morning Paper pops open on the desk and its centre ad prints itself ink by ink in black, cyan, magenta and yellow before an APPROVED stamp thumps down. Around it sit a fanned magazine, a pinned GRAND OPENING flyer and a little billboard, and fresh copies fold into paper planes and glide away.",
-    x: 648.5,
-    width: 620,
-    height: 500,
+    alt: "Paper-craft illustration of a man in a navy suit in a yellow armchair, legs crossed, reading The CTM Times: a front-page ad reading Book the front page, campaign photos and classifieds. He rustles the pages, peeks over the top and thinks out loud in thought bubbles about front pages, jackets and booking the Times of India and Hindustan Times.",
+    x: 808,
+    width: 460,
+    height: 504,
+    padding: 10,
   },
   caption: { text: "Floor 01 · The print desk", width: 230 },
 };

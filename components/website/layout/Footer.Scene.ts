@@ -132,9 +132,45 @@ export function useFooterScene() {
         return footer.getBoundingClientRect().right - left + 30;
       };
       const [cycle] = posesOf(producer).filter((p) => p.dataset.pose === "walking");
+      // his walk: a frame at a time, drawn into the pose's canvas from the sheet (decoded off the page)
+      const canvas = cycle?.querySelector<HTMLCanvasElement>('[data-part="walk-frame"]');
+      const frames = Number(cycle?.dataset.frames) || 1;
+      const cols = Number(cycle?.dataset.cols) || frames;
+      const rows = Math.ceil(frames / cols);
+      let sheet: ImageBitmap | null = null;
+      const drawFrame = (frame: number) => {
+        const ctx = canvas?.getContext("2d");
+        if (!canvas || !ctx || !sheet) return;
+        // the canvas matches its box in device pixels, so the frame is drawn once, crisp, and not resampled again
+        const w = Math.round(canvas.clientWidth * devicePixelRatio);
+        const h = Math.round(canvas.clientHeight * devicePixelRatio);
+        if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
+        const cw = sheet.width / cols;
+        const ch = sheet.height / rows;
+        ctx.clearRect(0, 0, w, h);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(sheet, (frame % cols) * cw, Math.floor(frame / cols) * ch, cw, ch, 0, 0, w, h);
+      };
+      /** Settles once his walk's sheet is loaded and decoded (or after a while regardless). */
+      let walkReady: Promise<unknown> = Promise.resolve();
       if (!arrived) {
         gsap.set(producer, { x: offstage() });
         gsap.set(posesOf(producer), { opacity: (_: number, p: HTMLElement) => (p.dataset.pose === "walking" ? 1 : 0) });
+        const src = cycle?.dataset.sheet;
+        if (src) {
+          const img = new Image();
+          img.src = src;
+          const loaded = img
+            .decode()
+            .then(() => createImageBitmap(img))
+            .then((bitmap) => {
+              sheet = bitmap;
+              drawFrame(0);
+            })
+            .catch(() => undefined);
+          walkReady = Promise.race([loaded, new Promise((r) => setTimeout(r, 4000))]);
+        }
       }
       /** Built as he sets off, so his distance in is measured then. */
       const buildIntro = () => {
@@ -152,27 +188,37 @@ export function useFooterScene() {
             // nothing to remember it in
           }
         }, 0);
-        // an unhurried stroll that eases to a stop: two steps (one cycle) cover about half his height,
-        // and the frames follow the ground covered, so his feet keep pace as he slows
+        // an unhurried stroll that eases to a stop. The frames follow the ground covered: one cycle (two
+        // steps) is 0.58 of his height, measured off the drawing (his planted foot slides back ~7px a
+        // frame of a 470px cell over 39 frames), so the planted foot stays put on the floor and doesn't
+        // skate; at his top speed that's the video's own 25 frames a second, slowing as he stops
         const distance = offstage();
         const height = producer.offsetHeight;
-        const perCycle = height * 0.55;
-        const walk = gsap.utils.clamp(3.5, 9, distance / (height * 0.3));
-        const strip = cycle?.querySelector<HTMLElement>('[data-part="walk-strip"]');
-        const frames = Number(cycle?.dataset.frames) || 1;
+        const perCycle = height * 0.58;
+        const walk = gsap.utils.clamp(3, 10, distance / (height * 0.24));
+        // he moves a frame's worth of ground with each frame, not smoothly in between: drawn frames
+        // with a gliding body make the planted foot slide and then snap back each frame (a jitter that
+        // grows as he slows). Stepped, the planted foot stays fixed to the floor, as in the video.
+        // (Whole steps, so the last one lands him exactly on his spot; whole device pixels, so his
+        // edges don't shimmer between frames.)
+        const steps = Math.max(1, Math.round(distance / (perCycle / frames)));
+        const step = distance / steps;
+        const px = (v: number) => Math.round(v * devicePixelRatio) / devicePixelRatio;
+        const walked = { steps: 0 };
         let shown = -1;
-        t.fromTo(
-          producer,
-          { x: distance },
+        gsap.set(producer, { x: px(distance) });
+        t.to(
+          walked,
           {
-            x: 0,
+            steps,
             duration: walk,
             ease: "sine.out",
             onUpdate: () => {
-              if (!strip) return;
-              const travelled = distance - Number(gsap.getProperty(producer, "x"));
-              const frame = Math.floor((travelled / perCycle) * frames) % frames;
-              if (frame !== shown) gsap.set(strip, { xPercent: (-100 * (shown = frame)) / frames });
+              const n = Math.floor(walked.steps);
+              if (n === shown) return;
+              shown = n;
+              gsap.set(producer, { x: px(distance - n * step) });
+              drawFrame(n % frames);
             },
           },
           0
@@ -188,11 +234,19 @@ export function useFooterScene() {
       let entered = false;
       let introDone = false;
       let visible = false;
+      /** Set once he's ready to go (his walk decoded), until then nothing plays. */
+      let ready = false;
       const start = contextSafe(() => {
         if (started || !entered || !introDone) return;
         started = true;
-        if (!arrived) current = intro = buildIntro();
-        current.paused(!visible);
+        const go = contextSafe(() => {
+          ready = true;
+          if (!arrived) current = intro = buildIntro();
+          current.paused(!visible);
+        });
+        // (and once the page has caught its breath: the footer coming into view costs the browser a
+        // few hundred ms of work, and his first steps would stutter through it)
+        walkReady.then(() => (arrived ? go() : "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 900 }) : setTimeout(go, 400)));
       });
       // (the scene's own box has no height on wide screens, its people placed against the footer's
       // wall: so it's them that are watched, her and his spot by the board, not the box)
@@ -212,7 +266,7 @@ export function useFooterScene() {
         entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
         visible = seen.size > 0;
         if (visible) entered = true; // in case the trigger's measure is off: being seen is enough
-        if (started) current.paused(!visible);
+        if (ready) current.paused(!visible);
         else start();
       });
       spots.forEach((spot) => observer.observe(spot));
@@ -226,6 +280,7 @@ export function useFooterScene() {
         observer.disconnect();
         intro?.kill();
         loop.kill();
+        sheet?.close();
       };
     },
     { scope: ref }

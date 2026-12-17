@@ -29,7 +29,7 @@ const LOOKS: readonly { paper: PaperColor; pin: PinColor; rotate: number }[] = [
  */
 function ToolboxSection() {
   const ref = useRef<HTMLElement>(null);
-  const { eyebrow, headline, rows, note } = toolbox;
+  const { eyebrow, headline, lead, rows, note } = toolbox;
 
   useGSAP(
     () => {
@@ -59,6 +59,7 @@ function ToolboxSection() {
         <div className="lg:col-span-2">
           <Eyebrow>{eyebrow}</Eyebrow>
           <SectionHeading headline={headline} className="lg:max-w-[820px]" />
+          <BodyText className="mt-5 max-w-[760px]">{lead}</BodyText>
         </div>
 
         {/* the cork board in its wooden frame */}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { links } from "@/features/service-floor/constants/floors";
 import { headline } from "@/features/service-floor/constants/paper";
-import type { FaqProps, IntroProps, OfferProps, ReasonsProps } from "@/features/service-floor/types";
+import type { FaqProps, FinalCtaProps, IntroProps, OfferProps, ReasonsProps } from "@/features/service-floor/types";
 
 /**
  * Floor 04 · Web design & development (/services/web-designing-and-development).
@@ -9,16 +10,22 @@ import type { FaqProps, IntroProps, OfferProps, ReasonsProps } from "@/features/
  */
 
 export const webDesignMetadata: Metadata = {
-  title: "Web Designing and Development Company in Noida, Delhi | Creative Thinks Media",
+  title: "Website Design & Development Company in India | CTM",
   description:
-    "Websites, e-commerce stores, landing pages and web apps, sketched on paper and built for speed by the in-house web team at Creative Thinks Media, Noida.",
+    "Looking for a website design and development company in India? We build responsive, SEO-friendly business websites, e-commerce stores and custom web solutions.",
 };
 
 /** 01 · Hero: the copy beside the web desk. */
 export const webDesignHero = {
-  headline: headline("Websites, [cut, folded and coded] in Noida."),
-  intro:
-    "We sketch it on paper, design it in colour and build it to load in a blink: websites and web apps that look like your brand and work on every screen your customers own.",
+  headline: headline("[Website design and development] company in India."),
+  intro: [
+    "Your website should do more than look good. It should help people understand your business, build trust and take the next step.",
+    "At Creative Thinks Media, we design and develop websites that bring your brand to life. From business websites and e-commerce stores to custom web applications, we combine thoughtful design, reliable development and user-friendly experiences to create websites that work across devices and support your business goals.",
+  ],
+  actions: {
+    primary: { label: "Discuss your project", href: links.contact },
+    secondary: { label: "View our work", href: links.portfolio },
+  },
   caption: "Floor 04 · The web desk",
   /** The handwritten note stuck on the monitor. */
   stickyNote: "ship it Friday!",
@@ -30,18 +37,21 @@ export const webDesignHero = {
 
 /** 02 · Introduction. */
 export const webDesignIntro: IntroProps = {
-  eyebrow: "Web designing company in Noida, Delhi",
-  headline: headline("Your website is your [front desk]. It never closes."),
+  eyebrow: "Website development company in India",
+  headline: headline("Website design services that [put your business first]."),
   paragraphs: [
-    "Before anyone calls you, visits you or buys from you, they look you up. In those first few seconds your website has to say who you are, what you do and why you are worth the call.",
-    "Our web team sits on the same floor as our writers, designers and marketers, so your site is planned, written, designed and built under one roof. You get one team, one timeline and a website that works as hard as your sales team.",
+    "Your website is often the first place people go to learn about your business. What they see, how easily they find information and how smoothly the website works can influence whether they choose to contact you.",
+    "As a website development company in India, we bring design, content and technology together to create websites that make a strong first impression and offer a smooth experience to visitors.",
+    "Our team works closely with you to understand your business, audience and objectives before planning the website. Whether you need a new business website, an online store or a custom-built platform, we focus on creating a solution that fits your requirements.",
+    "From the first design concept to development and launch, we keep the process practical, collaborative and focused on the result.",
   ],
   tags: [
-    { label: "Designed in-house", width: 176 },
-    { label: "Responsive", width: 118 },
-    { label: "SEO-ready", width: 110 },
-    { label: "Fast loading", width: 128 },
-    { label: "Easy to update", width: 146 },
+    { label: "Custom website design" },
+    { label: "Mobile-friendly development" },
+    { label: "SEO-friendly website structure" },
+    { label: "Fast-loading pages" },
+    { label: "User-friendly navigation" },
+    { label: "Easy content management" },
   ],
 };
 
@@ -51,43 +61,43 @@ export const webDesignIntro: IntroProps = {
  * `screen` picks which paper mock-up it shows.
  */
 export const buildDesk = {
-  eyebrow: "How a website gets made",
-  headline: headline("From a [napkin sketch] to a live link, in five desks."),
-  lead: "Scroll through the floor. Every website we build passes the same five desks, and you sign off at each one before it moves on.",
+  eyebrow: "Our website development process",
+  headline: headline("From the first idea to [a website that works]."),
+  lead: "A good website takes more than attractive visuals and clean code. It needs proper planning, thoughtful design and careful development. We follow a step-by-step process to make sure every part of your website serves a purpose.",
   steps: [
     {
       number: "01",
-      title: "The brief",
+      title: "Understanding your requirements",
       duration: "Week 1",
-      text: "We sit with you, ask the awkward questions and map every page on sticky notes: who visits, what they need and what you want them to do.",
+      text: "We start by understanding your business, target audience and expectations. We discuss your website goals, required features, pages and overall direction before moving ahead.",
       screen: "brief",
     },
     {
       number: "02",
-      title: "Wireframes",
+      title: "Planning and wireframing",
       duration: "Week 1–2",
-      text: "Grey boxes before colour. We fix the layout, the order of every section and the path to your enquiry button before anything gets pretty.",
+      text: "Before designing the actual website, we plan its structure. We map out important pages, content sections and navigation so visitors can find what they need without confusion.",
       screen: "wireframe",
     },
     {
       number: "03",
-      title: "Design",
+      title: "UI/UX design",
       duration: "Week 2–3",
-      text: "Your colours, type and photography come in. You see real pages, on desktop and phone, and we revise until they feel like you.",
+      text: "Our designers create layouts that reflect your brand identity and make browsing easy. We focus on clear visual elements, readable content, consistent design and convenient navigation.",
       screen: "design",
     },
     {
       number: "04",
-      title: "Development",
+      title: "Website development",
       duration: "Week 3–5",
-      text: "Our developers hand-build it: clean code, a content system your team can use, forms that reach your inbox and pages that load fast.",
+      text: "Once the design is approved, our developers bring it to life using suitable technologies. We focus on clean development, responsive layouts, functional features and a website your team can manage.",
       screen: "code",
     },
     {
       number: "05",
-      title: "Test and launch",
+      title: "Testing and launch",
       duration: "Week 6",
-      text: "Every page checked on every screen, speed and SEO tuned, then we flip the switch and stay on call while your site settles in.",
+      text: "Before the website goes live, we check its functionality, mobile responsiveness, page speed, forms, navigation and basic SEO elements. After final approval, we launch the website and assist with the handover.",
       screen: "launch",
     },
   ],
@@ -124,90 +134,163 @@ export type BuildScreen = (typeof buildDesk.steps)[number]["screen"];
 
 /** 04 · What we build. */
 export const webDesignOffer: OfferProps = {
-  headline: headline("[Eight kinds] of websites we build."),
-  lead: "Whatever you sell and whoever you sell to, there is a website shape that fits. These are the ones that cross our desk most often.",
+  eyebrow: "Our website design and development services",
+  headline: headline("Website solutions built around [your business needs]."),
+  lead: "Every business has different requirements. Some need a professional online presence, while others need a complete online store or a website with custom functionality. We offer website design and development services for different business needs.",
   markers: "numbers",
   columns: 4,
   items: [
-    { title: "Corporate websites", text: "Who you are, what you do and why you, told clearly enough to win the call." },
-    { title: "E-commerce stores", text: "Catalogues, carts and payments on Shopify, WooCommerce or built to order." },
-    { title: "Landing pages", text: "One page, one offer, one button: built to turn ad clicks into leads." },
-    { title: "Real estate microsites", text: "Project pages with floor plans, price lists, walkthroughs and enquiry forms." },
-    { title: "Web applications", text: "Portals, dashboards and booking tools that do real work for your team." },
-    { title: "WordPress websites", text: "Sites your own team can update, without calling a developer for every change." },
-    { title: "Website redesigns", text: "An old site rebuilt: new look, faster pages, the same Google rankings kept safe." },
-    { title: "Care and maintenance", text: "Updates, backups, security and small changes, looked after every month." },
+    {
+      title: "Corporate website development",
+      text: "Give your business a professional online presence with a website that communicates your services, experience and brand values. We create structured, easy-to-navigate corporate websites that help visitors understand your business and get in touch.",
+    },
+    {
+      title: "E-commerce website development",
+      text: "Take your products online with an e-commerce website designed to make shopping simple. We develop online stores with product catalogues, shopping carts, secure payment integrations and easy order management.",
+    },
+    {
+      title: "Landing page design services",
+      text: "Have a campaign, product or special offer to promote? We create focused landing pages with clear messaging, engaging layouts and visible enquiry or action buttons to help turn visitors into potential customers.",
+    },
+    {
+      title: "Custom website development",
+      text: "When ready-made templates cannot meet your requirements, custom development offers more flexibility. We build websites with features, functionality and layouts planned around your specific business needs.",
+    },
+    {
+      title: "WordPress website development",
+      text: "Need a website that is easy to manage? Our WordPress website development services help businesses create flexible websites with manageable content, custom layouts and useful integrations.",
+    },
+    {
+      title: "Real estate website development",
+      text: "We create websites for real estate businesses, developers and property consultants. From project listings and property details to floor plans, galleries and enquiry forms, we organise information to make property discovery easier.",
+    },
+    {
+      title: "Website redesign and revamp",
+      text: "An outdated website can make your business look less professional than it really is. We redesign existing websites with improved layouts, modern visuals, better navigation and responsive functionality while preserving important URLs and SEO value.",
+    },
+    {
+      title: "Website maintenance and support",
+      text: "A website needs attention even after launch. We help with updates, backups, security checks, content changes and ongoing technical support to keep your website working properly.",
+    },
   ],
 };
 
 /** 05 · Every screen: the same site on a laptop, a tablet and a phone. */
 export const devicesContent = {
-  eyebrow: "Responsive by default",
-  headline: headline("One website, [every screen] your customers own."),
-  lead: "Most of your visitors will meet you on a phone. We design for the thumb first, then let the page stretch out for tablets and big screens.",
+  eyebrow: "Responsive website design",
+  headline: headline("A better website experience on [every screen]."),
+  lead: "People visit websites from different devices, and your website should work comfortably on all of them. Our responsive approach adjusts your content, images, navigation and features to every screen size, with readable text, accessible buttons, well-organised sections and smooth navigation, so your site stays consistent with your brand wherever your customers find you.",
   notes: [
-    { text: "big buttons for thumbs", device: "phone" },
-    { text: "same content, new layout", device: "tablet" },
-    { text: "room to show the work", device: "laptop" },
+    { text: "mobile-first design", device: "phone" },
+    { text: "tablet & desktop ready", device: "tablet" },
+    { text: "one brand, every screen", device: "laptop" },
   ],
 } as const;
 
 /** 06 · The toolbox: the tools on our desk, on two rows of paper tags. */
 export const toolbox = {
-  eyebrow: "The toolbox",
-  headline: headline("The [right tools] for the job, not the trendiest."),
+  eyebrow: "Technology stack",
+  headline: headline("The right technology for [the right website]."),
+  lead: "Every website has different technical requirements. We choose technologies based on your website's purpose, expected functionality, scalability and ease of management, using modern tools and platforms to create websites that are reliable, flexible and ready to grow with your business.",
   rows: [
-    ["Next.js", "React", "WordPress", "Shopify", "WooCommerce", "Laravel", "Node.js", "Tailwind CSS", "PHP"],
-    ["Figma", "MongoDB", "MySQL", "Razorpay", "Google Analytics", "Search Console", "Cloudflare", "AWS", "Vercel"],
+    ["React", "Next.js", "HTML5", "CSS3", "JavaScript", "Node.js", "PHP", "Laravel", "WordPress"],
+    ["Shopify", "WooCommerce", "Figma", "MySQL", "MongoDB", "Payment gateways", "Google Analytics", "Search Console"],
   ],
-  note: "Not sure which one you need? That is our job. Tell us what the site must do and we will pick the stack.",
+  note: "Not sure which platform is right for your project? We can help you choose a suitable technology based on your requirements.",
 } as const;
 
 /** 07 · Why us. */
 export const webDesignReasons: ReasonsProps = {
-  eyebrow: "Why build it with us",
-  headline: headline("Why brands bring their websites to [floor 04]."),
-  columns: 4,
+  eyebrow: "Why choose us",
+  headline: headline("A website development partner who [understands your business]."),
+  lead: "Choosing a website development company is about more than finding someone who can write code. You need a team that understands your business, listens to your ideas and turns them into a website that serves a clear purpose. At Creative Thinks Media, our approach brings creative thinking and technical development together.",
   items: [
     {
-      title: "Words and pictures in-house",
-      text: "Copywriters, designers and photographers sit one desk away, so your site never waits on content.",
+      title: "Design and development under one roof",
+      text: "Our creative and technical teams work together, making it easier to maintain consistency between your website's appearance, content and functionality.",
     },
-    { title: "Built for Google", text: "Clean code, fast pages and proper SEO from day one, not bolted on after launch." },
-    { title: "You can edit it", text: "A simple content system and a short training, so small changes never need a ticket." },
-    { title: "We stay after launch", text: "Hosting, backups, security and updates handled by the people who built it." },
+    {
+      title: "Built around your requirements",
+      text: "We don't believe every business needs the same website. We plan the design, features and structure according to your audience and business objectives.",
+    },
+    {
+      title: "SEO-friendly development",
+      text: "We consider website structure, page hierarchy, metadata, mobile usability and loading performance during development to give search engines a clearer understanding of your website.",
+    },
+    {
+      title: "Responsive across devices",
+      text: "We design websites to provide a comfortable browsing experience across mobile phones, tablets and desktops.",
+    },
+    {
+      title: "Easy to manage",
+      text: "We consider future updates while building your website, so your team can manage everyday content changes without depending on a developer for every small task.",
+    },
+    {
+      title: "Support beyond launch",
+      text: "Our association doesn't have to end when your website goes live. We can assist with maintenance, updates and improvements as your business needs evolve.",
+    },
   ],
 };
 
 /** 08 · FAQ. */
 export const webDesignFaq: FaqProps = {
-  headline: headline("Questions people ask [before they start]."),
-  intro: "Still wondering about something? Ask us on WhatsApp and a real person from the web team will answer.",
+  headline: headline("Things to know before starting your [website project]."),
   items: [
     {
-      question: "How long does a website take?",
+      question: "What does a website design and development company do?",
       answer:
-        "A business website usually takes four to six weeks from the brief to launch. Landing pages can be live in a week; stores and web apps take longer, and we give you a dated plan before we start.",
+        "A website design and development company plans, designs and builds websites for businesses. This includes website layouts, UI/UX design, coding, CMS integration, responsive development, functionality testing and website launch.",
     },
     {
-      question: "How much does a website cost?",
+      question: "How much does website development cost in India?",
       answer:
-        "It depends on the number of pages, the features and whether we write the content. After a short call we send a fixed quote, page by page, so there are no surprises later.",
+        "Website development costs depend on the number of pages, design requirements, functionality, platform and integrations. A simple business website will generally cost less than a custom website or a full-featured e-commerce store. We discuss your requirements before sharing a project estimate.",
     },
     {
-      question: "Will I be able to update the website myself?",
+      question: "How long does it take to develop a website?",
       answer:
-        "Yes. We build on a content system your team can use, show you how it works and hand over a short guide. Bigger changes can stay with us on a care plan.",
+        "A standard business website may take around four to six weeks, depending on the scope, content and design approvals. E-commerce websites and custom development projects may require additional time.",
     },
     {
-      question: "Do you handle hosting, domain and email?",
+      question: "Do you provide WordPress website development services?",
       answer:
-        "We can set up and manage all three, or work with the ones you already have. Either way, the domain and the website stay in your name.",
+        "Yes. We develop WordPress websites for businesses that want flexible designs and easy content management. We can create custom layouts, integrate suitable plugins and configure the website according to your requirements.",
     },
     {
-      question: "Will my new website rank on Google?",
+      question: "Do you offer e-commerce website designing services in Noida?",
       answer:
-        "Every site goes out with clean code, fast pages, titles, descriptions and a sitemap in place. Ranking for competitive searches takes ongoing SEO, which our digital marketing floor can run for you.",
+        "Yes. We offer e-commerce website design and development services for businesses in Noida and other locations. Our solutions can include product pages, shopping carts, payment gateway integration and order management features.",
+    },
+    {
+      question: "Will my website be mobile-friendly?",
+      answer:
+        "Yes. We follow a responsive design approach to make websites work across mobile phones, tablets, laptops and desktop screens. We also test important pages and features on different screen sizes before launch.",
+    },
+    {
+      question: "Do you provide SEO-friendly website development?",
+      answer:
+        "Yes. We consider important technical and on-page SEO elements during development, including website structure, page titles, meta descriptions, heading hierarchy, mobile responsiveness, loading performance and sitemap setup. However, rankings depend on several factors and are not guaranteed through development alone.",
+    },
+    {
+      question: "Can you redesign my existing website?",
+      answer:
+        "Yes. We can redesign your existing website with an improved visual identity, better navigation, updated layouts and improved functionality. We also consider existing URLs, redirects and SEO elements during the redesign process.",
+    },
+    {
+      question: "Do you provide website development services outside Noida?",
+      answer:
+        "Yes. We work with businesses across India, including clients looking for a website development agency in Delhi NCR. Project discussions, planning and coordination can be handled remotely.",
     },
   ],
+};
+
+/** 09 · Final CTA (the meeting room). */
+export const webDesignCta: FinalCtaProps = {
+  headline: headline("Have a website idea? [Let's make it happen.]"),
+  intro: [
+    "Whether you are starting a new business, upgrading an existing website or planning an online store, the right website can make it easier for people to discover your brand and connect with your business.",
+    "Tell us what you have in mind. Our team will understand your requirements and help you plan the next step.",
+  ],
+  action: { label: "Let's discuss your website", href: links.contact },
+  secondaryAction: { label: "Get in touch", href: links.contactPage },
 };

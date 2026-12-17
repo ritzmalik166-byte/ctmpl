@@ -9,8 +9,8 @@ gsap.registerPlugin(useGSAP);
 
 /** Listening to Arjun (to its left): head tipped his way (its hand cupped at its ear), a lean towards him. */
 const LISTEN = { head: { rotation: -2.5 }, robot: { rotation: -1.2 } };
-/** Talking to us: its head is drawn tilted (eye line 14° up to the right), so turned this far it faces straight ahead. */
-const FACE_FORWARD = 14;
+/** Talking to us: its head is drawn tilted (eye line 18° up to the right), so turned this far it faces straight ahead. */
+const FACE_FORWARD = 18;
 
 /** The robot at rest: it breathes, and now and then it blinks (its eyes squash shut for a moment). */
 export function useRobotIdle() {

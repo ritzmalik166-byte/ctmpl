@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import HeroSection from "@/features/service-floor/components/Hero.Section";
-import RadioScene from "@/features/service-floor/scenes/Radio.Scene";
 import IntroSection from "@/features/service-floor/components/Intro.Section";
 import OfferSection from "@/features/service-floor/components/Offer.Section";
 import RadioStory from "@/features/service-floor/stories/Radio.Story";
@@ -11,11 +10,13 @@ import ElevatorSection from "@/features/service-floor/components/Elevator.Sectio
 import MeetingRoomSection from "@/features/service/components/MeetingRoom.Section";
 import { floorLabel } from "@/features/service-floor/constants/floors";
 import {
+  radioCta,
   radioFaq,
   radioHero,
   radioIntro,
   radioMetadata,
   radioOffer,
+  radioPlanning,
   radioRates,
   radioReasons,
 } from "@/features/service-floor/constants/content/radio";
@@ -26,15 +27,16 @@ export const metadata: Metadata = radioMetadata;
 export default function RadioPage() {
   return (
     <>
-      <HeroSection {...radioHero} live={<RadioScene alt={radioHero.scene.alt} />} />
+      <HeroSection {...radioHero} />
       <IntroSection {...radioIntro} />
       <OfferSection {...radioOffer} />
       <RadioStory />
+      <OfferSection {...radioPlanning} />
       <ReasonsSection {...radioReasons} />
       <RatesSection {...radioRates} />
       <FaqSection {...radioFaq} />
       <ElevatorSection current="radio" />
-      <MeetingRoomSection eyebrow={floorLabel("radio")} />
+      <MeetingRoomSection eyebrow={floorLabel("radio")} {...radioCta} />
     </>
   );
 }

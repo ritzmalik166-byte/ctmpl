@@ -9,6 +9,7 @@ import ElevatorSection from "@/features/service-floor/components/Elevator.Sectio
 import MeetingRoomSection from "@/features/service/components/MeetingRoom.Section";
 import { floorLabel } from "@/features/service-floor/constants/floors";
 import {
+  aiServicesCta,
   aiServicesFaq,
   aiServicesHero,
   aiServicesIntro,
@@ -19,7 +20,7 @@ import {
 
 export const metadata: Metadata = aiServicesMetadata;
 
-/** /services/ai-services: the shared service-floor sections only, with placeholder content (navbar and footer come from the site layout). */
+/** /services/ai-services: the shared service-floor sections only, with its own copy (navbar and footer come from the site layout). */
 export default function AiServicesPage() {
   return (
     <>
@@ -29,7 +30,7 @@ export default function AiServicesPage() {
       <ReasonsSection {...aiServicesReasons} />
       <FaqSection {...aiServicesFaq} />
       <ElevatorSection current="ai-services" />
-      <MeetingRoomSection eyebrow={floorLabel("ai-services")} />
+      <MeetingRoomSection eyebrow={floorLabel("ai-services")} {...aiServicesCta} />
     </>
   );
 }

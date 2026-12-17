@@ -49,3 +49,6 @@ next-env.d.ts
 
 # personal work log (not committed)
 /work-log.txt
+
+# temp headless-browser profiles
+/prof-*/

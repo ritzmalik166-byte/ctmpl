@@ -11,6 +11,7 @@ import BuildDeskSection from "@/features/web-design/components/BuildDesk.Section
 import DevicesSection from "@/features/web-design/components/Devices.Section";
 import ToolboxSection from "@/features/web-design/components/Toolbox.Section";
 import {
+  webDesignCta,
   webDesignFaq,
   webDesignIntro,
   webDesignMetadata,
@@ -37,7 +38,7 @@ export default function WebDesigningAndDevelopmentPage() {
       <ReasonsSection {...webDesignReasons} />
       <FaqSection {...webDesignFaq} />
       <ElevatorSection current="web-designing-and-development" />
-      <MeetingRoomSection eyebrow={floorLabel("web-designing-and-development")} />
+      <MeetingRoomSection eyebrow={floorLabel("web-designing-and-development")} {...webDesignCta} />
     </>
   );
 }

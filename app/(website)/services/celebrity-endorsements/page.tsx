@@ -9,6 +9,7 @@ import ElevatorSection from "@/features/service-floor/components/Elevator.Sectio
 import MeetingRoomSection from "@/features/service/components/MeetingRoom.Section";
 import { floorLabel } from "@/features/service-floor/constants/floors";
 import {
+  celebrityEndorsementsCta,
   celebrityEndorsementsFaq,
   celebrityEndorsementsHero,
   celebrityEndorsementsIntro,
@@ -19,7 +20,7 @@ import {
 
 export const metadata: Metadata = celebrityEndorsementsMetadata;
 
-/** /services/celebrity-endorsements: the shared service-floor sections only, with placeholder content (navbar and footer come from the site layout). */
+/** /services/celebrity-endorsements: the shared service-floor sections only, with its own copy (navbar and footer come from the site layout). */
 export default function CelebrityEndorsementsPage() {
   return (
     <>
@@ -29,7 +30,7 @@ export default function CelebrityEndorsementsPage() {
       <ReasonsSection {...celebrityEndorsementsReasons} />
       <FaqSection {...celebrityEndorsementsFaq} />
       <ElevatorSection current="celebrity-endorsements" />
-      <MeetingRoomSection eyebrow={floorLabel("celebrity-endorsements")} />
+      <MeetingRoomSection eyebrow={floorLabel("celebrity-endorsements")} {...celebrityEndorsementsCta} />
     </>
   );
 }

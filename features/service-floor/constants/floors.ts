@@ -36,4 +36,6 @@ export function floorLabel(slug: FloorSlug) {
 export const links = {
   contact: "/#start-a-conversation",
   services: "/services",
+  portfolio: "/portfolio",
+  contactPage: "/contact-us",
 } as const;

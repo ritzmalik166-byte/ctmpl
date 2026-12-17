@@ -9,9 +9,11 @@ import ElevatorSection from "@/features/service-floor/components/Elevator.Sectio
 import MeetingRoomSection from "@/features/service/components/MeetingRoom.Section";
 import { floorLabel } from "@/features/service-floor/constants/floors";
 import {
+  renderingCta,
   renderingFaq,
   renderingHero,
   renderingIntro,
+  renderingMarketing,
   renderingMetadata,
   renderingOffer,
   renderingReasons,
@@ -19,7 +21,7 @@ import {
 
 export const metadata: Metadata = renderingMetadata;
 
-/** /services/3d-rendering-services: the shared service-floor sections only, with placeholder content (navbar and footer come from the site layout). */
+/** /services/3d-rendering-services: the shared service-floor sections only, with its own copy (navbar and footer come from the site layout). */
 export default function Rendering3dPage() {
   return (
     <>
@@ -27,9 +29,10 @@ export default function Rendering3dPage() {
       <IntroSection {...renderingIntro} />
       <OfferSection {...renderingOffer} />
       <ReasonsSection {...renderingReasons} />
+      <IntroSection {...renderingMarketing} />
       <FaqSection {...renderingFaq} />
       <ElevatorSection current="3d-rendering-services" />
-      <MeetingRoomSection eyebrow={floorLabel("3d-rendering-services")} />
+      <MeetingRoomSection eyebrow={floorLabel("3d-rendering-services")} {...renderingCta} />
     </>
   );
 }

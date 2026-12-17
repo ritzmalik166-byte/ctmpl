@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HeroSection from "@/features/service-floor/components/Hero.Section";
-import PrintScene from "@/features/service-floor/scenes/Print.Scene";
+import ReaderScene from "@/features/service-floor/scenes/Reader.Scene";
 import IntroSection from "@/features/service-floor/components/Intro.Section";
 import OfferSection from "@/features/service-floor/components/Offer.Section";
 import PrintStory from "@/features/service-floor/stories/Print.Story";
@@ -24,7 +24,7 @@ export const metadata: Metadata = printMetadata;
 export default function NewspaperAdServicesPage() {
   return (
     <>
-      <HeroSection {...printHero} live={<PrintScene alt={printHero.scene.alt} />} />
+      <HeroSection {...printHero} bare live={<ReaderScene alt={printHero.scene.alt} />} />
       <IntroSection {...printIntro} />
       <OfferSection {...printOffer} />
       <PrintStory />
