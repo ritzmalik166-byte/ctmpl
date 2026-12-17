@@ -229,7 +229,7 @@ export const footerContent = {
       {
         service: "Newspaper advertising",
         talk: [
-          { who: "lead", line: "Back! Is the print ad ready?" },
+          { who: "lead", line: "Back! Is the newspaper ad ready?" },
           { who: "producer", line: "A full page in tomorrow's paper." },
           { who: "lead", line: "And the magazines and hoardings?" },
           { who: "producer", line: "All going live this week!" },

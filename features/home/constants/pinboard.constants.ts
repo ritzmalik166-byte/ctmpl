@@ -21,7 +21,7 @@ export const pinboardCopy = {
 
 /** Three more articles for the board (placeholders until the blog is live). */
 const moreNotes = [
-  { tag: "Print · 25 Sep 2026", title: "Why print ads still earn their place on the table", href: "#" },
+  { tag: "Newspaper ads · 25 Sep 2026", title: "Why print ads still earn their place on the table", href: "#" },
   { tag: "Artists · 18 Sep 2026", title: "Working with artists on a brand campaign", href: "#" },
   { tag: "Production · 11 Sep 2026", title: "Inside a one-day brand film shoot", href: "#" },
 ];

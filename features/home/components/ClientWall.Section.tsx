@@ -25,7 +25,7 @@ const TORN = "polygon(3% 0%,97% 4%,100% 50%,96% 100%,4% 96%,0% 48%)";
 function Frame({ client, n, copy }: { client: WallClient; n: number; copy: boolean }) {
   const style = frameStyles[n % frameStyles.length];
   return (
-    <li data-frame aria-hidden={copy || undefined} className="group relative shrink-0 list-none pt-[14px]" style={{ "--tilt": `${style.tilt}deg` } as CSSProperties}>
+    <li data-frame aria-hidden={copy || undefined} className="group relative shrink-0 list-none pt-[14px] xl:home-zoom" style={{ "--tilt": `${style.tilt}deg` } as CSSProperties}>
       <div className="relative rotate-(--tilt) transition-[rotate,translate,scale] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-2 group-hover:scale-[1.05] group-hover:rotate-0">
         {/* the card frame: coloured paper, its grain, and the shadow it casts on the wall */}
         <div
@@ -101,7 +101,7 @@ function ClientWallSection() {
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(236,224,203,0.72)]" />
 
       <div className="site-container flex flex-wrap items-end justify-between gap-x-10 gap-y-8">
-        <div className="flex max-w-[660px] flex-col gap-4">
+        <div className="flex max-w-[calc(660px*var(--hs))] flex-col gap-4">
           <div data-sr="label" data-sr-flight="left">
             <SectionLabel>{clientWallCopy.label}</SectionLabel>
           </div>
@@ -128,7 +128,7 @@ function ClientWallSection() {
         <div className="relative flex flex-col gap-7 pt-[64px] pb-12 md:gap-9 md:pt-[78px] md:pb-16" role="region" aria-label={clientWallCopy.listLabel}>
           {wallRows.map(({ clients, direction }, r) => (
             <div key={r} data-row data-direction={direction} data-sr={direction < 0 ? "slide-left" : "slide-right"} className="overflow-hidden pt-2 pb-1">
-              <ul data-track className="flex w-max items-start gap-[30px] px-[15px] will-change-transform md:gap-[44px] md:px-[22px] xl:gap-[52px] xl:px-[26px]">
+              <ul data-track className="flex w-max items-start gap-[30px] px-[15px] will-change-transform md:gap-[44px] md:px-[22px] xl:gap-[calc(52px*var(--hs))] xl:px-[calc(26px*var(--hs))]">
                 {[false, true].flatMap((copy) => clients.map((client, i) => <Frame key={`${copy}-${i}`} client={client} n={i * 2 + r} copy={copy} />))}
               </ul>
             </div>

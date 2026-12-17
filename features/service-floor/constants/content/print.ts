@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import heroScene from "@/public/inner-services/print-service-page.png";
+import heroScene from "@/public/images/website/services/print/newspaper-reader.webp"; // 15_Newspaper_Reader.png (2026-12-17)
 import { headline } from "../paper";
 import type { FaqProps, HeroProps, IntroProps, OfferProps, RatesProps } from "../../types";
 
@@ -15,7 +15,7 @@ export const printHero: HeroProps = {
   floor: "newspaper-ad-services",
   headline: headline("[Newspaper] advertising agency in Noida, Delhi."),
   intro:
-    "Every print ad we make is written by a team of brilliant content curators, then placed with our acclaimed print partners such as The Times of India and Hindustan Times.",
+    "Every newspaper ad we make is written by a team of brilliant content curators, then placed with our acclaimed newspaper partners such as The Times of India and Hindustan Times.",
   scene: {
     image: heroScene,
     alt: "Paper-craft illustration of a man in a navy suit in a yellow armchair, legs crossed, reading The CTM Times: a front-page ad reading Book the front page, campaign photos and classifieds. He rustles the pages, peeks over the top and thinks out loud in thought bubbles about front pages, jackets and booking the Times of India and Hindustan Times.",
@@ -28,7 +28,7 @@ export const printHero: HeroProps = {
 };
 
 export const printIntro: IntroProps = {
-  eyebrow: "Print advertising",
+  eyebrow: "Newspaper advertising",
   headline: headline("Alluring copy and creative art that [tell your story]."),
   quote: { author: "Benjamin Franklin", text: "Either write something worth reading or do something worth writing." },
   paragraphs: [
@@ -51,7 +51,7 @@ export const printOffer: OfferProps = {
   items: [
     {
       title: "Classified ads",
-      text: "The most basic form of print advertising, with short and crisp copy placed in dedicated sections of the paper. Easy on the budget and charged by the number of letters, words or lines, they suit budding and established businesses alike.",
+      text: "The most basic form of newspaper advertising, with short and crisp copy placed in dedicated sections of the paper. Easy on the budget and charged by the number of letters, words or lines, they suit budding and established businesses alike.",
     },
     {
       title: "Display ads",

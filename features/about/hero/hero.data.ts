@@ -41,8 +41,8 @@ export const linkedin = {
   name: "Creative Thinks Media",
   line: "Advertising Services · Noida, Uttar Pradesh",
   handle: "linkedin.com/company/ritzmediaworld",
-  about: "An integrated creative and media agency since 2008: print, radio, production, web, artist management, digital and creative, under one roof. Best or nothing.",
-  chips: ["Print", "Radio", "Production", "Digital", "Branding"],
+  about: "An integrated creative and media agency since 2008: newspaper ads, radio, production, web, artist management, digital and creative, under one roof. Best or nothing.",
+  chips: ["Newspaper ads", "Radio", "Production", "Digital", "Branding"],
   tabs: ["Home", "About", "Posts", "Jobs"],
 };
 
@@ -50,7 +50,7 @@ export const youtube = {
   title: "Creative Thinks Media | Company film",
   channel: "RitzMediaWorldCreativeThinksMedia",
   next: [
-    { title: "Print that sells: our newspaper desk", tag: "Print", tint: "#d9483b" },
+    { title: "Print that sells: our newspaper desk", tag: "Newspaper ads", tint: "#d9483b" },
     { title: "On air: making a jingle stick", tag: "Radio", tint: "#3f5b7f" },
     { title: "Behind the shoot: a TVC in a day", tag: "Production", tint: "#8d957b" },
     { title: "From clicks to leads: digital growth", tag: "Digital", tint: "#c99c6b" },

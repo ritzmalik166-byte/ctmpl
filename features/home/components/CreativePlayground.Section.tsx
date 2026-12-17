@@ -31,14 +31,14 @@ function CreativePlaygroundSection() {
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(239,205,170,0.86)]" />
 
       {/* heading + intro (side by side on desktop, as in Figma) */}
-      <div className="site-container flex flex-col gap-5 xl:h-[220px] xl:flex-row xl:items-center xl:gap-[49px]">
-        <div className="flex flex-col gap-4 xl:w-[613px] xl:shrink-0">
+      <div className="site-container flex flex-col gap-5 xl:h-[220px] xl:flex-row xl:items-center xl:gap-[calc(49px*var(--hs))]">
+        <div className="flex flex-col gap-4 xl:w-[calc(613px*var(--hs))] xl:shrink-0">
           <div data-cp="label">
             <SectionLabel>{creativePlaygroundCopy.label}</SectionLabel>
           </div>
           <h2 data-cp="heading" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-tight font-bold text-ink-soft xl:leading-[normal]">{creativePlaygroundCopy.heading}</h2>
         </div>
-        <p data-cp="intro" className="max-w-[575px] font-inter text-lg leading-8 tracking-[-0.3px] text-stone md:text-xl md:leading-9 xl:w-[575px] xl:shrink-0 xl:pt-[100px] xl:text-2xl xl:leading-10">
+        <p data-cp="intro" className="max-w-[calc(575px*var(--hs))] font-inter text-lg leading-8 tracking-[-0.3px] text-stone md:text-xl md:leading-9 xl:w-[calc(575px*var(--hs))] xl:shrink-0 xl:pt-[100px] xl:text-2xl xl:leading-10">
           {creativePlaygroundCopy.intro}
         </p>
       </div>

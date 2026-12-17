@@ -35,9 +35,9 @@ const VIEW = `${r2(-PANEL.inset / S)} ${r2(-TOP / S)} ${r2(PANEL.w / S)} ${r2(PA
 
 /** Where each layer sits in the picture (the files are saved at 75 %). */
 const L = {
-  paper: { x: 275, y: 113, w: 657, h: 533 },
-  hands: { x: 235, y: 321, w: 738, h: 227 },
-  front: { x: 380, y: 544, w: 480, h: 116 },
+  paper: { x: 264, y: 110, w: 670, h: 533 },
+  hands: { x: 223, y: 331, w: 762, h: 229 },
+  front: { x: 377, y: 542, w: 486, h: 121 },
 };
 /** The paper pivots on the middle of its bottom edge (behind the knee). */
 const PIVOT = "600 632";

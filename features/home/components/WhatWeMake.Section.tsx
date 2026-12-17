@@ -9,11 +9,11 @@ import { useWhatWeMakeReveal } from "../animations/WhatWeMake.Reveal";
 import paperWall from "@/public/images/website/home/who-we-are/paper-wall.jpg";
 
 /**
- * "What we make": eight floors, one service on each. Pick one in the building
+ * "What we make": ten floors, one service on each (the same services as the header and footer menus). Pick one in the building
  * directory and the lift rides up to it, its doors opening on that floor's
  * studio, while the floor's details show beside it.
  *
- *  - xl (1280+): the Figma desktop frame ("Eight floors", 1440 wide, 1135 tall so the space
+ *  - xl (1280+): the Figma desktop frame ("Ten floors", 1440 wide, 1135 tall so the space
  *    under "Talk to us" matches the 110px over the heading), to its
  *    coordinates, centred: heading, then the directory, the floor's details and
  *    the lift side by side;
@@ -33,22 +33,22 @@ const [headingFirst, headingRest] = (() => {
 function WhatWeMakeSection() {
   const ref = useWhatWeMakeReveal();
   return (
-    <section ref={ref} id="what-we-make" className="relative isolate flex h-svh min-h-[600px] flex-col overflow-hidden max-lg:h-auto py-[clamp(1.5rem,5svh,3.5rem)] md:min-h-[620px] xl:block xl:h-[1135px] xl:min-h-0 xl:py-0">
+    <section ref={ref} id="what-we-make" className="relative isolate flex h-svh min-h-[600px] flex-col overflow-hidden max-lg:h-auto py-[clamp(1.5rem,5svh,3.5rem)] md:min-h-[620px] xl:block xl:h-[calc(1135px*var(--hs))] xl:min-h-0 xl:py-0">
       {/* paper, washed almost white */}
       <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(250,247,242,0.84)]" />
 
-      <div className="site-container flex min-h-0 flex-1 flex-col xl:absolute xl:top-0 xl:left-1/2 xl:h-full xl:w-[calc(1440px+var(--wide))] xl:max-w-none xl:[--wide:0px] min-[87.5rem]:[--wide:83px] xl:-translate-x-1/2 xl:px-0">
+      <div className="site-container flex min-h-0 flex-1 flex-col xl:absolute xl:top-0 xl:left-1/2 xl:h-full xl:w-[calc((1440px+var(--wide))*var(--hs))] xl:max-w-none xl:[--wide:0px] min-[87.5rem]:[--wide:83px] xl:-translate-x-1/2 xl:px-0">
         {/* heading */}
-        <div className="flex shrink-0 flex-col items-start xl:absolute xl:top-[110px] xl:left-[100px]">
+        <div className="flex shrink-0 flex-col items-start xl:absolute xl:top-[calc(110px*var(--hs))] xl:left-[calc(100px*var(--hs))]">
           <div data-wwm="label">
             <SectionLabel>{whatWeMakeCopy.label}</SectionLabel>
           </div>
           <h2
             data-wwm="heading"
-            className="mt-[clamp(0.75rem,2svh,1.25rem)] max-w-[640px] text-[min(clamp(1.9rem,1.1rem+3.6vw,4rem),6svh)] leading-[1.02] font-bold tracking-[-0.027em] text-[#2d2c27] xl:mt-[14px] xl:w-[900px] xl:max-w-none xl:text-[64px] xl:leading-[65px]"
+            className="mt-[clamp(0.75rem,2svh,1.25rem)] max-w-[640px] text-[min(clamp(1.9rem,1.1rem+3.6vw,4rem),6svh)] leading-[1.02] font-bold tracking-[-0.027em] text-[#2d2c27] xl:mt-[14px] xl:w-[calc(900px*var(--hs))] xl:max-w-none xl:text-[64px] xl:leading-[65px]"
           >
-            {/* two lines: "Eight floors." / "One lift. Press any button." */}
+            {/* two lines: "Ten floors." / "Pick one and ride up." */}
             {headingFirst}
             <br />
             {headingRest}
@@ -65,7 +65,7 @@ function WhatWeMakeSection() {
         </div>
 
         {/* not sure? down to the contact form */}
-        <div className="mt-[clamp(0.75rem,2.5svh,2rem)] flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2.5 xl:absolute xl:top-[985px] xl:left-[101px] xl:mt-0 xl:gap-x-6">
+        <div className="mt-[clamp(0.75rem,2.5svh,2rem)] flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2.5 xl:absolute xl:top-[calc(985px*var(--hs))] xl:left-[calc(101px*var(--hs))] xl:mt-0 xl:gap-x-6">
           <p className="font-inter text-[15px] leading-snug text-[#4e4943] md:text-[clamp(15px,2.2svh,18px)] xl:text-lg">{whatWeMakeCopy.closing}</p>
           <ButtonLink href={whatWeMakeCopy.cta.href}>{whatWeMakeCopy.cta.label}</ButtonLink>
         </div>
