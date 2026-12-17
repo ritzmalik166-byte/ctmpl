@@ -5,9 +5,9 @@ import heroScene from "@/public/images/website/portfolio/hero-scene.webp";
 /** Portfolio (Figma "Portfolio · Desktop", 316:5): the filing room, one drawer per medium. */
 
 export const portfolioMetadata: Metadata = {
-  title: "Our Portfolio | Print, Radio and Ad Films | Creative Thinks Media",
+  title: "Our Portfolio | Newspaper Ads, Radio and Ad Films | Creative Thinks Media",
   description:
-    "Print ads, radio spots and ad films Creative Thinks Media has made for brands across India, filed drawer by drawer.",
+    "Newspaper ads, radio spots and ad films Creative Thinks Media has made for brands across India, filed drawer by drawer.",
 };
 
 export const portfolioHero: PageHeroProps = {
@@ -15,7 +15,7 @@ export const portfolioHero: PageHeroProps = {
   eyebrow: "Our portfolio",
   headline: { before: "Our work, filed ", highlight: "drawer by drawer", after: "." },
   headlineSize: [62, 66],
-  intro: "Print ads, radio spots and ad films we have made for brands across India. Pull out a drawer and Neha will open the case file.",
+  intro: "Newspaper ads, radio spots and ad films we have made for brands across India. Pull out a drawer and Neha will open the case file.",
   actions: [
     { label: "Start a project", href: "/contact-us", width: 185 },
     { label: "See our clients", href: "/clients", width: 185 },
@@ -36,7 +36,7 @@ export const portfolioHero: PageHeroProps = {
 export const portfolioFilter = {
   tabs: [
     { label: "All work", href: "#all-work", width: 125 },
-    { label: "Print", href: "#print", width: 99 },
+    { label: "Newspaper ads", href: "#print", width: 168 },
     { label: "Radio", href: "#radio", width: 99 },
     { label: "Ad-film production", href: "#ad-film-production", width: 211 },
   ],
@@ -70,19 +70,19 @@ export type Drawer = {
 export const printDrawer: Drawer & { samples: readonly WorkSample[] } = {
   id: "print",
   number: "Drawer 01",
-  title: { before: "", highlight: "Print", after: "" },
+  title: { before: "", highlight: "Newspaper ads", after: "" },
   paragraphs: [
-    "Print advertising may be one of the oldest forms of marketing, but it is nowhere near extinction. India became the largest market for print advertising in 2013, publishing and distributing more than 100 million newspaper copies in a single day.",
+    "Newspaper advertising may be one of the oldest forms of marketing, but it is nowhere near extinction. India became the largest market for newspaper advertising in 2013, publishing and distributing more than 100 million newspaper copies in a single day.",
     "We have helped countless organisations get their message in print at the right time and in the right context. We take print very seriously, and there is an internal joke that our employees bleed printing ink, not merely blood.",
   ],
   action: { label: "View more", href: "/services/newspaper-ad-services" },
   tint: "cream",
   height: 890,
   samples: [
-    { label: "Print ad 01", kind: "image", x: 600, y: 96, width: 360, height: 300, rotate: 1.5, slot: 240 },
-    { label: "Print ad 02", kind: "image", x: 984, y: 120, width: 354, height: 260, rotate: -1.2, slot: 200 },
-    { label: "Print ad 03", kind: "image", x: 600, y: 430, width: 250, height: 330, rotate: -1, slot: 270 },
-    { label: "Print ad 04", kind: "image", x: 874, y: 410, width: 464, height: 250, rotate: 1, slot: 190 },
+    { label: "Newspaper ad 01", kind: "image", x: 600, y: 96, width: 360, height: 300, rotate: 1.5, slot: 240 },
+    { label: "Newspaper ad 02", kind: "image", x: 984, y: 120, width: 354, height: 260, rotate: -1.2, slot: 200 },
+    { label: "Newspaper ad 03", kind: "image", x: 600, y: 430, width: 250, height: 330, rotate: -1, slot: 270 },
+    { label: "Newspaper ad 04", kind: "image", x: 874, y: 410, width: 464, height: 250, rotate: 1, slot: 190 },
   ],
 };
 

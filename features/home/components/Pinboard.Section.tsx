@@ -51,7 +51,7 @@ function Note({ tag, title, href, paper, tilt, pin, image }: (typeof pinboardNot
     <a
       href={href}
       data-note-link
-      className="group relative block h-[250px] text-ink-soft no-underline outline-none [transition:z-index_0s_linear_720ms] before:absolute before:-inset-x-4 before:-top-3 before:-bottom-8 before:content-[''] hover:z-10 hover:[transition-delay:0s] focus-visible:z-10 focus-visible:[transition-delay:0s]"
+      className="group relative block h-[250px] xl:h-[calc(250px*var(--hs))] text-ink-soft no-underline outline-none [transition:z-index_0s_linear_720ms] before:absolute before:-inset-x-4 before:-top-3 before:-bottom-8 before:content-[''] hover:z-10 hover:[transition-delay:0s] focus-visible:z-10 focus-visible:[transition-delay:0s]"
       style={{ "--paper": paper, "--tilt": `${tilt}deg` } as CSSProperties}
     >
       {/* swayed by the breeze (GSAP) */}
@@ -60,7 +60,7 @@ function Note({ tag, title, href, paper, tilt, pin, image }: (typeof pinboardNot
         <span className="absolute inset-0 origin-[50%_20px] rounded-[3px] shadow-[0_1px_1px_rgba(58,42,48,0.1),0_8px_16px_-6px_rgba(58,42,48,0.22),0_24px_40px_-24px_rgba(58,42,48,0.38)] transition-[rotate,scale,box-shadow] duration-[720ms] ease-[cubic-bezier(0.65,0,0.25,1)] rotate-(--tilt) will-change-transform group-hover:scale-[1.1] group-hover:rotate-0 group-hover:shadow-[0_2px_3px_rgba(58,42,48,0.12),0_18px_28px_-10px_rgba(58,42,48,0.32),0_40px_60px_-30px_rgba(58,42,48,0.45)] group-focus-visible:scale-[1.1] group-focus-visible:rotate-0 group-focus-visible:ring-2 group-focus-visible:ring-[#b96245] motion-reduce:transition-none">
           {/* beneath the paper: the article's card */}
           <span className="absolute inset-0 flex flex-col overflow-hidden rounded-[3px] bg-[#fbf6ea] bg-[url(/images/website/home/who-we-are/paper-wall.jpg)] bg-size-[360px] px-3 pt-[30px] pb-3 bg-blend-multiply">
-            <span className="relative block h-[100px] shrink-0 overflow-hidden rounded-[2px] shadow-[inset_0_0_0_1px_rgba(58,42,48,0.08)]">
+            <span className="relative block h-[100px] shrink-0 xl:h-[calc(100px*var(--hs))] overflow-hidden rounded-[2px] shadow-[inset_0_0_0_1px_rgba(58,42,48,0.08)]">
               <Image src={image} alt="" fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
             </span>
             <span className="mt-2.5 flex items-center gap-1.5 font-inter text-[10.5px] leading-none font-bold tracking-[0.12em] uppercase">
@@ -167,7 +167,7 @@ function PinboardSection({
           data-sr="rise"
           className="mt-10 rounded-[10px] border-[12px] border-[#a17b57] bg-[#c4986a] bg-[url(/images/website/home/pinboard/cork.webp)] bg-size-[320px] p-6 shadow-[inset_0_0_0_2px_#795739,inset_0_6px_14px_rgba(60,40,20,0.35),0_18px_34px_-14px_rgba(59,48,46,0.45)] sm:p-8 md:mt-12 md:border-[14px] xl:p-14"
         >
-          <div ref={boardRef} className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-[30px] lg:gap-y-10">
+          <div ref={boardRef} className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-[calc(30px*var(--hs))] lg:gap-y-[calc(40px*var(--hs))]">
             {pinboardNotes.map((note) => (
               <Note key={note.title} {...note} />
             ))}

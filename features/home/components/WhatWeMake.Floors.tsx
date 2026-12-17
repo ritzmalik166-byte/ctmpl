@@ -4,6 +4,10 @@ import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { useAiCreativesStudio, useArtistsCarpet, useDigitalGrowth, useFilmStudio, usePrintStudio, useRadioStudio, useReelsStudio, useWebStudio } from "../animations/WhatWeMake.Floors";
 import { floorByNumber, whatWeMakeCopy } from "../constants/whatWeMake.constants";
+import type { FloorSlug } from "@/features/service-floor/constants/floors";
+// the two floors added when the lift took the menu's ten services (2026-12-17): paper-cut scenes generated in Figma
+import contentScene from "@/public/images/website/home/what-we-make/lift/content-marketing/scene.webp";
+import renderingScene from "@/public/images/website/home/what-we-make/lift/3d-rendering/scene.webp";
 import { Layer } from "./Puppet";
 import { AiRoom } from "./WhatWeMake.AiRoom";
 import { ArtistRoom } from "./WhatWeMake.ArtistRoom";
@@ -579,6 +583,7 @@ export function FloorArtworkPreloader() {
     ...RADIO_PANELS.map(({ src }) => ({ src, sizes: "64px" })),
     ...[artistsBackground].map((src) => ({ src, sizes: "330px" })),
     { src: artistsStar, sizes: "150px" },
+    { src: contentScene, sizes: "330px" }, { src: renderingScene, sizes: "330px" },
     ...[digitalWall].map((src) => ({ src, sizes: "330px" })),
     { src: digitalTrend, sizes: "250px" }, { src: digitalHeart, sizes: "48px" }, { src: digitalStar, sizes: "48px" },
     ...[floor3Body, floor3Head, floor3EyeLeft, floor3EyeRight, floor3Forearm, floor3Screen, floor4Body, floor4Head, floor4EyeLeft, floor4EyeRight, floor4Paper, floor5Body, floor5Head, floor5EyeLeft, floor5EyeRight, floor5Arm, floor6Body, floor6Head, floor6EyeLeft, floor6EyeRight, floor7Body, floor7Head, floor7EyeLeft, floor7EyeRight, floor7Forearm, floor8Body, floor8Head, floor8EyeLeft, floor8EyeRight, floor8Forearm].map((src) => ({ src, sizes: "330px" })),
@@ -592,15 +597,45 @@ export function FloorArtworkPreloader() {
   );
 }
 
+/**
+ * A floor drawn as one picture (a paper-cut scene generated for it): the wall
+ * and its person drift in very slowly once the doors open, like a camera
+ * settling, and a soft light sweeps across.
+ */
+function PictureFloor({ src }: { src: StaticImageData }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      <Image src={src} alt="" fill sizes="330px" className="pointer-events-none animate-[floor-settle_9s_ease-out_both] object-cover motion-reduce:animate-none" />
+    </div>
+  );
+}
+
+/** Content marketing: the content lead with her laptop, the blog, the newsletter, posts and the growth chart pinned behind her. */
+export function ContentMarketingFloor() {
+  return <PictureFloor src={contentScene} />;
+}
+
+/** 3D rendering: the visualiser with a model on his tablet, the wireframe cube, the tower model and a rendered room behind him. */
+export function RenderingFloor() {
+  return <PictureFloor src={renderingScene} />;
+}
+
+/** Each service's studio (by its page's slug); the scenes were first drawn for the old floors and moved with their services. */
+const SCENES: Record<FloorSlug, () => ReactNode> = {
+  "newspaper-ad-services": () => <PrintStudioFloor />,
+  radio: () => <RadioStudioFloor />,
+  "content-marketing": () => <ContentMarketingFloor />,
+  "web-designing-and-development": () => <WebStudioFloor />,
+  "celebrity-endorsements": () => <ArtistsCarpetFloor />,
+  "digital-marketing": () => <DigitalGrowthFloor />,
+  "creative-agency": () => <FilmStudioFloor />,
+  "influencer-marketing-agency": () => <ReelsStudioFloor />,
+  "3d-rendering-services": () => <RenderingFloor />,
+  "ai-services": () => <AiCreativesFloor />,
+};
+
 /** The scene for a floor. */
 export function FloorScene({ floor }: { floor: number }) {
-  if (floor === 1) return <FilmStudioFloor />;
-  if (floor === 2) return <ReelsStudioFloor />;
-  if (floor === 3) return <AiCreativesFloor />;
-  if (floor === 4) return <PrintStudioFloor />;
-  if (floor === 5) return <RadioStudioFloor />;
-  if (floor === 6) return <WebStudioFloor />;
-  if (floor === 7) return <ArtistsCarpetFloor />;
-  if (floor === 8) return <DigitalGrowthFloor />;
-  return <ComingSoonFloor floor={floor} />;
+  const scene = SCENES[floorByNumber(floor).slug];
+  return scene ? scene() : <ComingSoonFloor floor={floor} />;
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import heroScene from "@/public/inner-services/radio-service-page.png";
+import heroScene from "@/public/images/website/services/radio/podcast-hosts.webp"; // 17_Podcast_Hosts.png (2026-12-17)
 import { headline } from "../paper";
 import { links } from "../floors";
 import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, RatesProps, ReasonsProps } from "../../types";
@@ -23,7 +23,7 @@ export const radioHero: HeroProps = {
   actions: { primary: { label: "Plan your radio campaign", href: links.contact } },
   scene: {
     image: heroScene,
-    alt: "Paper-craft illustration of two hosts recording a show at a round wooden table: a bearded man in a green blazer and a woman in a plum blazer talk into yellow studio microphones, with a laptop, notebook, books and branded mugs between them.",
+    alt: "Paper-craft podcast hosts at a round wooden table: a bearded man in a green blazer and a woman in a plum blazer talk into yellow studio microphones, with a laptop, notebook, books and mugs between them.",
     x: 598.5,
     width: 650,
     height: 433,

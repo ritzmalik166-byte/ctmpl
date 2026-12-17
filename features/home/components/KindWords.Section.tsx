@@ -52,14 +52,14 @@ function KindWordsSection() {
 
       <div className="xl:absolute xl:top-0 xl:left-1/2 xl:h-full xl:w-[1440px] xl:-translate-x-1/2">
         {/* heading + intro */}
-        <div className="max-xl:site-container relative z-20 flex flex-col gap-5 xl:absolute xl:top-[107px] xl:left-[calc((1440px-min(100vw-2*var(--gutter),var(--container-site)))/2)] xl:flex-row xl:items-center xl:gap-[49px]">
-          <div className="flex flex-col gap-4 xl:w-[545px]">
+        <div className="max-xl:site-container relative z-20 flex flex-col gap-5 xl:absolute xl:top-[107px] xl:left-[calc((1440px-min(100vw-2*var(--gutter),var(--container-site)))/2)] xl:flex-row xl:items-center xl:gap-[calc(49px*var(--hs))]">
+          <div className="flex flex-col gap-4 xl:w-[calc(545px*var(--hs))]">
             <div data-sr="label">
               <SectionLabel>{kindWordsCopy.label}</SectionLabel>
             </div>
             <h2 data-sr="words" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-tight font-bold text-ink-soft capitalize xl:leading-[normal]">{kindWordsCopy.heading}</h2>
           </div>
-          <p data-sr="words" className="max-w-[575px] font-inter text-lg leading-8 tracking-[-0.3px] text-stone md:text-xl md:leading-9 xl:w-[575px] xl:pt-[60px] xl:text-2xl xl:leading-10">
+          <p data-sr="words" className="max-w-[calc(575px*var(--hs))] font-inter text-lg leading-8 tracking-[-0.3px] text-stone md:text-xl md:leading-9 xl:w-[calc(575px*var(--hs))] xl:pt-[60px] xl:text-2xl xl:leading-10">
             {kindWordsCopy.intro}
           </p>
         </div>

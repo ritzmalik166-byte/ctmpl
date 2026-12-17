@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import type { FloorSlug } from "@/features/service-floor/constants/floors";
 
 /**
  * The little paper-cut scene each floor of the directory shows when you hover
@@ -13,7 +14,7 @@ const C = {
 };
 const HEART = "M0 2.4C0-.4 3.6-.8 4 1.9 4.4-.8 8-.4 8 2.4 8 4.8 4 7.2 4 7.2S0 4.8 0 2.4Z";
 
-/** 1 · Brand films and TV ads: a clapperboard snaps shut over a running film strip. */
+/** Creative agency (the old floor 1, brand films and TV ads): a clapperboard snaps shut over a running film strip. */
 function Films() {
   return (
     <>
@@ -46,7 +47,7 @@ function Films() {
   );
 }
 
-/** 2 · Reels: a phone plays a reel while hearts float up off it. */
+/** Influencer marketing (the old Reels floor): a phone plays a reel while hearts float up off it. */
 function Reels() {
   return (
     <>
@@ -62,7 +63,7 @@ function Reels() {
   );
 }
 
-/** 3 · AI creatives: on a monitor, a layout is generated: a scan passes down the screen and the design's blocks compose one by one; the AI chip glows. */
+/** AI services: on a monitor, a layout is generated: a scan passes down the screen and the design's blocks compose one by one; the AI chip glows. */
 function AiCreatives() {
   return (
     <>
@@ -95,7 +96,7 @@ function AiCreatives() {
   );
 }
 
-/** 4 · Print advertising: a newspaper unfolds, then gets stamped NEW. */
+/** Newspaper ads: a newspaper unfolds, then gets stamped NEW. */
 function Print() {
   return (
     <>
@@ -117,7 +118,7 @@ function Print() {
   );
 }
 
-/** 5 · Radio advertising: an on-air mic sends out sound waves. */
+/** Radio: an on-air mic sends out sound waves. */
 function Radio() {
   return (
     <>
@@ -145,7 +146,7 @@ function Radio() {
   );
 }
 
-/** 6 · Web design & development: a browser window: the code types in line by line, the caret blinks and the settings gear turns. */
+/** Web design & development: a browser window: the code types in line by line, the caret blinks and the settings gear turns. */
 function Web() {
   const gear = Array.from({ length: 8 }, (_, i) => {
     const a = (i * Math.PI) / 4;
@@ -179,7 +180,7 @@ function Web() {
   );
 }
 
-/** 7 · Artist management: a talent contract: the signature writes itself on the line, then the SIGNED seal is pressed on. */
+/** Celebrity endorsements (the old artist management floor): a talent contract: the signature writes itself on the line, then the SIGNED seal is pressed on. */
 function Artists() {
   return (
     <>
@@ -209,7 +210,7 @@ function Artists() {
   );
 }
 
-/** 8 · Digital marketing: bars grow and a trend arrow climbs over them. */
+/** Digital marketing: bars grow and a trend arrow climbs over them. */
 function Digital() {
   return (
     <>
@@ -225,14 +226,67 @@ function Digital() {
   );
 }
 
-const SCENES: Record<number, ComponentType> = { 1: Films, 2: Reels, 3: AiCreatives, 4: Print, 5: Radio, 6: Web, 7: Artists, 8: Digital };
+/** Content marketing: an article writes itself line by line, the pencil bobs, a heart floats off it. */
+function Content() {
+  return (
+    <>
+      <rect x="10" y="6" width="38" height="33" rx="2" fill={C.cream} />
+      <rect x="14" y="10" width="14" height="10" rx="1" fill={C.sage} />
+      <path d="M14 20 l5-5 4 3 5-5 V20 Z" fill={C.forest} />
+      {[
+        [31, 11, 13], [31, 15, 10], [14, 24, 30], [14, 28, 26], [14, 32, 20],
+      ].map(([x, y, w], i) => (
+        <rect key={i} className={`fh-block fh-d${Math.min(i + 1, 4)}`} x={x} y={y} width={w} height="2" rx="1" fill={i < 2 ? C.terra : C.inkSoft} opacity={i < 2 ? 1 : 0.55} />
+      ))}
+      <g className="fh-pencil">
+        <path d="M52 34 L62 14 L66 16 L56 36 Z" fill={C.mustard} />
+        <path d="M52 34 L56 36 L52.6 39 Z" fill={C.ink} />
+        <path d="M62 14 L63.4 11.2 L67.4 13.2 L66 16 Z" fill={C.terra} />
+      </g>
+      <path className="fh-heart" transform="translate(42 2)" d={HEART} fill={C.red} />
+    </>
+  );
+}
 
-/** The hover scene for one floor (by its number), placed at the right of its row. */
-export function FloorHoverArt({ floor, className }: { floor: number; className?: string }) {
-  const Scene = SCENES[floor];
+/** 3D rendering: a wireframe cube draws itself edge by edge, its corners pop, then it turns. */
+function Rendering() {
+  const p = { a: [36, 6], b: [52, 14], c: [36, 22], d: [20, 14], e: [36, 38], f: [52, 30], g: [20, 30] } as const;
+  const edges = [["a", "b"], ["b", "c"], ["c", "d"], ["d", "a"], ["c", "e"], ["b", "f"], ["d", "g"], ["g", "e"], ["e", "f"]] as const;
+  return (
+    <g className="fh-turn">
+      <path d="M36 22 L52 14 L52 30 L36 38 Z" fill={C.sage} opacity="0.55" />
+      <path d="M36 22 L20 14 L20 30 L36 38 Z" fill={C.mustard} opacity="0.5" />
+      <path d="M36 6 L52 14 L36 22 L20 14 Z" fill={C.cream} />
+      {edges.map(([from, to], i) => (
+        <path key={i} className="fh-edge" d={`M${p[from][0]} ${p[from][1]} L${p[to][0]} ${p[to][1]}`} pathLength={100} stroke={C.blue} strokeWidth="1.6" strokeLinecap="round" />
+      ))}
+      {Object.values(p).map(([x, y], i) => (
+        <circle key={i} className="fh-vertex" cx={x} cy={y} r="1.7" fill={C.red} />
+      ))}
+    </g>
+  );
+}
+
+/** Each service's prop (by its page's slug); most were drawn for the old floors and moved with their services. */
+const SCENES: Record<FloorSlug, ComponentType> = {
+  "newspaper-ad-services": Print,
+  radio: Radio,
+  "content-marketing": Content,
+  "web-designing-and-development": Web,
+  "celebrity-endorsements": Artists,
+  "digital-marketing": Digital,
+  "creative-agency": Films,
+  "influencer-marketing-agency": Reels,
+  "3d-rendering-services": Rendering,
+  "ai-services": AiCreatives,
+};
+
+/** The hover scene for one floor (by its service), placed at the right of its row. */
+export function FloorHoverArt({ slug, className }: { slug: FloorSlug; className?: string }) {
+  const Scene = SCENES[slug];
   if (!Scene) return null;
   return (
-    <svg data-floor-art={floor} viewBox="0 0 72 44" aria-hidden="true" className={className}>
+    <svg data-floor-art={slug} viewBox="0 0 72 44" aria-hidden="true" className={className}>
       <Scene />
     </svg>
   );

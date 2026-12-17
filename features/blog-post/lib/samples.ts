@@ -74,7 +74,7 @@ export const dummyPost: PublicPost = {
   metaTitle: "How to Plan an Integrated Marketing Campaign | Creative Thinks Media",
   metaDescription: "One idea, planned once and carried across print, radio, video, search and social. The six-step process our Noida agency uses for campaigns that bring in leads.",
   metaKeywords: ["integrated marketing campaign", "advertising agency Noida", "360 degree marketing", "campaign planning", "Creative Thinks Media"],
-  tags: ["Campaign planning", "Integrated marketing", "Print", "Digital", "Agency notes"],
+  tags: ["Campaign planning", "Integrated marketing", "Newspaper ads", "Digital", "Agency notes"],
   category: { name: "Agency", slug: "agency" },
   totalViews: 4280,
   shares: 162,

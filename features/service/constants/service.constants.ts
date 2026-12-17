@@ -55,7 +55,7 @@ export const agencyContent = {
   notes: [
     {
       label: "Conventional",
-      items: ["Newspaper ads", "Radio ads", "TV commercials", "Print advertising", "Events"],
+      items: ["Newspaper ads", "Radio ads", "TV commercials", "Events"],
       color: "yellow",
       pin: "terracotta",
       pinTop: -5,
