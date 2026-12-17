@@ -3,24 +3,26 @@
 import { useRobotIdle, useRobotReaction, useRobotReply } from "../animations/KindWords.Robot";
 import { kindWordsCopy } from "../constants/kindWords.constants";
 import { Layer } from "./Puppet";
-// the robot (robot-updated: cut from "Cardboard robot with a compact fist.png", 1038 × 1515; the old robot files are kept)
-import body from "@/public/images/website/home/kind-words/robot-updated/body-clean.webp"; // (the leftover scraps under the arm cleared, so nothing shows as it gestures)
-import arm from "@/public/images/website/home/kind-words/robot-updated/arm-talk.webp"; // (its hand without the ear it held: the ear stays on the head)
-import head from "@/public/images/website/home/kind-words/robot-updated/head-talk.webp"; // (with its left ear, which the hand used to carry)
-import eyeLeft from "@/public/images/website/home/kind-words/robot-updated/eye-left.webp";
-import eyeRight from "@/public/images/website/home/kind-words/robot-updated/eye-right.webp";
-// the eyes with their irises in the middle: looking straight ahead
-import eyeLeftForward from "@/public/images/website/home/kind-words/robot-updated/eye-left-forward.webp";
-import eyeRightForward from "@/public/images/website/home/kind-words/robot-updated/eye-right-forward.webp";
+// the robot (robot-desk: cut from "Paper Robot at the Listening Desk (1).png", the part above its desk,
+// x 250–1010 × y 0–860 of the 1302 × 1208 art, its torso carried on down behind the room's desk; the older robot files are kept)
+import body from "@/public/images/website/home/kind-words/robot-desk/body.webp"; // (with the jacket filled in behind the shoulder, and the neck carried up under the head)
+import arm from "@/public/images/website/home/kind-words/robot-desk/arm.webp"; // (the raised arm, hand cupped behind its headphone)
+import head from "@/public/images/website/home/kind-words/robot-desk/head.webp"; // (headphones and all; the rim the thumb hid filled in)
+import eyeLeft from "@/public/images/website/home/kind-words/robot-desk/eye-left.webp";
+import eyeRight from "@/public/images/website/home/kind-words/robot-desk/eye-right.webp";
+// the eyes with their pupils in the middle: looking straight ahead
+import eyeLeftForward from "@/public/images/website/home/kind-words/robot-desk/eye-left-forward.webp";
+import eyeRightForward from "@/public/images/website/home/kind-words/robot-desk/eye-right-forward.webp";
 
-/** Its artwork is 1038 × 1515; it is drawn 192 wide at (937, 322) of the room, its middle hidden behind the desk. */
-const sizes = "192px";
-/** Its talking mouth, on the line drawn in its art (px of the artwork): centre, half-width, half-height when open, tilt. */
-const MOUTH = { cx: 526, cy: 448.8, rx: 54, ry: 20, angle: -18 };
+/** Its artwork is 760 × 860; it is drawn 198 wide at (923, 341) of the room, from the waist down behind the desk (its top at y 547). */
+const sizes = "198px";
+/** Its talking mouth, on the slot drawn in its art (px of the artwork): centre, half-width, half-height when open, tilt. */
+const MOUTH = { cx: 449, cy: 316, rx: 38, ry: 15, angle: -20 };
 
 /**
  * The cardboard robot behind the desk, a paper puppet cut from its artwork:
- * one hand up at its head, the other a fist at its chest, its eyes on Arjun.
+ * in its suit and headphones, one hand cupped behind its ear, the other
+ * across its chest.
  * Each time `signal` changes (Arjun starts a new testimonial) it listens
  * carefully for `listen` s, then talks it over for `talk` s: its mouth moves
  * and its hand comes down to explain (see useRobotReaction). In between it
@@ -30,30 +32,34 @@ export function RobotPuppet({ signal, listen, talk }: { signal: number; listen: 
   const idleRef = useRobotIdle();
   const reactionRef = useRobotReaction(signal, listen, talk);
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute top-[322px] left-[937px] h-[280px] w-[192px]">
+    <div aria-hidden="true" className="pointer-events-none absolute top-[341px] left-[923px] h-[224px] w-[198px]">
       <div ref={reactionRef} className="absolute inset-0">
         <div ref={idleRef} className="absolute inset-0">
-          <div data-part="robot" className="absolute inset-0" style={{ transformOrigin: "51.59% 92.21%" }}>
+          <div data-part="robot" className="absolute inset-0" style={{ transformOrigin: "57.89% 94.07%" }}>
             <Layer src={body} sizes={sizes} />
+            {/* the hand cupped behind its headphone, from the shoulder (behind the head) (it comes down to explain when it talks) */}
+            <div data-part="arm" className="absolute inset-0" style={{ transformOrigin: "33.55% 68.02%" }}>
+              <Layer src={arm} sizes={sizes} />
+            </div>
             {/* the head turns at the top of the neck */}
-            <div data-part="head" className="absolute inset-0" style={{ transformOrigin: "50.1% 38.28%" }}>
+            <div data-part="head" className="absolute inset-0" style={{ transformOrigin: "53.95% 46.16%" }}>
               <Layer src={head} sizes={sizes} />
               {/* its eyes: on Arjun as drawn; looking straight ahead (the forward pair) while it talks */}
-              <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "34.68% 23.1%" }}>
+              <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "45.13% 29.19%" }}>
                 <Layer src={eyeLeft} sizes={sizes} />
                 <div data-part="eye-forward" className="absolute inset-0 opacity-0">
                   <Layer src={eyeLeftForward} sizes={sizes} />
                 </div>
               </div>
-              <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "53.95% 19.8%" }}>
+              <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "64.21% 23.84%" }}>
                 <Layer src={eyeRight} sizes={sizes} />
                 <div data-part="eye-forward" className="absolute inset-0 opacity-0">
                   <Layer src={eyeRightForward} sizes={sizes} />
                 </div>
               </div>
-              {/* its mouth, drawn on the line in its art (from 473,466 to 579,431 of the 1038 × 1515 artwork,
-                  18° up): it opens across the line as it talks; shut, only the drawn line shows */}
-              <svg viewBox="0 0 1038 1515" className="absolute inset-0 size-full" aria-hidden="true">
+              {/* its mouth, on the slot drawn in its art (from 413,329 to 485,303 of the 760 × 860 artwork,
+                  20° up): it opens across the slot as it talks; shut, only the drawn slot shows */}
+              <svg viewBox="0 0 760 860" className="absolute inset-0 size-full" aria-hidden="true">
                 <g transform={`rotate(${MOUTH.angle} ${MOUTH.cx} ${MOUTH.cy})`}>
                   <g data-part="robot-mouth" transform={`matrix(1 0 0 0 0 ${MOUTH.cy})`}>
                     <ellipse cx={MOUTH.cx} cy={MOUTH.cy} rx={MOUTH.rx} ry={MOUTH.ry} fill="#3e2615" />
@@ -62,10 +68,6 @@ export function RobotPuppet({ signal, listen, talk }: { signal: number; listen: 
                   </g>
                 </g>
               </svg>
-            </div>
-            {/* the hand up at its head, from the shoulder (it comes down to explain when it talks) */}
-            <div data-part="arm" className="absolute inset-0" style={{ transformOrigin: "28.9% 50.17%" }}>
-              <Layer src={arm} sizes={sizes} />
             </div>
           </div>
         </div>

@@ -9,6 +9,7 @@ import ElevatorSection from "@/features/service-floor/components/Elevator.Sectio
 import MeetingRoomSection from "@/features/service/components/MeetingRoom.Section";
 import { floorLabel } from "@/features/service-floor/constants/floors";
 import {
+  influencerMarketingCta,
   influencerMarketingFaq,
   influencerMarketingHero,
   influencerMarketingIntro,
@@ -19,7 +20,7 @@ import {
 
 export const metadata: Metadata = influencerMarketingMetadata;
 
-/** /services/influencer-marketing-agency: the shared service-floor sections only, with placeholder content (navbar and footer come from the site layout). */
+/** /services/influencer-marketing-agency: the shared service-floor sections only, with its own copy (navbar and footer come from the site layout). */
 export default function InfluencerMarketingPage() {
   return (
     <>
@@ -29,7 +30,7 @@ export default function InfluencerMarketingPage() {
       <ReasonsSection {...influencerMarketingReasons} />
       <FaqSection {...influencerMarketingFaq} />
       <ElevatorSection current="influencer-marketing-agency" />
-      <MeetingRoomSection eyebrow={floorLabel("influencer-marketing-agency")} />
+      <MeetingRoomSection eyebrow={floorLabel("influencer-marketing-agency")} {...influencerMarketingCta} />
     </>
   );
 }

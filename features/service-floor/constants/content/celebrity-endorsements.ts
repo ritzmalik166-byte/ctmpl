@@ -1,25 +1,24 @@
 import type { Metadata } from "next";
 import heroScene from "@/public/images/website/services/artist-management/hero-scene.webp";
 import { headline } from "../paper";
-import type { FaqProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
+import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
 /**
  * Floor 05 · Celebrity endorsements (/services/celebrity-endorsements).
- * Placeholder copy until the final content arrives; the hero borrows the talent-desk scene.
+ * The hero borrows the talent-desk scene.
  */
 
 export const celebrityEndorsementsMetadata: Metadata = {
-  title: "Celebrity Endorsement Agency in Delhi, India | Creative Thinks Media",
+  title: "Celebrity Endorsement Agency in India | Creative Thinks Media",
   description:
-    "Film stars, sports personalities and popular faces for your brand: celebrity selection, negotiation, contracts and shoots handled by Creative Thinks Media.",
+    "Creative Thinks Media is a celebrity endorsement agency in India, helping brands connect with the right celebrities for advertising, promotions and campaigns.",
 };
 
 export const celebrityEndorsementsHero: HeroProps = {
   floor: "celebrity-endorsements",
-  headline: headline("[Celebrity] endorsement agency in Delhi, India."),
-  headlineSize: "md",
+  headline: headline("[Celebrity] endorsement agency in India."),
   intro:
-    "A familiar face can make a brand trusted overnight. We find the right celebrity for your audience and budget, and manage everything from the first call to the final shoot.",
+    "The right celebrity can bring attention to your brand and help people connect with what you offer. At Creative Thinks Media, we help businesses find the right personalities for their brand, audience and campaign goals. From celebrity selection and negotiations to advertising shoots and brand promotions, we manage every step to make your campaign come together smoothly.",
   scene: {
     image: heroScene,
     alt: "Paper-cut pop-up theatre: red curtains part on a vintage microphone under two spotlights, a gold star rises behind it, brand tags get a DEAL! stamp and an agreement signs and seals itself.",
@@ -32,68 +31,124 @@ export const celebrityEndorsementsHero: HeroProps = {
 
 export const celebrityEndorsementsIntro: IntroProps = {
   eyebrow: "Celebrity endorsement agency",
-  headline: headline("The right face for [your brand]."),
+  headline: headline("Give your brand a face [people recognise]."),
   paragraphs: [
-    "Celebrity endorsements work when the star, the product and the audience fit together. Picking the most famous name is not enough; it has to be the most believable one.",
-    "We shortlist celebrities by audience, image and budget, negotiate the deal, draft the agreement and look after the shoot, so your campaign launches on time and without surprises.",
+    "A celebrity endorsement is more than having a famous face in an advertisement. It is about finding someone whose personality, audience and public image make sense for your brand.",
+    "As a celebrity marketing agency, we help businesses explore the right opportunities across Bollywood, television, sports and regional entertainment. Whether you are launching a new product, building brand awareness or planning a large advertising campaign, we help you find the right talent for the job.",
+    "From the first discussion to the final campaign, our team takes care of the coordination, communication and creative execution that bring a celebrity partnership to life.",
   ],
   tags: [
-    { label: "Film stars", width: 108 },
-    { label: "Sports stars", width: 122 },
-    { label: "TV personalities", width: 158 },
-    { label: "Regional icons", width: 146 },
-    { label: "Contracts", width: 104 },
-    { label: "Shoots", width: 82 },
+    { label: "Bollywood celebrities" },
+    { label: "Film & television artists" },
+    { label: "Sports personalities" },
+    { label: "Regional celebrities" },
+    { label: "Brand ambassador management" },
+    { label: "Celebrity advertising shoots" },
   ],
   height: 603,
 };
 
 export const celebrityEndorsementsOffer: OfferProps = {
-  headline: headline("From shortlist to [shoot day]."),
+  eyebrow: "What we offer",
+  headline: headline("From finding the right celebrity to [bringing your campaign to life]."),
+  lead: "Every brand has a different story to tell. We help you find the right celebrity and build an endorsement campaign that communicates your message in a way people can relate to.",
   markers: "numbers",
   items: [
-    { title: "Celebrity selection", text: "A shortlist of faces that match your audience, category and brand values." },
-    { title: "Negotiation", text: "Fees, usage rights and timelines agreed so the deal works for both sides." },
-    { title: "Contracts", text: "Clear agreements covering media, territory, duration and exclusivity." },
-    { title: "Shoot management", text: "Scheduling, travel, hospitality and on-set coordination for the celebrity." },
-    { title: "Campaign rollout", text: "Print, TV, radio and digital creatives built around the endorsement." },
-    { title: "Appearances", text: "Store launches, events and social posts that extend the partnership." },
+    {
+      title: "Celebrity selection",
+      text: "Finding the right celebrity starts with understanding your brand. We shortlist personalities based on your target audience, industry, campaign objectives and budget.",
+    },
+    {
+      title: "Celebrity negotiation",
+      text: "Once the right personality is selected, we coordinate with their management teams to discuss fees, availability, deliverables and campaign requirements.",
+    },
+    {
+      title: "Brand ambassador management",
+      text: "Looking for a familiar face to represent your brand over a longer period? We help businesses plan brand ambassador partnerships, manage communication and coordinate endorsement activities.",
+    },
+    {
+      title: "Celebrity advertising campaigns",
+      text: "From television commercials and print advertisements to digital videos and social media promotions, we help bring your advertising ideas to life with the right celebrity.",
+    },
+    {
+      title: "Celebrity shoot management",
+      text: "A successful shoot needs more than a celebrity and a camera. We coordinate schedules, production requirements, travel arrangements and on-set activities to keep everything organised.",
+    },
+    {
+      title: "Celebrity appearances & promotions",
+      text: "Make your brand events more engaging with celebrity appearances. We coordinate celebrity participation for product launches, store openings, corporate events and promotional activities.",
+    },
   ],
   height: 782,
 };
 
 export const celebrityEndorsementsReasons: ReasonsProps = {
-  eyebrow: "Why choose us",
-  headline: headline("Deals done [the right way]."),
+  eyebrow: "Why choose Creative Thinks Media",
+  headline: headline("Good celebrity partnerships start with [the right planning]."),
+  lead: "Choosing a celebrity is an important brand decision. The personality should connect with your audience, suit your brand image and fit the purpose of your campaign. We focus on getting these details right.",
   columns: 4,
   items: [
-    { title: "Wide network", text: "Years of working with artists, managers and agencies across India." },
-    { title: "Right fit", text: "Recommendations based on audience data, not just popularity." },
-    { title: "Fair budgets", text: "Options for every budget, from national names to regional favourites." },
-    { title: "End to end", text: "One team handles the deal, the creative and the campaign." },
+    {
+      title: "A wide network",
+      text: "We work across the entertainment and media ecosystem, helping brands explore opportunities with film stars, television personalities, sports figures and regional celebrities.",
+    },
+    {
+      title: "The right brand fit",
+      text: "Popularity alone does not make someone the right choice. We consider your audience, industry, brand identity and campaign objectives before recommending suitable personalities.",
+    },
+    {
+      title: "Campaigns across budgets",
+      text: "Every brand has different requirements. We help explore celebrity options according to your campaign scope, expected deliverables and available budget.",
+    },
+    {
+      title: "End-to-end coordination",
+      text: "From celebrity selection and contract discussions to creative development, shoot coordination and campaign execution, we help manage the process under one roof.",
+    },
   ],
   height: 551,
 };
 
 export const celebrityEndorsementsFaq: FaqProps = {
   headline: headline("Questions about [celebrity endorsements]."),
-  intro: "Have a face in mind, or need ideas? Tell us your brand and budget and we will share a shortlist.",
+  intro: "Planning a celebrity campaign for your brand? Here are answers to some common questions that can help you get started.",
   items: [
     {
-      question: "How much does a celebrity endorsement cost?",
-      answer: "It depends on the celebrity, the media you plan to use, the duration and exclusivity. We share options across budgets before anything is signed.",
+      question: "What does a celebrity endorsement agency do?",
+      answer:
+        "A celebrity endorsement agency helps brands find suitable celebrities for advertising and promotional campaigns. It manages celebrity selection, negotiations, agreements, shoot coordination and other campaign-related activities.",
     },
     {
-      question: "How long does it take to sign a celebrity?",
-      answer: "A simple deal can close in two to three weeks; larger campaigns with many media and territories can take longer.",
+      question: "How much does a celebrity endorsement cost in India?",
+      answer:
+        "The cost depends on the celebrity's popularity, campaign duration, media usage, exclusivity, deliverables and other requirements. We help brands explore suitable options based on their budget.",
     },
     {
-      question: "Can we use the celebrity on social media too?",
-      answer: "Yes, if it is included in the agreement. We list every medium and usage right clearly so there are no surprises later.",
+      question: "Can you arrange Bollywood celebrity endorsements?",
+      answer:
+        "Yes. We help brands explore Bollywood celebrity endorsement opportunities based on their campaign objectives, target audience, budget and celebrity availability.",
     },
     {
-      question: "Do you also make the ads?",
-      answer: "Yes. Our creative and production teams can script, shoot and design the whole campaign around the endorsement.",
+      question: "Can you help us find a brand ambassador?",
+      answer:
+        "Yes. We assist businesses in identifying suitable personalities for brand ambassador partnerships and coordinate the related discussions, agreements and promotional activities.",
     },
+    {
+      question: "Do you manage celebrity advertising shoots?",
+      answer:
+        "Yes. Our team can coordinate celebrity advertising shoots, including scheduling, production planning, creative requirements and on-set management.",
+    },
+    {
+      question: "Which industries can benefit from celebrity endorsements?",
+      answer:
+        "Celebrity endorsements can work across industries such as real estate, fashion, lifestyle, FMCG, automobiles, healthcare, education, technology and consumer products. The right approach depends on the brand and its audience.",
+    },
+  ],
+};
+
+export const celebrityEndorsementsCta: FinalCtaProps = {
+  headline: headline("Have a brand in mind? Let's find its [perfect face]."),
+  intro: [
+    "Whether you are planning a celebrity advertisement, looking for a brand ambassador or exploring a celebrity promotion campaign, let's discuss your requirements.",
+    "Tell us about your brand, audience and budget. Our team will help you explore the right possibilities.",
   ],
 };

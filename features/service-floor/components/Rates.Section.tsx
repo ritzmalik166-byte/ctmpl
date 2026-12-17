@@ -18,7 +18,7 @@ function RatesSection({ eyebrow, headline, paragraphs, action, note }: RatesProp
       <PaperWall tint="blue" />
 
       <Container
-        className={`${DESKTOP_FIT} relative grid gap-y-8 pt-20 pb-24 lg:h-[560px] lg:grid-cols-[560px_578px] lg:grid-rows-[auto_1fr] lg:justify-between lg:gap-x-12 lg:gap-y-0 lg:pt-[94px] lg:pb-0`}
+        className={`${DESKTOP_FIT} relative grid gap-y-8 pt-20 pb-24 lg:min-h-[560px] lg:grid-cols-[560px_578px] lg:grid-rows-[auto_1fr] lg:justify-between lg:gap-x-12 lg:gap-y-0 lg:pt-[94px] lg:pb-20`}
       >
         <div data-rates="head" className="relative isolate">
           {/* the red ink splat behind the stamped word (placed by the animation) */}

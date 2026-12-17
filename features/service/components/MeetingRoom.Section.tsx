@@ -15,11 +15,14 @@ const CHALK_UNDERLINE =
 type MeetingRoomProps = {
   eyebrow?: string;
   headline?: Headline;
-  intro?: string;
+  /** One paragraph, or several. */
+  intro?: string | readonly string[];
   /** The wall's wash (Figma: blush on the Service page, blue on Portfolio, Blog and Podcasts). */
   tint?: keyof typeof tints;
   /** The card's first button ("Book the meeting room"; "Suggest a topic" on the Blog page…). */
   action?: { label: string; href: string };
+  /** The card's second button ("WhatsApp us" unless given). */
+  secondaryAction?: { label: string; href: string; external?: boolean };
 };
 
 /**
@@ -34,26 +37,38 @@ function MeetingRoomSection({
   intro = meetingRoomContent.intro,
   tint = "blush",
   action,
+  secondaryAction,
 }: MeetingRoomProps) {
   const { card } = meetingRoomContent;
-  const actions = card.actions.map((item, index) => (index === 0 && action ? { ...item, ...action } : item));
+  const actions = card.actions.map((item, index) => {
+    if (index === 0 && action) return { ...item, ...action };
+    if (index === 1 && secondaryAction) {
+      const { label, href, external } = secondaryAction;
+      return { label, href, variant: item.variant, width: item.width, ...(external ? { external: true as const } : {}) };
+    }
+    return item;
+  });
 
   return (
     <MeetingRoomReveal id="meeting-room" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint={tint} />
 
-      <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:h-[560px] lg:flex-row lg:items-start lg:justify-between lg:pt-[104px] lg:pb-0`}>
+      <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:min-h-[560px] lg:flex-row lg:items-start lg:justify-between lg:pt-[104px] lg:pb-16`}>
         <div data-meet="copy" className="w-full lg:w-[600px]">
           <Eyebrow data-meet="label">{eyebrow}</Eyebrow>
           <SectionHeading data-meet="heading" headline={headline} />
-          <BodyText data-meet="intro" className="mt-6 max-w-[560px]">
-            {intro}
-          </BodyText>
+          <div data-meet="intro" className="mt-6 max-w-[560px]">
+            {(typeof intro === "string" ? [intro] : intro).map((text, index) => (
+              <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
+                {text}
+              </BodyText>
+            ))}
+          </div>
         </div>
 
         {/* 518 × 370, from y 90 of the section, tilted -1.2° */}
         <div data-meet="door" className="relative w-full max-w-[518px] lg:-mt-3.5 lg:-mr-[2.8px] lg:w-[518px] lg:shrink-0">
-          <div data-meet="card" className="relative rounded-[14px] bg-board-green px-6 pt-[45px] pb-10 drop-shadow-note sm:px-[41px] lg:h-[370px] lg:pb-0" style={{ rotate: "-1.2deg" }}>
+          <div data-meet="card" className="relative rounded-[14px] bg-board-green px-6 pt-[45px] pb-10 drop-shadow-note sm:px-[41px] lg:min-h-[370px]" style={{ rotate: "-1.2deg" }}>
             <Tape data-meet="tape" width={90} rotate={1} className="-top-px left-[calc(50%-39.5px)]" />
 
             {/* the door sign on its string: FREE, flipping to YOURS */}
@@ -90,7 +105,7 @@ function MeetingRoomSection({
               </a>
             </p>
 
-            <div className="mt-7 flex flex-col gap-3.5 sm:flex-row">
+            <div className="mt-7 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap">
               {actions.map((action) => (
                 <ButtonLink
                   key={action.label}
@@ -99,7 +114,7 @@ function MeetingRoomSection({
                   variant={action.variant}
                   {...("external" in action ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   style={{ "--w": `${action.width}px` } as CSSProperties}
-                  className="max-sm:w-full sm:w-(--w)"
+                  className="max-sm:w-full sm:min-w-(--w) sm:px-7"
                 >
                   {action.label}
                 </ButtonLink>

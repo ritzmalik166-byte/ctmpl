@@ -30,11 +30,11 @@ import floor5Head from "@/public/images/website/home/what-we-make/lift/floor5-ne
 import floor5EyeLeft from "@/public/images/website/home/what-we-make/lift/floor5-new/eye-left.webp";
 import floor5EyeRight from "@/public/images/website/home/what-we-make/lift/floor5-new/eye-right.webp";
 import floor5Arm from "@/public/images/website/home/what-we-make/lift/floor5-new/arm.webp";
-// floor 6: the web developer (floor6-web, cut from its "Paper-cut web developer.png" into a puppet on the 880 x 1180 car)
-import floor6Body from "@/public/images/website/home/what-we-make/lift/floor6-web/body.webp";
-import floor6Head from "@/public/images/website/home/what-we-make/lift/floor6-web/head.webp";
-import floor6EyeLeft from "@/public/images/website/home/what-we-make/lift/floor6-web/eye-left.webp";
-import floor6EyeRight from "@/public/images/website/home/what-we-make/lift/floor6-web/eye-right.webp";
+// floor 6: the web developer (floor6-dev, cut from lift/web-development.png into a puppet on the 880 x 1180 car)
+import floor6Body from "@/public/images/website/home/what-we-make/lift/floor6-dev/body.webp";
+import floor6Head from "@/public/images/website/home/what-we-make/lift/floor6-dev/head.webp";
+import floor6EyeLeft from "@/public/images/website/home/what-we-make/lift/floor6-dev/eye-left.webp";
+import floor6EyeRight from "@/public/images/website/home/what-we-make/lift/floor6-dev/eye-right.webp";
 import floor7Body from "@/public/images/website/home/what-we-make/lift/floor7-new/body.webp";
 import floor7Head from "@/public/images/website/home/what-we-make/lift/floor7-new/head.webp";
 import floor7EyeLeft from "@/public/images/website/home/what-we-make/lift/floor7-new/eye-left.webp";
@@ -431,7 +431,7 @@ export function WebStudioFloor() {
     <div ref={ref} className="absolute inset-0 overflow-hidden">
       <WebRoom />
       {/* the developer, laptop in one arm, a thumbs-up with the other */}
-      <CutCharacter part="developer" feet="51.14% 97.12%" body={floor6Body} head={floor6Head} headOrigin="48.87% 34.23%" eyes={[{ src: floor6EyeLeft, origin: "46.42% 28.45%" }, { src: floor6EyeRight, origin: "50.89% 28.14%" }]} parts={[]} />
+      <CutCharacter part="developer" feet="51.99% 97.03%" body={floor6Body} head={floor6Head} headOrigin="49.15% 32.99%" eyes={[{ src: floor6EyeLeft, origin: "46.94% 28.1%" }, { src: floor6EyeRight, origin: "51.29% 27.76%" }]} parts={[]} />
     </div>
   );
 }

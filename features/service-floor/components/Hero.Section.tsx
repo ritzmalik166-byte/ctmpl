@@ -18,15 +18,18 @@ import HeroReveal from "./Hero.Reveal";
  * on a framed panel on the right, taped up, with a pinned caption.
  * Desktop (lg+) is the Figma 1440 frame; below it the scene drops under the copy.
  * Pass `live` (a scene drawn and animated in code, on the same stage size) to
- * show it in the panel instead of the static picture. The entrance is in
- * Hero.Reveal.
+ * show it in the panel instead of the static picture. Pass `bare` to show the
+ * scene on its own: no frame, border, backing card, tape or caption, and
+ * nothing clipped. The entrance is in Hero.Reveal.
  */
-function HeroSection({ floor, headline, headlineSize = "lg", intro, scene, caption, live }: HeroProps & { live?: ReactNode }) {
+function HeroSection({ floor, headline, headlineSize = "lg", tagline, intro, actions, scene, caption, live, bare = false }: HeroProps & { live?: ReactNode; bare?: boolean }) {
   const { name } = getFloor(floor);
   const breadcrumb = [
     { label: "Home", href: "/" },
     { label: "Services", href: links.services },
   ];
+  const primary = actions?.primary ?? { label: "Start a project", href: links.contact };
+  const secondary = actions?.secondary ?? { label: "All services", href: links.services };
   const panel = {
     "--x": `${scene.x}px`,
     "--w": `${scene.width}px`,
@@ -37,7 +40,7 @@ function HeroSection({ floor, headline, headlineSize = "lg", intro, scene, capti
     <HeroReveal id="floor" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="beige" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-24 lg:h-[720px] lg:pt-[150px] lg:pb-0`}>
+      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-24 lg:min-h-[720px] lg:pt-[150px] lg:pb-20`}>
         <div className="relative z-10 lg:w-[600px]">
           <nav data-hero="crumbs" aria-label="Breadcrumb">
             <ol className="flex flex-wrap font-inter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
@@ -65,14 +68,21 @@ function HeroSection({ floor, headline, headlineSize = "lg", intro, scene, capti
             <HeadlineText headline={headline} />
           </h1>
 
-          <BodyText data-hero="intro" className="mt-[26px] max-w-[560px]">{intro}</BodyText>
+          <div data-hero="intro" className="mt-[26px] max-w-[560px]">
+            {tagline && <p className="mb-3 text-xl leading-7 font-semibold text-ink sm:text-[22px] sm:leading-[30px]">{tagline}</p>}
+            {(typeof intro === "string" ? [intro] : intro).map((text, index) => (
+              <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
+                {text}
+              </BodyText>
+            ))}
+          </div>
 
           <div data-hero="actions" className="mt-[34px] flex flex-col gap-3.5 sm:flex-row">
-            <ButtonLink href={links.contact} variant="gradient" className="max-sm:w-full sm:w-[185px]">
-              Start a project
+            <ButtonLink href={primary.href} variant="gradient" className="max-sm:w-full sm:min-w-[185px]">
+              {primary.label}
             </ButtonLink>
-            <ButtonLink href={links.services} variant="paper" className="max-sm:w-full sm:w-[159.2px]">
-              All services
+            <ButtonLink href={secondary.href} variant="paper" className="max-sm:w-full sm:min-w-[159.2px]">
+              {secondary.label}
             </ButtonLink>
           </div>
         </div>
@@ -89,25 +99,29 @@ function HeroSection({ floor, headline, headlineSize = "lg", intro, scene, capti
 
         {/* the scene panel: Figma x varies by floor, always 132 px from the top */}
         <div data-hero="panel" className="relative mx-auto mt-16 w-full max-w-(--w) lg:absolute lg:top-[132px] lg:left-(--x) lg:mt-0 lg:w-(--w)" style={panel}>
-          <div aria-hidden="true" className="absolute inset-0 translate-x-3.5 translate-y-4 rounded-[28px] bg-[#e8d9c2]" />
-          <div className="relative size-full overflow-hidden rounded-[28px] bg-[#efe6d6] shadow-[0_14px_30px_rgb(61_41_20/0.18)]">
+          {!bare && <div aria-hidden="true" className="absolute inset-0 translate-x-3.5 translate-y-4 rounded-[28px] bg-[#e8d9c2]" />}
+          <div className={cn("relative size-full", !bare && "overflow-hidden rounded-[28px] bg-[#efe6d6] shadow-[0_14px_30px_rgb(61_41_20/0.18)]")}>
             {live ?? (
-              <Image
-                src={scene.image}
-                alt={scene.alt}
-                fill
-                sizes={`(min-width: 1024px) ${scene.width}px, 100vw`}
-                loading="eager"
-                fetchPriority="high"
-                className="object-cover"
-              />
+              <div className="absolute" style={{ inset: scene.padding ? 10 + scene.padding : 0 }}>
+                <Image
+                  src={scene.image}
+                  alt={scene.alt}
+                  fill
+                  sizes={`(min-width: 1024px) ${scene.width}px, 100vw`}
+                  loading="eager"
+                  fetchPriority="high"
+                  className={scene.padding ? "object-contain" : "object-cover"}
+                />
+              </div>
             )}
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-40 rounded-[28px] border-10 border-white" />
+            {!bare && <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-40 rounded-[28px] border-10 border-white" />}
           </div>
 
-          <Tape data-hero="tape" width={90} rotate={3} className="top-[-7.5px] left-[calc(50%-40.5px)]" />
+          {!bare && (
+            <>
+              <Tape data-hero="tape" width={90} rotate={3} className="top-[-7.5px] left-[calc(50%-40.5px)]" />
 
-          {/* the note grows with its text (never narrower than its Figma width), so no floor's caption runs off the paper */}
+              {/* the note grows with its text (never narrower than its Figma width), so no floor's caption runs off the paper */}
           <div
             data-hero="caption"
             className="absolute top-[calc(100%-50px)] -left-2 z-50 w-max max-w-[calc(100vw-24px)] sm:-left-[35.8px]"
@@ -117,7 +131,9 @@ function HeroSection({ floor, headline, headlineSize = "lg", intro, scene, capti
               <p className="font-instrument text-xl leading-[30.2px] font-bold whitespace-nowrap text-marker-navy sm:text-2xl">{caption.text}</p>
             </Note>
             <Pin color="red" className="-top-[15px] left-[calc(50%-5.2px)]" />
-          </div>
+              </div>
+            </>
+          )}
         </div>
       </Container>
     </HeroReveal>

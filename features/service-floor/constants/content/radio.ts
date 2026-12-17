@@ -1,129 +1,187 @@
 import type { Metadata } from "next";
-import heroScene from "@/public/images/website/services/radio/hero-scene.webp";
+import heroScene from "@/public/inner-services/radio-service-page.png";
 import { headline } from "../paper";
-import type { FaqProps, HeroProps, IntroProps, OfferProps, RatesProps, ReasonsProps } from "../../types";
+import { links } from "../floors";
+import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, RatesProps, ReasonsProps } from "../../types";
 
 /** Floor 02 · Radio (Figma "Service · Radio · Desktop", 314:346). */
 
 export const radioMetadata: Metadata = {
-  title: "Radio Advertising Agency in Delhi NCR, India | Creative Thinks Media",
+  title: "Radio Advertising Agency in India | Creative Thinks Media",
   description:
-    "FM radio advertising across Delhi NCR, Noida and Gurgaon since FM was privatised in 2001: live reads, sponsored ads and produced spots, planned and voiced by Creative Thinks Media.",
+    "Looking for a radio advertising agency in India? Creative Thinks Media offers FM radio ad production, media planning and booking across Delhi NCR and India.",
 };
 
 export const radioHero: HeroProps = {
   floor: "radio",
-  headline: headline("[Radio] advertising agency in Delhi NCR, India."),
-  intro:
-    "Our founders have worked in radio advertising since FM was privatised in India in 2001. That head start is why we lead radio advertising across Delhi NCR, Noida and Gurgaon.",
+  headline: headline("[Radio] advertising agency in India."),
+  tagline: "Make your brand heard. Make your message remembered.",
+  intro: [
+    "Radio continues to be an effective way for brands to connect with people during their daily routines. Whether they are travelling to work, driving through the city or listening to their favourite FM shows, a well-planned radio campaign can put your brand in the middle of their day.",
+    "Creative Thinks Media is a radio advertising agency in India helping businesses reach the right listeners through creative radio commercials, strategic media planning and FM radio advertising. From developing the first idea to producing the final advertisement and booking airtime, we manage every stage of your campaign.",
+  ],
+  actions: { primary: { label: "Plan your radio campaign", href: links.contact } },
   scene: {
     image: heroScene,
-    alt: "Paper-cut radio scene at dusk: a vintage cathedral radio tuned to 98.3 FM glows on a table under a hanging ON AIR sign, a mic stands beside it, music notes float from its speaker, and paper arcs of signal ripple from its aerial across a little town whose windows light up as the broadcast arrives.",
+    alt: "Paper-craft illustration of two hosts recording a show at a round wooden table: a bearded man in a green blazer and a woman in a plum blazer talk into yellow studio microphones, with a laptop, notebook, books and branded mugs between them.",
     x: 598.5,
     width: 650,
-    height: 450,
+    height: 433,
+    padding: 24,
   },
   caption: { text: "Floor 02 · On air", width: 200 },
 };
 
 export const radioIntro: IntroProps = {
-  eyebrow: "Radio advertising",
-  headline: headline("Audio spots that are [music to the ears]."),
+  eyebrow: "Radio advertising services",
+  headline: headline("Radio advertising services that [bring your brand to life]."),
   paragraphs: [
-    "Radio is one of the most loved entertainment media. Our radio team is driven by the urge to create audio that listeners genuinely enjoy hearing.",
-    "As an FM radio advertising agency in Delhi, we work out which FM station suits a particular product or service, then plan, write and produce the spot with our seasoned voice artists.",
+    "A successful radio campaign needs more than just airtime. It needs the right message, the right voice and the right station.",
+    "As an experienced radio advertisement agency, we bring creative production and media planning together to help businesses communicate with their target audience. Whether you want to promote a new product, announce an offer, build brand awareness or reach customers in a particular city, we plan radio campaigns around your objectives.",
+    "Our radio advertising services cover FM stations across Delhi NCR and other major markets in India. Our radio advertising solutions include:",
   ],
   tags: [
-    { label: "FM stations across India", width: 234 },
-    { label: "Live reads", width: 121 },
-    { label: "Sponsored ads", width: 145 },
-    { label: "Produced spots", width: 153 },
-    { label: "Delhi NCR · Noida · Gurgaon", width: 259 },
+    { label: "FM radio advertising across India" },
+    { label: "Radio commercial production" },
+    { label: "Radio media planning and buying" },
+    { label: "FM radio ad booking" },
+    { label: "RJ mentions and live reads" },
+    { label: "Sponsored radio programmes" },
+    { label: "Radio jingle production" },
   ],
   height: 546,
 };
 
 export const radioOffer: OfferProps = {
-  headline: headline("Three formats [on air]."),
-  lead: "Pick the format that fits your message, your budget and the show your audience already loves.",
+  eyebrow: "Radio advertising formats",
+  headline: headline("Choose the right [radio advertising format]."),
+  lead: "Every brand has a different message and audience. We help you select the radio advertising format that works best for your campaign.",
   items: [
     {
-      title: "Live reads",
-      text: "A fundamental yet effective FM technique where the host or anchor of a show reads your message live, in their own voice, to listeners who trust them.",
+      title: "Live RJ mentions",
+      text: "Connect with listeners through live brand mentions by radio jockeys. RJ endorsements allow your message to become part of a familiar radio show, helping you communicate in a more natural and engaging way.",
     },
     {
-      title: "Sponsored ads",
-      text: "Your brand attached to a show, segment or feature on FM radio in Delhi NCR, Noida and Gurgaon, so listeners hear your name every time it airs.",
+      title: "Radio commercials",
+      text: "Give your brand a distinctive voice with professionally produced radio advertisements. From promotional announcements to storytelling-led commercials, we create audio spots that communicate your message clearly.",
     },
     {
-      title: "Produced spots",
-      text: "A straight read by a solo voice or a group of voice artists, produced with music and effects into a polished spot for your chosen stations.",
+      title: "Sponsored radio shows",
+      text: "Associate your brand with popular FM programmes, special segments and radio features. Sponsorship opportunities help businesses build visibility through repeated association with relevant content.",
     },
   ],
   height: 585,
 };
 
+/** Radio media planning (the offer's index cards, a second time). */
+export const radioPlanning: OfferProps = {
+  eyebrow: "Radio media planning",
+  headline: headline("Radio media planning that reaches [the right audience]."),
+  lead: "Choosing a radio station is only one part of planning a successful campaign. The city, audience profile, language, programme and time slot also matter. Our radio media planning team studies your campaign requirements and recommends suitable FM stations and advertising schedules. From a single-city promotion to a multi-city campaign, we help you plan your radio advertising investment more effectively.",
+  markers: "numbers",
+  items: [
+    { title: "Audience research", text: "Understanding the people you want to reach and their listening preferences." },
+    { title: "Station selection", text: "Identifying suitable FM stations based on your target market and campaign objectives." },
+    { title: "Time slot planning", text: "Selecting appropriate advertising slots, including morning and evening drive-time opportunities." },
+    { title: "Campaign scheduling", text: "Planning the frequency and duration of advertisements across selected stations." },
+    { title: "Media buying", text: "Coordinating with radio networks and negotiating available advertising rates." },
+    { title: "Campaign monitoring", text: "Following up on scheduled broadcasts and coordinating campaign reports." },
+  ],
+};
+
 export const radioReasons: ReasonsProps = {
   eyebrow: "Why choose us",
-  headline: headline("Why brands [tune in] to us."),
-  lead: "Choosing us for FM radio advertising is not a matter of words. We value figures and facts.",
+  headline: headline("Why choose Creative Thinks Media for [radio advertising]?"),
+  lead: "The success of a radio campaign depends on how well creativity and media execution work together. At Creative Thinks Media, we bring both under one roof.",
   items: [
     {
-      title: "Strong network",
-      text: "We have a good network of radio stations across the country, so your spot goes where your audience is.",
+      title: "Experience in radio advertising",
+      text: "Our founders have been associated with radio advertising since FM radio was privatised in India in 2001. This experience gives us an understanding of radio media, creative production and campaign planning.",
     },
     {
-      title: "Cost effectiveness",
-      text: "People often doubt FM rates. In reality FM is cheaper than TV and print, and we help you get more from every rupee.",
+      title: "Strong radio station network",
+      text: "We coordinate with leading FM radio networks across India to help brands explore suitable advertising opportunities in their target markets.",
     },
     {
-      title: "Better reach",
-      text: "Listeners are not always tuned in to every show, so we place your spot where and when your audience is actually listening.",
+      title: "Creative radio ad production",
+      text: "From scriptwriting and voice casting to recording and sound design, we focus on creating commercials that sound natural and communicate effectively.",
+    },
+    {
+      title: "Strategic media planning",
+      text: "We consider your target audience, campaign location, budget and advertising objectives before recommending a radio media plan.",
+    },
+    {
+      title: "Complete campaign management",
+      text: "You don't need to coordinate separately with creative teams, production studios and radio stations. We manage the process from the initial concept to final media booking.",
     },
   ],
   height: 549,
 };
 
 export const radioRates: RatesProps = {
-  eyebrow: "Radio advertising rates",
-  headline: headline("Radio advertising [rates] in Delhi NCR."),
+  eyebrow: "Radio advertising rates in India",
+  headline: headline("How much does [radio advertising] cost in India?"),
   paragraphs: [
-    "FM radio advertising rates are cheaper when compared with television and print media advertising.",
-    "Share your target city, stations and campaign dates, and we will send the current rates along with a recommended plan.",
+    "The cost of radio advertising depends on several factors, including the selected FM station, city, time slot, advertisement duration and number of broadcasts.",
+    "A campaign targeting a single city will have different media requirements from one covering multiple cities. Similarly, prime-time advertising and sponsorship opportunities may have different pricing structures.",
+    "At Creative Thinks Media, we help businesses explore suitable radio advertising options based on their campaign objectives and available budget.",
   ],
-  action: { label: "Ask for radio rates", href: "/#start-a-conversation" },
-  note: "On air since FM went private in 2001.",
+  action: { label: "Get radio advertising rates", href: links.contact },
+  note: "Get a customised radio plan with estimated media costs and booking details.",
 };
 
 /** FAQ. */
 export const radioFaq: FaqProps = {
-  headline: headline("Questions we hear [on air]."),
-  intro: "Want to sound out an idea first? Call us and someone from the radio floor will talk it through.",
+  headline: headline("Frequently asked questions about [radio advertising]."),
   items: [
     {
-      question: "Which radio stations can you book?",
+      question: "What does a radio advertising agency do?",
       answer:
-        "We plan and book across the main FM stations in Delhi NCR and other cities, and pick the station and time bands that match your audience.",
+        "A radio advertising agency helps businesses plan, produce and broadcast advertisements on FM radio stations. Services generally include campaign strategy, scriptwriting, voice-over recording, radio commercial production, media planning and airtime booking.",
     },
     {
-      question: "Do you write and record the radio spot?",
+      question: "Which are the top radio advertising agencies in India?",
       answer:
-        "Yes. We write the script, cast the voices, record in the studio and mix the final spot, then share it with you for approval before it goes on air.",
+        "When comparing top radio advertising agencies in India, businesses should consider creative production capabilities, radio station relationships, media planning experience, market coverage and campaign management. Creative Thinks Media offers integrated radio advertising and production solutions for brands across India.",
     },
     {
-      question: "How long should a radio ad be?",
+      question: "What radio advertising services does Creative Thinks Media provide?",
       answer:
-        "Most spots run 10, 20 or 30 seconds. Shorter spots repeat more often for the same budget; longer ones leave room for a story or a jingle.",
+        "We offer radio commercial production, FM radio advertising, media planning and buying, radio ad booking, RJ mentions, sponsored programmes, voice-over services and jingle production.",
     },
     {
-      question: "When will my ad play?",
+      question: "Can I book FM radio advertisements in Delhi NCR?",
       answer:
-        "We schedule your spots into the time bands your listeners tune in, such as morning and evening drive time, and share the plan with you before the campaign starts.",
+        "Yes. We help businesses plan and book FM radio advertising campaigns across Delhi, Noida, Gurgaon and other parts of Delhi NCR, depending on station availability and campaign requirements.",
     },
     {
-      question: "How much does radio advertising cost?",
+      question: "How much does an FM radio advertisement cost?",
       answer:
-        "It depends on the station, city, time band, spot length and number of plays. Ask for a rate card and we will send a quote built around your budget.",
+        "FM radio advertising rates depend on the station, location, time slot, commercial duration and number of plays. Contact our team with your requirements to receive a customised media plan and estimated costs.",
+    },
+    {
+      question: "Do you provide radio commercial production?",
+      answer:
+        "Yes. We manage radio commercial production, including concept development, scriptwriting, voice selection, studio recording, background music, sound effects and final audio mixing.",
+    },
+    {
+      question: "Can you plan radio advertising campaigns across India?",
+      answer:
+        "Yes. We help brands plan campaigns across multiple Indian cities by identifying suitable radio stations, understanding regional audiences and coordinating media bookings.",
+    },
+    {
+      question: "How do I choose the right FM radio station for advertising?",
+      answer:
+        "The right station depends on your target audience, campaign location, language, listening preferences and advertising budget. Our media planning team helps you identify suitable stations and advertising time slots.",
     },
   ],
+};
+
+export const radioCta: FinalCtaProps = {
+  headline: headline("Let's get your brand [on air]."),
+  intro: [
+    "Your next radio campaign starts with a good conversation. Tell us about your brand, target audience and campaign objectives. Our team will help you explore the right creative approach, FM stations and media opportunities.",
+    "Whether you are planning a local promotion in Delhi NCR or a wider radio advertising campaign across India, Creative Thinks Media is ready to help you take your message on air.",
+  ],
+  action: { label: "Let's plan your radio campaign", href: links.contact },
 };

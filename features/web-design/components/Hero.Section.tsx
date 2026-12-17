@@ -18,7 +18,7 @@ const FLOOR = "web-designing-and-development";
  * Below lg the desk drops under the copy.
  */
 function HeroSection() {
-  const { headline, intro, caption } = webDesignHero;
+  const { headline, intro, actions, caption } = webDesignHero;
   const breadcrumb = [
     { label: "Home", href: "/" },
     { label: "Services", href: links.services },
@@ -50,14 +50,20 @@ function HeroSection() {
             <HeadlineText headline={headline} />
           </h1>
 
-          <BodyText className="mt-[26px] max-w-[540px]">{intro}</BodyText>
+          <div className="mt-[26px] max-w-[540px]">
+            {intro.map((text, index) => (
+              <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
+                {text}
+              </BodyText>
+            ))}
+          </div>
 
           <div className="mt-[34px] flex flex-col gap-3.5 sm:flex-row">
-            <ButtonLink href={links.contact} variant="gradient" className="max-sm:w-full sm:w-[185px]">
-              Start a project
+            <ButtonLink href={actions.primary.href} variant="gradient" className="max-sm:w-full sm:min-w-[185px]">
+              {actions.primary.label}
             </ButtonLink>
-            <ButtonLink href="#build-desk" variant="paper" className="max-sm:w-full sm:w-[190px]">
-              See how we build
+            <ButtonLink href={actions.secondary.href} variant="paper" className="max-sm:w-full sm:min-w-[190px]">
+              {actions.secondary.label}
             </ButtonLink>
           </div>
 

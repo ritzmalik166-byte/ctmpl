@@ -10,6 +10,9 @@ import type { FloorSlug } from "./constants/floors";
 
 export type { Headline };
 
+/** A button: its label and where it goes. */
+export type Action = { label: string; href: string };
+
 /** 01 · Page hero: copy on the left, the floor's paper-craft scene on the right. */
 export type HeroProps = {
   /** Which floor this is (breadcrumb, label). */
@@ -17,7 +20,12 @@ export type HeroProps = {
   headline: Headline;
   /** Figma uses 58 / 61 px on the shorter headlines and 56 / 59 on the longer ones. */
   headlineSize?: "lg" | "md";
-  intro: string;
+  /** A bold line under the headline. */
+  tagline?: string;
+  /** One paragraph, or several. */
+  intro: string | readonly string[];
+  /** The two buttons (default: "Start a project" → contact, "All services" → services). */
+  actions?: { primary?: Action; secondary?: Action };
   scene: {
     image: StaticImageData;
     alt: string;
@@ -25,6 +33,8 @@ export type HeroProps = {
     x: number;
     width: number;
     height: number;
+    /** Breathing room (px) between the panel's white border and a cut-out picture; the picture is then fitted whole (contain). */
+    padding?: number;
   };
   /** The pinned caption under the scene ("Floor 01 · The print desk"); `width` is its paper's least width (the paper grows to fit the text). */
   caption: { text: string; width: number };
@@ -37,7 +47,7 @@ export type IntroProps = {
   quote?: { author: string; text: string };
   paragraphs: readonly string[];
   /** Paper tags under the paragraphs. `width` is the tag's Figma width (it is sized by eye in Figma). */
-  tags?: readonly { label: string; width: number }[];
+  tags?: readonly { label: string; width?: number }[];
   /** The section's Figma height (desktop). */
   height?: number;
 };
@@ -90,4 +100,14 @@ export type ElevatorProps = {
   current: FloorSlug;
   eyebrow?: string;
   headline?: Headline;
+};
+
+/** The closing meeting-room CTA (features/service MeetingRoom.Section), with this floor's copy. */
+export type FinalCtaProps = {
+  headline: Headline;
+  intro: string | readonly string[];
+  /** The card's first button (default "Book the meeting room"). */
+  action?: Action;
+  /** The card's second button (default "WhatsApp us"). */
+  secondaryAction?: Action & { external?: boolean };
 };

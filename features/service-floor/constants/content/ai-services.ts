@@ -1,25 +1,31 @@
 import type { Metadata } from "next";
 import heroScene from "@/public/images/website/services/creative-agency/hero-scene.webp";
 import { headline } from "../paper";
-import type { FaqProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
+import { links } from "../floors";
+import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
 /**
  * Floor 10 · AI services (/services/ai-services).
- * Placeholder copy until the final content arrives; the hero borrows the idea-wall scene.
+ * The hero borrows the idea-wall scene.
  */
 
 export const aiServicesMetadata: Metadata = {
-  title: "AI Marketing Services in Noida, Delhi NCR | Creative Thinks Media",
+  title: "AI Services for Businesses in Noida & Delhi NCR",
   description:
-    "AI creatives, AI videos, chatbots and marketing automation, guided by human creativity: AI services for brands from Creative Thinks Media, Noida.",
+    "Explore AI services for businesses, including AI automation, AI marketing, content creation, AI creatives and video production by Creative Thinks Media.",
 };
 
 export const aiServicesHero: HeroProps = {
   floor: "ai-services",
-  headline: headline("[AI services] for brands in Noida, Delhi NCR."),
+  headline: headline("[AI services] for businesses in Noida & Delhi NCR."),
   headlineSize: "md",
+  tagline: "Ideas powered by AI. Creativity driven by people.",
   intro:
-    "Ideas powered by AI, refined by people. We use AI to make creatives, videos and campaigns faster and smarter, while our team keeps every piece on brand.",
+    "We help businesses use artificial intelligence to create better marketing content, streamline everyday workflows and develop engaging brand experiences. From AI automation and content creation to creative production and AI-powered marketing solutions, we combine smart technology with human expertise to deliver practical results.",
+  actions: {
+    primary: { label: "Start a project", href: links.contact },
+    secondary: { label: "Explore all services", href: links.services },
+  },
   scene: {
     image: heroScene,
     alt: "Paper-cut idea wall: a cork board with a paper light bulb switching on, sticky notes tied with red thread, a mood board and a pencil sketching a logo that gets inked in colour.",
@@ -31,33 +37,53 @@ export const aiServicesHero: HeroProps = {
 };
 
 export const aiServicesIntro: IntroProps = {
-  eyebrow: "AI marketing agency in Delhi NCR",
-  headline: headline("Faster ideas, [human touch]."),
+  eyebrow: "Floor 10 · The AI lab",
+  headline: headline("AI marketing agency in Delhi NCR. [Smarter technology. Stronger creative thinking.]"),
   paragraphs: [
-    "AI has changed how marketing is made. Visuals, videos, copy and customer replies that took weeks can now be ready in days, if they are guided by people who know the brand.",
-    "We combine AI tools with our designers, writers and strategists to produce more creative options, test them quickly and automate the repetitive parts of your marketing.",
+    "AI is changing how businesses create, communicate and grow. At Creative Thinks Media, we bring together artificial intelligence, marketing strategy and creative expertise to help brands make the most of these opportunities.",
+    "Our team uses AI tools to develop creative concepts, produce marketing content, create videos and simplify repetitive tasks. Whether you want to improve campaign production or explore business process automation, we help turn new technology into practical business applications.",
   ],
   tags: [
-    { label: "AI creatives", width: 124 },
-    { label: "AI videos", width: 104 },
-    { label: "Chatbots", width: 98 },
-    { label: "Automation", width: 116 },
-    { label: "AI copy", width: 88 },
-    { label: "Analytics", width: 102 },
+    { label: "AI creative services" },
+    { label: "AI video production" },
+    { label: "AI content creation" },
+    { label: "AI automation" },
+    { label: "AI implementation" },
+    { label: "AI-powered marketing" },
   ],
   height: 603,
 };
 
 export const aiServicesOffer: OfferProps = {
-  headline: headline("Six ways AI [works for you]."),
+  eyebrow: "What we offer",
+  headline: headline("AI solutions for businesses that want to [move forward]."),
+  lead: "We provide AI services that help businesses improve operational efficiency, strengthen marketing activities and create engaging brand communication.",
   markers: "numbers",
   items: [
-    { title: "AI creatives", text: "Campaign visuals and social creatives generated with AI and polished by our designers." },
-    { title: "AI video", text: "Product videos, avatars and voice-overs produced in a fraction of the usual time." },
-    { title: "Chatbots and assistants", text: "Website and WhatsApp bots that answer questions and capture leads around the clock." },
-    { title: "Marketing automation", text: "Emails, follow-ups and reports that run themselves once they are set up." },
-    { title: "AI copywriting", text: "Ad copy, product descriptions and posts drafted with AI and edited by writers." },
-    { title: "Data and insights", text: "AI-assisted analysis of campaigns and customers to show what to do next." },
+    {
+      title: "AI creative services",
+      text: "Create distinctive brand visuals with generative AI creative services. We develop AI-powered advertising creatives, product visuals, social media graphics and campaign concepts, refined by our creative team to match your brand identity.",
+    },
+    {
+      title: "AI video production services",
+      text: "Bring brand stories to life with AI-powered video production. From promotional videos and product presentations to AI avatar videos, voice-overs and social media reels, we combine AI tools with creative direction to produce engaging video content.",
+    },
+    {
+      title: "AI content creation services",
+      text: "Develop consistent marketing communication with AI-assisted content creation. We create website copy, blogs, advertising content, product descriptions and social media content, with human editing to maintain originality, clarity and brand tone.",
+    },
+    {
+      title: "AI chatbots & implementation",
+      text: "Make customer communication more efficient with AI-powered chatbots and business assistants. We help businesses explore AI implementation services for website and WhatsApp enquiries, automated responses and lead management workflows.",
+    },
+    {
+      title: "AI automation & business process automation",
+      text: "Reduce repetitive work and simplify everyday operations with AI automation services. From enquiry management and automated follow-ups to reporting and workflow integration, we help businesses identify processes that can be made more efficient.",
+    },
+    {
+      title: "AI-powered marketing solutions",
+      text: "Make marketing workflows smarter with AI-powered marketing solutions. We combine AI-assisted research, campaign planning, advertising copy, creative development and marketing insights to support more effective brand communication.",
+    },
   ],
   height: 782,
 };
@@ -65,35 +91,80 @@ export const aiServicesOffer: OfferProps = {
 export const aiServicesReasons: ReasonsProps = {
   eyebrow: "Why choose us",
   headline: headline("AI with a [creative team] behind it."),
+  lead: "Technology can generate possibilities, but experience and creative thinking make them meaningful. We combine AI capabilities with our understanding of advertising, branding and marketing to deliver solutions that serve real business requirements.",
   columns: 4,
   items: [
-    { title: "Human review", text: "Every AI output is checked and refined by our team before you see it." },
-    { title: "Faster delivery", text: "More options, quicker rounds and shorter timelines on every project." },
-    { title: "On brand", text: "Your brand's colours, tone and rules built into every prompt and template." },
-    { title: "Responsible use", text: "Licensed tools and careful handling of your data and content." },
+    {
+      title: "Human creativity, AI efficiency",
+      text: "AI supports our creative process, while our designers, writers and strategists guide ideas and refine the final output.",
+    },
+    {
+      title: "Faster creative production",
+      text: "Explore more concepts, develop creative variations and streamline content production with AI-assisted workflows.",
+    },
+    {
+      title: "Your brand, your identity",
+      text: "Every creative output is developed with attention to your brand's visual identity, communication style and marketing objectives.",
+    },
+    {
+      title: "Practical AI solutions",
+      text: "We focus on useful applications of AI, from creative production and marketing support to automation and business workflows.",
+    },
   ],
   height: 551,
 };
 
 export const aiServicesFaq: FaqProps = {
   headline: headline("Questions about [AI services]."),
-  intro: "Curious where AI fits in your marketing? Book a short call and we will suggest a first project.",
+  intro: "Explore how AI can support your marketing, creative production and business operations. Here are answers to some common questions about our AI services.",
   items: [
     {
-      question: "Will AI replace our creative team?",
-      answer: "No. AI speeds up drafts and options; people still set the strategy, judge the ideas and make the final calls.",
+      question: "What AI services does Creative Thinks Media offer?",
+      answer:
+        "We offer AI creative services, AI video production, AI content creation, AI automation, chatbot solutions, AI implementation and AI-powered marketing solutions for businesses.",
     },
     {
-      question: "Are AI-generated images safe to use in ads?",
-      answer: "We use licensed tools and review every output for quality and rights before it is used in a campaign.",
+      question: "How can AI services help my business?",
+      answer:
+        "AI can help businesses streamline repetitive tasks, develop marketing content, create engaging visuals, improve customer communication and support more efficient workflows.",
     },
     {
-      question: "Can you build a chatbot for our website?",
-      answer: "Yes. We can set up chatbots for your website or WhatsApp that answer common questions and pass leads to your team.",
+      question: "Do you provide AI automation services?",
+      answer:
+        "Yes. We help businesses explore AI automation for customer enquiries, follow-ups, reporting, communication and other repetitive business processes, depending on their requirements.",
     },
     {
-      question: "How do we get started?",
-      answer: "Most brands start with one small project, such as AI creatives for a campaign, and expand once they see the results.",
+      question: "What are generative AI creative services?",
+      answer:
+        "Generative AI creative services use AI tools to develop visual concepts, advertising creatives, product imagery, promotional graphics and other marketing assets. Our creative team reviews and refines the output to maintain brand consistency.",
     },
+    {
+      question: "Can you create marketing videos using AI?",
+      answer:
+        "Yes. Our AI video production services include promotional videos, product videos, AI avatar content, voice-overs and short-form videos for digital marketing campaigns.",
+    },
+    {
+      question: "Do you provide AI implementation services for businesses?",
+      answer:
+        "Yes. We help businesses identify suitable AI applications, select relevant tools and explore their implementation across marketing, communication, creative production and business workflows.",
+    },
+    {
+      question: "Is AI-generated content reviewed by your team?",
+      answer:
+        "Yes. We combine AI-assisted production with human review and editing to ensure content is relevant, clear and aligned with your brand's communication requirements.",
+    },
+    {
+      question: "How can I get started with AI services?",
+      answer:
+        "Share your business requirements and objectives with our team. We will understand your needs and discuss suitable AI creative, marketing or automation solutions for your project.",
+    },
+  ],
+};
+
+export const aiServicesCta: FinalCtaProps = {
+  headline: headline("Have an AI project in mind? [Let's make it happen.]"),
+  intro: [
+    "Looking to create AI-powered marketing content, automate business workflows or explore new creative possibilities? Let's discuss your requirements and find the right AI solutions for your business.",
+    "Our team is ready to help you turn your ideas into practical creative and technology-driven solutions.",
   ],
 };
