@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import heroScene from "@/public/inner-services/content-service-page.png";
+import heroScene from "@/public/inner-services/16_Seated_Laptop_Woman.png";
 import { headline } from "../paper";
 import { links } from "../floors";
 import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
@@ -25,7 +25,7 @@ export const contentMarketingHero: HeroProps = {
   },
   scene: {
     image: heroScene,
-    alt: "Paper-craft illustration of a smiling woman in a navy blazer sitting cross-legged in a cream armchair, typing on a laptop on her knee.",
+    alt: "Paper-craft illustration of a smiling woman in a navy blazer sitting cross-legged in a cream armchair, typing on a laptop on her lap.",
     x: 858.5,
     width: 400,
     height: 500,

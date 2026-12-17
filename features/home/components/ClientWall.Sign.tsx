@@ -53,7 +53,7 @@ export function ClientWallSign() {
   };
 
   return (
-    <div data-sign className="group/sign relative rounded-sm xl:home-zoom outline-none focus-visible:ring-2 focus-visible:ring-[#b96245] focus-visible:ring-offset-4" tabIndex={0} onPointerEnter={recount} onFocus={recount} aria-label={`${label} ${text}`}>
+    <div data-sign className="group/sign relative rounded-sm xl:wide-zoom outline-none focus-visible:ring-2 focus-visible:ring-[#b96245] focus-visible:ring-offset-4" tabIndex={0} onPointerEnter={recount} onFocus={recount} aria-label={`${label} ${text}`}>
       <div className="relative -rotate-2 cursor-default bg-[#fbf5e8] px-6 pt-6 pb-4 shadow-[1px_2px_0_rgba(60,40,20,0.15),4px_14px_18px_-8px_rgba(60,40,20,0.4)] transition-[rotate,translate,box-shadow] duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover/sign:-translate-y-1.5 group-hover/sign:rotate-1 group-hover/sign:shadow-[1px_2px_0_rgba(60,40,20,0.12),8px_26px_28px_-10px_rgba(60,40,20,0.45)] group-focus-visible/sign:-translate-y-1.5 group-focus-visible/sign:rotate-1 md:px-7">
         <span aria-hidden="true" className={`absolute inset-0 opacity-50 ${GRAIN}`} />
         {/* the pins: pressed in a little as the sheet lifts */}

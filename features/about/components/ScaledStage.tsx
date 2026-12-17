@@ -16,8 +16,9 @@ type ScaledStageProps = {
  * of the stage's width to the artwork's, `tan(atan2(100cqw, width))`.
  */
 function ScaledStage({ width, height, className, children }: ScaledStageProps) {
-  const outer = { aspectRatio: `${width} / ${height}`, maxWidth: width } as CSSProperties;
-  const inner = { width, height, scale: `min(1, tan(atan2(100cqw, ${width}px)))` } as CSSProperties;
+  // (on wide pages, from 1450px, it may grow up to --hs times its size: see globals.css)
+  const outer = { aspectRatio: `${width} / ${height}`, maxWidth: `calc(${width}px * var(--hs))` } as CSSProperties;
+  const inner = { width, height, scale: `min(var(--hs), tan(atan2(100cqw, ${width}px)))` } as CSSProperties;
 
   return (
     <div className={cn("@container relative w-full", className)} style={outer}>

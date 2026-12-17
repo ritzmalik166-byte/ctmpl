@@ -41,7 +41,7 @@ function StartConversationSection() {
         </div>
 
         {/* the meeting room door and the booking clipboard (sending a request plays out between them) */}
-        <MeetingRoom className="max-xl:mt-10 md:max-xl:mt-14 xl:home-zoom" />
+        <MeetingRoom className="max-xl:mt-10 md:max-xl:mt-14 xl:wide-zoom" />
 
       </div>
     </section>

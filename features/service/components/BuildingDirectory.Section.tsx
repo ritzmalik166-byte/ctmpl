@@ -17,13 +17,13 @@ function BuildingDirectorySection() {
       <PaperWall tint="peach" />
 
       <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:pt-[94px] lg:pb-[110px]`}>
-        <div className="lg:w-[700px]">
+        <div className="lg:w-[calc(700px*var(--hs))]">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
           <SectionHeading data-head="heading" headline={headline} />
         </div>
 
         {/* 290 px cards: four to a row on desktop (filling the 1237 px column), the last row centred under them */}
-        <ul data-dir="grid" className="mt-14 flex flex-wrap justify-center gap-x-[25.67px] gap-y-10 lg:mt-[62px]">
+        <ul data-dir="grid" className="mt-14 flex flex-wrap justify-center gap-x-[calc(25.67px*var(--hs))] gap-y-10 lg:mt-[62px]">
           {floors.map((floor) => (
             <FloorCard key={floor.number} floor={floor} />
           ))}
@@ -51,7 +51,7 @@ function FloorCard({ floor }: { floor: Floor }) {
       id={`floor-${floor.number}`}
       data-dir="slot"
       data-rotate={floor.rotate}
-      className="relative h-[380px] w-[290px] max-w-full shrink-0 lg:[translate:var(--nudge)]"
+      className="relative h-[380px] w-[290px] max-w-full shrink-0 wide-zoom lg:[translate:var(--nudge)]"
       style={{ rotate: `${floor.rotate}deg`, "--nudge": floor.nudge } as CSSProperties}
     >
       <div data-dir="float" className="relative size-full">

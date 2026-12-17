@@ -61,7 +61,7 @@ function WhoWeAreHeader() {
             {whoWeAreCopy.heading}
           </h2>
           {/* xl: the notes under the heading, clear of the paper airplane */}
-          <WhiteboardNotes className="mt-8 hidden w-[456px] grid-cols-3 gap-6 self-end home-zoom xl:grid" />
+          <WhiteboardNotes className="mt-8 hidden w-[456px] grid-cols-3 gap-6 self-end wide-zoom xl:grid" />
         </div>
         {/* the intro as one paragraph, running on */}
         <p
@@ -79,7 +79,7 @@ function WhoWeAreHeader() {
         data-anim="plane"
         src={paperAirplane}
         alt=""
-        className="mt-5 block w-[90px] md:w-[110px] xl:absolute xl:top-[278px] xl:-left-[43px] xl:mt-0 xl:w-[154px] xl:home-zoom"
+        className="mt-5 block w-[90px] md:w-[110px] xl:absolute xl:top-[278px] xl:-left-[43px] xl:mt-0 xl:w-[154px] xl:wide-zoom"
       />
     </div>
   );

@@ -40,8 +40,8 @@ function HeroSection({ floor, headline, headlineSize = "lg", tagline, intro, act
     <HeroReveal id="floor" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="beige" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-24 lg:min-h-[720px] lg:pt-[150px] lg:pb-20`}>
-        <div className="relative z-10 lg:w-[600px]">
+      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-24 lg:min-h-[calc(720px*var(--hs))] lg:pt-[150px] lg:pb-20`}>
+        <div className="relative z-10 lg:w-[calc(600px*var(--hs))]">
           <nav data-hero="crumbs" aria-label="Breadcrumb">
             <ol className="flex flex-wrap font-inter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               {breadcrumb.map((crumb) => (
@@ -68,7 +68,7 @@ function HeroSection({ floor, headline, headlineSize = "lg", tagline, intro, act
             <HeadlineText headline={headline} />
           </h1>
 
-          <div data-hero="intro" className="mt-[26px] max-w-[560px]">
+          <div data-hero="intro" className="mt-[26px] max-w-[calc(560px*var(--hs))]">
             {tagline && <p className="mb-3 text-xl leading-7 font-semibold text-ink sm:text-[22px] sm:leading-[30px]">{tagline}</p>}
             {(typeof intro === "string" ? [intro] : intro).map((text, index) => (
               <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
@@ -94,11 +94,11 @@ function HeroSection({ floor, headline, headlineSize = "lg", tagline, intro, act
           alt=""
           width={154}
           height={90}
-          className="pointer-events-none absolute top-[89.3px] left-[460px] z-20 hidden h-[90px] w-[154px] -rotate-2 opacity-90 lg:block"
+          className="pointer-events-none absolute top-[89.3px] left-[460px] z-20 hidden h-[90px] w-[154px] -rotate-2 opacity-90 wide-zoom lg:block"
         />
 
         {/* the scene panel: Figma x varies by floor, always 132 px from the top */}
-        <div data-hero="panel" className="relative mx-auto mt-16 w-full max-w-(--w) lg:absolute lg:top-[132px] lg:left-(--x) lg:mt-0 lg:w-(--w)" style={panel}>
+        <div data-hero="panel" className="relative mx-auto mt-16 w-full max-w-(--w) wide-zoom lg:absolute lg:top-[132px] lg:left-(--x) lg:mt-0 lg:w-(--w)" style={panel}>
           {!bare && <div aria-hidden="true" className="absolute inset-0 translate-x-3.5 translate-y-4 rounded-[28px] bg-[#e8d9c2]" />}
           <div className={cn("relative size-full", !bare && "overflow-hidden rounded-[28px] bg-[#efe6d6] shadow-[0_14px_30px_rgb(61_41_20/0.18)]")}>
             {live ?? (
