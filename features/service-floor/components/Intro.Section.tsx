@@ -20,8 +20,8 @@ function IntroSection({ eyebrow, headline, quote, paragraphs, tags, height }: In
       <PaperWall tint="cream" />
 
       <Container
-        className={`${DESKTOP_FIT} relative grid gap-y-12 pt-20 pb-24 lg:min-h-(--h) lg:grid-cols-[560px_578px] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:pb-[104px]`}
-        style={{ "--h": height ? `${height}px` : undefined } as CSSProperties}
+        className={`${DESKTOP_FIT} relative grid gap-y-12 pt-20 pb-24 lg:min-h-(--h) lg:grid-cols-[calc(560px*var(--hs))_calc(578px*var(--hs))] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:pb-[104px]`}
+        style={{ "--h": height ? `calc(${height}px * var(--hs))` : undefined } as CSSProperties}
       >
         <div data-intro="left">
           <Eyebrow data-intro="label">{eyebrow}</Eyebrow>
@@ -58,7 +58,7 @@ function IntroSection({ eyebrow, headline, quote, paragraphs, tags, height }: In
                     key={tag.label}
                     data-intro="tag"
                     className={cn(
-                      "relative flex h-[42px] shrink-0 cursor-default items-center rounded-[6px] pr-4 pl-7 drop-shadow-tag",
+                      "relative flex h-[42px] shrink-0 cursor-default items-center rounded-[6px] pr-4 pl-7 drop-shadow-tag wide-zoom",
                       // hover: the tag is lifted off the wall and straightened
                       "[rotate:var(--r)] [translate:var(--x)_var(--y)] transition-[rotate,translate,scale] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)]",
                       "hover:[rotate:0deg] hover:[translate:var(--x)_calc(var(--y)-5px)] hover:scale-[1.06]",

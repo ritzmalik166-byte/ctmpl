@@ -53,11 +53,11 @@ function MeetingRoomSection({
     <MeetingRoomReveal id="meeting-room" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint={tint} />
 
-      <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:min-h-[560px] lg:flex-row lg:items-start lg:justify-between lg:pt-[104px] lg:pb-16`}>
-        <div data-meet="copy" className="w-full lg:w-[600px]">
+      <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:min-h-[calc(560px*var(--hs))] lg:flex-row lg:items-start lg:justify-between lg:pt-[104px] lg:pb-16`}>
+        <div data-meet="copy" className="w-full lg:w-[calc(600px*var(--hs))]">
           <Eyebrow data-meet="label">{eyebrow}</Eyebrow>
           <SectionHeading data-meet="heading" headline={headline} />
-          <div data-meet="intro" className="mt-6 max-w-[560px]">
+          <div data-meet="intro" className="mt-6 max-w-[calc(560px*var(--hs))]">
             {(typeof intro === "string" ? [intro] : intro).map((text, index) => (
               <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
                 {text}
@@ -67,7 +67,7 @@ function MeetingRoomSection({
         </div>
 
         {/* 518 × 370, from y 90 of the section, tilted -1.2° */}
-        <div data-meet="door" className="relative w-full max-w-[518px] lg:-mt-3.5 lg:-mr-[2.8px] lg:w-[518px] lg:shrink-0">
+        <div data-meet="door" className="relative w-full max-w-[518px] wide-zoom lg:-mt-3.5 lg:-mr-[2.8px] lg:w-[518px] lg:shrink-0">
           <div data-meet="card" className="relative rounded-[14px] bg-board-green px-6 pt-[45px] pb-10 drop-shadow-note sm:px-[41px] lg:min-h-[370px]" style={{ rotate: "-1.2deg" }}>
             <Tape data-meet="tape" width={90} rotate={1} className="-top-px left-[calc(50%-39.5px)]" />
 

@@ -21,8 +21,8 @@ function FaqSection({ eyebrow = "Frequently asked questions", headline, intro, i
       <PaperWall tint="blue" />
 
       <Container
-        className={`${DESKTOP_FIT} relative grid gap-y-12 pt-20 pb-24 lg:min-h-(--h) lg:grid-cols-[460px_718px] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:pb-[104px]`}
-        style={{ "--h": height ? `${height}px` : undefined } as CSSProperties}
+        className={`${DESKTOP_FIT} relative grid gap-y-12 pt-20 pb-24 lg:min-h-(--h) lg:grid-cols-[calc(460px*var(--hs))_calc(718px*var(--hs))] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:pb-[104px]`}
+        style={{ "--h": height ? `calc(${height}px * var(--hs))` : undefined } as CSSProperties}
       >
         <div data-faq="left" className="relative">
           {MARKS.map((mark, index) => (
@@ -45,7 +45,7 @@ function FaqSection({ eyebrow = "Frequently asked questions", headline, intro, i
             <Eyebrow data-faq="label">{eyebrow}</Eyebrow>
             <SectionHeading data-faq="heading" headline={headline} />
             {intro && (
-              <BodyText data-faq="intro" className="mt-[22px] max-w-[420px]">
+              <BodyText data-faq="intro" className="mt-[22px] max-w-[calc(420px*var(--hs))]">
                 {intro}
               </BodyText>
             )}

@@ -25,7 +25,7 @@ const TORN = "polygon(3% 0%,97% 4%,100% 50%,96% 100%,4% 96%,0% 48%)";
 function Frame({ client, n, copy }: { client: WallClient; n: number; copy: boolean }) {
   const style = frameStyles[n % frameStyles.length];
   return (
-    <li data-frame aria-hidden={copy || undefined} className="group relative shrink-0 list-none pt-[14px] xl:home-zoom" style={{ "--tilt": `${style.tilt}deg` } as CSSProperties}>
+    <li data-frame aria-hidden={copy || undefined} className="group relative shrink-0 list-none pt-[14px] xl:wide-zoom" style={{ "--tilt": `${style.tilt}deg` } as CSSProperties}>
       <div className="relative rotate-(--tilt) transition-[rotate,translate,scale] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-2 group-hover:scale-[1.05] group-hover:rotate-0">
         {/* the card frame: coloured paper, its grain, and the shadow it casts on the wall */}
         <div

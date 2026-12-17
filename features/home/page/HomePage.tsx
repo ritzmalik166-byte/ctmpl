@@ -12,7 +12,7 @@ function HomePage() {
     return (
         <>
             {/* marks the home page: from 1450px it grows by up to 20% (see --hs in globals.css) */}
-            <span hidden className="home-wide" />
+            <span hidden className="wide-page" />
             <HeroSection />
             <WhoWeAreSection />
             <WhatWeMakeSection />

@@ -33,7 +33,7 @@ function ElevatorSection({
 
       <Container className={`${DESKTOP_FIT} relative pt-20 pb-24 lg:pt-[90px] lg:pb-[110px]`}>
         <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-        <SectionHeading data-head="heading" headline={headline} className="lg:max-w-[900px]" />
+        <SectionHeading data-head="heading" headline={headline} className="lg:max-w-[calc(900px*var(--hs))]" />
 
         <nav data-lift="board" aria-label="Service floors" className="relative mt-[88px] rounded-xl bg-[#3a3128] p-2.5 shadow-[0_12px_26px_rgb(61_41_20/0.22)] lg:mt-[84px]">
           <ElevatorSlider>
@@ -63,7 +63,7 @@ function ElevatorSection({
                   </span>
                 </>
               );
-              const plateClass = "flex h-[156px] flex-col rounded-lg px-3.5 pt-3.5 pb-4";
+              const plateClass = "flex h-[156px] lg:h-[calc(156px*var(--hs))] flex-col rounded-lg px-3.5 pt-3.5 pb-4";
 
               return (
                 <li key={floor.slug} className="shrink-0 basis-[44%] snap-start sm:basis-[30%] md:basis-[calc((100%-36px)/4.4)] lg:basis-[calc((100%-48px)/5.4)]">

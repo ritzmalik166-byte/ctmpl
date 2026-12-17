@@ -230,30 +230,24 @@ function PrintedPage({ side, id, children }: { side: "left" | "right"; id: (n: s
 }
 
 /**
- * The page being turned (hidden until a turn). `to` is the spread it turns to:
- * its front is the other spread's right-hand page, its back this spread's
- * left-hand page. The shadows it casts on the pages under it go with it.
+ * The page he turns, on his side of the paper. It sits behind the sheet we see,
+ * so only its top edge shows: as it stands up off the spine it curls above
+ * the dip in the paper's top edge and sweeps across in front of his face.
+ * `l` is his right-hand page (our left), `r` his left-hand page (our right);
+ * the side facing us is the back of the page, print and all.
  */
-function Leaf({ to, id }: { to: "a" | "b"; id: (n: string) => string }) {
+function Leaf({ id }: { id: (n: string) => string }) {
   return (
-    <g data-leaf={to} style={{ visibility: "hidden", isolation: "isolate" }}>
-      <polygon data-cast="r" points={PAGE_CLIP.right} fill={`url(#${id("castR")})`} opacity={0} />
-      <polygon data-cast="l" points={PAGE_CLIP.left} fill={`url(#${id("castL")})`} opacity={0} />
-      <g data-leaf-front>
-        <PrintedPage side="right" id={id}>
-          {to === "b" ? <RightAdPage /> : <RightClassifiedsPage live={false} />}
-        </PrintedPage>
-      </g>
-      <g data-leaf-back>
-        <PrintedPage side="left" id={id}>
-          <LeftHead />
-          {to === "b" ? (
-            <LeftPage title={["Ads people", "read twice."]} photo={photoVedvan.src} />
-          ) : (
-            <LeftPage title={["Brands that", "make headlines"]} photo={photoSplendor.src} />
-          )}
-        </PrintedPage>
-      </g>
+    <g data-leaf style={{ visibility: "hidden" }}>
+      {(["left", "right"] as const).map((side) => (
+        <g key={side} data-leaf-side={side === "left" ? "l" : "r"}>
+          <PrintedPage side={side} id={id}>
+            <Bars x={8} y={14} w={side === "left" ? 250 : 290} rows={4} gap={10} />
+            <Bars x={8} y={70} w={side === "left" ? 250 : 290} rows={30} />
+          </PrintedPage>
+          <polygon points={PAGE_CLIP[side]} fill="none" stroke="#a79a85" strokeWidth={2.5} strokeLinejoin="round" />
+        </g>
+      ))}
     </g>
   );
 }
@@ -329,9 +323,8 @@ function ReaderScene({ alt }: { alt: string }) {
       const lids = all("[data-eye]");
       const edA = all("[data-edition='a']");
       const edB = all("[data-edition='b']");
-      const page = (side: "l" | "r", ed: "a" | "b") => all(`[data-page='${side}'] [data-edition='${ed}']`);
-      const leaves = { b: one("[data-leaf='b']"), a: one("[data-leaf='a']") };
-      gsap.set([leaves.a, leaves.b].filter(Boolean), { autoAlpha: 0 });
+      const leaf = one("[data-leaf]");
+      gsap.set(leaf ?? [], { autoAlpha: 0 });
       const stamp = one("[data-stamp]");
       const bubbles = all("[data-bubble]");
       if (!held || !shake || !sheet || !handsEl || !browL || !browR || !eyes) return;
@@ -408,47 +401,38 @@ function ReaderScene({ alt }: { alt: string }) {
           );
 
       /**
-       * He turns the page: the right-hand page lifts off the spine, curls over
-       * (darkening as it stands on edge, its shadow sweeping across the page
-       * under it) and lands on the left, showing the next spread. The paper
-       * itself only sways a little with the turn, on its own layer, so it adds
-       * to the breathing rather than fighting it.
+       * He turns the page from his side, the way a reader does: the page
+       * stands up off the spine behind the sheet (its top edge curling up over
+       * the paper and across his face) and falls to the other side. He turns
+       * his right-hand page (our left) forward and back the other way. The
+       * sheet we see rocks with the turn and the next spread shows through.
        */
       const rustle = (toB: boolean) => {
-        const to = toB ? "b" : "a";
-        const from = toB ? "a" : "b";
-        const leaf = leaves[to];
         const tl = gsap.timeline();
-        tl.to(shake, { x: -3, rotation: -0.5, svgOrigin: PIVOT, duration: 0.7, ease: "sine.inOut" }, 0).to(
+        tl.to(shake, { x: toB ? 3 : -3, rotation: toB ? 0.5 : -0.5, svgOrigin: PIVOT, duration: 0.7, ease: "sine.inOut" }, 0).to(
           shake,
           { x: 0, rotation: 0, duration: 0.9, ease: "sine.inOut" },
           0.7,
         );
-        if (!leaf) {
-          return tl.set(edA, { autoAlpha: toB ? 0 : 1 }, 0.6).set(edB, { autoAlpha: toB ? 1 : 0 }, 0.6);
+        const fromEd = toB ? edA : edB;
+        const toEd = toB ? edB : edA;
+        tl.to(fromEd, { autoAlpha: 0, duration: 0.3, ease: "power1.inOut" }, 0.5).to(toEd, { autoAlpha: 1, duration: 0.3, ease: "power1.inOut" }, 0.5);
+        if (leaf) {
+          const lift = leaf.querySelector(`[data-leaf-side='${toB ? "l" : "r"}']`);
+          const land = leaf.querySelector(`[data-leaf-side='${toB ? "r" : "l"}']`);
+          const k = toB ? 1 : -1; // the lifting page's outer corner rises
+          const T = 0.55; // the page stands on edge
+          tl.set(leaf, { autoAlpha: 1, y: 0 }, 0)
+            .set(land, { autoAlpha: 0 }, 0)
+            .set(lift, { autoAlpha: 1 }, 0)
+            .to(leaf, { keyframes: { y: [0, -16, -10, 0] }, duration: T + 0.7, ease: "none" }, 0)
+            .fromTo(lift, { scaleX: 1, skewY: 0, svgOrigin: SPINE }, { scaleX: 0, skewY: 7 * k, duration: T, ease: "power2.in" }, 0)
+            .set(lift, { autoAlpha: 0 }, T)
+            .set(land, { autoAlpha: 1 }, T)
+            .fromTo(land, { scaleX: 0, skewY: -7 * k, svgOrigin: SPINE }, { scaleX: 1, skewY: 0, duration: 0.7, ease: "power2.out" }, T)
+            .set(leaf, { autoAlpha: 0 }, T + 0.7);
         }
-        const front = leaf.querySelector("[data-leaf-front]");
-        const back = leaf.querySelector("[data-leaf-back]");
-        const frontShade = leaf.querySelector("[data-leaf-front] [data-shade]");
-        const backShade = leaf.querySelector("[data-leaf-back] [data-shade]");
-        const castR = leaf.querySelector("[data-cast='r']");
-        const castL = leaf.querySelector("[data-cast='l']");
-        const T = 0.62; // the page stands on edge
-        tl.set(leaf, { autoAlpha: 1 }, 0)
-          // under the lifting page, the next right-hand page is already there
-          .set(page("r", from), { autoAlpha: 0 }, 0)
-          .set(page("r", to), { autoAlpha: 1 }, 0)
-          .fromTo(front, { scaleX: 1, skewY: 0, svgOrigin: SPINE }, { scaleX: 0, skewY: -5, duration: T, ease: "power2.in" }, 0)
-          .fromTo(frontShade, { opacity: 0 }, { opacity: 0.4, duration: T, ease: "power1.in" }, 0)
-          .fromTo(castR, { opacity: 0 }, { keyframes: { opacity: [0, 0.32, 0.1] }, duration: T, ease: "none" }, 0)
-          .fromTo(back, { scaleX: 0, skewY: 5, svgOrigin: SPINE }, { scaleX: 1, skewY: 0, duration: 0.72, ease: "power2.out" }, T)
-          .fromTo(backShade, { opacity: 0.4 }, { opacity: 0, duration: 0.72, ease: "power1.out" }, T)
-          .fromTo(castL, { opacity: 0 }, { keyframes: { opacity: [0.28, 0.12, 0] }, duration: 0.72, ease: "none" }, T)
-          // the turned page has landed: it is the left-hand page now
-          .set(page("l", from), { autoAlpha: 0 }, T + 0.72)
-          .set(page("l", to), { autoAlpha: 1 }, T + 0.72)
-          .set(leaf, { autoAlpha: 0 }, T + 0.72);
-        if (toB && stamp) tl.fromTo(stamp, { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, T + 0.95);
+        if (toB && stamp) tl.fromTo(stamp, { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, 1.25);
         if (!toB && stamp) tl.set(stamp, { autoAlpha: 0 }, 0);
         return tl;
       };
@@ -600,16 +584,6 @@ function ReaderScene({ alt }: { alt: string }) {
           <filter id={id("lift")} x="-10%" y="-20%" width="120%" height="150%">
             <feDropShadow dx="0" dy="6" stdDeviation="6" floodColor="#4a3420" floodOpacity="0.22" />
           </filter>
-          <linearGradient id={id("castR")} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#2a2018" stopOpacity="1" />
-            <stop offset="0.55" stopColor="#2a2018" stopOpacity="0.25" />
-            <stop offset="1" stopColor="#2a2018" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id={id("castL")} x1="1" y1="0" x2="0" y2="0">
-            <stop offset="0" stopColor="#2a2018" stopOpacity="1" />
-            <stop offset="0.55" stopColor="#2a2018" stopOpacity="0.25" />
-            <stop offset="1" stopColor="#2a2018" stopOpacity="0" />
-          </linearGradient>
           <clipPath id={id("left")}>
             <polygon points={PAGE_CLIP.left} />
           </clipPath>
@@ -639,6 +613,8 @@ function ReaderScene({ alt }: { alt: string }) {
         {/* the paper and the hands that hold it */}
         <g data-held>
           <g data-shake>
+            {/* the page he turns, on his side of the paper */}
+            <Leaf id={id} />
             <g data-sheet>
               <image href={paper.src} x={L.paper.x} y={L.paper.y} width={L.paper.w} height={L.paper.h} />
               <g style={{ mixBlendMode: "multiply" }} opacity={0.92}>
@@ -665,9 +641,6 @@ function ReaderScene({ alt }: { alt: string }) {
                 </g>
               </g>
 
-              {/* the turning page, one for each way: its front is the right-hand page it leaves, its back the next left-hand page */}
-              <Leaf to="b" id={id} />
-              <Leaf to="a" id={id} />
             </g>
             <image data-hands href={hands.src} x={L.hands.x} y={L.hands.y} width={L.hands.w} height={L.hands.h} />
           </g>

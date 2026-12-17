@@ -129,23 +129,24 @@
 }
 
 /*
- * Home page on large screens (1450px+): every container, paragraph column,
+ * Home and services pages on large screens (1450px+, marked by a `.wide-page`
+ * element): every container, paragraph column,
  * paper and creative grows by up to 20%. `--hs` is that factor (1 elsewhere):
  * the screen's room for the column over 1320px, capped at 1.2, so the column
  * is 1320px × --hs (1584px from ~1664px screens). Font sizes stay as they are.
- * Home sections multiply their desktop px sizes and positions by --hs, and
- * scale their scenes with `zoom: var(--hs)` (see `home-zoom`).
+ * Their sections multiply their desktop px sizes and positions by --hs, and
+ * scale their scenes with `zoom: var(--hs)` (see `wide-zoom`).
  */
 :root {
   --hs: 1;
 }
 @media (min-width: 90.625rem) {
-  :root:has(.home-wide) {
+  :root:has(.wide-page) {
     --hs: min(1.2, tan(atan2(100vw - 2 * var(--gutter), 1320px)));
     --container-site: calc(1320px * var(--hs));
   }
 }
-@utility home-zoom {
+@utility wide-zoom {
   zoom: var(--hs);
 }
 

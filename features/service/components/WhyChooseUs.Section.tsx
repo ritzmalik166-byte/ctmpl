@@ -15,13 +15,13 @@ function WhyChooseUsSection() {
     <WhyChooseUsReveal id="why-choose-us" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="sage" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:h-[882px] lg:pt-[94px] lg:pb-0`}>
+      <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:h-[calc(882px*var(--hs))] lg:pt-[94px] lg:pb-0`}>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <div className="lg:max-w-[620px]">
+          <div className="lg:max-w-[calc(620px*var(--hs))]">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
             <SectionHeading data-head="heading" headline={headline} />
           </div>
-          <BodyText data-head="lead" className="lg:mt-[46px] lg:mr-[18.5px] lg:w-[520px] lg:shrink-0">{intro}</BodyText>
+          <BodyText data-head="lead" className="lg:mt-[46px] lg:mr-[18.5px] lg:w-[calc(520px*var(--hs))] lg:shrink-0">{intro}</BodyText>
         </div>
 
         {/* three 396 px notes to a row on desktop, each pinned where Figma has it */}
@@ -41,7 +41,7 @@ function ReasonSticky({ reason }: { reason: Reason }) {
     <li
       data-why="slot"
       data-rotate={reason.rotate}
-      className={cn("relative w-full max-w-[396px] lg:absolute lg:w-[396px]", reason.position)}
+      className={cn("relative w-full max-w-[396px] wide-zoom lg:absolute lg:w-[396px]", reason.position)}
     >
       {/* the deeper shadow of a note lifted off the wall (hover) */}
       <span

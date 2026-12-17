@@ -21,9 +21,9 @@ function OfferSection({ eyebrow = "What we offer", headline, lead, markers = "le
   const width = CARD_WIDTH[columns];
   const scale = width / CARD_WIDTH[3];
   const layout = {
-    "--h": height ? `${height}px` : undefined,
+    "--h": height ? `calc(${height}px * var(--hs))` : undefined,
     "--card": `${width}px`,
-    "--gap": `calc((100% - ${columns * width}px) / ${columns - 1})`, // rows fill the column (1237 px, wider on large screens)
+    "--gap": `calc((100% - ${columns * width}px * var(--hs)) / ${columns - 1})`, // rows fill the column (1237 px, wider on large screens)
   } as CSSProperties;
 
   return (
@@ -37,7 +37,7 @@ function OfferSection({ eyebrow = "What we offer", headline, lead, markers = "le
           {items.map((item, index) => {
             const look = cardLook(index);
             return (
-              <li key={item.title} data-offer="slot" className="flex lg:w-(--card)">
+              <li key={item.title} data-offer="slot" className="flex wide-zoom lg:w-(--card)">
                 {/* the card and its tape sit a pixel or two off their slot, as pinned up by hand */}
                 <div data-offer="card" className="relative flex w-full" style={{ translate: `${look.x * scale}px ${look.y * scale}px` }}>
                   <article

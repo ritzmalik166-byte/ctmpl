@@ -18,7 +18,7 @@ function RatesSection({ eyebrow, headline, paragraphs, action, note }: RatesProp
       <PaperWall tint="blue" />
 
       <Container
-        className={`${DESKTOP_FIT} relative grid gap-y-8 pt-20 pb-24 lg:min-h-[560px] lg:grid-cols-[560px_578px] lg:grid-rows-[auto_1fr] lg:justify-between lg:gap-x-12 lg:gap-y-0 lg:pt-[94px] lg:pb-20`}
+        className={`${DESKTOP_FIT} relative grid gap-y-8 pt-20 pb-24 lg:min-h-[calc(560px*var(--hs))] lg:grid-cols-[calc(560px*var(--hs))_calc(578px*var(--hs))] lg:grid-rows-[auto_1fr] lg:justify-between lg:gap-x-12 lg:gap-y-0 lg:pt-[94px] lg:pb-20`}
       >
         <div data-rates="head" className="relative isolate">
           {/* the red ink splat behind the stamped word (placed by the animation) */}
@@ -68,7 +68,7 @@ function RatesSection({ eyebrow, headline, paragraphs, action, note }: RatesProp
             {action.label}
           </ButtonLink>
 
-          <div data-rates="note-wrap" className="relative mt-12 max-w-[360px] max-lg:mx-auto lg:mt-[47.8px] lg:ml-[55.6px]">
+          <div data-rates="note-wrap" className="relative mt-12 max-w-[360px] wide-zoom max-lg:mx-auto lg:mt-[47.8px] lg:ml-[55.6px]">
             <Note data-rates="note" color="yellow" rotate={2.5} className="min-h-[102px] p-[22px]">
               <p data-rates="note-text" className="font-instrument text-[26px] leading-[29px] font-bold text-marker-navy">{note}</p>
             </Note>

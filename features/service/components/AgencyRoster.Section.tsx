@@ -14,8 +14,8 @@ function AgencyRosterSection() {
     <AgencyRosterReveal id="what-we-do" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="cream" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:h-[628px] lg:pt-[94px] lg:pb-0`}>
-        <div className="grid gap-y-6 lg:grid-cols-[minmax(0,560px)_minmax(0,578px)] lg:justify-between lg:gap-x-12">
+      <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:h-[calc(628px*var(--hs))] lg:pt-[94px] lg:pb-0`}>
+        <div className="grid gap-y-6 lg:grid-cols-[minmax(0,calc(560px*var(--hs)))_minmax(0,calc(578px*var(--hs)))] lg:justify-between lg:gap-x-12">
           <div>
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
             <SectionHeading data-head="heading" headline={headline} />
@@ -43,7 +43,7 @@ function AgencyRosterSection() {
 /** One roster: a typed label and the services written underneath in marker. */
 function RosterSticky({ note }: { note: RosterNote }) {
   return (
-    <li data-roster="slot" className={cn("relative h-[230px] w-[270px] shrink-0 lg:absolute", note.position)}>
+    <li data-roster="slot" className={cn("relative h-[230px] w-[270px] shrink-0 wide-zoom lg:absolute", note.position)}>
       <Note data-roster="note" color={note.color} rotate={note.rotate} className="size-full">
         <Pin data-roster="pin" color={note.pin} className="left-[128.5px]" style={{ top: note.pinTop }} />
         <TypedLabel data-roster="label" className="absolute top-5 left-6 leading-[13px]">{note.label}</TypedLabel>

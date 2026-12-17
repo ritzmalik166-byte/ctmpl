@@ -17,8 +17,8 @@ function HeroSection() {
     <section id="services" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="rose" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-16 lg:flex lg:h-[720px] lg:items-start lg:pt-[150px] lg:pb-0`}>
-        <div className="relative z-10 lg:w-[600px] lg:shrink-0">
+      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-16 lg:flex lg:h-[calc(720px*var(--hs))] lg:items-start lg:pt-[150px] lg:pb-0`}>
+        <div className="relative z-10 lg:w-[calc(600px*var(--hs))] lg:shrink-0">
           <nav aria-label="Breadcrumb">
             <ol className="flex font-inter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               {breadcrumb.map((crumb, index) => (
@@ -40,7 +40,7 @@ function HeroSection() {
             <HeadlineText headline={headline} />
           </h1>
 
-          <p className="mt-[26px] max-w-[560px] lg:mt-[27px] font-inter text-base leading-[26px] tracking-[-0.2px] text-stone sm:text-lg sm:leading-[28.5px]">
+          <p className="mt-[26px] max-w-[calc(560px*var(--hs))] lg:mt-[27px] font-inter text-base leading-[26px] tracking-[-0.2px] text-stone sm:text-lg sm:leading-[28.5px]">
             {intro}
           </p>
 
@@ -60,7 +60,7 @@ function HeroSection() {
         </div>
 
         {/* the scene starts at x 560 (142 px into the text column) and 64 px above it */}
-        <div className="mx-auto mt-12 max-w-[794px] lg:mx-0 lg:-mt-16 lg:-mr-[15.5px] lg:-ml-[142px] lg:max-w-none lg:flex-1">
+        <div className="mx-auto mt-12 max-w-[794px] lg:mx-0 lg:-mt-16 lg:-mr-[15.5px] lg:-ml-[calc(142px*var(--hs))] lg:max-w-none lg:flex-1">
           <HeroScene />
         </div>
       </Container>

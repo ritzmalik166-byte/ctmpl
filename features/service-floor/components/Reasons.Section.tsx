@@ -18,9 +18,9 @@ function ReasonsSection({ eyebrow, headline, lead, columns = 3, items, height }:
   const width = NOTE_WIDTH[columns];
   const scale = width / NOTE_WIDTH[3];
   const layout = {
-    "--h": height ? `${height}px` : undefined,
+    "--h": height ? `calc(${height}px * var(--hs))` : undefined,
     "--note": `${width}px`,
-    "--gap": `calc((100% - ${columns * width}px) / ${columns - 1})`, // rows fill the column (1237 px, wider on large screens)
+    "--gap": `calc((100% - ${columns * width}px * var(--hs)) / ${columns - 1})`, // rows fill the column (1237 px, wider on large screens)
   } as CSSProperties;
 
   return (
@@ -34,7 +34,7 @@ function ReasonsSection({ eyebrow, headline, lead, columns = 3, items, height }:
           {items.map((item, index) => {
             const look = noteLook(index);
             return (
-              <li key={item.title} data-reasons="slot" className="relative lg:w-(--note)">
+              <li key={item.title} data-reasons="slot" className="relative wide-zoom lg:w-(--note)">
                 <div data-reasons="holder" style={{ translate: `${look.x * scale}px ${look.y * scale}px` }}>
                   <Note data-reasons="note" color={look.color} rotate={look.rotate} className="min-h-[180px] px-[26px] pt-7 pb-[30px]">
                     <h3 data-reasons="title" className="text-[22px] leading-[27px] font-bold text-ink-warm">{item.title}</h3>
