@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import heroScene from "@/public/images/website/services/digital-marketing/hero-scene.webp";
+import heroScene from "@/public/images/website/services/influncer-marketing/CTM_Influencer_Marketing_Hero_Taller_Filmmaker 1.png";
 import { headline } from "../paper";
 import { links } from "../floors";
 import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
@@ -23,10 +23,10 @@ export const influencerMarketingHero: HeroProps = {
   actions: { primary: { label: "Let's plan your campaign", href: links.contact } },
   scene: {
     image: heroScene,
-    alt: "Paper-cut growth room: a phone post gathers likes as hearts and comments float out, a search card lands on the top result and a chart climbs with an arrow breaking out of the card.",
-    x: 648.5,
-    width: 620,
-    height: 500,
+    alt: "Paper-craft influencer in a rose suit, seated at a table of beauty products, talks to camera and presents a pump bottle that glints as she turns it to the lens, while a camerawoman films her on a phone gimbal; the phone shows the live feed and hearts and comments float off it.",
+    x: 618.5,
+    width: 640,
+    height: 554,
   },
   caption: { text: "Floor 08 · Creator lounge", width: 230 },
 };

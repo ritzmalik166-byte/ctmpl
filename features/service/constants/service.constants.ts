@@ -9,6 +9,7 @@
 import type { Headline } from "@/features/about/components/SectionIntro";
 import type { PaperColor, PinColor } from "@/features/about/components/Paper";
 import { siteConfig } from "@/config/site";
+import type { FloorSlug } from "@/features/service-floor/constants/floors";
 
 /* -------------------------------------------------------------------------- */
 /*  01 · Page hero                                                            */
@@ -26,8 +27,27 @@ export const heroContent = {
     { label: "Pick a floor", href: "#building-directory", variant: "gradient", width: 160 },
     { label: "Start a project", href: "/#start-a-conversation", variant: "paper", width: 185 },
   ],
-  caption: "Reception · Pick a floor",
-  sceneAlt: "The Creative Thinks Media building, cut from paper: ten floors, one service on each. Hover or tap a floor to take the lift there.",
+  sceneAlt: "Our receptionist dials a paper rotary phone whose ten buttons are our ten services. The dial springs round to each service in turn; pick a button to dial it, then open its card to visit that floor.",
+} as const;
+
+/** The hero phone's dial: one short line per service for the card above the phone, in dial order. */
+export const dialerContent = {
+  dialing: "Dialing",
+  connected: "On the line",
+  cta: "Visit this floor",
+  pick: "Dial",
+  lines: {
+    "newspaper-ad-services": "Ads planned, designed and booked in India's leading dailies.",
+    radio: "Jingles and spots that stay in your listeners' heads.",
+    "content-marketing": "Blogs, videos and posts your customers actually want to read.",
+    "web-designing-and-development": "Fast, responsive websites, designed and coded in-house.",
+    "celebrity-endorsements": "The right famous face for your brand, from shortlist to shoot.",
+    "digital-marketing": "SEO, ads and social media, measured to the last click.",
+    "creative-agency": "Big ideas that hold together across every format.",
+    "influencer-marketing-agency": "Creators your audience already follows and trusts.",
+    "3d-rendering-services": "Photoreal renders and walkthroughs before a brick is laid.",
+    "ai-services": "Ideas powered by AI, shaped and checked by people.",
+  } satisfies Record<FloorSlug, string>,
 } as const;
 
 /* -------------------------------------------------------------------------- */

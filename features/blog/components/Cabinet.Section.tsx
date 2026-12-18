@@ -2,19 +2,19 @@ import Container from "@/components/ui/Container";
 import { PaperWall } from "@/features/about/components/Paper";
 import { BodyText, Eyebrow, SectionHeading } from "@/features/about/components/SectionIntro";
 import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
-import { cabinet, posts } from "../constants/blog.constants";
+import { cabinet } from "../constants/blog.constants";
+import type { BlogPost } from "../types";
 import CabinetDrawers from "./Cabinet.Drawers";
 import CabinetReveal from "./Cabinet.Reveal";
-
-/** The four notes read most this month, most read first. */
-const mostRead = [...posts].sort((a, b) => b.reads - a.reads).slice(0, 4);
 
 /**
  * 04 · Most read this month: a steel filing cabinet, one drawer per note.
  * Open a drawer and its folder slides out beside the cabinet (an accordion
  * below lg). Entrance: Cabinet.Reveal; drawers: Cabinet.Drawers.
  */
-function CabinetSection() {
+function CabinetSection({ posts }: { posts: readonly BlogPost[] }) {
+  /** The four most-read notes, most read first. */
+  const mostRead = [...posts].sort((a, b) => b.reads - a.reads).slice(0, 4);
   return (
     <CabinetReveal className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="sage" />

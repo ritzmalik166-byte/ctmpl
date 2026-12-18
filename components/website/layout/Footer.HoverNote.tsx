@@ -23,7 +23,7 @@ const PACE = 0.014;
 const INK: Record<string, string> = {
   social: "#1f57a5",
   Company: "#1f57a5",
-  "What we make": "#f28a3a",
+  Services: "#f28a3a",
   "Read and listen": "#17733f",
 };
 const KICKER: Record<string, string> = {
@@ -215,7 +215,7 @@ function Written({ text, className }: { text: string; className: string }) {
 
 /**
  * Desktop (lg+): hover (or tab to) a link on the board ("Find us online",
- * Company, What we make, Read and listen) and a lined note is pinned up beside
+ * Company, Services, Read and listen) and a lined note is pinned up beside
  * it, a strip of tape across its top, and a pencil writes out what's behind
  * the link, letter by letter: its name, underlined with a quick squiggle, then
  * a line about it. Moving to another link slides the note over and writes the

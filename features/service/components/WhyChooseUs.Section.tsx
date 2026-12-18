@@ -19,7 +19,7 @@ function WhyChooseUsSection() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="lg:max-w-[calc(620px*var(--hs))]">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading data-head="heading" headline={headline} />
+            <SectionHeading titleCase data-head="heading" headline={headline} />
           </div>
           <BodyText data-head="lead" className="lg:mt-[46px] lg:mr-[18.5px] lg:w-[calc(520px*var(--hs))] lg:shrink-0">{intro}</BodyText>
         </div>

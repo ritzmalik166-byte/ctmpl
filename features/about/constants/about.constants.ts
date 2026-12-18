@@ -33,9 +33,8 @@ export const heroContent = {
     { label: "Let’s Discuss Your Brand", href: "#market-penetration", variant: "paper", width: 258 },
   ],
   board: { motto: "Best or nothing.", est: ["est. 16.08.2008", "Noida"] },
-  caption: "Room 02 · The whiteboard",
   sceneAlt:
-    "Paper-craft illustration of the CTM whiteboard room: a woman in a red blazer points at a whiteboard reading “Best or nothing. est. 16.08.2008, Noida” while a colleague in a tan suit cheers.",
+    "Paper-craft illustration of two men at a table, seen from behind: the one in a navy suit gestures at a laptop showing Creative Thinks Media on Google, LinkedIn, YouTube, Instagram and Facebook, while a client in a rust suit watches and replies. A “Since 2008” sign hangs above a vintage radio.",
 } as const;
 
 /* -------------------------------------------------------------------------- */

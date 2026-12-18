@@ -12,7 +12,8 @@ import { PaperWall, Tape } from "@/features/about/components/Paper";
 import { Eyebrow } from "@/features/about/components/SectionIntro";
 import { afterIntro } from "@/lib/helpers/afterIntro";
 import { FLIGHT_FROM_TOP_RIGHT, flyLabelPlane } from "@/lib/animations/labelPlaneFlight";
-import { posts, topicPaper } from "../constants/blog.constants";
+import { topicPaper } from "../constants/blog.constants";
+import type { BlogPost } from "../types";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -26,28 +27,24 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
  *  - beside it the topic tag is typed, the title's words rise in a wave and
  *    are underlined with a marker stroke, the excerpt rises line by line, the
  *    meta and the button pop on.
- * While there: the photo drifts inside its frame as you scroll; with a mouse,
- * the photo leans towards the pointer and the clip lifts as if to let go.
+ * While there, with a mouse, the photo leans towards the pointer and the clip
+ * lifts as if to let go. The cover is always shown whole (never cropped).
  */
-function FeaturedSection() {
+function FeaturedSection({ post }: { post: BlogPost }) {
   const ref = useRef<HTMLElement>(null);
-  const post = posts[0];
 
   useGSAP(
     (_, contextSafe) => {
       const root = ref.current;
       if (!root || !contextSafe || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const q = (name: string) => root.querySelector<HTMLElement>(`[data-ft="${name}"]`);
-      const [label, board, clip, photo, img, stamp, tag, title, underline, excerpt, meta, action] = [
-        "label", "board", "clip", "photo", "img", "stamp", "tag", "title", "underline", "excerpt", "meta", "action",
+      const [label, board, clip, photo, stamp, tag, title, underline, excerpt, meta, action] = [
+        "label", "board", "clip", "photo", "stamp", "tag", "title", "underline", "excerpt", "meta", "action",
       ].map(q);
 
       const hidden = [label, board, photo, stamp, tag, title, excerpt, meta, action].filter((el): el is HTMLElement => el !== null);
       gsap.set(hidden, { autoAlpha: 0 });
       if (underline) gsap.set(underline, { strokeDashoffset: 1 });
-
-      // the photo drifts inside its frame as you scroll
-      if (img) gsap.fromTo(img, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: root, start: "top bottom", end: "bottom top", scrub: 0.6 } });
 
       let stop = () => {};
       const build = contextSafe(() => {
@@ -140,9 +137,9 @@ function FeaturedSection() {
   return (
     <section ref={ref} id="latest-note" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="cream" />
-      <Container className="relative grid items-center gap-14 py-20 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-16 lg:py-28">
+      <Container className="relative grid items-center gap-14 py-20 lg:grid-cols-[minmax(0,720px)_minmax(0,1fr)] lg:gap-14 lg:py-28">
         {/* the clipboard */}
-        <div data-ft="board" className="relative mx-auto w-full max-w-[560px] rounded-[18px] bg-[#b98a5c] p-4 pt-10 shadow-[0_18px_34px_rgb(61_41_20/0.25)] sm:p-6 sm:pt-12">
+        <div data-ft="board" className="relative mx-auto w-full max-w-[720px] rounded-[18px] bg-[#b98a5c] p-4 pt-10 shadow-[0_18px_34px_rgb(61_41_20/0.25)] sm:p-6 sm:pt-12">
           <span aria-hidden="true" className="absolute inset-0 rounded-[18px] bg-[repeating-linear-gradient(100deg,rgb(255_255_255/0.05)_0_2px,transparent_2px_9px)]" />
           {/* the clip */}
           <span
@@ -153,8 +150,8 @@ function FeaturedSection() {
             <span className="absolute top-2.5 left-[calc(50%-14px)] h-3 w-7 rounded-full bg-[#8a6b4b]/60" />
           </span>
           <div className="relative rounded-md bg-index-card p-3 shadow-[0_2px_6px_rgb(61_41_20/0.15)]">
-            <div data-ft="photo" className="relative aspect-[4/3] overflow-hidden rounded-sm">
-              <Image data-ft="img" src={post.cover} alt="" fill sizes="(min-width: 1024px) 520px, 90vw" className="scale-[1.14] object-cover" />
+            <div data-ft="photo" className="relative aspect-[2/1] overflow-hidden rounded-sm bg-index-card">
+              <Image data-ft="img" src={post.cover} alt="" fill sizes="(min-width: 1024px) 680px, 90vw" className="object-contain" />
             </div>
             <p className="mt-3 flex items-center justify-between font-typewriter text-[11px] font-bold tracking-[1.2px] text-stone uppercase">
               <span>{post.date}</span>
@@ -163,7 +160,7 @@ function FeaturedSection() {
             <span
               data-ft="stamp"
               aria-hidden="true"
-              className="absolute -top-3 -right-3 z-10 flex size-[72px] -rotate-12 items-center justify-center rounded-full border-[3px] border-brand-red bg-notepaper/90 font-typewriter text-sm font-bold tracking-[1.5px] text-brand-red shadow-[0_3px_8px_rgb(61_41_20/0.2)]"
+              className="absolute -top-16 -right-3 z-10 flex size-[72px] -rotate-12 items-center justify-center rounded-full border-[3px] border-brand-red bg-notepaper/90 font-typewriter text-sm font-bold tracking-[1.5px] text-brand-red shadow-[0_3px_8px_rgb(61_41_20/0.2)]"
             >
               NEW
             </span>
@@ -177,7 +174,7 @@ function FeaturedSection() {
           <p
             data-ft="tag"
             className="mt-6 inline-block rounded-[4px] px-3 py-1 font-typewriter text-xs font-bold tracking-[1.3px] text-ink-warm uppercase"
-            style={{ backgroundColor: topicPaper[post.topic] }}
+            style={{ backgroundColor: topicPaper(post.topic) }}
           >
             {post.topic}
           </p>

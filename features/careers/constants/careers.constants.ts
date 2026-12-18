@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import type { PageHeroProps } from "@/components/website/shared/PageHero";
 import type { PaperColor } from "@/features/about/components/Paper";
-import heroScene from "@/public/images/website/careers/hero-scene.webp";
 
-/** Careers (Figma "Careers · Desktop", 316:1732): the water cooler, the open desks and the application slip. */
+/** Careers (Figma "Careers · Desktop", 316:1732): the welcome, the open desks and the application slip. */
 
 export const careersMetadata: Metadata = {
   title: "Careers | Join Creative Thinks Media, Noida",
@@ -11,28 +9,34 @@ export const careersMetadata: Metadata = {
     "Think big, achieve big: open positions in sales and creative at Creative Thinks Media, Corporate Park, Sector 142, Noida. Apply now or drop your CV at reception.",
 };
 
-export const careersHero: PageHeroProps = {
+export const careersHero = {
   crumb: "Careers",
   eyebrow: "Join us",
   headline: { before: "Think big. Achieve big. ", highlight: "Join us", after: "." },
-  headlineSize: [64, 68],
   intro:
     "We are the #1 advertising agency in Delhi NCR and believe in thinking big and achieving big. Our people enjoy every moment and spread happiness all around. Join us for a bright career ahead.",
   actions: [
-    { label: "See open positions", href: "#open-positions", width: 210.8 },
-    { label: "Send your CV", href: "#apply", width: 159.2 },
+    { label: "See open positions", href: "#open-positions" },
+    { label: "Send your CV", href: "#apply" },
   ],
-  tint: "sage",
-  scene: {
-    image: heroScene,
-    alt: "Paper-craft illustration of the CTM water cooler: colleagues chatting by the cooler under a Now hiring notice.",
-    x: 700,
-    y: 150,
-    width: 640,
-    height: 470,
-  },
-  caption: { text: "Room 06 · The water cooler", width: 260 },
-};
+  alt: "Paper-craft scene: our HR lead welcomes a new joiner on his first day and hands him his welcome kit with his ID badge, both smiling and chatting.",
+} as const;
+
+export type Speaker = "hr" | "nj";
+
+/**
+ * The welcome, line by line, in the hero's speech notes: who says it, the
+ * note's lines (short: a note is as wide as its longest line), whether the brows go
+ * up, and the line on which the kit is handed over.
+ */
+export const welcomeLines: readonly { who: Speaker; text: readonly string[]; brows?: boolean; handover?: boolean }[] = [
+  { who: "hr", text: ["Welcome to", "the team!"], brows: true },
+  { who: "nj", text: ["Thank you!", "Happy to be here."] },
+  { who: "hr", text: ["Here's your", "welcome kit."], handover: true },
+  { who: "nj", text: ["My very own", "ID card!"], brows: true },
+  { who: "hr", text: ["Come, let's", "meet the team."] },
+  { who: "nj", text: ["Can't wait!"], brows: true },
+];
 
 /** A block of a job card: a heading and either paragraphs or a bulleted list. */
 export type JobBlock = { heading: string; paragraphs?: readonly string[]; bullets?: readonly string[] };
@@ -130,6 +134,7 @@ export const applySlip = {
   eyebrow: "Drop your CV at reception",
   headline: { before: "Did not see your role? ", highlight: "Apply anyway", after: "." },
   intro: "Tell us who you are and what you are great at. We keep every application on file and call when a desk opens up.",
+  alt: "Paper-craft hand holding out a CV: the photo pops on, the lines fill in and a SHORTLISTED stamp lands on it.",
   title: "Application slip",
   fields: {
     name: { label: "Full name", placeholder: "e.g. Vikram Sharma" },

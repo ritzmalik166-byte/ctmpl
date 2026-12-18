@@ -7,7 +7,6 @@ import { Note, PaperWall, Pin, Tape } from "@/features/about/components/Paper";
 import { BodyText, Eyebrow, HeadlineText } from "@/features/about/components/SectionIntro";
 import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
 import { cn } from "@/lib/utils/cn";
-import paperAirplane from "@/public/images/website/about/paper-airplane.png";
 import { floorLabel, getFloor, links } from "../constants/floors";
 import type { HeroProps } from "../types";
 import HeroReveal from "./Hero.Reveal";
@@ -61,11 +60,11 @@ function HeroSection({ floor, headline, headlineSize = "lg", tagline, intro, act
           <h1
             data-hero="heading"
             className={cn(
-              "mt-[11px] text-[38px] leading-[44px] font-semibold tracking-[-1px] text-ink sm:text-[48px] sm:leading-[54px]",
+              "capitalize mt-[11px] text-[38px] leading-[44px] font-semibold tracking-[-1px] text-ink sm:text-[48px] sm:leading-[54px]",
               headlineSize === "lg" ? "lg:text-[58px] lg:leading-[61px]" : "lg:text-[56px] lg:leading-[59px]",
             )}
           >
-            <HeadlineText headline={headline} />
+            <HeadlineText headline={headline} titleCase />
           </h1>
 
           <div data-hero="intro" className="mt-[26px] max-w-[calc(560px*var(--hs))]">
@@ -86,16 +85,6 @@ function HeroSection({ floor, headline, headlineSize = "lg", tagline, intro, act
             </ButtonLink>
           </div>
         </div>
-
-        {/* the paper airplane gliding between the copy and the panel (desktop only) */}
-        <Image
-          data-hero="plane"
-          src={paperAirplane}
-          alt=""
-          width={154}
-          height={90}
-          className="pointer-events-none absolute top-[89.3px] left-[460px] z-20 hidden h-[90px] w-[154px] -rotate-2 opacity-90 wide-zoom lg:block"
-        />
 
         {/* the scene panel: Figma x varies by floor, always 132 px from the top */}
         <div data-hero="panel" className="relative mx-auto mt-16 w-full max-w-(--w) wide-zoom lg:absolute lg:top-[132px] lg:left-(--x) lg:mt-0 lg:w-(--w)" style={panel}>

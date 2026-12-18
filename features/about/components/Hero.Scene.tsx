@@ -1,22 +1,13 @@
-import { SearchDevice } from "../hero/Hero.Search";
+import { heroContent } from "../constants/about.constants";
+import HeroMeeting from "../hero/Hero.Meeting";
 
 /**
- * The About hero's picture: Creative Thinks Media being looked up on Google,
- * LinkedIn and YouTube, on a cut-paper monitor (tablets and up) or phone
- * (phones), with paper fact notes around it. No people in it.
- * Each variant animates only while it is the one shown.
+ * The About hero's picture: a paper-craft meeting where one man walks a client
+ * through Creative Thinks Media on Google, LinkedIn, YouTube, Instagram and
+ * Facebook on the laptop between them, with chips to jump to each platform.
  */
 function HeroScene() {
-  return (
-    <>
-      <div className="hidden sm:block">
-        <SearchDevice variant="desk" />
-      </div>
-      <div className="mx-auto max-w-[360px] sm:hidden">
-        <SearchDevice variant="phone" />
-      </div>
-    </>
-  );
+  return <HeroMeeting alt={heroContent.sceneAlt} />;
 }
 
 export default HeroScene;

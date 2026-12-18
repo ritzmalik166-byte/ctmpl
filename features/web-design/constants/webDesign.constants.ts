@@ -15,7 +15,7 @@ export const webDesignMetadata: Metadata = {
     "Looking for a website design and development company in India? We build responsive, SEO-friendly business websites, e-commerce stores and custom web solutions.",
 };
 
-/** 01 · Hero: the copy beside the web desk. */
+/** 01 · Hero: the copy beside the developer at his desk. */
 export const webDesignHero = {
   headline: headline("[Website design and development] company in India."),
   intro: [
@@ -26,13 +26,8 @@ export const webDesignHero = {
     primary: { label: "Discuss your project", href: links.contact },
     secondary: { label: "View our work", href: links.portfolio },
   },
-  caption: "Floor 04 · The web desk",
-  /** The handwritten note stuck on the monitor. */
-  stickyNote: "ship it Friday!",
-  /** What the screen shows: the address bar and the page's headline. */
-  screen: { url: "yourbrand.in", title: "Your brand, online." },
-  /** Read out for the scene (it is drawn, not a photo). */
-  alt: "Paper-cut web desk: a sitemap of sticky notes on the wall, a code card typing its markup, a speed gauge swinging to 100, and a browser window and a phone showing the same website building itself from wireframe to colour while a cursor clicks its button.",
+  /** Read out for the scene. */
+  alt: "Paper-craft developer in a yellow hoodie typing at his desk: code fills the panel on his monitor while the web page beside it builds itself, the same page scrolls on a phone on its stand, and his coffee steams.",
 } as const;
 
 /** 02 · Introduction. */

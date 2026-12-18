@@ -223,14 +223,20 @@ function SocialNote({ className }: { className?: string }) {
   );
 }
 
-/** A note of links (Company, Services, Read and listen): a typed heading by a coloured tag, the links under it. */
-function LinkNote({ heading, links, color, tilt, delay, wide, className }: { heading: string; links: readonly string[]; color: string; tilt: number; delay: number; wide?: boolean; className?: string }) {
+/** A note of links (Company, Services, Read and listen): a typed heading by a coloured tag, the links under it. A heading with `href` links to its page (Services → /services). */
+function LinkNote({ heading, href, links, color, tilt, delay, wide, className }: { heading: string; href?: string; links: readonly string[]; color: string; tilt: number; delay: number; wide?: boolean; className?: string }) {
   return (
     <Note tilt={tilt} delay={delay} className={cn("pt-6 pr-2 pb-[18px] pl-3.5 sm:pt-[27px] sm:pr-3 sm:pb-[22px] sm:pl-[19px]", className)}>
       <Pin color={color} className="top-[-5px] left-1/2" />
       <h2 className="flex items-center gap-[8px] font-typewriter text-[12.5px] leading-[18px] font-bold tracking-[0.11em] text-[#a9472b] uppercase sm:whitespace-nowrap">
         <span aria-hidden="true" className="size-[11px] shrink-0 -rotate-6" style={{ background: color }} />
-        {heading}
+        {href ? (
+          <Link href={href} className="transition-colors hover:text-[#2a231d]">
+            {heading}
+          </Link>
+        ) : (
+          heading
+        )}
       </h2>
       {/* phones: a note across the board lists its links two across */}
       <ul className={cn("mt-2 sm:mt-[10px]", wide && "max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-3")}>
@@ -282,10 +288,11 @@ function Board() {
         <ContactNote className="col-span-2 sm:col-span-3 sm:col-start-4 sm:row-start-1 lg:absolute lg:top-[212px] lg:left-[33px] lg:w-[306px]" />
 
         <nav aria-label="Footer" className="contents">
-          {columns.map(({ heading, links }, i) => (
+          {columns.map(({ heading, href, links }, i) => (
             <LinkNote
               key={heading}
               heading={heading}
+              href={href}
               links={links}
               {...LINK_NOTES[i % LINK_NOTES.length]}
               delay={0.2 + i * 0.08}

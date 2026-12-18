@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import Container from "@/components/ui/Container";
 import { HANDWRITING } from "@/components/website/shared/handwriting";
@@ -6,8 +5,8 @@ import { PaperWall, Tape } from "@/features/about/components/Paper";
 import { BodyText, Eyebrow, SectionHeading } from "@/features/about/components/SectionIntro";
 import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
 import { cn } from "@/lib/utils/cn";
-import arjun from "@/public/images/website/careers/arjun.webp";
 import { applySlip } from "../constants/careers.constants";
+import ApplyResume from "./Apply.Resume";
 
 /** Typed values are navy (INK); the select and the upload hint stay placeholder grey (HINT). */
 const INK = "text-marker-navy";
@@ -31,12 +30,13 @@ function Field({ label, htmlFor, className, children }: { label: string; htmlFor
 }
 
 /**
- * 03 · Apply (Figma 316:1872): "Did not see your role?" with Arjun on the
- * left, and the application slip taped up on the right.
+ * 03 · Apply (Figma 316:1872): "Did not see your role?" with a CV held out
+ * on the left (animated, Apply.Resume), and the application slip taped up on
+ * the right.
  * The form is not wired to a backend yet: it only collects the fields.
  */
 function ApplySection() {
-  const { eyebrow, headline, intro, title, fields, submit } = applySlip;
+  const { eyebrow, headline, intro, alt, title, fields, submit } = applySlip;
 
   return (
     <section id="apply" className="relative scroll-mt-20 overflow-hidden bg-paper-wall">
@@ -47,12 +47,9 @@ function ApplySection() {
           <Eyebrow>{eyebrow}</Eyebrow>
           <SectionHeading headline={headline} />
           <BodyText className="mt-6 max-w-[480px]">{intro}</BodyText>
-          <Image
-            src={arjun}
-            alt="Arjun, a paper-craft CTM team member in a rust blazer, holding a CV."
-            sizes="286px"
-            className="mx-auto mt-12 h-[420px] w-[286px] lg:mx-0 lg:mt-[49px] lg:ml-[68.5px]"
-          />
+          <div className="mx-auto mt-10 w-[300px] sm:w-[340px] lg:mx-0 lg:mt-8 lg:ml-[40px] lg:w-[350px]">
+            <ApplyResume alt={alt} />
+          </div>
         </div>
 
         {/* the slip: 618 × 642 from (720, 96), tilted -0.8° */}

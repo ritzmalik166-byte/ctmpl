@@ -14,8 +14,8 @@ import { headerParts, revealHeader, settleHeader } from "@/features/service-floo
 import { afterIntro } from "@/lib/helpers/afterIntro";
 import { cn } from "@/lib/utils/cn";
 import corkBoard from "@/public/images/website/about/cork-board.png";
-import { board, posts, topicPaper, topics } from "../constants/blog.constants";
-import type { BlogPost } from "../types";
+import { board, topicPaper } from "../constants/blog.constants";
+import type { BlogPost, Topic } from "../types";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -25,7 +25,7 @@ const PINS: PinColor[] = ["red", "navy", "green", "tan", "terracotta", "red"];
 /** Tilts of the sheet-number tags. */
 const TAG_TILTS = [2, -1.5, 1, -2, 1.5, -1, 2];
 
-type TopicTab = (typeof topics)[number];
+type TopicTab = "All" | Topic;
 
 const matches = (post: BlogPost, topic: TopicTab, query: string) => {
   if (topic !== "All" && post.topic !== topic) return false;
@@ -79,7 +79,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * wave. Hover: a note lifts and straightens, its pin tips, its photo zooms.
  * With reduced motion everything simply changes in place.
  */
-function BoardSection() {
+function BoardSection({ posts }: { posts: readonly BlogPost[] }) {
   const ref = useRef<HTMLElement>(null);
   const [topic, setTopic] = useState<TopicTab>("All");
   const [query, setQuery] = useState("");
@@ -94,7 +94,13 @@ function BoardSection() {
   const reduced = useRef(false);
 
   const size = useSheetSize();
-  const filtered = useMemo(() => posts.filter((p) => matches(p, topic, query)), [topic, query]);
+  /** Folder tabs: "All", then each topic the posts are filed under, biggest first. */
+  const topics = useMemo<TopicTab[]>(() => {
+    const tally = new Map<Topic, number>();
+    for (const p of posts) tally.set(p.topic, (tally.get(p.topic) ?? 0) + 1);
+    return ["All", ...[...tally].sort((a, b) => b[1] - a[1]).map(([t]) => t)];
+  }, [posts]);
+  const filtered = useMemo(() => posts.filter((p) => matches(p, topic, query)), [posts, topic, query]);
   const sheets = Math.max(1, Math.ceil(filtered.length / size));
   const current = Math.min(page, sheets - 1);
   const slots = Array.from({ length: size }, (_, i) => filtered[current * size + i] ?? null);
@@ -102,7 +108,7 @@ function BoardSection() {
   const last = Math.min(filtered.length, (current + 1) * size);
   const counts = useMemo(
     () => Object.fromEntries(topics.map((t) => [t, posts.filter((p) => t === "All" || p.topic === t).length])) as Record<TopicTab, number>,
-    [],
+    [posts, topics],
   );
 
   const slotEls = () => gsap.utils.toArray<HTMLElement>("[data-slot]", ref.current ?? undefined);
@@ -299,7 +305,7 @@ function BoardSection() {
                     "relative shrink-0 cursor-pointer rounded-t-lg px-4 pt-2.5 pb-3 font-typewriter text-xs font-bold tracking-[1.1px] text-ink-warm uppercase transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue",
                     active ? "-translate-y-1.5 shadow-[0_-3px_8px_rgb(61_41_20/0.15)]" : "translate-y-1 hover:translate-y-0",
                   )}
-                  style={{ backgroundColor: t === "All" ? "#fffdf7" : topicPaper[t] }}
+                  style={{ backgroundColor: t === "All" ? "#fffdf7" : topicPaper(t) }}
                 >
                   {t}
                   <span className="ml-1.5 text-[10px] text-stone">{counts[t]}</span>
@@ -468,22 +474,23 @@ function NoteCard({ post, index }: { post: BlogPost; index: number }) {
         href={post.href}
         className="flex h-full flex-col rounded-[3px] bg-index-card p-3 pb-5 shadow-[0_8px_16px_rgb(61_41_20/0.22)] transition-shadow duration-500 group-hover/note:shadow-[0_20px_32px_rgb(61_41_20/0.3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-blue"
       >
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[2px]">
+        <div className="relative aspect-[2/1] overflow-hidden rounded-[2px] bg-index-card">
           <Image
             src={post.cover}
             alt=""
             fill
             sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
-            className="object-cover transition-[scale] duration-700 ease-out group-hover/note:scale-110"
+            className="object-contain"
           />
-          <span
-            className="absolute top-2.5 left-2.5 rounded-[3px] px-2 py-0.5 font-typewriter text-[10px] font-bold tracking-[1.1px] text-ink-warm uppercase shadow-[0_1px_3px_rgb(0_0_0/0.2)]"
-            style={{ backgroundColor: topicPaper[post.topic] }}
-          >
-            {post.topic}
-          </span>
         </div>
-        <h3 className="mt-4 line-clamp-2 min-h-[52px] px-1 text-[20px] leading-[26px] font-bold text-ink-warm decoration-brand-red decoration-2 underline-offset-4 group-hover/note:underline">
+        {/* the topic sits under the cover, never on it */}
+        <span
+          className="mx-1 mt-3 self-start rounded-[3px] px-2 py-0.5 font-typewriter text-[10px] font-bold tracking-[1.1px] text-ink-warm uppercase"
+          style={{ backgroundColor: topicPaper(post.topic) }}
+        >
+          {post.topic}
+        </span>
+        <h3 className="mt-2 line-clamp-2 min-h-[52px] px-1 text-[20px] leading-[26px] font-bold text-ink-warm decoration-brand-red decoration-2 underline-offset-4 group-hover/note:underline">
           {post.title}
         </h3>
         <p className="mt-2 line-clamp-2 min-h-[44px] px-1 font-inter text-[14.5px] leading-[22px] text-stone">{post.excerpt}</p>

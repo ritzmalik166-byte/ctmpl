@@ -19,7 +19,7 @@ function BuildingDirectorySection() {
       <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:pt-[94px] lg:pb-[110px]`}>
         <div className="lg:w-[calc(700px*var(--hs))]">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-          <SectionHeading data-head="heading" headline={headline} />
+          <SectionHeading titleCase data-head="heading" headline={headline} />
         </div>
 
         {/* 290 px cards: four to a row on desktop (filling the 1237 px column), the last row centred under them */}

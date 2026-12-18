@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import heroScene from "@/public/inner-services/16_Seated_Laptop_Woman.png";
+import heroScene from "@/public/images/website/services/content-marketing/Paper-cut writer builds lasting brands_blog.png";
 import { headline } from "../paper";
 import { links } from "../floors";
 import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
@@ -25,11 +25,10 @@ export const contentMarketingHero: HeroProps = {
   },
   scene: {
     image: heroScene,
-    alt: "Paper-craft illustration of a smiling woman in a navy blazer sitting cross-legged in a cream armchair, typing on a laptop on her lap.",
-    x: 858.5,
-    width: 400,
-    height: 500,
-    padding: 28,
+    alt: "Paper-craft writer in glasses at his desk, drafting a blog post on his monitor: the title types out, he pauses to think, the focus keyword is highlighted as the SEO score climbs, and the post is published.",
+    x: 618.5,
+    width: 640,
+    height: 512,
   },
   caption: { text: "Floor 03 · The writers' room", width: 250 },
 };

@@ -19,19 +19,38 @@ export function Eyebrow({ className, children, ...data }: { className?: string; 
   );
 }
 
-/** The highlighted headline's words. */
-export function HeadlineText({ headline }: { headline: Headline }) {
+/**
+ * The headline with the first letter of every word in capitals ("we build sites" → "We Build Sites").
+ * Done on the text, not with CSS `capitalize`, so letter-by-letter animations (SplitText chars) still read right.
+ * A word may run across the parts ("paper" + "-craft"), so each part looks at the letter before it.
+ */
+export function titleCaseHeadline({ before, highlight, after }: Headline): Headline {
+  let prev = " ";
+  const cap = (text: string) => {
+    const out = text.replace(/\S+/g, (word, at: number) => {
+      const start = at === 0 ? prev : text[at - 1];
+      return /\s/.test(start) ? word.replace(/^(\P{L}*)(\p{L})/u, (_m, lead: string, letter: string) => lead + letter.toUpperCase()) : word;
+    });
+    if (text) prev = text[text.length - 1];
+    return out;
+  };
+  return { before: cap(before), highlight: cap(highlight), after: cap(after) };
+}
+
+/** The highlighted headline's words; `titleCase` capitalises every word (the service pages). */
+export function HeadlineText({ headline, titleCase }: { headline: Headline; titleCase?: boolean }) {
+  const h = titleCase ? titleCaseHeadline(headline) : headline;
   return (
     <>
-      {headline.before}
-      <span className="text-brand-red">{headline.highlight}</span>
-      {headline.after}
+      {h.before}
+      <span className="text-brand-red">{h.highlight}</span>
+      {h.after}
     </>
   );
 }
 
 /** A section heading: 48/54 bold Instrument Sans on desktop, smaller on phones. */
-export function SectionHeading({ headline, className, ...data }: { headline: Headline; className?: string } & DataAttrs) {
+export function SectionHeading({ headline, titleCase, className, ...data }: { headline: Headline; titleCase?: boolean; className?: string } & DataAttrs) {
   return (
     <h2
       {...data}
@@ -40,7 +59,7 @@ export function SectionHeading({ headline, className, ...data }: { headline: Hea
         className,
       )}
     >
-      <HeadlineText headline={headline} />
+      <HeadlineText headline={headline} titleCase={titleCase} />
     </h2>
   );
 }

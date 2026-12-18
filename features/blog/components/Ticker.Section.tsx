@@ -6,7 +6,8 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { afterIntro } from "@/lib/helpers/afterIntro";
-import { posts, topicPaper } from "../constants/blog.constants";
+import { topicPaper } from "../constants/blog.constants";
+import type { BlogPost } from "../types";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -22,9 +23,9 @@ const SPEED = 60;
  *  - on arrival the tape is fed in from the left and the stamp thumps on.
  * With reduced motion the tape stands still (and scrolls sideways by hand).
  */
-function TickerSection() {
+function TickerSection({ posts }: { posts: readonly BlogPost[] }) {
   const ref = useRef<HTMLElement>(null);
-  const items = posts.slice(0, 8);
+  const items = posts;
 
   useGSAP(
     (_, contextSafe) => {
@@ -97,7 +98,7 @@ function TickerSection() {
               <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex shrink-0 items-center gap-10">
                 {items.map((post) => (
                   <li key={post.slug} className="flex shrink-0 items-center gap-3">
-                    <span className="size-2.5 shrink-0 rounded-full shadow-[inset_0_0_0_1.5px_rgb(42_35_29/0.25)]" style={{ backgroundColor: topicPaper[post.topic] }} />
+                    <span className="size-2.5 shrink-0 rounded-full shadow-[inset_0_0_0_1.5px_rgb(42_35_29/0.25)]" style={{ backgroundColor: topicPaper(post.topic) }} />
                     <span className="font-typewriter text-[11px] font-bold tracking-[1.2px] text-terracotta-deep uppercase">{post.topic}</span>
                     <Link
                       href={post.href}

@@ -23,7 +23,7 @@ export const radioHero: HeroProps = {
   actions: { primary: { label: "Plan your radio campaign", href: links.contact } },
   scene: {
     image: heroScene,
-    alt: "Paper-craft podcast hosts at a round wooden table: a bearded man in a green blazer and a woman in a plum blazer talk into yellow studio microphones, with a laptop, notebook, books and mugs between them.",
+    alt: "Paper-craft podcast hosts at a round wooden table take turns on air: a bearded man in a green blazer talks and gestures with his open hand while a woman in a plum blazer listens, chin on her hand, then answers; sound rings pulse off their yellow microphones and steam curls from their mugs.",
     x: 598.5,
     width: 650,
     height: 433,

@@ -2,22 +2,23 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { Note, PaperWall, Pin, Tape } from "@/features/about/components/Paper";
+import { PaperWall } from "@/features/about/components/Paper";
 import { BodyText, Eyebrow, HeadlineText } from "@/features/about/components/SectionIntro";
 import HeroReveal from "@/features/service-floor/components/Hero.Reveal";
 import paperAirplane from "@/public/images/website/about/paper-airplane.png";
 import { blogHero } from "../constants/blog.constants";
-import HeroTypewriter from "./Hero.Typewriter";
+import type { HeroSearch } from "../lib/heroSearch";
+import HeroThinker from "./Hero.Thinker";
 
 /**
  * 01 · Blog hero, "The writers' room": breadcrumb, label, headline, intro and
- * two buttons on the left; the live typewriter desk on a framed, taped-up
- * panel with a pinned caption on the right (below lg it drops under the copy).
- * The copy's entrance is the service floors' (Hero.Reveal, via `data-hero`);
- * the scene runs its own animation (Hero.Typewriter).
+ * two buttons on the left; the thinker under his live search bar on the
+ * right, unframed (below lg it drops under the copy). The copy's entrance is
+ * the service floors' (Hero.Reveal, via `data-hero`); the scene runs its own
+ * animation (Hero.Thinker).
  */
-function HeroSection() {
-  const { crumb, eyebrow, headline, intro, actions, caption } = blogHero;
+function HeroSection({ searches }: { searches: HeroSearch[] }) {
+  const { crumb, eyebrow, headline, intro, actions, alt } = blogHero;
   const [primary, secondary] = actions;
 
   return (
@@ -73,22 +74,9 @@ function HeroSection() {
           />
         </div>
 
-        {/* the writers' room panel (640 × 480 stage) */}
-        <div data-hero="panel" className="relative mx-auto w-full max-w-[660px]">
-          <div aria-hidden="true" className="absolute inset-0 translate-x-3.5 translate-y-4 rounded-[28px] bg-[#e8d9c2]" />
-          <div className="relative aspect-[640/480] overflow-hidden rounded-[28px] bg-[#efe6d6] shadow-[0_14px_30px_rgb(61_41_20/0.18)]">
-            <HeroTypewriter />
-            <span aria-hidden="true" className="pointer-events-none absolute inset-0 z-40 rounded-[28px] border-10 border-white" />
-          </div>
-
-          <Tape data-hero="tape" width={90} rotate={3} className="top-[-7.5px] left-[calc(50%-40.5px)]" />
-
-          <div data-hero="caption" className="absolute top-[calc(100%-36px)] -left-2 z-50 w-max max-w-[calc(100vw-24px)] sm:-left-[30px]">
-            <Note color="notepaper" rotate={3} className="h-16 px-[22px] pt-3.5">
-              <p className="font-instrument text-xl leading-[30.2px] font-bold whitespace-nowrap text-marker-navy sm:text-2xl">{caption}</p>
-            </Note>
-            <Pin color="red" className="-top-[15px] left-[calc(50%-5.2px)]" />
-          </div>
+        {/* the thinker and his search */}
+        <div data-hero="panel" className="relative mx-auto w-full max-w-[340px] sm:max-w-[400px] lg:-my-6 lg:max-w-[420px]">
+          <HeroThinker searches={searches} alt={alt} />
         </div>
       </Container>
     </HeroReveal>

@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import heroScene from "@/public/images/website/services/production/hero-scene.webp";
+import architectureArt from "@/public/images/website/services/3d-rendering/updates/3d-architechure.png";
+import exteriorArt from "@/public/images/website/services/3d-rendering/updates/3d-exterior.png";
+import interiorArt from "@/public/images/website/services/3d-rendering/updates/3d-interior.png";
+import floorPlanArt from "@/public/images/website/services/3d-rendering/updates/3d-floorplan.png";
+import landscapeArt from "@/public/images/website/services/3d-rendering/updates/3d-landscap.png";
+import townshipArt from "@/public/images/website/services/3d-rendering/updates/3d-township.png";
+import marketingArt from "@/public/images/website/services/3d-rendering/updates/marketing-visuals.png";
 import { headline } from "../paper";
 import { links } from "../floors";
-import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
+import type { FaqProps, FinalCtaProps, IntroProps, ReasonsProps } from "../../types";
+import type { RenderingHeroProps, RenderingMarketingProps, RenderingServicesProps } from "../../rendering/types";
 
 /**
  * Floor 09 · 3D rendering (/services/3d-rendering-services).
- * The hero borrows the film-set scene.
+ * Hero and introduction follow the CTM Radio Figma file (frame 3:2).
  */
 
 export const renderingMetadata: Metadata = {
@@ -15,78 +22,84 @@ export const renderingMetadata: Metadata = {
     "Photorealistic 3D rendering services in Noida, Delhi NCR: architectural visualisation, exterior and interior renders, 3D floor plans, landscape and township rendering for real estate.",
 };
 
-export const renderingHero: HeroProps = {
+export const renderingHero: RenderingHeroProps = {
   floor: "3d-rendering-services",
   headline: headline("[3D rendering services] in Noida, Delhi NCR."),
-  headlineSize: "md",
-  tagline: "Transform architectural designs into realistic 3D visuals.",
   intro:
-    "Creative Thinks Media provides professional 3D rendering services in Noida, Delhi NCR, helping real estate developers, builders, architects and businesses turn architectural concepts into realistic visual experiences. From architectural 3D visualisation and exterior rendering to interior designs, floor plans and township visualisation, we create detailed visuals that bring every project to life.",
+    "Transform architectural designs into realistic 3D visuals. We help developers, builders and architects present every project with clarity, from the first drawing to the launch campaign.",
   actions: {
     primary: { label: "Start a project", href: links.contact },
     secondary: { label: "View our portfolio", href: links.portfolio },
   },
-  scene: {
-    image: heroScene,
-    alt: "Paper-cut studio set: a camera on its tripod with spinning reels, a spotlight sweeping the set and a monitor cutting between scenes.",
-    x: 648.5,
-    width: 590,
-    height: 520,
-  },
-  caption: { text: "Floor 09 · The render room", width: 240 },
 };
 
 export const renderingIntro: IntroProps = {
   eyebrow: "3D architectural visualisation",
   headline: headline("See your real estate project [before it is built]."),
   paragraphs: [
-    "A well-presented visual can make an architectural concept easier to understand. Our 3D architectural visualisation services transform drawings, floor plans and design concepts into realistic images that showcase how a property will look before construction is complete.",
-    "At Creative Thinks Media, we create real estate 3D visualisation solutions for residential, commercial and large-scale development projects. Our services cover building exteriors, interior spaces, landscape designs, floor plans and complete township developments.",
-    "Headquartered in Noida, we work with clients across India to create professional 3D visuals for property brochures, project websites, presentations, advertising campaigns and marketing materials.",
-    "Whether you are launching a residential project, presenting an architectural design or promoting a new township, our 3D rendering solutions help you communicate your vision with greater clarity.",
+    "A well-presented visual makes an architectural concept easier to understand. Our 3D architectural visualisation services turn drawings, floor plans and design concepts into realistic images that show how a property will look before construction is complete.",
+    "Headquartered in Noida, we work with clients across India on residential, commercial and large-scale projects, creating visuals for property brochures, project websites, presentations and advertising campaigns.",
   ],
   tags: [
-    { label: "3D architectural visualisation" },
-    { label: "3D exterior and interior rendering" },
-    { label: "Photorealistic 3D rendering" },
-    { label: "3D floor plan rendering" },
-    { label: "3D landscape and township rendering" },
-    { label: "Real estate marketing visualisation" },
+    { label: "Residential projects" },
+    { label: "Commercial spaces" },
+    { label: "Luxury villas" },
+    { label: "Townships" },
+    { label: "Brochures & websites" },
+    { label: "Ad campaigns" },
   ],
-  height: 603,
+  height: 590,
 };
 
-export const renderingOffer: OfferProps = {
+/** Our services (Figma 3:51). Card copy is fitted to the Figma text boxes; creatives from 3d-rendering/updates. */
+export const renderingServices: RenderingServicesProps = {
   eyebrow: "Our services",
   headline: headline("Every angle. Every detail. [Every possibility.]"),
-  markers: "numbers",
+  lead: "Six ways to show a project before it is built, each prepared for the brochure, the website and the launch campaign.",
   items: [
     {
+      label: "01 · Architecture",
       title: "3D architectural visualisation",
-      text: "Turn architectural drawings and concepts into detailed three-dimensional visuals. We help architects, builders and developers present building designs, structural details, materials and surroundings before construction begins, from residential buildings and luxury villas to commercial developments.",
+      text: "Turn architectural drawings and concepts into detailed three-dimensional visuals. We help architects, builders and developers present building designs, structural details, materials and surroundings before construction begins, so every stakeholder sees the same finished project from the very first meeting.",
+      idealFor: ["Residential buildings", "Luxury villas", "Commercial developments", "Design approvals"],
+      illustration: { image: architectureArt, alt: "Paper-craft model of a modern two-storey villa with a pool, standing on its architectural drawings beside a pencil and set square." },
     },
     {
+      label: "02 · Exterior",
       title: "3D exterior rendering",
-      text: "Showcase the complete appearance of your property with realistic exterior renders of residential towers, villas and commercial buildings, highlighting architectural features, materials, lighting, landscaping and surroundings in professional, marketing-ready images.",
+      text: "Realistic exterior renders that highlight architectural features, materials, lighting, landscaping and surroundings in professional, marketing-ready images.",
+      idealFor: ["Residential towers", "Villas", "Commercial buildings"],
+      illustration: { image: exteriorArt, alt: "Paper-craft exterior render of a residential tower and a modern villa among low-poly trees at sunset." },
     },
     {
+      label: "03 · Interior",
       title: "3D interior rendering",
-      text: "Bring interior concepts to life with realistic visuals of furniture, lighting, textures, colours, materials and layouts. From living rooms and bedrooms to kitchens, offices and luxury interiors, clients understand the design and atmosphere of a space before it is developed.",
+      text: "Furniture, lighting, textures, colours and layouts shown so clients feel the design and atmosphere of a space before it is developed.",
+      idealFor: ["Living rooms", "Bedrooms", "Kitchens", "Offices"],
+      illustration: { image: interiorArt, alt: "Paper-craft interior render of a furnished living room." },
     },
     {
+      label: "04 · Floor plan",
       title: "3D floor plan rendering",
-      text: "Make property layouts easier to understand. We convert traditional floor plans into visual layouts that show room arrangements, furniture placement, dimensions and the use of space, ready for brochures, sales presentations, project websites and marketing campaigns.",
+      text: "Traditional floor plans turned into clear visual layouts that show room arrangements, furniture placement and the use of space.",
+      idealFor: ["Brochures", "Sales presentations", "Project websites"],
+      illustration: { image: floorPlanArt, alt: "Paper-craft 3D floor plan of a furnished apartment." },
     },
     {
+      label: "05 · Landscape",
       title: "3D landscape rendering",
-      text: "Show the outdoor environment and green spaces of your development. We visualise gardens, pathways, parks, outdoor seating, swimming pools, recreational areas and landscaped surroundings of residential and commercial projects.",
+      text: "Gardens, pathways, parks, seating, pools and recreational areas visualised around residential and commercial projects.",
+      idealFor: ["Gardens", "Pools", "Parks & play areas"],
+      illustration: { image: landscapeArt, alt: "Paper-craft landscape render of a garden with a pool and paths." },
     },
     {
+      label: "06 · Township",
       title: "3D township rendering",
-      text: "Present large-scale developments with comprehensive township visualisation: residential townships, integrated developments and planned communities with their buildings, internal roads, green spaces, amenities and surrounding infrastructure.",
+      text: "Present large-scale developments with comprehensive township visualisation: buildings, internal roads, green spaces, amenities and the surrounding infrastructure of residential townships, integrated developments and planned communities, all in one clear view.",
+      idealFor: ["Residential townships", "Integrated developments", "Planned communities", "Master plans"],
+      illustration: { image: townshipArt, alt: "Paper-craft aerial render of a planned township: towers, villas, a lake, a clubhouse with a pool and tree-lined roads." },
     },
   ],
-  height: 782,
 };
 
 export const renderingReasons: ReasonsProps = {
@@ -117,22 +130,27 @@ export const renderingReasons: ReasonsProps = {
   height: 551,
 };
 
-/** Real estate marketing visualisation (the introduction's layout, a second time). */
-export const renderingMarketing: IntroProps = {
+/** Real estate marketing (Figma 3:168): copy beside a pinned polaroid, then the six uses. */
+export const renderingMarketing: RenderingMarketingProps = {
   eyebrow: "Real estate marketing",
   headline: headline("Real estate marketing visualisation for [better project presentation]."),
   paragraphs: [
-    "Real estate marketing requires visuals that help potential buyers understand a property's design, layout and overall experience. Our real estate marketing visualisation solutions help developers present their projects through engaging and informative 3D content.",
-    "From photorealistic exterior and interior images to floor plans, landscape visuals and township renders, we create assets that support property promotion across different platforms.",
-    "With the right visual presentation, your project can communicate its features and design more effectively to prospective buyers. These visuals can be used for:",
+    "Buyers need to understand a property's design, layout and overall experience. Our marketing visualisation helps developers present projects through engaging 3D content.",
+    "From photorealistic exteriors and interiors to floor plans, landscapes and township renders, we create assets that promote your property on every platform.",
   ],
-  tags: [
-    { label: "Real estate project brochures" },
-    { label: "Property websites and landing pages" },
-    { label: "Digital advertising campaigns" },
-    { label: "Social media marketing" },
-    { label: "Sales and investor presentations" },
-    { label: "Project launch communication" },
+  polaroid: {
+    caption: "One render, every channel.",
+    image: marketingArt,
+    alt: "Paper-craft collage of one property render used on a brochure, a website, a phone and a hoarding.",
+  },
+  usesHeading: "Where they get used",
+  uses: [
+    "Real estate project brochures",
+    "Property websites and landing pages",
+    "Digital advertising campaigns",
+    "Social media marketing",
+    "Sales and investor presentations",
+    "Project launch communication",
   ],
 };
 

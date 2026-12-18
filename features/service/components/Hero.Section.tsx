@@ -9,7 +9,7 @@ import { DESKTOP_FIT } from "../constants/service.layout";
 import { heroContent } from "../constants/service.constants";
 import HeroScene from "./Hero.Scene";
 
-/** 01 · Page hero: breadcrumb, headline and intro beside the reception (Figma 292:532, top). */
+/** 01 · Page hero: breadcrumb, headline and intro beside the receptionist dialling our services (Hero.Scene). */
 function HeroSection() {
   const { breadcrumb, eyebrow, headline, intro, actions } = heroContent;
 
@@ -17,7 +17,7 @@ function HeroSection() {
     <section id="services" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="rose" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-16 lg:flex lg:h-[calc(720px*var(--hs))] lg:items-start lg:pt-[150px] lg:pb-0`}>
+      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-16 lg:flex lg:min-h-[calc(720px*var(--hs))] lg:items-start lg:pt-[150px] lg:pb-[calc(28px*var(--hs))]`}>
         <div className="relative z-10 lg:w-[calc(600px*var(--hs))] lg:shrink-0">
           <nav aria-label="Breadcrumb">
             <ol className="flex font-inter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
@@ -37,7 +37,7 @@ function HeroSection() {
           <Eyebrow className="mt-[17px]">{eyebrow}</Eyebrow>
 
           <h1 className="mt-[11px] text-[40px] leading-[46px] font-semibold tracking-[-1px] text-ink sm:text-[52px] sm:leading-[58px] lg:text-[62px] lg:leading-[66px]">
-            <HeadlineText headline={headline} />
+            <HeadlineText headline={headline} titleCase />
           </h1>
 
           <p className="mt-[26px] max-w-[calc(560px*var(--hs))] lg:mt-[27px] font-inter text-base leading-[26px] tracking-[-0.2px] text-stone sm:text-lg sm:leading-[28.5px]">
@@ -59,8 +59,8 @@ function HeroSection() {
           </div>
         </div>
 
-        {/* the scene starts at x 560 (142 px into the text column) and 64 px above it */}
-        <div className="mx-auto mt-12 max-w-[794px] lg:mx-0 lg:-mt-16 lg:-mr-[15.5px] lg:-ml-[calc(142px*var(--hs))] lg:max-w-none lg:flex-1">
+        {/* the receptionist at her phone: portrait, right-aligned, its call card in the empty space above the phone */}
+        <div className="mx-auto mt-20 w-full max-w-[440px] lg:mx-0 lg:-mt-[calc(18px*var(--hs))] lg:-mr-[calc(12px*var(--hs))] lg:ml-auto lg:w-[calc(565px*var(--hs))] lg:max-w-none lg:shrink-0">
           <HeroScene />
         </div>
       </Container>

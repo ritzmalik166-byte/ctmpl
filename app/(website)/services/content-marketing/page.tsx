@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HeroSection from "@/features/service-floor/components/Hero.Section";
+import ContentScene from "@/features/service-floor/scenes/Content.Scene";
 import IntroSection from "@/features/service-floor/components/Intro.Section";
 import OfferSection from "@/features/service-floor/components/Offer.Section";
 import ReasonsSection from "@/features/service-floor/components/Reasons.Section";
@@ -23,7 +24,7 @@ export const metadata: Metadata = contentMarketingMetadata;
 export default function ContentMarketingPage() {
   return (
     <>
-      <HeroSection {...contentMarketingHero} />
+      <HeroSection {...contentMarketingHero} bare live={<ContentScene alt={contentMarketingHero.scene.alt} />} />
       <IntroSection {...contentMarketingIntro} />
       <OfferSection {...contentMarketingOffer} />
       <ReasonsSection {...contentMarketingReasons} />

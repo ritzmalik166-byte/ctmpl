@@ -19,12 +19,12 @@ export const digitalMarketingHero: HeroProps = {
     "Our digital team places your ads on the best digital spaces across smartphones, tablets and computers, with modules such as SEO, SMM, SEM and content marketing.",
   scene: {
     image: heroScene,
-    alt: "Paper-cut growth room: a search card types a query and lands on the #1 result, its clicks drop through a paper funnel into a tray of leads, a phone post gathers likes as hearts and comments float out, a Leads this month chart climbs with an arrow breaking out of the card, and a dart hits the bullseye.",
-    x: 648.5,
-    width: 620,
-    height: 500,
+    alt: "Paper-craft marketer in a green suit at her laptop, working through Google Analytics, Search Console, Google Ads, Meta Ads Manager, Meta Business Suite and WordPress while bubbles pop up for SEO, SEM, Google Ads, Meta Ads, SMM and content marketing.",
+    x: 618.5,
+    width: 640,
+    height: 512,
   },
-  caption: { text: "Floor 06 · Growth room", width: 230 },
+  caption: { text: "Floor 06 · The growth desk", width: 240 },
 };
 
 export const digitalMarketingIntro: IntroProps = {

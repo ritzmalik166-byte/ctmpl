@@ -162,7 +162,7 @@ function CabinetDrawers({ posts }: { posts: readonly BlogPost[] }) {
               role="region"
               aria-labelledby={`${baseId}-drawer-${index}`}
               inert={!isOpen}
-              className={cn("absolute inset-y-6 left-0 w-[min(100%,800px)] pl-6", isOpen ? "visible" : "invisible")}
+              className={cn("absolute inset-y-6 left-0 w-full pl-6", isOpen ? "visible" : "invisible")}
             >
               <Folder post={post} index={index} />
             </div>
@@ -197,21 +197,21 @@ function Folder({ post, index, compact = false }: { post: BlogPost; index: numbe
             aria-hidden="true"
             className="absolute -top-3 right-10 h-10 w-4 rounded-full border-[3px] border-[#9aa5ab] shadow-[1px_1px_1px_rgb(0_0_0/0.15)]"
           />
-          <div className={cn("relative w-full shrink-0", !compact && "lg:w-[300px]")}>
-            <div className="relative aspect-4/3 overflow-hidden rounded-[4px] shadow-[0_3px_8px_rgb(61_41_20/0.2)]">
-              <Image src={post.cover} alt="" fill sizes="(min-width: 1024px) 300px, 90vw" className="object-cover" />
+          <div className={cn("relative w-full shrink-0", !compact && "lg:w-[460px]")}>
+            <div className="relative aspect-[2/1] overflow-hidden rounded-[4px] bg-index-card shadow-[0_3px_8px_rgb(61_41_20/0.2)]">
+              <Image src={post.cover} alt="" fill sizes="(min-width: 1024px) 460px, 90vw" className="object-contain" />
             </div>
-            <Tape width={70} rotate={-4} className="-top-2.5 left-[calc(50%-35px)]" />
+            <Tape width={70} rotate={-4} className="-top-5 left-[calc(50%-35px)]" />
           </div>
           <div className="min-w-0">
             <span
               className="inline-block rounded-[3px] px-2 py-0.5 font-typewriter text-[11px] font-bold tracking-[0.8px] text-ink-warm uppercase"
-              style={{ backgroundColor: topicPaper[post.topic] }}
+              style={{ backgroundColor: topicPaper(post.topic) }}
             >
               {post.topic}
             </span>
-            <h3 className="mt-3 text-[22px] leading-[28px] font-bold text-ink-warm sm:text-[26px] sm:leading-[32px]">{post.title}</h3>
-            <p className="mt-3 font-inter text-[15px] leading-6 text-stone">{post.excerpt}</p>
+            <h3 className={cn("mt-3 text-[22px] leading-[28px] font-bold text-ink-warm sm:text-[26px] sm:leading-[32px]", !compact && "lg:line-clamp-3")}>{post.title}</h3>
+            <p className={cn("mt-3 font-inter text-[15px] leading-6 text-stone", !compact && "lg:line-clamp-4")}>{post.excerpt}</p>
             <p className="mt-4 font-typewriter text-[11.5px] font-bold tracking-[0.6px] text-terracotta-deep uppercase">
               {post.date} · {post.readTime} min read · {formatReads(post.reads)} reads
             </p>

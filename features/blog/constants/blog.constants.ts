@@ -9,14 +9,14 @@ import realEstate from "@/public/images/website/home/pinboard/blogs/blog-real-es
 import reels from "@/public/images/website/home/pinboard/blogs/blog-reels.webp";
 import type { BlogPost, Topic } from "../types";
 
-/** Every note opens the one dummy post (features/blog-post/lib/samples.ts) until the blog has real posts. */
+/** Sample notes open the one dummy post (features/blog-post/lib/samples.ts). */
 export const DUMMY_POST_SLUG = "how-to-plan-an-integrated-marketing-campaign";
 export const DUMMY_POST_HREF = `/${DUMMY_POST_SLUG}`;
 
 /**
  * /blog: "The writers' room", an office floor where notes are typed, pinned
- * up and filed. The posts are dummy copy until the blog is wired to the CMS
- * (app/(website)/api/blogs); every link points at the board for now.
+ * up and filed. The notes come from the database (features/blog/lib/posts.ts);
+ * the sample notes below show only while it has no live posts.
  */
 
 export const blogMetadata: Metadata = {
@@ -25,7 +25,7 @@ export const blogMetadata: Metadata = {
     "Ideas, how-tos and honest answers on marketing, advertising and brand building, written by the people at Creative Thinks Media who do the work every day.",
 };
 
-/** 01 · Hero: copy beside the typewriter desk. */
+/** 01 · Hero: copy beside the thinker under the search bar. */
 export const blogHero = {
   crumb: "Blog",
   eyebrow: "The writers' room",
@@ -35,13 +35,32 @@ export const blogHero = {
     { label: "Read the latest", href: "#latest-note" },
     { label: "Browse the board", href: "#all-notes" },
   ],
-  caption: "Room 07 · The writers' room",
-  alt: "Paper-craft writers' room: a typewriter on a wooden desk types the newest blog titles onto a sheet of paper, beside a desk lamp, a coffee mug and a wall of pinned notes.",
+  alt: "Paper-craft thinker on a bean bag with his laptop, chin in hand: above his head a search bar types marketing questions and our blog posts on each one drop in as the results.",
 } as const;
 
+/**
+ * The searches typed over the thinker's head (generic questions, never post
+ * titles). Each one pulls the three posts whose title, topic or summary use
+ * its `terms` most; posts with no match fill in, newest first.
+ */
+export const heroSearches = [
+  { query: "brand building ideas", terms: ["brand", "logo", "rebrand", "launch", "identity", "creative", "design"] },
+  { query: "digital marketing tips", terms: ["digital", "google ads", "lead", "whatsapp", "marketing", "online", "website"] },
+  { query: "advertising ideas that work", terms: ["advertis", "ads", "newspaper", "radio", "jingle", "campaign", "print"] },
+  { query: "seo tips for small business", terms: ["seo", "search", "google", "business profile", "ranking", "keyword"] },
+  { query: "social media content plan", terms: ["social", "instagram", "reels", "content", "calendar", "video"] },
+  { query: "real estate marketing", terms: ["real estate", "property", "flats", "project", "homes", "builder"] },
+] as const;
 
-/** Newest first. */
-export const posts: readonly BlogPost[] = [
+
+/** Topic of a post with no category (the imported WordPress posts). */
+export const GENERAL_TOPIC = "General";
+
+/** Cover for a post without an image. */
+export const FALLBACK_COVER = agency;
+
+/** Sample notes, newest first: shown only while the blog has no live posts. */
+export const samplePosts: readonly BlogPost[] = [
   {
     slug: "graphic-design-agency-delhi-founder-meeting",
     topic: "Creative",
@@ -189,11 +208,9 @@ export const posts: readonly BlogPost[] = [
   },
 ];
 
-/** The board's folder tabs ("All" first). */
-export const topics: readonly ("All" | Topic)[] = ["All", "Agency", "Digital", "Creative", "SEO", "Social media", "Real estate", "Production"];
-
-/** Paper colour per topic (cards, tabs and stamps). */
-export const topicPaper: Record<Topic, string> = {
+/** Paper colour per known topic (cards, tabs and stamps). */
+const TOPIC_PAPER: Record<string, string> = {
+  General: "#efe6d2",
   Agency: "#fbe7a1",
   Digital: "#cfdff0",
   Creative: "#f7cfc0",
@@ -202,6 +219,15 @@ export const topicPaper: Record<Topic, string> = {
   "Real estate": "#f3dcc2",
   Production: "#d9e4e8",
 };
+const SPARE_PAPER = ["#fbe7a1", "#cfdff0", "#f7cfc0", "#cfe3c6", "#e6d6ef", "#f3dcc2", "#d9e4e8"];
+
+/** Paper colour for any topic: a set colour for known ones, a steady pick from the palette otherwise. */
+export function topicPaper(topic: Topic): string {
+  if (TOPIC_PAPER[topic]) return TOPIC_PAPER[topic];
+  let hash = 0;
+  for (const ch of topic) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return SPARE_PAPER[hash % SPARE_PAPER.length];
+}
 
 /** 03 · The board. */
 export const board = {

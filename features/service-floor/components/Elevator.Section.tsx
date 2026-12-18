@@ -8,15 +8,14 @@ import { floorHref, floors, getFloor } from "../constants/floors";
 import { headline as parseHeadline } from "../constants/paper";
 import type { ElevatorProps } from "../types";
 import ElevatorReveal from "./Elevator.Reveal";
-import ElevatorSlider from "./Elevator.Slider";
 
 /** One brass lift door: brushed metal with a fine vertical grain and a recessed panel; the edge at the seam is trimmed in brass. */
 const DOOR =
   "absolute inset-y-0 w-1/2 bg-[repeating-linear-gradient(90deg,rgb(255_255_255/0.035)_0_1px,transparent_1px_4px),linear-gradient(90deg,#43392e,#66563f_45%,#57483a_60%,#43392e)]";
 
 /**
- * Other floors · Elevator directory (Figma 314:144): the lift's dark board
- * with a brass frame, one plate per floor; this floor's plate is lit brass
+ * Other floors · Elevator directory (Figma 3:287, CTM Radio file): the lift's dark board
+ * with a brass frame, all ten plates on one 5 × 2 grid (two columns on phones); this floor's plate is lit brass
  * ("You are here"), the others link to their floors. Brass lift doors cover
  * the board until it scrolls into view, and a floor display sits above it
  * (both animated by Elevator.Reveal; without script the doors stay open).
@@ -31,12 +30,13 @@ function ElevatorSection({
     <ElevatorReveal current={here} className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="beige" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-20 pb-24 lg:pt-[90px] lg:pb-[110px]`}>
+      <Container className={`${DESKTOP_FIT} relative pt-20 pb-24 lg:pt-[90px] lg:pb-[84px]`}>
         <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-        <SectionHeading data-head="heading" headline={headline} className="lg:max-w-[calc(900px*var(--hs))]" />
+        <SectionHeading titleCase data-head="heading" headline={headline} className="lg:max-w-[calc(900px*var(--hs))]" />
 
-        <nav data-lift="board" aria-label="Service floors" className="relative mt-[88px] rounded-xl bg-[#3a3128] p-2.5 shadow-[0_12px_26px_rgb(61_41_20/0.22)] lg:mt-[84px]">
-          <ElevatorSlider>
+        <nav data-lift="board" aria-label="Service floors" className="relative mt-[60px] rounded-xl bg-[#3a3128] p-2.5 shadow-[0_12px_26px_rgb(61_41_20/0.22)] lg:mt-14">
+          <div className="rounded-lg border-[1.5px] border-[#c9a472]">
+          <ul className="grid grid-cols-2 gap-2.5 px-[8.5px] py-[10.5px] md:grid-cols-5">
             {floors.map((floor) => {
               const isHere = floor.slug === current;
               const plate = (
@@ -63,10 +63,10 @@ function ElevatorSection({
                   </span>
                 </>
               );
-              const plateClass = "flex h-[156px] lg:h-[calc(156px*var(--hs))] flex-col rounded-lg px-3.5 pt-3.5 pb-4";
+              const plateClass = "flex h-full min-h-[140px] lg:min-h-[calc(140px*var(--hs))] flex-col rounded-lg px-3.5 pt-3.5 pb-4";
 
               return (
-                <li key={floor.slug} className="shrink-0 basis-[44%] snap-start sm:basis-[30%] md:basis-[calc((100%-36px)/4.4)] lg:basis-[calc((100%-48px)/5.4)]">
+                <li key={floor.slug}>
                   {isHere ? (
                     <div data-lift="plate" data-here="true" aria-current="page" className={cn(plateClass, "bg-[#c9a472]")}>
                       {plate}
@@ -87,7 +87,8 @@ function ElevatorSection({
                 </li>
               );
             })}
-          </ElevatorSlider>
+          </ul>
+          </div>
 
           {/* the floor display over the doors */}
           <div
