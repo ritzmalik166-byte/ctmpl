@@ -116,7 +116,7 @@ function BuildDeskSection() {
         <Container className="relative grid grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-center gap-14 pt-[84px] pb-8 xl:gap-20">
           <div>
             <Eyebrow>{eyebrow}</Eyebrow>
-            <SectionHeading headline={headline} className="xl:text-[44px] xl:leading-[50px]" />
+            <SectionHeading titleCase headline={headline} className="xl:text-[44px] xl:leading-[50px]" />
 
             <ol className="relative mt-8 space-y-1">
               {/* the pencil line that fills as you go */}
@@ -163,7 +163,7 @@ function BuildDeskSection() {
         <PaperWall tint="sage" />
         <Container className="relative pt-20 pb-24">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <SectionHeading headline={headline} />
+          <SectionHeading titleCase headline={headline} />
           <BodyText className="mt-5 max-w-[620px]">{lead}</BodyText>
 
           <ol className="mt-14 space-y-16">

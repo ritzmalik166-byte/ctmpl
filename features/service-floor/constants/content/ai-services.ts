@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import heroScene from "@/public/images/website/services/creative-agency/hero-scene.webp";
+import heroScene from "@/public/images/website/services/ai-service/Woman and robot with a clean forehead 1.png";
 import { headline } from "../paper";
 import { links } from "../floors";
 import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
 /**
  * Floor 10 · AI services (/services/ai-services).
- * The hero borrows the idea-wall scene.
+ * The hero is the user's strategist + robot creative, layered and animated in scenes/Ai.Scene.
  */
 
 export const aiServicesMetadata: Metadata = {
@@ -28,10 +28,10 @@ export const aiServicesHero: HeroProps = {
   },
   scene: {
     image: heroScene,
-    alt: "Paper-cut idea wall: a cork board with a paper light bulb switching on, sticky notes tied with red thread, a mood board and a pencil sketching a logo that gets inked in colour.",
+    alt: "Paper-craft strategist and a friendly robot work on a creative together: she talks and points at the board, the robot nods with its glowing eyes, data pulses into an AI chip that lights up, the robot taps the picture on the board, and a light bulb switches on above them.",
     x: 618.5,
     width: 640,
-    height: 480,
+    height: 499,
   },
   caption: { text: "Floor 10 · The AI lab", width: 210 },
 };

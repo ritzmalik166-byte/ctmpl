@@ -8,13 +8,15 @@ import { isValidSlug } from "@/lib/blog/validators";
 import type { PostCard, PublicPost } from "../types";
 import { readMinutes } from "./content";
 import { findSample, sampleRelated } from "./samples";
+import { FALLBACK_COVER } from "@/features/blog/constants/blog.constants";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const toPost = (doc: any): PublicPost => ({
   slug: doc.slug,
   title: doc.title,
   content: doc.content ?? "",
-  image: doc.image,
+  // the imported WordPress posts without a cover use the blog's fallback
+  image: doc.image || FALLBACK_COVER.src,
   metaTitle: doc.metaTitle || doc.title,
   metaDescription: doc.metaDescription ?? "",
   metaKeywords: doc.metaKeywords ?? [],

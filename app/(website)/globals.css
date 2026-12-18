@@ -3,6 +3,7 @@
 @source "../../features/blog-post";
 @source "../../features/not-found";
 @source "../../features/about";
+@source "../../features/careers";
 
 /* Dark mode is switched by a `dark` class on <html> (used by the admin dashboard's theme toggle). */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -127,13 +128,21 @@
     --container-site: 1320px;
   }
 }
+/* 1450px+ screens: a wider side margin, so nothing runs into the screen's edge */
+@media (min-width: 90.625rem) {
+  :root {
+    --gutter: 4rem;
+  }
+}
 
 /*
  * Home and services pages on large screens (1450px+, marked by a `.wide-page`
  * element): every container, paragraph column,
  * paper and creative grows by up to 20%. `--hs` is that factor (1 elsewhere):
- * the screen's room for the column over 1320px, capped at 1.2, so the column
- * is 1320px × --hs (1584px from ~1664px screens). Font sizes stay as they are.
+ * how many times the 1440px design frame fits inside the screen less its
+ * 64px gutters, between 1 and 1.2, so the column is 1320px × --hs (1584px from
+ * ~1856px screens) and always sits centred with ≥ 65px of room either side; the
+ * 1440px × --hs frames never get wider than the screen. Font sizes stay as they are.
  * Their sections multiply their desktop px sizes and positions by --hs, and
  * scale their scenes with `zoom: var(--hs)` (see `wide-zoom`).
  */
@@ -142,7 +151,7 @@
 }
 @media (min-width: 90.625rem) {
   :root:has(.wide-page) {
-    --hs: min(1.2, tan(atan2(100vw - 2 * var(--gutter), 1320px)));
+    --hs: clamp(1, tan(atan2(100vw - 2 * var(--gutter), 1440px)), 1.2);
     --container-site: calc(1320px * var(--hs));
   }
 }

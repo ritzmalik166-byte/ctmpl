@@ -310,7 +310,7 @@ function ProductionStory() {
           <div>
             <div data-head-group>
               <Eyebrow data-head="label">{productionStory.eyebrow}</Eyebrow>
-              <SectionHeading data-head="heading" headline={productionStory.headline} className="xl:text-[42px] xl:leading-[48px]" />
+              <SectionHeading titleCase data-head="heading" headline={productionStory.headline} className="xl:text-[42px] xl:leading-[48px]" />
             </div>
 
             <ol className="mt-6 space-y-0.5 [@media(min-height:820px)]:mt-8">
@@ -436,7 +436,7 @@ function ProductionStory() {
         <Container className="relative pt-20 pb-24">
           <div data-head-group>
             <Eyebrow data-head="label">{productionStory.eyebrow}</Eyebrow>
-            <SectionHeading data-head="heading" headline={productionStory.headline} />
+            <SectionHeading titleCase data-head="heading" headline={productionStory.headline} />
             <BodyText data-head="lead" className="mt-5 max-w-[620px]">
               {productionStory.lead}
             </BodyText>

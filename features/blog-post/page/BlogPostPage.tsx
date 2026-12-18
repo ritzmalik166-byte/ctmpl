@@ -137,7 +137,7 @@ export async function BlogPostPage({ slug }: { slug: string }) {
             <div aria-hidden="true" className="absolute inset-0 translate-x-3.5 translate-y-4 rotate-2 rounded-[10px] bg-[#e2cfb2]" />
             <figure data-hero-cover className="relative rotate-[-1.5deg] rounded-[10px] bg-white p-3 pb-12 shadow-[0_18px_40px_rgb(61_41_20/0.22)] sm:p-3.5 sm:pb-14">
               {/* eslint-disable-next-line @next/next/no-img-element -- covers may be uploads or any https URL */}
-              <img src={post.image} alt={post.title} width={1200} height={750} fetchPriority="high" className="aspect-[16/10] w-full rounded-[4px] object-cover" />
+              <img src={post.image} alt={post.title} width={1200} height={600} fetchPriority="high" className="aspect-[2/1] w-full rounded-[4px] bg-white object-contain" />
               <figcaption className="absolute right-4 bottom-3.5 left-4 flex items-center justify-between font-typewriter text-[11px] font-bold tracking-[1.2px] text-stone uppercase sm:bottom-4.5">
                 <span>Fig. 01 · {post.category?.name ?? "Agency notes"}</span>
                 <span className="font-serif-italic text-[17px] tracking-normal text-terracotta-deep normal-case">CTM</span>
@@ -282,7 +282,7 @@ function RelatedCard({ card, index }: { card: PostCard; index: number }) {
       >
         <div className="relative overflow-hidden p-2.5 pb-0">
           {/* eslint-disable-next-line @next/next/no-img-element -- covers may be uploads or any https URL */}
-          <img src={card.image} alt="" loading="lazy" className="aspect-[16/10] w-full rounded-[5px] object-cover transition-transform duration-700 group-hover/card:scale-[1.05]" />
+          <img src={card.image} alt="" loading="lazy" className="aspect-[2/1] w-full rounded-[5px] object-contain" />
         </div>
         <div className="px-5 pt-4 pb-6">
           <p className="flex items-center gap-2 font-typewriter text-[11px] font-bold tracking-[1.2px] text-terracotta-deep uppercase">

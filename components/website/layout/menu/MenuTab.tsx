@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import { navigationLinks } from "@/config/navigation";
 
 /**
- * One page tab in the folder ("01 What we make" …): a paper strip with a
+ * One page tab in the folder ("01 Services" …): a paper strip with a
  * coloured number stamp, as in the Figma frames. Hovered (desktop) or pressed
  * (phones) it is pulled out of the folder: it slides out a little, turns
  * burnt orange with a cream stamp, and an arrow points the way (on desktop it

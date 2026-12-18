@@ -18,7 +18,7 @@ function AgencyRosterSection() {
         <div className="grid gap-y-6 lg:grid-cols-[minmax(0,calc(560px*var(--hs)))_minmax(0,calc(578px*var(--hs)))] lg:justify-between lg:gap-x-12">
           <div>
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading data-head="heading" headline={headline} />
+            <SectionHeading titleCase data-head="heading" headline={headline} />
           </div>
           <div data-roster="body" className="lg:mt-6">
             {paragraphs.map((paragraph, index) => (

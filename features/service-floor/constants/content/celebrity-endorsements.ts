@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import heroScene from "@/public/images/website/services/artist-management/hero-scene.webp";
+import heroScene from "@/public/images/website/services/celebrity-endorsement/Celebrity endorsement.png";
 import { headline } from "../paper";
 import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
 /**
  * Floor 05 · Celebrity endorsements (/services/celebrity-endorsements).
- * The hero borrows the talent-desk scene.
+ * The hero is the star on set (scenes/Celebrity.Scene): the user's creative, layered and animated.
  */
 
 export const celebrityEndorsementsMetadata: Metadata = {
@@ -21,10 +21,10 @@ export const celebrityEndorsementsHero: HeroProps = {
     "The right celebrity can bring attention to your brand and help people connect with what you offer. At Creative Thinks Media, we help businesses find the right personalities for their brand, audience and campaign goals. From celebrity selection and negotiations to advertising shoots and brand promotions, we manage every step to make your campaign come together smoothly.",
   scene: {
     image: heroScene,
-    alt: "Paper-cut pop-up theatre: red curtains part on a vintage microphone under two spotlights, a gold star rises behind it, brand tags get a DEAL! stamp and an agreement signs and seals itself.",
-    x: 648.5,
-    width: 620,
-    height: 500,
+    alt: "Paper-craft celebrity in a maroon gown on a shoot, presenting a perfume bottle to camera: she raises her brows, lifts and shows off the bottle as the softbox light narrows onto it and it sparkles, winks at the lens, and a photo flash goes off, while the camera follows her and its screen and field monitor show the live feed.",
+    x: 618.5,
+    width: 640,
+    height: 512,
   },
   caption: { text: "Floor 05 · The star desk", width: 220 },
 };

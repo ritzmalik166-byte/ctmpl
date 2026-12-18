@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HeroSection from "@/features/service-floor/components/Hero.Section";
+import PodcastScene from "@/features/service-floor/scenes/Podcast.Scene";
 import IntroSection from "@/features/service-floor/components/Intro.Section";
 import OfferSection from "@/features/service-floor/components/Offer.Section";
 import RadioStory from "@/features/service-floor/stories/Radio.Story";
@@ -27,7 +28,7 @@ export const metadata: Metadata = radioMetadata;
 export default function RadioPage() {
   return (
     <>
-      <HeroSection {...radioHero} />
+      <HeroSection {...radioHero} bare live={<PodcastScene alt={radioHero.scene.alt} />} />
       <IntroSection {...radioIntro} />
       <OfferSection {...radioOffer} />
       <RadioStory />

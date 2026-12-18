@@ -1,4 +1,4 @@
-import { DUMMY_POST_HREF, DUMMY_POST_SLUG, posts } from "@/features/blog/constants/blog.constants";
+import { DUMMY_POST_HREF, DUMMY_POST_SLUG, samplePosts } from "@/features/blog/constants/blog.constants";
 import agency from "@/public/images/website/home/pinboard/blogs/blog-agency.webp";
 import print from "@/public/images/website/home/pinboard/blogs/blog-print.webp";
 import type { PostCard, PublicPost } from "../types";
@@ -87,11 +87,11 @@ export const dummyPost: PublicPost = {
 export const findSample = (slug: string) => (slug === DUMMY_SLUG ? dummyPost : null);
 
 /** "Keep reading" under the dummy post: the blog page's notes, each opening the dummy post too. */
-export const sampleRelated: PostCard[] = posts.slice(1, 4).map((p) => ({
+export const sampleRelated: PostCard[] = samplePosts.slice(1, 4).map((p) => ({
   slug: p.slug,
   href: DUMMY_HREF,
   title: p.title,
-  image: p.cover.src,
+  image: typeof p.cover === "string" ? p.cover : p.cover.src,
   metaDescription: p.excerpt,
   category: { name: p.topic, slug: p.topic.toLowerCase().replace(/\s+/g, "-") },
   createdAt: created,

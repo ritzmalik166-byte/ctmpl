@@ -30,7 +30,8 @@ export const footerContent = {
       links: ["About us", "Clients", "Portfolio", "Blog", "Careers", "Contact us"],
     },
     {
-      heading: "What we make",
+      heading: "Services",
+      href: "/services",
       links: [
         "Newspaper advertising",
         "Radio advertising",
@@ -89,7 +90,7 @@ export const footerContent = {
       Careers: "Big ideas, creative minds and room to grow. Join our team and help create work that makes brands stand out.",
       "Contact us": "Have a project in mind or an idea taking shape? Let's talk, explore possibilities and create something memorable together.",
     },
-    "What we make": {
+    Services: {
       "Newspaper advertising": "Make your brand impossible to miss with creative newspaper ads, planned, designed and booked in India's leading dailies.",
       "Radio advertising": "From catchy jingles to impactful radio campaigns, we create memorable audio ads that connect brands with listeners.",
       "Content marketing": "Blogs, videos, newsletters and social posts your customers want to read, planned around what they search for.",

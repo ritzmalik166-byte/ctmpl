@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import heroScene from "@/public/images/website/services/creative-agency/hero-scene.webp";
+import heroScene from "@/public/images/website/services/creative-agency/designer/poster.webp";
 import { headline } from "../paper";
 import type { FaqProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
@@ -19,12 +19,12 @@ export const creativeAgencyHero: HeroProps = {
     "A strong idea only goes as far as the creative behind it. We help businesses build identities, campaigns and visual stories that hold attention in a crowded market.",
   scene: {
     image: heroScene,
-    alt: "Paper-cut idea wall: a cork board with a big paper light bulb switching on, sticky notes tied to it with red thread, a type specimen card, a mood board of photo cards and a palette strip, paper scissors snipping a star, a pencil sketching a logo that gets inked in colour, and a swatch fan opening.",
+    alt: "Paper-craft designer at his desk building a coffee brand live: he sketches logo ideas in a thought cloud, draws the logo with the pen tool in Adobe Illustrator, grades and letters a campaign poster in Photoshop, writes brochure copy in InDesign and designs the packaging in Figma, where the client approves it, while bubbles pop up for logo design, brand identity, campaign creative, print, copywriting and packaging.",
     x: 618.5,
     width: 640,
-    height: 480,
+    height: 512,
   },
-  caption: { text: "Floor 07 · The idea wall", width: 230 },
+  caption: { text: "Floor 07 · The design studio", width: 250 },
 };
 
 export const creativeAgencyIntro: IntroProps = {

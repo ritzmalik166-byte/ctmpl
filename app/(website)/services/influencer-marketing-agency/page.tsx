@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HeroSection from "@/features/service-floor/components/Hero.Section";
-import DigitalScene from "@/features/service-floor/scenes/Digital.Scene";
+import InfluencerScene from "@/features/service-floor/scenes/Influencer.Scene";
 import IntroSection from "@/features/service-floor/components/Intro.Section";
 import OfferSection from "@/features/service-floor/components/Offer.Section";
 import ReasonsSection from "@/features/service-floor/components/Reasons.Section";
@@ -24,7 +24,7 @@ export const metadata: Metadata = influencerMarketingMetadata;
 export default function InfluencerMarketingPage() {
   return (
     <>
-      <HeroSection {...influencerMarketingHero} live={<DigitalScene alt={influencerMarketingHero.scene.alt} />} />
+      <HeroSection {...influencerMarketingHero} bare live={<InfluencerScene alt={influencerMarketingHero.scene.alt} />} />
       <IntroSection {...influencerMarketingIntro} />
       <OfferSection {...influencerMarketingOffer} />
       <ReasonsSection {...influencerMarketingReasons} />

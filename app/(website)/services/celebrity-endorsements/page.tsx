@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HeroSection from "@/features/service-floor/components/Hero.Section";
-import ArtistScene from "@/features/service-floor/scenes/Artist.Scene";
+import CelebrityScene from "@/features/service-floor/scenes/Celebrity.Scene";
 import IntroSection from "@/features/service-floor/components/Intro.Section";
 import OfferSection from "@/features/service-floor/components/Offer.Section";
 import ReasonsSection from "@/features/service-floor/components/Reasons.Section";
@@ -24,7 +24,7 @@ export const metadata: Metadata = celebrityEndorsementsMetadata;
 export default function CelebrityEndorsementsPage() {
   return (
     <>
-      <HeroSection {...celebrityEndorsementsHero} live={<ArtistScene alt={celebrityEndorsementsHero.scene.alt} />} />
+      <HeroSection {...celebrityEndorsementsHero} bare live={<CelebrityScene alt={celebrityEndorsementsHero.scene.alt} />} />
       <IntroSection {...celebrityEndorsementsIntro} />
       <OfferSection {...celebrityEndorsementsOffer} />
       <ReasonsSection {...celebrityEndorsementsReasons} />

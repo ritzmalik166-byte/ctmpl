@@ -6,21 +6,25 @@ import BoardSection from "../components/Board.Section";
 import CabinetSection from "../components/Cabinet.Section";
 import InTraySection from "../components/InTray.Section";
 import { blogCta } from "../constants/blog.constants";
+import { getBlogPosts } from "../lib/posts";
+import { heroSearchResults } from "../lib/heroSearch";
 
 /**
- * /blog: "The writers' room". Notes are typed at the desk (hero), fed out on
+ * /blog: "The writers' room". A thinker searches our notes (hero), they're fed out on
  * the ticker tape, clipped to the clipboard (latest), pinned up on the board
  * (every note, filter and search), filed in the cabinet (most read) and
  * posted to the in-tray (newsletter); the meeting room closes the page.
+ * The notes are the live posts from the database, newest first.
  */
-function BlogPage() {
+async function BlogPage() {
+  const posts = await getBlogPosts();
   return (
     <>
-      <HeroSection />
-      <TickerSection />
-      <FeaturedSection />
-      <BoardSection />
-      <CabinetSection />
+      <HeroSection searches={heroSearchResults(posts)} />
+      <TickerSection posts={posts.slice(0, 8)} />
+      <FeaturedSection post={posts[0]} />
+      <BoardSection posts={posts} />
+      <CabinetSection posts={posts} />
       <InTraySection />
       <MeetingRoomSection {...blogCta} />
     </>

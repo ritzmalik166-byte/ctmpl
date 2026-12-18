@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import HeroSection from "@/features/service-floor/components/Hero.Section";
-import CreativeScene from "@/features/service-floor/scenes/Creative.Scene";
+import AiScene from "@/features/service-floor/scenes/Ai.Scene";
 import IntroSection from "@/features/service-floor/components/Intro.Section";
 import OfferSection from "@/features/service-floor/components/Offer.Section";
 import ReasonsSection from "@/features/service-floor/components/Reasons.Section";
@@ -24,7 +24,7 @@ export const metadata: Metadata = aiServicesMetadata;
 export default function AiServicesPage() {
   return (
     <>
-      <HeroSection {...aiServicesHero} live={<CreativeScene alt={aiServicesHero.scene.alt} />} />
+      <HeroSection {...aiServicesHero} bare live={<AiScene alt={aiServicesHero.scene.alt} />} />
       <IntroSection {...aiServicesIntro} />
       <OfferSection {...aiServicesOffer} />
       <ReasonsSection {...aiServicesReasons} />

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import HeroSection from "@/features/service-floor/components/Hero.Section";
-import ProductionScene from "@/features/service-floor/scenes/Production.Scene";
+import RenderingHero from "@/features/service-floor/rendering/Rendering.Hero";
 import IntroSection from "@/features/service-floor/components/Intro.Section";
-import OfferSection from "@/features/service-floor/components/Offer.Section";
+import RenderingServices from "@/features/service-floor/rendering/Rendering.Services";
+import RenderingMarketing from "@/features/service-floor/rendering/Rendering.Marketing";
 import ReasonsSection from "@/features/service-floor/components/Reasons.Section";
 import FaqSection from "@/features/service-floor/components/Faq.Section";
 import ElevatorSection from "@/features/service-floor/components/Elevator.Section";
@@ -15,21 +15,21 @@ import {
   renderingIntro,
   renderingMarketing,
   renderingMetadata,
-  renderingOffer,
   renderingReasons,
+  renderingServices,
 } from "@/features/service-floor/constants/content/3d-rendering-services";
 
 export const metadata: Metadata = renderingMetadata;
 
-/** /services/3d-rendering-services: the shared service-floor sections only, with its own copy (navbar and footer come from the site layout). */
+/** /services/3d-rendering-services (Figma CTM Radio file 3:2): its own hero, services and marketing sections (features/service-floor/rendering), then the shared service-floor sections with its copy (navbar and footer come from the site layout). */
 export default function Rendering3dPage() {
   return (
     <>
-      <HeroSection {...renderingHero} live={<ProductionScene alt={renderingHero.scene.alt} />} />
+      <RenderingHero {...renderingHero} />
       <IntroSection {...renderingIntro} />
-      <OfferSection {...renderingOffer} />
+      <RenderingServices {...renderingServices} />
+      <RenderingMarketing {...renderingMarketing} />
       <ReasonsSection {...renderingReasons} />
-      <IntroSection {...renderingMarketing} />
       <FaqSection {...renderingFaq} />
       <ElevatorSection current="3d-rendering-services" />
       <MeetingRoomSection eyebrow={floorLabel("3d-rendering-services")} {...renderingCta} />

@@ -56,7 +56,7 @@ function MeetingRoomSection({
       <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:min-h-[calc(560px*var(--hs))] lg:flex-row lg:items-start lg:justify-between lg:pt-[104px] lg:pb-16`}>
         <div data-meet="copy" className="w-full lg:w-[calc(600px*var(--hs))]">
           <Eyebrow data-meet="label">{eyebrow}</Eyebrow>
-          <SectionHeading data-meet="heading" headline={headline} />
+          <SectionHeading titleCase data-meet="heading" headline={headline} />
           <div data-meet="intro" className="mt-6 max-w-[calc(560px*var(--hs))]">
             {(typeof intro === "string" ? [intro] : intro).map((text, index) => (
               <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
