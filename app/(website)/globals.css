@@ -136,7 +136,8 @@
 }
 
 /*
- * Home and services pages on large screens (1450px+, marked by a `.wide-page`
+ * Home, services and the inner pages (about-us, blog, careers, clients,
+ * contact-us, portfolio) on large screens (1450px+, marked by a `.wide-page`
  * element): every container, paragraph column,
  * paper and creative grows by up to 20%. `--hs` is that factor (1 elsewhere):
  * how many times the 1440px design frame fits inside the screen less its
@@ -737,3 +738,25 @@ html.plane-cursor [contenteditable="true"] {
 @keyframes fh-chip { 50% { filter: brightness(1.25); transform: translateY(-0.6px); } }
 @keyframes fh-caret { 50% { opacity: 0; } }
 @keyframes fh-spin { to { transform: rotate(360deg); } }
+
+/* Contact info card doodles on hover (ContactInfo.Icons) */
+@keyframes ci-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  30% { transform: translateY(-7px) scale(0.96, 1.04); }
+  55% { transform: translateY(0) scale(1.08, 0.9); }
+  70% { transform: translateY(-2px) scale(1, 1); }
+}
+@keyframes ci-ring {
+  0%, 60%, 100% { rotate: 0deg; }
+  8%, 24%, 40% { rotate: -13deg; }
+  16%, 32%, 48% { rotate: 13deg; }
+}
+@keyframes ci-wave {
+  0% { opacity: 0; translate: -3px 3px; }
+  30% { opacity: 1; }
+  100% { opacity: 0; translate: 2px -2px; }
+}
+@keyframes ci-nudge {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 6px 0; }
+}

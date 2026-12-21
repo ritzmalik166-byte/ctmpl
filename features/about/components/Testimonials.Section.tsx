@@ -16,11 +16,11 @@ function TestimonialsSection() {
 
       <Container className={`${DESKTOP_FIT} relative pt-20 pb-12 lg:pt-[94px] lg:pb-20`}>
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <div className="lg:max-w-[620px]">
+          <div className="lg:max-w-[calc(620px*var(--hs))]">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
             <SectionHeading data-head="heading" headline={headline} />
           </div>
-          <BodyText data-head="lead" className="lg:mt-[46px] lg:w-[520px] lg:shrink-0 lg:mr-[18.5px]">
+          <BodyText data-head="lead" className="lg:mt-[46px] lg:w-[calc(520px*var(--hs))] lg:shrink-0 lg:mr-[18.5px]">
             {intro}
           </BodyText>
         </div>
@@ -46,7 +46,7 @@ function TestimonialsSection() {
 /** A testimonial on an index card, pinned at the top centre. */
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <li data-ab-group="quote-card" className={`relative w-full max-w-[396px] ${testimonial.offset}`}>
+    <li data-ab-group="quote-card" className={`relative w-full max-w-[396px] wide-zoom ${testimonial.offset}`}>
       <Note
         data-ab="sticky"
         data-ab-hover=""

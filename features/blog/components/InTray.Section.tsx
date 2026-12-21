@@ -21,7 +21,7 @@ function InTraySection() {
             <>
               <Eyebrow data-head="label">{inTray.eyebrow}</Eyebrow>
               <SectionHeading data-head="heading" headline={inTray.headline} />
-              <BodyText data-head="lead" className="mt-5 max-w-[520px]">
+              <BodyText data-head="lead" className="mt-5 max-w-[calc(520px*var(--hs))]">
                 {inTray.lead}
               </BodyText>
             </>

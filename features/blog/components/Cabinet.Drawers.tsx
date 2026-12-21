@@ -61,7 +61,7 @@ function CabinetDrawers({ posts }: { posts: readonly BlogPost[] }) {
   );
 
   return (
-    <div ref={ref} data-cab="cabinet" className="relative mt-14 lg:mt-16 lg:flex lg:h-[540px]">
+    <div ref={ref} data-cab="cabinet" className="relative mt-14 wide-zoom lg:mt-16 lg:flex lg:h-[540px]">
       {/* the cabinet: steel body, four drawers */}
       <div
         data-cab="body"

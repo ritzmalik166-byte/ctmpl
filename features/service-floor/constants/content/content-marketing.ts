@@ -18,7 +18,7 @@ export const contentMarketingHero: HeroProps = {
   floor: "content-marketing",
   headline: headline("[Content marketing] agency in India."),
   intro:
-    "Every brand has something worth saying. The challenge is getting people to listen. At Creative Thinks Media, we help businesses communicate their ideas through well-written website content, informative blogs, social media posts and email campaigns. Our content marketing services bring together creative thinking, audience research and SEO to make sure your message reaches the right people.",
+    "Every brand has something worth saying. Our content marketing services combine creative thinking, audience research and SEO to create website content, blogs, social media posts and email campaigns that reach the right people.",
   actions: {
     primary: { label: "Start a project", href: links.contact },
     secondary: { label: "Explore our services", href: links.services },

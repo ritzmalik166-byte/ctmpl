@@ -28,7 +28,7 @@ function FoundersSection() {
       <PaperWall tint="blush" />
 
       <Container className="relative pt-20 pb-24 lg:pt-[96px] lg:pb-[120px]">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,620px)_minmax(0,460px)] lg:items-end lg:justify-between">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,calc(620px*var(--hs)))_minmax(0,calc(460px*var(--hs)))] lg:items-end lg:justify-between">
           <div>
             <Eyebrow data-fd-head="">{eyebrow}</Eyebrow>
             <h2

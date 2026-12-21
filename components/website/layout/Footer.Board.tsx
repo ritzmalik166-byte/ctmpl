@@ -224,9 +224,9 @@ function SocialNote({ className }: { className?: string }) {
 }
 
 /** A note of links (Company, Services, Read and listen): a typed heading by a coloured tag, the links under it. A heading with `href` links to its page (Services → /services). */
-function LinkNote({ heading, href, links, color, tilt, delay, wide, className }: { heading: string; href?: string; links: readonly string[]; color: string; tilt: number; delay: number; wide?: boolean; className?: string }) {
+function LinkNote({ heading, href, links, color, tilt, delay, wide, compact, className }: { heading: string; href?: string; links: readonly string[]; color: string; tilt: number; delay: number; wide?: boolean; compact?: boolean; className?: string }) {
   return (
-    <Note tilt={tilt} delay={delay} className={cn("pt-6 pr-2 pb-[18px] pl-3.5 sm:pt-[27px] sm:pr-3 sm:pb-[22px] sm:pl-[19px]", className)}>
+    <Note tilt={tilt} delay={delay} className={cn("pt-6 pr-2 pb-[18px] pl-3.5 sm:pt-[27px] sm:pr-3 sm:pb-[22px] sm:pl-[19px]", compact && "lg:pr-1.5 lg:pb-3.5 lg:pl-3.5", className)}>
       <Pin color={color} className="top-[-5px] left-1/2" />
       <h2 className="flex items-center gap-[8px] font-typewriter text-[12.5px] leading-[18px] font-bold tracking-[0.11em] text-[#a9472b] uppercase sm:whitespace-nowrap">
         <span aria-hidden="true" className="size-[11px] shrink-0 -rotate-6" style={{ background: color }} />
@@ -242,7 +242,7 @@ function LinkNote({ heading, href, links, color, tilt, delay, wide, className }:
       <ul className={cn("mt-2 sm:mt-[10px]", wide && "max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-3")}>
         {links.map((label) => (
           <li key={label}>
-            <Link href={footerContent.linkHrefs[label] ?? "#"} data-note={`${heading}::${label}`} className="font-instrument text-[13px] leading-[28px] whitespace-nowrap min-[400px]:text-[14px] sm:text-[15.5px] sm:leading-[30px] text-[#2a231d] transition-colors hover:text-[#a9472b]">
+            <Link href={footerContent.linkHrefs[label] ?? "#"} data-note={`${heading}::${label}`} className={cn("font-instrument text-[13px] leading-[28px] whitespace-nowrap min-[400px]:text-[14px] sm:text-[15.5px] sm:leading-[30px] text-[#2a231d] transition-colors hover:text-[#a9472b]", compact && "lg:text-[13px] lg:leading-[22px]")}>
               {label}
             </Link>
           </li>
@@ -297,6 +297,8 @@ function Board() {
               {...LINK_NOTES[i % LINK_NOTES.length]}
               delay={0.2 + i * 0.08}
               wide={i === 2}
+              // ten services: a size down on desktop so the longest names and the whole list stay on the note and the board
+              compact={links.length > 8}
               className={cn(
                 "sm:col-span-2 lg:absolute lg:w-[182px]",
                 i === 0 && "lg:top-[216px] lg:left-[361px]",

@@ -16,7 +16,7 @@ function HowWeGrewSection() {
       <PaperWall tint="peach" />
 
       <Container
-        className={`${DESKTOP_FIT} relative grid gap-y-14 pt-20 pb-20 lg:pt-[104px] lg:min-h-[780px] lg:grid-cols-[540px_606px] lg:items-start lg:gap-x-[78px] lg:pb-24`}
+        className={`${DESKTOP_FIT} relative grid gap-y-14 pt-20 pb-20 lg:pt-[104px] lg:min-h-[calc(780px*var(--hs))] lg:grid-cols-[calc(540px*var(--hs))_calc(606px*var(--hs))] lg:items-start lg:gap-x-[calc(78px*var(--hs))] lg:pb-24`}
       >
         <div className="lg:col-start-2 lg:row-start-1">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
@@ -40,10 +40,10 @@ function HowWeGrewSection() {
             {...quote}
             rotate={1.5}
             tapeRotate={2}
-            className="w-full max-w-[540px] lg:mt-[23px] lg:-ml-[3.3px] lg:h-[280px]"
+            className="w-full max-w-[540px] lg:mt-[23px] lg:-ml-[3.3px] lg:h-[calc(280px*var(--hs))] lg:max-w-none"
           />
 
-          <div data-ab-drift="24" className="relative mt-14 w-full max-w-[400px] lg:mt-[84.2px] lg:ml-[71.6px]">
+          <div data-ab-drift="24" className="relative mt-14 w-full max-w-[400px] wide-zoom lg:mt-[84.2px] lg:ml-[71.6px]">
             <Note data-ab="note" data-ab-hover="" color="pink" rotate={-2.5} className="min-h-[150px] px-6 pt-[26px] pb-6">
               <p className="font-instrument text-[28px] leading-[31px] font-bold text-marker-navy">{note}</p>
             </Note>

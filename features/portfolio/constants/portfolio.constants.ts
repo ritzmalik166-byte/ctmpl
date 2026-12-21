@@ -1,129 +1,65 @@
 import type { Metadata } from "next";
-import type { PageHeroProps } from "@/components/website/shared/PageHero";
-import heroScene from "@/public/images/website/portfolio/hero-scene.webp";
 
-/** Portfolio (Figma "Portfolio · Desktop", 316:5): the filing room, one drawer per medium. */
+/** Portfolio: the awards cabinet, then the work filed drawer by drawer (work.constants.ts). */
 
 export const portfolioMetadata: Metadata = {
-  title: "Our Portfolio | Newspaper Ads, Radio and Ad Films | Creative Thinks Media",
+  title: "Our Portfolio | Social Media, Hoardings, Print Ads & Branding | Creative Thinks Media",
   description:
-    "Newspaper ads, radio spots and ad films Creative Thinks Media has made for brands across India, filed drawer by drawer.",
+    "Social media creatives, hoardings, newspaper ads, brochures, logos, websites, brand films and walk-through videos Creative Thinks Media has made for brands across India.",
 };
 
-export const portfolioHero: PageHeroProps = {
+export const portfolioHero = {
   crumb: "Portfolio",
   eyebrow: "Our portfolio",
   headline: { before: "Our work, filed ", highlight: "drawer by drawer", after: "." },
-  headlineSize: [62, 66],
-  intro: "Newspaper ads, radio spots and ad films we have made for brands across India. Pull out a drawer and Neha will open the case file.",
+  intro: "Social media, hoardings, newspaper ads, brochures, logos, websites and films we have made for brands across India. Pull out a drawer and see the work.",
   actions: [
-    { label: "Start a project", href: "/contact-us", width: 185 },
-    { label: "See our clients", href: "/clients", width: 185 },
+    { label: "Start a project", href: "/contact-us" },
+    { label: "See the work", href: "#work" },
   ],
-  tint: "peach",
-  scene: {
-    image: heroScene,
-    alt: "Paper-craft illustration of the CTM filing room: a green filing cabinet with client drawers, an open case file stamped Approved, and Neha in a green blazer beside it.",
-    x: 700,
-    y: 140,
-    width: 640,
-    height: 480,
-  },
-  caption: { text: "Room 04 · The filing room", width: 250 },
-};
-
-/** 02 · Filter: one tab per drawer (anchors to the drawers below). */
-export const portfolioFilter = {
-  tabs: [
-    { label: "All work", href: "#all-work", width: 125 },
-    { label: "Newspaper ads", href: "#print", width: 168 },
-    { label: "Radio", href: "#radio", width: 99 },
-    { label: "Ad-film production", href: "#ad-film-production", width: 211 },
-  ],
-  note: "Each drawer holds a medium. Pick one or browse them all.",
+  alt: "Paper-craft illustration: a CTM team member in a navy blazer, ID card on his lanyard, shows a client in glasses round our lit awards cabinet, its shelves holding our awards and press features.",
 } as const;
 
-/** A piece of work pinned up in a drawer: placed by its top-left in the Figma frame (px), tilted about that corner. */
-export type WorkSample = {
-  label: string;
-  kind: "image" | "video";
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  rotate: number;
-  /** The picture slot's height (its width is the card's less 24 px). */
-  slot: number;
-};
+/**
+ * The awards on the hero cabinet's shelves, by their place in `awards`
+ * (features/home/constants/awards.constants.ts): which shelf (0 = top), across
+ * it from 0 to 1, and how tall they stand (in the creative's px; the shelves
+ * are about 120 tall). Cut-outs: public/images/website/portfolio/cabinet/awards
+ * (scripts/portfolio/awards.py).
+ */
+export const cabinetShelves: { award: number; shelf: number; at: number; height: number }[] = [
+  { award: 1, shelf: 0, at: 0.18, height: 92 },
+  { award: 2, shelf: 0, at: 0.5, height: 74 },
+  { award: 7, shelf: 0, at: 0.82, height: 98 },
+  { award: 0, shelf: 1, at: 0.18, height: 98 },
+  { award: 3, shelf: 1, at: 0.5, height: 108 },
+  { award: 4, shelf: 1, at: 0.82, height: 82 },
+  { award: 8, shelf: 2, at: 0.18, height: 84 },
+  { award: 10, shelf: 2, at: 0.5, height: 108 },
+  { award: 5, shelf: 2, at: 0.82, height: 72 },
+  { award: 9, shelf: 3, at: 0.3, height: 104 },
+  { award: 6, shelf: 3, at: 0.7, height: 96 },
+];
 
-export type Drawer = {
-  id: string;
-  number: string;
-  title: { before: string; highlight: string; after: string };
-  paragraphs: readonly string[];
-  action: { label: string; href: string };
-  tint: "cream" | "blush" | "sage";
-  /** The section's Figma height. */
-  height: number;
-};
-
-export const printDrawer: Drawer & { samples: readonly WorkSample[] } = {
-  id: "print",
-  number: "Drawer 01",
-  title: { before: "", highlight: "Newspaper ads", after: "" },
-  paragraphs: [
-    "Newspaper advertising may be one of the oldest forms of marketing, but it is nowhere near extinction. India became the largest market for newspaper advertising in 2013, publishing and distributing more than 100 million newspaper copies in a single day.",
-    "We have helped countless organisations get their message in print at the right time and in the right context. We take print very seriously, and there is an internal joke that our employees bleed printing ink, not merely blood.",
-  ],
-  action: { label: "View more", href: "/services/newspaper-ad-services" },
-  tint: "cream",
-  height: 890,
-  samples: [
-    { label: "Newspaper ad 01", kind: "image", x: 600, y: 96, width: 360, height: 300, rotate: 1.5, slot: 240 },
-    { label: "Newspaper ad 02", kind: "image", x: 984, y: 120, width: 354, height: 260, rotate: -1.2, slot: 200 },
-    { label: "Newspaper ad 03", kind: "image", x: 600, y: 430, width: 250, height: 330, rotate: -1, slot: 270 },
-    { label: "Newspaper ad 04", kind: "image", x: 874, y: 410, width: 464, height: 250, rotate: 1, slot: 190 },
-  ],
-};
-
-export const radioDrawer: Drawer & {
-  spots: readonly { title: string; length: string; x: number; y: number; rotate: number }[];
-} = {
-  id: "radio",
-  number: "Drawer 02",
-  title: { before: "", highlight: "Radio", after: "" },
-  paragraphs: [
-    "Radio became one of the greatest promotional media in India after the first broadcast in 1977. We came into existence after radio was privatised in 2001, and built the creativity and skills to design some of the best radio ads of our era.",
-    "Our seasoned voice artists infuse every spot with a hint of enchantment, and our network of radio stations carries them to listeners across the country.",
-  ],
-  action: { label: "View more", href: "/services/radio" },
-  tint: "blush",
-  height: 800,
-  spots: [
-    { title: "Radio spot 01 · Real estate launch", length: "0:30", x: 620, y: 110, rotate: 1 },
-    { title: "Radio spot 02 · Festive offer", length: "0:20", x: 660, y: 260, rotate: -0.8 },
-    { title: "Radio spot 03 · Live read", length: "0:45", x: 620, y: 410, rotate: 0.6 },
-    { title: "Radio spot 04 · Sponsored show", length: "0:30", x: 660, y: 560, rotate: -1 },
-  ],
-};
-
-export const filmDrawer: Drawer & { samples: readonly WorkSample[] } = {
-  id: "ad-film-production",
-  number: "Drawer 03",
-  title: { before: "", highlight: "Ad-film", after: " production" },
-  paragraphs: [
-    "Ad films reach the largest section of the masses, so every frame needs utmost audio visual creativity.",
-    "Script writers chart the magic on paper, actors breathe life into it, musicians score it and editors blend it all into the final film. Working with versatile clients has sharpened our skills in producing astounding advertisements.",
-  ],
-  action: { label: "View more", href: "/services" },
-  tint: "sage",
-  height: 820,
-  samples: [
-    { label: "Ad film 01 · TVC", kind: "video", x: 600, y: 96, width: 738, height: 330, rotate: 0.8, slot: 270 },
-    { label: "Ad film 02", kind: "video", x: 600, y: 460, width: 357, height: 230, rotate: -1, slot: 170 },
-    { label: "Ad film 03", kind: "video", x: 981, y: 460, width: 357, height: 230, rotate: 1, slot: 170 },
-  ],
-};
+/**
+ * The hero's conversation, in turns: our man showing the client round the
+ * cabinet. `show` lights awards (by their place in `awards`) while the line is
+ * said; "all" sweeps the shelves.
+ */
+export type CabinetTurn = { who: "us" | "client"; text: string; show?: number[] | "all" };
+export const cabinetTalk: CabinetTurn[] = [
+  { who: "us", text: "Welcome to CTM! Before we get to your brief, have a look at our cabinet.", show: "all" },
+  { who: "client", text: "That's quite a shelf. Which one are you proudest of?" },
+  { who: "us", text: "This one: ET Young Industry Leaders 2025, for integrated advertising.", show: [2] },
+  { who: "client", text: "And the glass trophy just below it?" },
+  { who: "us", text: "AdAura's Generative AI Campaign of the Year. We were early with AI.", show: [3] },
+  { who: "client", text: "So it's not only print and radio for you?" },
+  { who: "us", text: "Print, radio, digital and film. Red FM honoured our retail work too.", show: [10] },
+  { who: "client", text: "And you've made the papers as well, I see." },
+  { who: "us", text: "Hindustan Times and The Economic Times have both written about us.", show: [4, 5, 9] },
+  { who: "client", text: "Impressive. I'd like that kind of work for my brand." },
+  { who: "us", text: "Then let's start on yours. Every award here began with a brief.", show: "all" },
+];
 
 /** CTA · Meeting room. */
 export const portfolioCta = {

@@ -16,8 +16,8 @@ function OurStorySection() {
     <AboutReveal kind="story" id="our-story" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="cream" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:pt-[104px] lg:min-h-[860px] lg:pb-24`}>
-        <div className="grid gap-y-6 lg:grid-cols-[minmax(0,560px)_minmax(0,578px)] lg:justify-between lg:gap-x-12">
+      <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:pt-[104px] lg:min-h-[calc(860px*var(--hs))] lg:pb-24`}>
+        <div className="grid gap-y-6 lg:grid-cols-[minmax(0,calc(560px*var(--hs)))_minmax(0,calc(578px*var(--hs)))] lg:justify-between lg:gap-x-12">
           <div className="lg:row-span-2">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
             <SectionHeading data-head="heading" headline={headline} />
@@ -25,7 +25,7 @@ function OurStorySection() {
             {/* the quote card and, below it, the stamp and note (after the story on phones) */}
             <div className="mt-14 hidden flex-col items-center gap-12 lg:flex lg:items-start">
               <QuoteCard data-ab="quote" data-ab-hover="" {...quote} rotate={1.2} tapeRotate={2} className="w-full lg:-ml-[1.8px]" />
-              <div data-ab-drift="22" className="w-full max-w-[453px] lg:ml-16">
+              <div data-ab-drift="22" className="w-full max-w-[453px] lg:ml-[calc(64px*var(--hs))] lg:max-w-[calc(453px*var(--hs))]">
                 <FoundingDesk />
               </div>
             </div>

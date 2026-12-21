@@ -16,8 +16,8 @@ function BestOrNothingSection() {
     <AboutReveal kind="best" id="best-or-nothing" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="beige" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-20 pb-16 lg:pt-[94px] lg:min-h-[860px] lg:pb-24`}>
-        <div className="max-w-[640px] lg:w-[520px]">
+      <Container className={`${DESKTOP_FIT} relative pt-20 pb-16 lg:pt-[94px] lg:min-h-[calc(860px*var(--hs))] lg:pb-24`}>
+        <div className="max-w-[640px] lg:w-[calc(520px*var(--hs))] lg:max-w-none">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
           <SectionHeading data-head="heading" headline={headline} />
           {paragraphs.map((text, index) => (
@@ -43,7 +43,7 @@ function BestOrNothingSection() {
         {/* tablets up: the case file with Neha beside it (870 × 630, from x 650 / y 200 on desktop) */}
         <div
           data-ab-group="file"
-          className="mx-auto mt-12 hidden max-w-[870px] md:block lg:absolute lg:top-[200px] lg:left-[548px] lg:mt-0 lg:w-[690px] xl:w-[min(870px,60.4167vw)] lg:max-w-none"
+          className="mx-auto mt-12 hidden max-w-[870px] md:block lg:absolute lg:top-[calc(200px*var(--hs))] lg:left-[calc(548px*var(--hs))] lg:mt-0 lg:w-[690px] xl:w-[min(calc(870px*var(--hs)),60.4167vw)] lg:max-w-none"
         >
           <ScaledStage width={870} height={630}>
             <CaseFile />

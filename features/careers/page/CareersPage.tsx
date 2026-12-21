@@ -6,6 +6,8 @@ import ApplySection from "../components/Apply.Section";
 function CareersPage() {
   return (
     <>
+      {/* marks the page: from 1450px it grows by up to 20% (see --hs in globals.css) */}
+      <span hidden className="wide-page" />
       <HeroSection />
       <OpenPositionsSection />
       <ApplySection />

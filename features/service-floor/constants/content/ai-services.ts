@@ -21,7 +21,7 @@ export const aiServicesHero: HeroProps = {
   headlineSize: "md",
   tagline: "Ideas powered by AI. Creativity driven by people.",
   intro:
-    "We help businesses use artificial intelligence to create better marketing content, streamline everyday workflows and develop engaging brand experiences. From AI automation and content creation to creative production and AI-powered marketing solutions, we combine smart technology with human expertise to deliver practical results.",
+    "We help businesses use artificial intelligence for better marketing content, smoother workflows and engaging brand experiences, from AI automation and content creation to AI-powered marketing solutions.",
   actions: {
     primary: { label: "Start a project", href: links.contact },
     secondary: { label: "Explore all services", href: links.services },

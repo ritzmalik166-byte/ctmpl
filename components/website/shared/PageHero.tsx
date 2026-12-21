@@ -50,9 +50,10 @@ function PageHero({ crumb, eyebrow, headline, headlineSize, intro, actions, tint
   const [size, leading] = headlineSize;
   const panel = {
     // (from the column's right edge, so the scene stays at the right of a wider column on large screens)
-    "--x": `calc(100% - ${1237 - (scene.x - COLUMN_X)}px)`,
-    "--y": `${scene.y}px`,
-    "--w": `${scene.width}px`,
+    // (and on wide pages, from 1450px, it grows by --hs: see globals.css)
+    "--x": `calc(100% - ${1237 - (scene.x - COLUMN_X)}px * var(--hs))`,
+    "--y": `calc(${scene.y}px * var(--hs))`,
+    "--w": `calc(${scene.width}px * var(--hs))`,
     aspectRatio: `${scene.width} / ${scene.height}`,
   } as CSSProperties;
 
@@ -60,8 +61,8 @@ function PageHero({ crumb, eyebrow, headline, headlineSize, intro, actions, tint
     <section className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint={tint} />
 
-      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-24 lg:h-[720px] lg:pt-[150px] lg:pb-0`}>
-        <div className="relative z-10 lg:w-[600px]">
+      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-24 lg:h-[calc(720px*var(--hs))] lg:pt-[150px] lg:pb-0`}>
+        <div className="relative z-10 lg:w-[calc(600px*var(--hs))]">
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap font-inter text-xs leading-[13.5px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               <li>
@@ -83,7 +84,7 @@ function PageHero({ crumb, eyebrow, headline, headlineSize, intro, actions, tint
             <HeadlineText headline={headline} />
           </h1>
 
-          <BodyText className="mt-[26px] max-w-[560px]">{intro}</BodyText>
+          <BodyText className="mt-[26px] max-w-[calc(560px*var(--hs))]">{intro}</BodyText>
 
           <div className="mt-[34px] flex flex-col gap-3.5 sm:flex-row">
             {actions.map((action, index) => (
@@ -106,7 +107,7 @@ function PageHero({ crumb, eyebrow, headline, headlineSize, intro, actions, tint
           alt=""
           width={154}
           height={90}
-          className="pointer-events-none absolute top-[92px] left-[458.5px] z-20 hidden h-[90px] w-[154px] origin-top-left -rotate-2 opacity-90 lg:block"
+          className="pointer-events-none absolute top-[92px] left-[458.5px] z-20 hidden h-[90px] w-[154px] origin-top-left wide-zoom -rotate-2 opacity-90 lg:block"
         />
 
         {/* the scene panel, its shadow paper offset behind it, the tape and the pinned caption */}
@@ -117,7 +118,7 @@ function PageHero({ crumb, eyebrow, headline, headlineSize, intro, actions, tint
               src={scene.image}
               alt={scene.alt}
               fill
-              sizes={`(min-width: 1024px) ${scene.width}px, 100vw`}
+              sizes={`(min-width: 1024px) ${Math.round(scene.width * 1.2)}px, 100vw`}
               loading="eager"
               fetchPriority="high"
               className="object-cover"

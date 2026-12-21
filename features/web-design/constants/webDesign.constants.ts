@@ -19,8 +19,7 @@ export const webDesignMetadata: Metadata = {
 export const webDesignHero = {
   headline: headline("[Website design and development] company in India."),
   intro: [
-    "Your website should do more than look good. It should help people understand your business, build trust and take the next step.",
-    "At Creative Thinks Media, we design and develop websites that bring your brand to life. From business websites and e-commerce stores to custom web applications, we combine thoughtful design, reliable development and user-friendly experiences to create websites that work across devices and support your business goals.",
+    "At Creative Thinks Media, we design and develop websites that bring your brand to life, from business websites and e-commerce stores to custom web applications that work across devices and support your goals.",
   ],
   actions: {
     primary: { label: "Discuss your project", href: links.contact },
@@ -62,37 +61,37 @@ export const buildDesk = {
   steps: [
     {
       number: "01",
-      title: "Understanding your requirements",
+      title: "Understanding requirements",
       duration: "Week 1",
-      text: "We start by understanding your business, target audience and expectations. We discuss your website goals, required features, pages and overall direction before moving ahead.",
+      text: "We start with your business, target audience and goals, then agree on the features, pages and direction your website needs.",
       screen: "brief",
     },
     {
       number: "02",
       title: "Planning and wireframing",
       duration: "Week 1–2",
-      text: "Before designing the actual website, we plan its structure. We map out important pages, content sections and navigation so visitors can find what they need without confusion.",
+      text: "Before design, we plan the structure: key pages, content sections and navigation, so visitors find what they need.",
       screen: "wireframe",
     },
     {
       number: "03",
       title: "UI/UX design",
       duration: "Week 2–3",
-      text: "Our designers create layouts that reflect your brand identity and make browsing easy. We focus on clear visual elements, readable content, consistent design and convenient navigation.",
+      text: "Our designers create layouts that reflect your brand identity, with clear visuals, readable content and easy navigation.",
       screen: "design",
     },
     {
       number: "04",
       title: "Website development",
       duration: "Week 3–5",
-      text: "Once the design is approved, our developers bring it to life using suitable technologies. We focus on clean development, responsive layouts, functional features and a website your team can manage.",
+      text: "Once the design is approved, our developers build it with clean code, responsive layouts and features your team can manage.",
       screen: "code",
     },
     {
       number: "05",
       title: "Testing and launch",
       duration: "Week 6",
-      text: "Before the website goes live, we check its functionality, mobile responsiveness, page speed, forms, navigation and basic SEO elements. After final approval, we launch the website and assist with the handover.",
+      text: "Before launch, we test functionality, mobile responsiveness, page speed, forms and basic SEO, then go live and hand over.",
       screen: "launch",
     },
   ],

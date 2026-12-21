@@ -1,25 +1,18 @@
-import PageHero from "@/components/website/shared/PageHero";
 import MeetingRoomSection from "@/features/service/components/MeetingRoom.Section";
-import FilterSection from "../components/Filter.Section";
-import DrawerSection from "../components/Drawer.Section";
-import { RadioSpots, WorkGallery } from "../components/Drawer.Work";
-import { filmDrawer, portfolioCta, portfolioHero, printDrawer, radioDrawer } from "../constants/portfolio.constants";
+import HeroSection from "../components/Hero.Section";
+import WorkStackSection from "../components/Work.Stack";
+import WorkArchiveSection from "../components/Work.Archive";
+import { portfolioCta } from "../constants/portfolio.constants";
 
-/** /portfolio (Figma 316:5): the sections in Figma order (navbar and footer come from the site layout). */
+/** /portfolio: the awards cabinet, the work by medium (folders that stack as you scroll), the full archive, then the CTA (navbar and footer come from the site layout). */
 function PortfolioPage() {
   return (
     <>
-      <PageHero {...portfolioHero} />
-      <FilterSection />
-      <DrawerSection drawer={printDrawer}>
-        <WorkGallery samples={printDrawer.samples} />
-      </DrawerSection>
-      <DrawerSection drawer={radioDrawer}>
-        <RadioSpots spots={radioDrawer.spots} />
-      </DrawerSection>
-      <DrawerSection drawer={filmDrawer}>
-        <WorkGallery samples={filmDrawer.samples} />
-      </DrawerSection>
+      {/* marks the page: from 1450px it grows by up to 20% (see --hs in globals.css) */}
+      <span hidden className="wide-page" />
+      <HeroSection />
+      <WorkStackSection />
+      <WorkArchiveSection />
       <MeetingRoomSection {...portfolioCta} />
     </>
   );

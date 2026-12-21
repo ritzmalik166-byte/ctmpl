@@ -18,7 +18,7 @@ export const celebrityEndorsementsHero: HeroProps = {
   floor: "celebrity-endorsements",
   headline: headline("[Celebrity] endorsement agency in India."),
   intro:
-    "The right celebrity can bring attention to your brand and help people connect with what you offer. At Creative Thinks Media, we help businesses find the right personalities for their brand, audience and campaign goals. From celebrity selection and negotiations to advertising shoots and brand promotions, we manage every step to make your campaign come together smoothly.",
+    "The right celebrity brings attention to your brand. We find the right personalities for your audience and goals, and manage celebrity selection, negotiations, advertising shoots and brand promotions.",
   scene: {
     image: heroScene,
     alt: "Paper-craft celebrity in a maroon gown on a shoot, presenting a perfume bottle to camera: she raises her brows, lifts and shows off the bottle as the softbox light narrows onto it and it sparkles, winks at the lens, and a photo flash goes off, while the camera follows her and its screen and field monitor show the live feed.",

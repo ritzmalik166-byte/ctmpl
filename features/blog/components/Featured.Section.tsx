@@ -137,9 +137,9 @@ function FeaturedSection({ post }: { post: BlogPost }) {
   return (
     <section ref={ref} id="latest-note" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="cream" />
-      <Container className="relative grid items-center gap-14 py-20 lg:grid-cols-[minmax(0,720px)_minmax(0,1fr)] lg:gap-14 lg:py-28">
+      <Container className="relative grid items-center gap-14 py-20 lg:grid-cols-[minmax(0,calc(720px*var(--hs)))_minmax(0,1fr)] lg:gap-14 lg:py-28">
         {/* the clipboard */}
-        <div data-ft="board" className="relative mx-auto w-full max-w-[720px] rounded-[18px] bg-[#b98a5c] p-4 pt-10 shadow-[0_18px_34px_rgb(61_41_20/0.25)] sm:p-6 sm:pt-12">
+        <div data-ft="board" className="relative mx-auto w-full max-w-[calc(720px*var(--hs))] rounded-[18px] bg-[#b98a5c] p-4 pt-10 shadow-[0_18px_34px_rgb(61_41_20/0.25)] sm:p-6 sm:pt-12">
           <span aria-hidden="true" className="absolute inset-0 rounded-[18px] bg-[repeating-linear-gradient(100deg,rgb(255_255_255/0.05)_0_2px,transparent_2px_9px)]" />
           {/* the clip */}
           <span
@@ -186,7 +186,7 @@ function FeaturedSection({ post }: { post: BlogPost }) {
               <path data-ft="underline" d="M2 8 C 60 2, 140 12, 298 5" pathLength={1} strokeDasharray="1" fill="none" stroke="var(--color-brand-red)" strokeWidth="4" strokeLinecap="round" />
             </svg>
           </h2>
-          <p data-ft="excerpt" className="mt-5 max-w-[560px] font-inter text-base leading-[26px] text-stone sm:text-lg sm:leading-[28.5px]">
+          <p data-ft="excerpt" className="mt-5 max-w-[calc(560px*var(--hs))] font-inter text-base leading-[26px] text-stone sm:text-lg sm:leading-[28.5px]">
             {post.excerpt}
           </p>
           <p data-ft="meta" className="mt-6 font-typewriter text-xs font-bold tracking-[1.2px] text-terracotta-deep uppercase">

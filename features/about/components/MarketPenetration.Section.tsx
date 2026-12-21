@@ -17,9 +17,9 @@ function MarketPenetrationSection() {
       <PaperWall tint="blush" />
 
       <Container
-        className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:pt-[94px] lg:min-h-[640px] lg:flex-row lg:items-start lg:justify-between lg:pb-24`}
+        className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:pt-[94px] lg:min-h-[calc(640px*var(--hs))] lg:flex-row lg:items-start lg:justify-between lg:pb-24`}
       >
-        <div className="w-full lg:w-[600px]">
+        <div className="w-full lg:w-[calc(600px*var(--hs))]">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
           <SectionHeading data-head="heading" headline={headline} />
           {paragraphs.map((text, index) => (
@@ -29,7 +29,7 @@ function MarketPenetrationSection() {
           ))}
         </div>
 
-        <div className="relative w-full max-w-[518px] lg:mt-[20.5px] lg:-mr-[3.6px] lg:w-[518px] lg:shrink-0">
+        <div className="relative w-full max-w-[518px] wide-zoom lg:mt-[20.5px] lg:-mr-[3.6px] lg:w-[518px] lg:shrink-0">
           <div
             data-ab="board"
             data-ab-hover=""
