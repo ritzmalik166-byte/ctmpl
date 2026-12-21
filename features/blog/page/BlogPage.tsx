@@ -20,6 +20,8 @@ async function BlogPage() {
   const posts = await getBlogPosts();
   return (
     <>
+      {/* marks the page: from 1450px it grows by up to 20% (see --hs in globals.css) */}
+      <span hidden className="wide-page" />
       <HeroSection searches={heroSearchResults(posts)} />
       <TickerSection posts={posts.slice(0, 8)} />
       <FeaturedSection post={posts[0]} />

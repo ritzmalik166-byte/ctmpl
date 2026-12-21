@@ -21,11 +21,11 @@ function CabinetSection({ posts }: { posts: readonly BlogPost[] }) {
 
       <Container className={`${DESKTOP_FIT} relative pt-20 pb-24 lg:pt-[94px] lg:pb-[110px]`}>
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <div className="lg:w-[620px]">
+          <div className="lg:w-[calc(620px*var(--hs))]">
             <Eyebrow data-head="label">{cabinet.eyebrow}</Eyebrow>
             <SectionHeading data-head="heading" headline={cabinet.headline} />
           </div>
-          <BodyText data-head="lead" className="lg:mt-11 lg:w-[480px] lg:shrink-0">
+          <BodyText data-head="lead" className="lg:mt-11 lg:w-[calc(480px*var(--hs))] lg:shrink-0">
             {cabinet.lead}
           </BodyText>
         </div>

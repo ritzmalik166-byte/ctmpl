@@ -1,8 +1,7 @@
-import PageHero from "@/components/website/shared/PageHero";
 import StartConversationSection from "@/features/home/components/StartConversation.Section";
 import ContactInfoSection from "../components/ContactInfo.Section";
 import FindUsSection from "../components/FindUs.Section";
-import { contactHero } from "../constants/contact.constants";
+import HeroSection from "../components/Hero.Section";
 
 /**
  * /contact-us (Figma 316:2046): the sections in Figma order. "03 · Meeting room
@@ -11,7 +10,9 @@ import { contactHero } from "../constants/contact.constants";
 function ContactPage() {
   return (
     <>
-      <PageHero {...contactHero} />
+      {/* marks the page: from 1450px it grows by up to 20% (see --hs in globals.css) */}
+      <span hidden className="wide-page" />
+      <HeroSection />
       <ContactInfoSection />
       <StartConversationSection />
       <FindUsSection />

@@ -17,8 +17,8 @@ function HeroSection() {
     <section id="about" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="beige" />
 
-      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-16 lg:pt-[150px] lg:flex lg:min-h-[720px] lg:items-start lg:pb-20`}>
-        <div className="relative z-10 lg:w-[600px] lg:shrink-0">
+      <Container className={`${DESKTOP_FIT} relative pt-[120px] pb-16 lg:pt-[150px] lg:flex lg:min-h-[calc(720px*var(--hs))] lg:items-start lg:pb-20`}>
+        <div className="relative z-10 lg:w-[calc(600px*var(--hs))] lg:shrink-0">
           <nav aria-label="Breadcrumb">
             <ol className="flex font-typewriter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre   text-terracotta-deep uppercase">
               {breadcrumb.map((crumb, index) => (
@@ -43,12 +43,12 @@ function HeroSection() {
           {intro.map((text, index) => (
             <p
               key={index}
-              className={`${index > 0 ? "mt-4" : "mt-[26px]"} max-w-[560px] font-inter text-base leading-[26px] tracking-[-0.2px] text-stone sm:text-lg sm:leading-[28.5px]`}
+              className={`${index > 0 ? "mt-4" : "mt-[26px]"} max-w-[calc(560px*var(--hs))] font-inter text-base leading-[26px] tracking-[-0.2px] text-stone sm:text-lg sm:leading-[28.5px]`}
             >
               {text}
             </p>
           ))}
-          <p className="mt-4 max-w-[560px] font-inter text-base leading-[26px] font-medium tracking-[-0.2px] text-ink-warm sm:text-lg sm:leading-[28.5px]">
+          <p className="mt-4 max-w-[calc(560px*var(--hs))] font-inter text-base leading-[26px] font-medium tracking-[-0.2px] text-ink-warm sm:text-lg sm:leading-[28.5px]">
             {belief}
           </p>
 

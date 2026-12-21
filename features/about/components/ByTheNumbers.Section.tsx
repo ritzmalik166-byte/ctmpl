@@ -17,21 +17,21 @@ function ByTheNumbersSection() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div>
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading data-head="heading" headline={headline} className="lg:max-w-[780px]" />
+            <SectionHeading data-head="heading" headline={headline} className="lg:max-w-[calc(780px*var(--hs))]" />
           </div>
-          <BodyText data-head="lead" className="lg:mt-[40px] lg:w-[400px] lg:shrink-0">
+          <BodyText data-head="lead" className="lg:mt-[40px] lg:w-[calc(400px*var(--hs))] lg:shrink-0">
             {intro}
           </BodyText>
         </div>
 
         {/*
           The cork board (1236 × 420 below the intro, its 12 px frame drawn outside that box as in Figma). From lg it is the Figma board, notes at their pinned
-          places, scaled down as one piece on narrower desktops; below lg the notes wrap across it.
+          places, scaled down as one piece on narrower desktops (and on wide pages, from 1450px, scaled up to fill the wider column); below lg the notes wrap across it.
         */}
         <div className="mt-10 lg:relative lg:-mx-3 lg:mt-12 lg:@container lg:aspect-[1260/444]">
           <div
             data-ab="board"
-            className="relative flex flex-wrap justify-center gap-x-10 gap-y-12 rounded-xl border-12 border-[#8a6038] bg-[#c4986a] bg-[url(/images/website/about/cork-board.png)] bg-size-[320px_320px] bg-blend-multiply px-4 py-12 shadow-[0_14px_30px_0_rgba(61,41,20,0.22)] lg:absolute lg:top-0 lg:left-0 lg:block lg:h-[444px] lg:w-[1260px] lg:origin-top-left lg:p-0 lg:[scale:min(1,tan(atan2(100cqw,1260px)))]"
+            className="relative flex flex-wrap justify-center gap-x-10 gap-y-12 rounded-xl border-12 border-[#8a6038] bg-[#c4986a] bg-[url(/images/website/about/cork-board.png)] bg-size-[320px_320px] bg-blend-multiply px-4 py-12 shadow-[0_14px_30px_0_rgba(61,41,20,0.22)] lg:absolute lg:top-0 lg:left-0 lg:block lg:h-[444px] lg:w-[1260px] lg:origin-top-left lg:p-0 lg:[scale:min(1+(var(--hs)-1)*1e4,tan(atan2(100cqw,1260px)))]"
           >
             {stats.map((stat) => (
               <StatSticky key={stat.label} stat={stat} />

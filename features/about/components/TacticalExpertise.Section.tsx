@@ -15,13 +15,13 @@ function TacticalExpertiseSection() {
       <PaperWall tint="none" className="lg:bottom-6" />
 
       <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:pt-[104px] lg:pb-28`}>
-        <div className="grid gap-y-12 lg:grid-cols-[minmax(0,560px)_minmax(0,578px)] lg:justify-between lg:gap-x-12">
+        <div className="grid gap-y-12 lg:grid-cols-[minmax(0,calc(560px*var(--hs)))_minmax(0,calc(578px*var(--hs)))] lg:justify-between lg:gap-x-12">
           <div>
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
             <SectionHeading data-head="heading" headline={headline} />
 
             {/* the belief card, its tape stuck on straight across the tilted card */}
-            <div className="relative mt-12 w-full max-w-[560px] lg:mt-[50.9px] lg:-ml-[1.8px]">
+            <div className="relative mt-12 w-full max-w-[560px] lg:max-w-[calc(560px*var(--hs))] lg:mt-[50.9px] lg:-ml-[1.8px]">
               <Note data-ab="belief" data-ab-hover="" color="notepaper" rotate={1} className="px-6 pt-7 pb-[30px] sm:px-[30px]">
                 <TypedLabel>{belief.label}</TypedLabel>
                 <p className="mt-[16.4px] font-instrument text-[28px] leading-8 font-bold text-marker-navy sm:text-[32px] sm:leading-9">{belief.quote}</p>
@@ -43,7 +43,7 @@ function TacticalExpertiseSection() {
             </TypedLabel>
             <ol className="mt-8 flex flex-wrap justify-center gap-6 lg:flex-nowrap lg:justify-start lg:gap-0">
               {steps.map((step) => (
-                <li data-ab-group="step" key={step.number} className={`relative w-full max-w-[340px] shrink-0 sm:w-[182px] ${step.offset}`}>
+                <li data-ab-group="step" key={step.number} className={`relative w-full max-w-[340px] shrink-0 sm:w-[182px] wide-zoom ${step.offset}`}>
                   <Note data-ab="sticky" data-ab-hover="" color={step.color} rotate={step.rotate} className="h-full px-[18px] sm:min-h-[262px] pt-[18px] pb-5">
                     <p className="font-typewriter text-sm leading-normal font-bold tracking-[1px] text-terracotta-deep">{step.number}</p>
                     <h3 className="mt-2 text-xl leading-6 font-bold text-ink-warm">{step.title}</h3>

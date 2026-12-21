@@ -25,7 +25,7 @@ function HeroSection({ searches }: { searches: HeroSearch[] }) {
     <HeroReveal id="blog-hero" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="blush" />
 
-      <Container className="relative grid items-center gap-16 pt-[120px] pb-28 lg:grid-cols-[minmax(0,540px)_minmax(0,1fr)] lg:gap-12 lg:pt-[150px] lg:pb-32">
+      <Container className="relative grid items-center gap-16 pt-[120px] pb-28 lg:grid-cols-[minmax(0,calc(540px*var(--hs)))_minmax(0,1fr)] lg:gap-12 lg:pt-[150px] lg:pb-32">
         <div className="relative z-10">
           <nav data-hero="crumbs" aria-label="Breadcrumb">
             <ol className="flex flex-wrap font-typewriter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
@@ -50,7 +50,7 @@ function HeroSection({ searches }: { searches: HeroSearch[] }) {
             <HeadlineText headline={headline} />
           </h1>
 
-          <BodyText data-hero="intro" className="mt-[26px] max-w-[540px]">
+          <BodyText data-hero="intro" className="mt-[26px] max-w-[calc(540px*var(--hs))]">
             {intro}
           </BodyText>
 
@@ -70,12 +70,12 @@ function HeroSection({ searches }: { searches: HeroSearch[] }) {
             alt=""
             width={154}
             height={90}
-            className="pointer-events-none absolute -top-14 right-[-40px] hidden h-[90px] w-[154px] -rotate-2 opacity-90 xl:block"
+            className="pointer-events-none absolute -top-14 right-[-40px] hidden h-[90px] w-[154px] -rotate-2 opacity-90 wide-zoom xl:block"
           />
         </div>
 
         {/* the thinker and his search */}
-        <div data-hero="panel" className="relative mx-auto w-full max-w-[340px] sm:max-w-[400px] lg:-my-6 lg:max-w-[420px]">
+        <div data-hero="panel" className="relative mx-auto w-full max-w-[340px] sm:max-w-[400px] lg:-my-6 lg:max-w-[calc(420px*var(--hs))]">
           <HeroThinker searches={searches} alt={alt} />
         </div>
       </Container>

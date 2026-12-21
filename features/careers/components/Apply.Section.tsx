@@ -42,12 +42,12 @@ function ApplySection() {
     <section id="apply" className="relative scroll-mt-20 overflow-hidden bg-paper-wall">
       <PaperWall tint="blue" />
 
-      <Container className={`${DESKTOP_FIT} relative flex flex-col gap-14 pt-20 pb-24 lg:h-[860px] lg:flex-row lg:justify-between lg:gap-0 lg:pt-[94px] lg:pb-0`}>
-        <div className="lg:w-[520px]">
+      <Container className={`${DESKTOP_FIT} relative flex flex-col gap-14 pt-20 pb-24 lg:h-[calc(860px*var(--hs))] lg:flex-row lg:justify-between lg:gap-0 lg:pt-[94px] lg:pb-0`}>
+        <div className="lg:w-[calc(520px*var(--hs))]">
           <Eyebrow>{eyebrow}</Eyebrow>
           <SectionHeading headline={headline} />
-          <BodyText className="mt-6 max-w-[480px]">{intro}</BodyText>
-          <div className="mx-auto mt-10 w-[300px] sm:w-[340px] lg:mx-0 lg:mt-8 lg:ml-[40px] lg:w-[350px]">
+          <BodyText className="mt-6 max-w-[calc(480px*var(--hs))]">{intro}</BodyText>
+          <div className="mx-auto mt-10 w-[300px] sm:w-[340px] lg:mx-0 lg:mt-8 lg:ml-[calc(40px*var(--hs))] lg:w-[calc(350px*var(--hs))]">
             <ApplyResume alt={alt} />
           </div>
         </div>
@@ -55,7 +55,7 @@ function ApplySection() {
         {/* the slip: 618 × 642 from (720, 96), tilted -0.8° */}
         <form
           action="#"
-          className="relative w-full max-w-[618px] self-center rounded-[6px] bg-notepaper px-6 pt-9 pb-10 shadow-[0_10px_24px_rgb(61_41_20/0.13)] sm:px-10 lg:mt-0.5 lg:h-[642px] lg:w-[618px] lg:self-start lg:pb-0"
+          className="relative w-full max-w-[618px] self-center wide-zoom rounded-[6px] bg-notepaper px-6 pt-9 pb-10 shadow-[0_10px_24px_rgb(61_41_20/0.13)] sm:px-10 lg:mt-0.5 lg:h-[642px] lg:w-[618px] lg:self-start lg:pb-0"
           style={{ rotate: "-0.8deg" }}
         >
           <Tape width={90} rotate={3} className="-top-2.5 left-[270px] origin-top-left max-sm:left-[calc(50%-45px)]" />

@@ -144,12 +144,12 @@ function InTrayDesk({ header }: { header: ReactNode }) {
   );
 
   return (
-    <div ref={ref} data-tray="desk" className="relative grid items-center gap-16 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-12">
+    <div ref={ref} data-tray="desk" className="relative grid items-center gap-16 lg:grid-cols-[minmax(0,calc(560px*var(--hs)))_minmax(0,1fr)] lg:gap-12">
       <div>
         {header}
 
         {status === "sent" ? (
-          <div data-tray="thanks" role="status" className="relative mt-10 max-w-[460px] rounded-[4px] bg-note-yellow px-7 pt-8 pb-7 shadow-[0_6px_14px_rgb(61_41_20/0.18)]" style={{ rotate: "-1.5deg" }}>
+          <div data-tray="thanks" role="status" className="relative mt-10 max-w-[460px] wide-zoom rounded-[4px] bg-note-yellow px-7 pt-8 pb-7 shadow-[0_6px_14px_rgb(61_41_20/0.18)]" style={{ rotate: "-1.5deg" }}>
             <Tape width={80} rotate={3} className="-top-2.5 left-[calc(50%-40px)]" />
             <p className="font-instrument text-2xl leading-8 font-bold text-marker-navy">{inTray.thanks}</p>
             <button
@@ -164,7 +164,7 @@ function InTrayDesk({ header }: { header: ReactNode }) {
             </button>
           </div>
         ) : (
-          <form noValidate onSubmit={onSubmit} className="relative mt-10 max-w-[560px]">
+          <form noValidate onSubmit={onSubmit} className="relative mt-10 max-w-[calc(560px*var(--hs))]">
             <div
               data-tray="strip"
               className="relative rounded-[4px] bg-notepaper px-5 pt-4 pb-5 shadow-[0_6px_14px_rgb(61_41_20/0.15)] sm:px-6"
@@ -237,7 +237,7 @@ function InTrayDesk({ header }: { header: ReactNode }) {
       </div>
 
       {/* the wire in-tray, letters waiting in it */}
-      <div aria-hidden="true" className="relative mx-auto w-full max-w-[460px]">
+      <div aria-hidden="true" className="relative mx-auto w-full max-w-[calc(460px*var(--hs))]">
         <div data-tray="tray" className="relative aspect-460/340 w-full">
           {/* shadow on the desk */}
           <span className="absolute inset-x-[4%] bottom-[2%] h-[7%] rounded-[50%] bg-[rgb(61_41_20/0.18)] blur-[6px]" />

@@ -17,7 +17,7 @@ function CreativeVersatilitySection() {
       <PaperWall tint="blue" />
 
       <Container
-        className={`${DESKTOP_FIT} relative grid gap-y-14 pt-20 pb-20 lg:grid-cols-[minmax(0,560px)_minmax(0,578px)] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:min-h-[860px] lg:pb-24`}
+        className={`${DESKTOP_FIT} relative grid gap-y-14 pt-20 pb-20 lg:grid-cols-[minmax(0,calc(560px*var(--hs)))_minmax(0,calc(578px*var(--hs)))] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:min-h-[calc(860px*var(--hs))] lg:pb-24`}
       >
         <div>
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
@@ -44,7 +44,7 @@ function CreativeVersatilitySection() {
           <TypedLabel data-ab="tags-label" className="mt-[30px] text-[13px] leading-[14.5px]">
             {tagsLabel}
           </TypedLabel>
-          <ul className="mt-[13.5px] flex flex-wrap gap-x-3 gap-y-4 lg:relative lg:block lg:h-[284px]">
+          <ul className="mt-[13.5px] flex flex-wrap gap-x-3 gap-y-4 wide-zoom lg:relative lg:block lg:h-[284px]">
             {tags.map((tag) => (
               <li
                 data-ab="tag"

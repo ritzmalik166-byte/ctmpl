@@ -19,7 +19,7 @@ export const influencerMarketingHero: HeroProps = {
   floor: "influencer-marketing-agency",
   headline: headline("[Influencer marketing] agency in India."),
   intro:
-    "The right recommendation can make people look twice at a brand. At Creative Thinks Media, we help businesses connect with influencers who understand their audience and know how to create content people genuinely enjoy. From finding the right creators to managing campaigns across Instagram, YouTube and other social platforms, we make influencer marketing easier for brands and more meaningful for their audiences.",
+    "We connect brands with influencers their audience already trusts. From finding the right creators to managing influencer marketing campaigns across Instagram, YouTube and other social platforms, we handle it all.",
   actions: { primary: { label: "Let's plan your campaign", href: links.contact } },
   scene: {
     image: heroScene,

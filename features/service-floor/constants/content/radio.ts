@@ -16,10 +16,8 @@ export const radioHero: HeroProps = {
   floor: "radio",
   headline: headline("[Radio] advertising agency in India."),
   tagline: "Make your brand heard. Make your message remembered.",
-  intro: [
-    "Radio continues to be an effective way for brands to connect with people during their daily routines. Whether they are travelling to work, driving through the city or listening to their favourite FM shows, a well-planned radio campaign can put your brand in the middle of their day.",
-    "Creative Thinks Media is a radio advertising agency in India helping businesses reach the right listeners through creative radio commercials, strategic media planning and FM radio advertising. From developing the first idea to producing the final advertisement and booking airtime, we manage every stage of your campaign.",
-  ],
+  intro:
+    "Creative Thinks Media is a radio advertising agency in India. From creative radio commercials and FM radio advertising to media planning and booking airtime, we manage every stage of your campaign.",
   actions: { primary: { label: "Plan your radio campaign", href: links.contact } },
   scene: {
     image: heroScene,

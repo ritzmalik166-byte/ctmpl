@@ -24,7 +24,7 @@ function HeroSection() {
     <HeroReveal id="careers-hero" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="sage" />
 
-      <Container className="relative grid items-center gap-14 pt-[120px] pb-24 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-10 lg:pt-[140px] lg:pb-20">
+      <Container className="relative grid items-center gap-14 pt-[120px] pb-24 lg:grid-cols-[minmax(0,calc(560px*var(--hs)))_minmax(0,1fr)] lg:gap-10 lg:pt-[140px] lg:pb-20">
         <div className="relative z-10">
           <nav data-hero="crumbs" aria-label="Breadcrumb">
             <ol className="flex flex-wrap font-inter text-xs leading-[13.5px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
@@ -49,7 +49,7 @@ function HeroSection() {
             <HeadlineText headline={headline} />
           </h1>
 
-          <BodyText data-hero="intro" className="mt-[26px] max-w-[560px]">
+          <BodyText data-hero="intro" className="mt-[26px] max-w-[calc(560px*var(--hs))]">
             {intro}
           </BodyText>
 
@@ -69,12 +69,12 @@ function HeroSection() {
             alt=""
             width={154}
             height={90}
-            className="pointer-events-none absolute -top-14 right-[-30px] hidden h-[90px] w-[154px] -rotate-2 opacity-90 xl:block"
+            className="pointer-events-none absolute -top-14 right-[-30px] hidden h-[90px] w-[154px] -rotate-2 opacity-90 wide-zoom xl:block"
           />
         </div>
 
         {/* the welcome */}
-        <div data-hero="panel" className="relative mx-auto w-full max-w-[360px] sm:max-w-[420px] lg:-mt-6 lg:max-w-[470px] xl:max-w-[510px]">
+        <div data-hero="panel" className="relative mx-auto w-full max-w-[360px] sm:max-w-[420px] lg:-mt-6 lg:max-w-[470px] xl:max-w-[calc(510px*var(--hs))]">
           <HeroWelcome alt={alt} />
         </div>
       </Container>

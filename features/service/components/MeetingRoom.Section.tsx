@@ -23,13 +23,20 @@ type MeetingRoomProps = {
   action?: { label: string; href: string };
   /** The card's second button ("WhatsApp us" unless given). */
   secondaryAction?: { label: string; href: string; external?: boolean };
+  /**
+   * How it comes in: "door" (default), the card swinging open with a FREE / YOURS sign;
+   * "register" (the Clients page's "Sign the register"), the card as a visitor pass,
+   * printed, typed and stamped WELCOME (see MeetingRoom.Register).
+   */
+  reveal?: "door" | "register";
 };
 
 /**
  * 05 · Start a conversation: the meeting room is free, with the green call / mail / visit card (Figma 292:532).
  * Also closes every service floor page (Figma 314:191), whose label names the floor: pass it as `eyebrow`,
  * and the inner pages ("CTA · Meeting room", Figma 316:594 and its sisters), each with its own copy.
- * The card is the meeting room's door, with a FREE / YOURS sign hanging on it (animated by MeetingRoom.Reveal).
+ * The card is the meeting room's door, with a FREE / YOURS sign hanging on it (animated by MeetingRoom.Reveal);
+ * with `reveal="register"` it is a visitor pass instead, with a WELCOME stamp in place of the sign.
  */
 function MeetingRoomSection({
   eyebrow = meetingRoomContent.eyebrow,
@@ -38,6 +45,7 @@ function MeetingRoomSection({
   tint = "blush",
   action,
   secondaryAction,
+  reveal = "door",
 }: MeetingRoomProps) {
   const { card } = meetingRoomContent;
   const actions = card.actions.map((item, index) => {
@@ -50,7 +58,7 @@ function MeetingRoomSection({
   });
 
   return (
-    <MeetingRoomReveal id="meeting-room" className="relative overflow-hidden bg-paper-wall">
+    <MeetingRoomReveal variant={reveal} id="meeting-room" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint={tint} />
 
       <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:min-h-[calc(560px*var(--hs))] lg:flex-row lg:items-start lg:justify-between lg:pt-[104px] lg:pb-16`}>
@@ -71,21 +79,44 @@ function MeetingRoomSection({
           <div data-meet="card" className="relative rounded-[14px] bg-board-green px-6 pt-[45px] pb-10 drop-shadow-note sm:px-[41px] lg:min-h-[370px]" style={{ rotate: "-1.2deg" }}>
             <Tape data-meet="tape" width={90} rotate={1} className="-top-px left-[calc(50%-39.5px)]" />
 
-            {/* the door sign on its string: FREE, flipping to YOURS */}
-            <div data-meet="sign" aria-hidden="true" className="absolute top-3.5 right-[30px] hidden w-[112px] flex-col items-center sm:flex">
-              <span className="size-2.5 rounded-full bg-[#c9a472] shadow-[0_1px_2px_rgb(0_0_0/0.4)]" />
-              <span className="h-5 w-px bg-board-cream/70" />
-              <span data-meet="flip" className="relative block h-[54px] w-full">
-                <span data-meet="front" className="absolute inset-0 flex flex-col items-center justify-center rounded-md bg-[#fbf7ee] shadow-[0_3px_8px_rgb(0_0_0/0.25)]">
-                  <span className="font-inter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-terracotta-deep">MEETING ROOM</span>
-                  <span className="text-[22px] leading-[26px] font-bold text-board-green">FREE</span>
+            {reveal === "register" ? (
+              /* the visitor pass's round WELCOME stamp, inked on (its --ring is the ink ring spreading as it lands) */
+              <div data-meet="stamp" aria-hidden="true" className="absolute top-5 right-6 hidden size-[104px] sm:block" style={{ "--ring": 1, rotate: "-12deg" } as CSSProperties}>
+                <span className="absolute inset-0 scale-[calc(1+var(--ring)*0.55)] rounded-full border-[3px] border-[#ff9b85] opacity-[calc(1-var(--ring))]" />
+                <svg viewBox="0 0 104 104" className="size-full font-inter text-[#ff9b85] opacity-95">
+                  <defs>
+                    <path id="stamp-ring" d="M52 52 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0" />
+                  </defs>
+                  <circle cx="52" cy="52" r="49" fill="none" stroke="currentColor" strokeWidth="3" />
+                  <circle cx="52" cy="52" r="29" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                  <text fill="currentColor" fontSize="8" fontWeight="700" letterSpacing="1.3">
+                    <textPath href="#stamp-ring">CREATIVE THINKS MEDIA · VISITOR ·</textPath>
+                  </text>
+                  <text x="52" y="50" textAnchor="middle" fill="currentColor" fontSize="12.5" fontWeight="800" letterSpacing="0.6">
+                    WELCOME
+                  </text>
+                  <text x="52" y="63" textAnchor="middle" fill="currentColor" fontSize="7.5" fontWeight="700" letterSpacing="1.5">
+                    SIGNED IN
+                  </text>
+                </svg>
+              </div>
+            ) : (
+              /* the door sign on its string: FREE, flipping to YOURS */
+              <div data-meet="sign" aria-hidden="true" className="absolute top-3.5 right-[30px] hidden w-[112px] flex-col items-center sm:flex">
+                <span className="size-2.5 rounded-full bg-[#c9a472] shadow-[0_1px_2px_rgb(0_0_0/0.4)]" />
+                <span className="h-5 w-px bg-board-cream/70" />
+                <span data-meet="flip" className="relative block h-[54px] w-full">
+                  <span data-meet="front" className="absolute inset-0 flex flex-col items-center justify-center rounded-md bg-[#fbf7ee] shadow-[0_3px_8px_rgb(0_0_0/0.25)]">
+                    <span className="font-inter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-terracotta-deep">MEETING ROOM</span>
+                    <span className="text-[22px] leading-[26px] font-bold text-board-green">FREE</span>
+                  </span>
+                  <span data-meet="back" className="invisible absolute inset-0 flex flex-col items-center justify-center rounded-md bg-[#c9a472] shadow-[0_3px_8px_rgb(0_0_0/0.25)]">
+                    <span className="font-inter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-[#3a3128]">THE SIGN SAYS</span>
+                    <span className="text-[22px] leading-[26px] font-bold text-[#3a3128]">YOURS</span>
+                  </span>
                 </span>
-                <span data-meet="back" className="invisible absolute inset-0 flex flex-col items-center justify-center rounded-md bg-[#c9a472] shadow-[0_3px_8px_rgb(0_0_0/0.25)]">
-                  <span className="font-inter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-[#3a3128]">THE SIGN SAYS</span>
-                  <span className="text-[22px] leading-[26px] font-bold text-[#3a3128]">YOURS</span>
-                </span>
-              </span>
-            </div>
+              </div>
+            )}
 
             <p data-meet="card-label" className="font-inter text-[13px] leading-[14.5px] font-bold tracking-[1.6px] text-board-cream">{card.label}</p>
 

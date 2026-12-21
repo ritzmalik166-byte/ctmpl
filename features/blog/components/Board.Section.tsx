@@ -280,11 +280,11 @@ function BoardSection({ posts }: { posts: readonly BlogPost[] }) {
       <PaperWall tint="peach" />
       <Container className="relative py-20 lg:py-28">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <div className="lg:max-w-[640px]">
+          <div className="lg:max-w-[calc(640px*var(--hs))]">
             <Eyebrow data-head="label">{board.eyebrow}</Eyebrow>
             <SectionHeading data-head="heading" headline={board.headline} />
           </div>
-          <BodyText data-head="lead" className="lg:mt-11 lg:w-[460px] lg:shrink-0">
+          <BodyText data-head="lead" className="lg:mt-11 lg:w-[calc(460px*var(--hs))] lg:shrink-0">
             {board.lead}
           </BodyText>
         </div>

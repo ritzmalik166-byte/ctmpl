@@ -51,13 +51,13 @@ function JobCard({ job, apply }: { job: Job; apply: string }) {
         </span>
       </header>
 
-      <div className="mt-5 grid gap-8 border-t border-[#e2d6c3] pt-6 lg:grid-cols-[560px_536px] lg:justify-between lg:gap-0">
+      <div className="mt-5 grid gap-8 border-t border-[#e2d6c3] pt-6 lg:grid-cols-[calc(560px*var(--hs))_calc(536px*var(--hs))] lg:justify-between lg:gap-0">
         <Block block={job.blocks[0]} />
         <Block block={job.blocks[1]} aside />
       </div>
 
       <footer className="mt-8 flex flex-col gap-6 border-t border-[#e2d6c3] pt-6 lg:flex-row lg:items-start lg:justify-between">
-        <dl className="grid gap-5 sm:grid-cols-3 sm:gap-5 lg:w-[880px] lg:grid-cols-[280px_280px_280px]">
+        <dl className="grid gap-5 sm:grid-cols-3 sm:gap-5 lg:w-[calc(880px*var(--hs))] lg:grid-cols-[repeat(3,calc(280px*var(--hs)))]">
           {job.facts.map((fact) => (
             <div key={fact.label}>
               <dt className={cn(TYPED, "text-[11px] leading-[12.4px] tracking-[1.2px]")}>{fact.label}</dt>
@@ -90,12 +90,12 @@ function OpenPositionsSection() {
             <Eyebrow>{eyebrow}</Eyebrow>
             <SectionHeading headline={headline} />
           </div>
-          <BodyText className="lg:mt-[46px] lg:w-[538px]">{intro}</BodyText>
+          <BodyText className="lg:mt-[46px] lg:w-[calc(538px*var(--hs))]">{intro}</BodyText>
         </div>
 
-        <ul className="mt-14 grid gap-x-6 gap-y-8 md:grid-cols-3 lg:mt-[53px] lg:grid-cols-[396px_396px_396px] lg:justify-between">
+        <ul className="mt-14 grid gap-x-6 gap-y-8 md:grid-cols-3 lg:mt-[53px] lg:grid-cols-[repeat(3,calc(396px*var(--hs)))] lg:justify-between">
           {roles.map((role) => (
-            <li key={role.title} className="relative">
+            <li key={role.title} className="relative wide-zoom lg:w-[396px]">
               <Link
                 href={role.href}
                 className={cn("block h-[120px] rounded-[4px] px-6 pt-5 shadow-[0_10px_24px_rgb(61_41_20/0.13)] transition-[translate] hover:-translate-y-0.5", paperColors[role.color])}
