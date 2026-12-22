@@ -150,14 +150,15 @@ export const footerContent = {
     },
   },
   /**
-   * The little scene by the board (useFooterScene). Once a session he walks in
-   * from the right and they greet each other; then, round and round, they talk
-   * through one of our services (a story), her phone rings (the CTM team) and
-   * she takes the call while he waits, and after it they go on to the next.
+   * The little scene by the board (useFooterScene). Round and round, one
+   * story per service: he walks in from the right and waves (the first time in
+   * a session, they say hello too), they talk the service through, he walks
+   * back off, and while he's away her phone rings (the CTM team) and she takes
+   * the call; then he comes back with the next.
    * Lines are short: they're written in bubbles.
    */
   scene: {
-    /** Played once a session, as he arrives. */
+    /** Played once a session, as he first arrives. */
     greeting: [
       { who: "producer", line: "Hey! Good morning!" },
       { who: "lead", line: "Morning! Good to see you!" },
