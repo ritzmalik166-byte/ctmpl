@@ -43,7 +43,7 @@ function FaqSection({ eyebrow = "Frequently asked questions", headline, intro, i
           ))}
           <div className="relative">
             <Eyebrow data-faq="label">{eyebrow}</Eyebrow>
-            <SectionHeading titleCase data-faq="heading" headline={headline} />
+            <SectionHeading data-faq="heading" headline={headline} />
             {intro && (
               <BodyText data-faq="intro" className="mt-[22px] max-w-[calc(420px*var(--hs))]">
                 {intro}

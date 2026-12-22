@@ -1,10 +1,11 @@
 "use client";
 
-// GENERATED from the Figma menu frame ("Mega Menu · Paper Art (Desktop 1440)") by codegen.py: every layer at its Figma place and size,
-// styled as drawn. Edit the generator (or the Figma frame) rather than this file.
+// Generated from the Figma menu frame ("Mega Menu · Paper Art (Desktop 1440)"): every layer at its Figma place and size, styled as drawn.
+// Since edited by hand: the compact and tablet desks (LAYOUTS) and the blog cards, drawn from the live posts (BLOG_SLOTS).
 
 import Link from "next/link";
-import type { Ref } from "react";
+import { Fragment, type CSSProperties, type Ref } from "react";
+import { menuBlogTitle, type MenuBlog } from "@/config/navigation";
 import { LetterPad, PadField, PadSubmit } from "./MenuLetterPad";
 import { MenuTab } from "./MenuTab";
 import { MenuBlogPreview } from "./MenuBlogPreview";
@@ -12,31 +13,107 @@ import { MenuServiceGrid } from "./MenuServices";
 
 export const MENU_DESK_SIZE = { width: 1440, height: 1060 } as const;
 
-export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose: () => void; onNavigate: () => void; closeRef: Ref<HTMLButtonElement>; dateline: string }) {
+export type MenuDeskVariant = "wide" | "compact" | "tablet";
+
+/** A smaller desk: its frame, where each paper and prop goes on it, and how its masthead is set. */
+type DeskLayout = { size: { width: number; height: number }; at: Record<string, CSSProperties>; frame: CSSProperties };
+
+/**
+ * The masthead's pieces sit off the frame's centre (`--mid`) and right edge (`--end`), plus the bleed (so the
+ * masthead always spans the whole screen, the logo at its left edge and the Close tag at its right); a smaller
+ * frame moves them in by half and all of its lost width, and leaves the double rules out.
+ */
+const mastheadFor = (width: number, extra: Record<string, string> = {}) =>
+  ({
+    "--frame": `${width}px`,
+    "--mid": `calc(var(--bleed, 0px) - ${(1440 - width) / 2}px)`,
+    "--end": `calc(var(--bleed, 0px) - ${1440 - width}px)`,
+    "--rules": "none",
+    ...extra,
+  }) as CSSProperties;
+
+/** The ticket is 1080 wide: the compact desk draws it smaller (its left and top are zoomed too, hence the division). */
+const TICKET_ZOOM = 0.8;
+
+/**
+ * Hand-placed (not from Figma) smaller desks, so the text is drawn at its design size or larger where the 1440
+ * desk would have to shrink (see SiteMenu):
+ *  - compact (880 wide; small desktops and landscape tablets): the pages and services on top, the blog and
+ *    the letter pad under them, the props beside those and the ticket along the foot;
+ *  - tablet (640 wide; portrait tablets): the pages beside the blog, the services under them, then the letter
+ *    pad with the props; its dateline drops under the logo, and its ticket is cut short after "WhatsApp us"
+ *    (the imprint repeats the masthead).
+ */
+const LAYOUTS: Record<Exclude<MenuDeskVariant, "wide">, DeskLayout> = {
+  compact: {
+    size: { width: 880, height: 1720 },
+    frame: mastheadFor(880),
+    at: {
+      pages: { left: 30, top: 150 },
+      services: { left: 324, top: 146 },
+      blogs: { left: 84, top: 962 },
+      letters: { left: 420, top: 956 },
+      ticket: { left: 10 / TICKET_ZOOM, top: 1636 / TICKET_ZOOM, zoom: TICKET_ZOOM },
+      mug: { left: 716, top: 1430 },
+      glasses: { left: 694, top: 1070 },
+      pencil: { left: 640, top: 1270 },
+    },
+  },
+  tablet: {
+    size: { width: 640, height: 2450 },
+    frame: mastheadFor(640, { "--date-top": "94px" }),
+    at: {
+      pages: { left: 24, top: 150 },
+      blogs: { left: 328, top: 150 },
+      services: { left: 60, top: 870 },
+      letters: { left: 48, top: 1700 },
+      ticket: { left: 55, top: 2350, width: 530, overflow: "hidden", "--ticket-end": "530px" } as CSSProperties,
+      glasses: { left: 400, top: 1790 },
+      pencil: { left: 370, top: 2000 },
+      mug: { left: 440, top: 2150 },
+    },
+  },
+};
+export const MENU_COMPACT_SIZE = LAYOUTS.compact.size;
+export const MENU_TABLET_SIZE = LAYOUTS.tablet.size;
+
+/** Where the five blog cards lie in the blog column (their pins sit over each one's middle). */
+const BLOG_SLOTS = [
+  { left: 4, top: 62, transform: "matrix(0.9997, 0.02443, -0.02443, 0.9997, 0, 0)" },
+  { left: 10, top: 180, transform: "matrix(0.99982, -0.0192, 0.0192, 0.99982, 0, 0)" },
+  { left: 4, top: 292, transform: "matrix(0.99993, 0.01222, -0.01222, 0.99993, 0, 0)" },
+  { left: 10, top: 404, transform: "matrix(0.99974, -0.02269, 0.02269, 0.99974, 0, 0)" },
+  { left: 4, top: 516, transform: "matrix(0.99985, 0.01745, -0.01745, 0.99985, 0, 0)" },
+];
+
+export function MenuDesk({ onClose, onNavigate, closeRef, dateline, blogs, variant = "wide" }: { onClose: () => void; onNavigate: () => void; closeRef: Ref<HTMLButtonElement>; dateline: string; blogs: MenuBlog[]; variant?: MenuDeskVariant }) {
+  const layout = variant === "wide" ? null : LAYOUTS[variant];
+  const size = layout?.size ?? MENU_DESK_SIZE;
+  const at = (key: string) => layout?.at[key];
   return (
-    <div className="relative" style={{ width: 1440, height: 1060 }}>
-      <div data-menu="masthead" className="absolute" style={{ left: "calc(var(--bleed, 0px) * -1)", top: 0, width: "calc(1440px + var(--bleed, 0px) * 2)", height: 118, backgroundImage: "url(/images/website/menu/paper-55.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", boxShadow: "0px 6px 14px 0px rgba(64,41,20,0.2)" }}>
+    <div className="relative" style={{ width: size.width, height: size.height, ...layout?.frame }}>
+      <div data-menu="masthead" className="absolute" style={{ left: "calc(var(--bleed, 0px) * -1)", top: 0, width: "calc(var(--frame, 1440px) + var(--bleed, 0px) * 2)", height: 118, backgroundImage: "url(/images/website/menu/paper-55.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", boxShadow: "0px 6px 14px 0px rgba(64,41,20,0.2)" }}>
         <Link href="/" onClick={onNavigate} aria-label="Creative Thinks Media: home" className="absolute" style={{ left: 40, top: 30, width: 150, height: 53, backgroundImage: "url(/images/website/menu/ctm-logo.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
-        <p className="absolute" style={{ left: "calc(433px + var(--bleed, 0px))", top: 49, width: 574, height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 12, lineHeight: "13.48px", color: "#4a433d", whiteSpace: "pre", letterSpacing: 2.4 }}>{dateline}</p>
-        <div className="absolute" style={{ left: "calc(210px + var(--bleed, 0px))", top: 53, width: 193, height: 1.5, backgroundColor: "#2b2825" }} />
-        <div className="absolute" style={{ left: "calc(210px + var(--bleed, 0px))", top: 57, width: 193, height: 0.75, backgroundColor: "#2b2825" }} />
-        <div className="absolute" style={{ left: "calc(1037px + var(--bleed, 0px))", top: 53, width: 193, height: 1.5, backgroundColor: "#2b2825" }} />
-        <div className="absolute" style={{ left: "calc(1037px + var(--bleed, 0px))", top: 57, width: 193, height: 0.75, backgroundColor: "#2b2825" }} />
+        <p className="absolute" style={{ left: "calc(720px + var(--mid, var(--bleed, 0px)))", top: "var(--date-top, 49px)", transform: "translateX(-50%)", height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 12, lineHeight: "13.48px", color: "#4a433d", whiteSpace: "pre", letterSpacing: 2.4 }}>{dateline}</p>
+        <div className="absolute" style={{ display: "var(--rules, block)", left: "calc(210px + var(--mid, var(--bleed, 0px)))", top: 53, width: 193, height: 1.5, backgroundColor: "#2b2825" }} />
+        <div className="absolute" style={{ display: "var(--rules, block)", left: "calc(210px + var(--mid, var(--bleed, 0px)))", top: 57, width: 193, height: 0.75, backgroundColor: "#2b2825" }} />
+        <div className="absolute" style={{ display: "var(--rules, block)", left: "calc(1037px + var(--mid, var(--bleed, 0px)))", top: 53, width: 193, height: 1.5, backgroundColor: "#2b2825" }} />
+        <div className="absolute" style={{ display: "var(--rules, block)", left: "calc(1037px + var(--mid, var(--bleed, 0px)))", top: 57, width: 193, height: 0.75, backgroundColor: "#2b2825" }} />
       </div>
-      <div data-menu="masthead" className="absolute" style={{ left: "calc(var(--bleed, 0px) * -1)", top: 117, width: "calc(1440px + var(--bleed, 0px) * 2)", height: 16, overflow: "hidden", filter: "drop-shadow(0px 4px 3px rgba(64,41,20,0.18))" }}>
+      <div data-menu="masthead" className="absolute" style={{ left: "calc(var(--bleed, 0px) * -1)", top: 117, width: "calc(var(--frame, 1440px) + var(--bleed, 0px) * 2)", height: 16, overflow: "hidden", filter: "drop-shadow(0px 4px 3px rgba(64,41,20,0.18))" }}>
         <svg aria-hidden="true" className="absolute" viewBox="0 0 1440 15.7" preserveAspectRatio="none" style={{ left: 0, top: 0, width: "100%", height: 15.7, overflow: "visible" }}><path d="M0 0L1440 0L1440 6.4L1440 9.9L1428.4 5.4L1420 9.3L1408.9 4.9L1394.1 11.1L1384 7.4L1370.2 11.9L1363.4 10L1355.1 12.1L1347.5 10.7L1336.6 6.1L1330.1 15.3L1314.4 5.4L1304 15.5L1296.1 9L1284.6 12.1L1275.8 6L1259.9 9.3L1251.6 10.6L1242.3 5.8L1228.6 8.2L1219.1 5L1203.8 6.9L1188.9 9.6L1180.6 11.2L1170.6 13.1L1158 5.6L1149.8 9.4L1142.9 4.6L1132.8 12.2L1120.3 15.5L1111.1 9.3L1100.1 9.3L1085.7 9.4L1075.3 7.2L1067 12.9L1059.6 7.2L1046 14.3L1030.3 15.1L1015.7 13L1003.3 10.7L997 7.9L987.5 6.6L977.5 12.2L964.2 7.2L948.6 4.1L939 11L928.6 5.1L912.7 9.5L898 11L887.3 5.5L873.3 14.8L864.7 4.3L857.1 12.5L844.2 11.9L829.5 6.8L815.2 6L808.8 5L802.6 10.4L788.3 14.1L780.8 9.9L774.3 7.4L763.4 4.8L753.9 6.8L744.9 13.5L737.5 6L731.5 11.5L724.7 8.8L717.6 9.7L707.4 4.1L693.9 9.4L680.5 8.1L665.2 12.6L652.8 7.2L643.2 4.9L628.4 5L621.7 6.2L612.6 4.4L600.6 9.3L590.9 10.5L575.8 10.3L565.6 5.4L550.6 11.9L539.6 14.9L526.8 9.5L511.2 14.6L501 10L488 13.4L472.8 10.5L456.9 11.6L442.6 9.3L435.9 15.7L424.3 11.8L414.4 13L400.6 10L390.2 14.6L376.9 4.6L367.2 9.6L351.3 11.9L343.8 12.1L336.1 6.4L324.8 7.8L318.6 15.5L307.5 4.4L297.6 6.2L285 6.8L271.6 7.7L256.5 11.2L246.6 14L238.8 8.1L228.6 14.7L216.9 5L209.3 9.8L200.8 8.8L189.7 8L183.4 4.7L170 9.5L158.5 14.8L151.4 8.9L143.2 8.7L136.9 5.5L123.6 14.2L117.3 10.4L108.5 8.1L100.2 12.8L89.3 6.8L77 14.6L61.5 8.6L46.1 13.6L35.9 5L27.8 5.6L14.6 11.1L0 8L0 0Z" fill="#fbf3e6" fillRule="nonzero" /></svg>
       </div>
-      <button ref={closeRef} type="button" onClick={onClose} aria-label="Close menu" data-menu="masthead" className="absolute cursor-pointer transition-[translate,rotate] duration-300 hover:-translate-y-0.5 hover:-rotate-2" style={{ left: "calc(1286px + var(--bleed, 0px))", top: 30, width: 116, height: 46, transformOrigin: "0 0", transform: "matrix(0.99756, 0.06976, -0.06976, 0.99756, 0, 0)", backgroundColor: "#e8c98e", borderRadius: 6, boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.25)" }}>
+      <button ref={closeRef} type="button" onClick={onClose} aria-label="Close menu" data-menu="masthead" className="absolute cursor-pointer transition-[translate,rotate] duration-300 hover:-translate-y-0.5 hover:-rotate-2" style={{ left: "calc(1286px + var(--end, var(--bleed, 0px)))", top: 30, width: 116, height: 46, transformOrigin: "0 0", transform: "matrix(0.99756, 0.06976, -0.06976, 0.99756, 0, 0)", backgroundColor: "#e8c98e", borderRadius: 6, boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.25)" }}>
         <div className="absolute" style={{ left: 10, top: 17, width: 12, height: 12, backgroundColor: "#fbf3e6", borderRadius: "50%", boxSizing: "border-box", border: "1.5px solid #b38f5c" }} />
         <p className="absolute" style={{ left: 34, top: 12, width: 44, height: 20, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 16, lineHeight: "19.52px", color: "#2b2825", whiteSpace: "pre" }}>Close</p>
         <div className="absolute" style={{ left: 88, top: 16, width: 14, height: 14, overflow: "hidden" }}>
           <svg aria-hidden="true" className="absolute" viewBox="0 0 10 10" style={{ left: 2, top: 2, width: 10, height: 10, overflow: "visible" }}><path d="M0 0L10 10ZM10 0L0 10Z" fill="#000000" fillRule="nonzero" /><path d="M0.777817 -0.777817C0.348241 -1.20739 -0.348241 -1.20739 -0.777817 -0.777817C-1.20739 -0.348241 -1.20739 0.348241 -0.777817 0.777817L0 0L0.777817 -0.777817ZM9.22218 10.7778C9.65176 11.2074 10.3482 11.2074 10.7778 10.7778C11.2074 10.3482 11.2074 9.65176 10.7778 9.22218L10 10L9.22218 10.7778ZM10.7778 0.777817C11.2074 0.348241 11.2074 -0.348241 10.7778 -0.777817C10.3482 -1.20739 9.65176 -1.20739 9.22218 -0.777817L10 0L10.7778 0.777817ZM-0.777817 9.22218C-1.20739 9.65176 -1.20739 10.3482 -0.777817 10.7778C-0.348241 11.2074 0.348241 11.2074 0.777817 10.7778L0 10L-0.777817 9.22218ZM0 0L-0.777817 0.777817L9.22218 10.7778L10 10L10.7778 9.22218L0.777817 -0.777817L0 0ZM10 0L9.22218 -0.777817L-0.777817 9.22218L0 10L0.777817 10.7778L10.7778 0.777817L10 0Z" fill="#2b2825" /></svg>
         </div>
       </button>
-      <div data-menu="masthead" className="absolute" style={{ left: "calc(1250px + var(--bleed, 0px))", top: 8, width: 60, height: 40, overflow: "hidden" }}>
+      <div data-menu="masthead" className="absolute" style={{ left: "calc(1250px + var(--end, var(--bleed, 0px)))", top: 8, width: 60, height: 40, overflow: "hidden" }}>
         <svg aria-hidden="true" className="absolute" viewBox="0 0 30 34" style={{ left: 4, top: 2, width: 30, height: 34, overflow: "visible" }}><path d="M0.315135 -0.735316C-0.0909684 -0.909361 -0.561272 -0.721239 -0.735316 -0.315135C-0.909361 0.0909684 -0.721239 0.561272 -0.315135 0.735316L0 0L0.315135 -0.735316ZM29.2411 34.253C29.3808 34.6721 29.8338 34.8987 30.253 34.7589C30.6721 34.6192 30.8987 34.1662 30.7589 33.747L30 34L29.2411 34.253ZM0 0L-0.315135 0.735316C13.4684 6.64255 23.3111 16.4631 29.2411 34.253L30 34L30.7589 33.747C24.6889 15.5369 14.5316 5.35745 0.315135 -0.735316L0 0Z" fill="#7a5a34" /></svg>
       </div>
-      <div data-menu="part" className="absolute" style={{ left: 36, top: 150, width: 262, height: 760 }}>
+      <div data-menu="part" className="absolute" style={{ left: 36, top: 150, width: 262, height: 760, ...at("pages") }}>
         <div className="absolute" style={{ left: 10, top: 34, width: 248, height: 650, transformOrigin: "0 0", transform: "matrix(0.99978, 0.02094, -0.02094, 0.99978, 0, 0)", backgroundColor: "#d7b377", borderRadius: 8, boxShadow: "0px 6px 12px 0px rgba(64,41,20,0.22)" }} />
         <div className="absolute" style={{ left: 0, top: 30, width: 252, height: 650, backgroundImage: "url(/images/website/menu/kraft-35.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#e8c98e", borderRadius: 8, boxShadow: "0px 4px 10px 0px rgba(64,41,20,0.2)" }} />
         <div className="absolute" style={{ left: 0, top: 0, width: 196, height: 40, backgroundColor: "#e8c98e", borderRadius: "8px 14px 0px 0px" }}>
@@ -55,11 +132,11 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
         </div>
         <div className="absolute" style={{ left: 30, top: 548, width: 180, height: 118, transformOrigin: "0 0", transform: "matrix(0.99863, -0.05234, 0.05234, 0.99863, 0, 0)", backgroundColor: "#f7e08a", boxShadow: "0px 6px 10px 0px rgba(64,41,20,0.22)" }}>
           <div className="absolute" style={{ left: 0, top: 0, width: 180, height: 14, backgroundImage: "linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0) 100%)" }} />
-          <p className="absolute" style={{ left: 15, top: 22, width: 150, height: 72, fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 22, lineHeight: "24px", color: "#3b3a6b", whiteSpace: "pre-wrap", textAlign: "center" }}>Not sure which page? Ask at reception.</p>
+          <p className="absolute" style={{ left: 15, top: 22, width: 150, height: 72, fontFamily: "var(--font-inter)", fontWeight: 600, fontSize: 16, lineHeight: "22px", color: "#3b3a6b", whiteSpace: "pre-wrap", textAlign: "center" }}>Not sure which page? Ask at reception.</p>
         </div>
         <div className="absolute" style={{ left: 88, top: 536, width: 70, height: 20, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "rgba(233,184,166,0.85)" }} />
       </div>
-      <div data-menu="part" className="absolute" style={{ left: 326, top: 146, width: 520, height: 830 }}>
+      <div data-menu="part" className="absolute" style={{ left: 326, top: 146, width: 520, height: 830, ...at("services") }}>
         <div className="absolute" style={{ left: 16, top: 14, width: 496, height: 768, transformOrigin: "0 0", transform: "matrix(0.99961, -0.02792, 0.02792, 0.99961, 0, 0)", backgroundColor: "#efe2c6", boxShadow: "0px 4px 10px 0px rgba(64,41,20,0.18)" }} />
         <div className="absolute" style={{ left: 6, top: 6, width: 500, height: 768, transformOrigin: "0 0", transform: "matrix(0.99982, 0.0192, -0.0192, 0.99982, 0, 0)", backgroundColor: "#f6efdc", boxShadow: "0px 3px 8px 0px rgba(64,41,20,0.16)" }} />
         <div className="absolute" style={{ left: 4, top: 8, width: 500, height: 768, backgroundImage: "url(/images/website/menu/paper-50.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", boxShadow: "0px 8px 16px 0px rgba(64,41,20,0.22)" }}>
@@ -86,57 +163,33 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
             <p className="absolute" style={{ left: 92, top: 118, width: 94, height: 17, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 14, lineHeight: "16.94px", color: "#ffffff", whiteSpace: "pre" }}>Learn more →</p>
             <div className="absolute" style={{ left: 92, top: 138, width: 94, height: 1.5, backgroundColor: "#fbf3e6" }} />
             <div className="absolute" style={{ left: 338, top: 30, width: 92, height: 84, transformOrigin: "0 0", transform: "matrix(0.99619, -0.08716, 0.08716, 0.99619, 0, 0)", backgroundColor: "#f7e08a", boxShadow: "0px 4px 6px 0px rgba(64,41,20,0.25)" }}>
-              <p className="absolute" style={{ left: 8, top: 12, width: 76, height: 57, fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 18, lineHeight: "19px", color: "#3b3a6b", whiteSpace: "pre-wrap", textAlign: "center" }}>Made in Noida since 2008</p>
+              <p className="absolute" style={{ left: 8, top: 12, width: 76, height: 57, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 12.5, lineHeight: "16px", color: "#3b3a6b", whiteSpace: "pre-wrap", textAlign: "center" }}>Made in Noida since 2008</p>
             </div>
           </Link>
         </div>
       </div>
-      <div data-menu="part" className="absolute" style={{ left: 872, top: 146, width: 268, height: 800 }}>
+      <div data-menu="part" className="absolute" style={{ left: 872, top: 146, width: 268, height: 800, ...at("blogs") }}>
         <div className="absolute" style={{ left: 6, top: 8, width: 236, height: 34, transformOrigin: "0 0", transform: "matrix(0.99966, 0.02618, -0.02618, 0.99966, 0, 0)", backgroundColor: "#2b2825", boxShadow: "0px 3px 6px 0px rgba(64,41,20,0.25)" }}>
           <p className="absolute" style={{ left: 16, top: 9, width: 206, height: 15, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 13, lineHeight: "14.6px", color: "#fbf3e6", whiteSpace: "pre", letterSpacing: 2.6 }}>LATEST FROM THE BLOG</p>
         </div>
-        <Link href="/blog" onClick={onNavigate} data-blog={0} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: 4, top: 62, width: 252, height: 100, transformOrigin: "0 0", transform: "matrix(0.9997, 0.02443, -0.02443, 0.9997, 0, 0)", backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fffdf7", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
-          <p className="absolute" style={{ left: 16, top: 18, width: 194, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2 }}>REAL ESTATE · 01 NOV 2026</p>
-          <p className="absolute" style={{ left: 16, top: 36, width: 220, height: 48, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 19, lineHeight: "24px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Creative marketing for real estate</p>
-        </Link>
-        <div className="absolute" style={{ left: 122, top: 55, width: 16, height: 16 }}>
-          <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: "#d9472b", borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
-          <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
-        </div>
-        <Link href="/blog" onClick={onNavigate} data-blog={1} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: 10, top: 180, width: 252, height: 94, transformOrigin: "0 0", transform: "matrix(0.99982, -0.0192, 0.0192, 0.99982, 0, 0)", backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
-          <p className="absolute" style={{ left: 16, top: 18, width: 155, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2 }}>AGENCY · 24 OCT 2026</p>
-          <p className="absolute" style={{ left: 16, top: 36, width: 220, height: 42, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 16, lineHeight: "21px", color: "#2b2825", whiteSpace: "pre-wrap" }}>How to find the right creative digital marketing agency</p>
-        </Link>
-        <div className="absolute" style={{ left: 128, top: 173, width: 16, height: 16 }}>
-          <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: "#1d5bb5", borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
-          <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
-        </div>
-        <Link href="/blog" onClick={onNavigate} data-blog={2} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: 4, top: 292, width: 252, height: 94, transformOrigin: "0 0", transform: "matrix(0.99993, 0.01222, -0.01222, 0.99993, 0, 0)", backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
-          <p className="absolute" style={{ left: 16, top: 18, width: 147, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2 }}>RADIO · 17 OCT 2026</p>
-          <p className="absolute" style={{ left: 16, top: 36, width: 220, height: 42, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 16, lineHeight: "21px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Why a good jingle still beats a big budget</p>
-        </Link>
-        <div className="absolute" style={{ left: 122, top: 285, width: 16, height: 16 }}>
-          <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: "#e2a90f", borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
-          <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
-        </div>
-        <Link href="/blog" onClick={onNavigate} data-blog={3} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: 10, top: 404, width: 252, height: 94, transformOrigin: "0 0", transform: "matrix(0.99974, -0.02269, 0.02269, 0.99974, 0, 0)", backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
-          <p className="absolute" style={{ left: 16, top: 18, width: 155, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2 }}>EVENTS · 09 OCT 2026</p>
-          <p className="absolute" style={{ left: 16, top: 36, width: 220, height: 42, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 16, lineHeight: "21px", color: "#2b2825", whiteSpace: "pre-wrap" }}>What makes a product launch worth showing up for</p>
-        </Link>
-        <div className="absolute" style={{ left: 128, top: 397, width: 16, height: 16 }}>
-          <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: "#1f7a3d", borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
-          <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
-        </div>
-        <Link href="/blog" onClick={onNavigate} data-blog={4} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: 4, top: 516, width: 252, height: 94, transformOrigin: "0 0", transform: "matrix(0.99985, 0.01745, -0.01745, 0.99985, 0, 0)", backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
-          <p className="absolute" style={{ left: 16, top: 18, width: 163, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2 }}>DIGITAL · 02 OCT 2026</p>
-          <p className="absolute" style={{ left: 16, top: 36, width: 220, height: 42, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 16, lineHeight: "21px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Reels that sell: short videos for local brands</p>
-        </Link>
-        <div className="absolute" style={{ left: 122, top: 509, width: 16, height: 16 }}>
-          <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: "#f26b1d", borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
-          <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
-        </div>
+        {blogs.slice(0, BLOG_SLOTS.length).map((blog, i) => {
+          const slot = BLOG_SLOTS[i];
+          const big = i === 0;
+          return (
+            <Fragment key={blog.href + i}>
+              <Link href={blog.href} onClick={onNavigate} data-blog={i} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: slot.left, top: slot.top, width: 252, height: big ? 100 : 94, transformOrigin: "0 0", transform: slot.transform, backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: big ? "#fffdf7" : "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
+                <p className="absolute overflow-hidden text-ellipsis" style={{ left: 16, top: 18, width: 220, height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2, textTransform: "uppercase" }}>{blog.tag}</p>
+                <p className="absolute line-clamp-2" style={{ left: 16, top: 36, width: 220, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: big ? 19 : 16, lineHeight: big ? "24px" : "21px", color: "#2b2825" }}>{menuBlogTitle(blog.title)}</p>
+              </Link>
+              <div className="absolute" style={{ left: slot.left + 118, top: slot.top - 7, width: 16, height: 16 }}>
+                <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: blog.pin, borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
+                <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
+              </div>
+            </Fragment>
+          );
+        })}
       </div>
-      <div data-menu="part" className="absolute" style={{ left: 1162, top: 140, width: 256, height: 800 }}>
+      <div data-menu="part" className="absolute" style={{ left: 1162, top: 140, width: 256, height: 800, ...at("letters") }}>
         <div className="absolute" style={{ left: 12, top: 6, width: 236, height: 160, transformOrigin: "0 0", transform: "matrix(0.99452, -0.10453, 0.10453, 0.99452, 0, 0)", backgroundColor: "#f3ead6", overflow: "hidden", boxShadow: "0px 5px 10px 0px rgba(64,41,20,0.22)" }}>
           <div className="absolute" style={{ left: -72, top: -10, width: 9, height: 14, transformOrigin: "0 0", transform: "matrix(0.76604, 0.64279, -0.64279, 0.76604, 0, 0)", backgroundColor: "#d9472b" }} />
           <div className="absolute" style={{ left: -54, top: -10, width: 9, height: 14, transformOrigin: "0 0", transform: "matrix(0.76604, 0.64279, -0.64279, 0.76604, 0, 0)", backgroundColor: "#1d5bb5" }} />
@@ -219,21 +272,21 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
             <p className="absolute" style={{ left: 0, top: 10, width: 30, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 10.5, lineHeight: "11.79px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>NAME</p>
             <div className="absolute" style={{ left: 0, top: 24, width: 198, height: 40 }}>
               <div className="absolute" style={{ left: 0, top: 34, width: 198, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="name" placeholder="Your name" multiline={false} style={{ fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 20, color: "#a39a90" }} />
+              <PadField name="name" placeholder="Your name" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 14, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 30, top: 208, width: 198, height: 64 }}>
             <p className="absolute" style={{ left: 0, top: 10, width: 38, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 10.5, lineHeight: "11.79px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>PHONE</p>
             <div className="absolute" style={{ left: 0, top: 24, width: 198, height: 40 }}>
               <div className="absolute" style={{ left: 0, top: 34, width: 198, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="phone" placeholder="+91" multiline={false} style={{ fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 20, color: "#a39a90" }} />
+              <PadField name="phone" placeholder="+91" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 14, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 30, top: 272, width: 198, height: 64 }}>
             <p className="absolute" style={{ left: 0, top: 10, width: 38, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 10.5, lineHeight: "11.79px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>EMAIL</p>
             <div className="absolute" style={{ left: 0, top: 24, width: 198, height: 40 }}>
               <div className="absolute" style={{ left: 0, top: 34, width: 198, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="email" placeholder="you@company.com" multiline={false} style={{ fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 20, color: "#a39a90" }} />
+              <PadField name="email" placeholder="you@company.com" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 14, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 30, top: 336, width: 198, height: 120 }}>
@@ -242,7 +295,7 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
               <div className="absolute" style={{ left: 0, top: 34, width: 198, height: 1.2, backgroundColor: "#8fb3d9" }} />
               <div className="absolute" style={{ left: 0, top: 64, width: 198, height: 1.2, backgroundColor: "#8fb3d9" }} />
               <div className="absolute" style={{ left: 0, top: 94, width: 198, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="message" placeholder="A few lines about your idea" multiline={true} style={{ fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 20, color: "#a39a90" }} />
+              <PadField name="message" placeholder="A few lines about your idea" multiline={true} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 14, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 30, top: 456, width: 10, height: 18 }} />
@@ -298,9 +351,9 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
           </div>
         </div>
       </div>
-      <div data-menu="part" data-ticket className="absolute" style={{ left: 168, top: 962, width: 1080, height: 66, transformOrigin: "0 0", transform: "matrix(0.99996, -0.00873, 0.00873, 0.99996, 0, 0)", backgroundImage: "url(/images/website/menu/paper-50.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", borderRadius: 4, boxShadow: "0px 6px 12px 0px rgba(64,41,20,0.22)" }}>
+      <div data-menu="part" data-ticket className="absolute" style={{ left: 168, top: 962, width: 1080, height: 66, transformOrigin: "0 0", transform: "matrix(0.99996, -0.00873, 0.00873, 0.99996, 0, 0)", backgroundImage: "url(/images/website/menu/paper-50.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", borderRadius: 4, boxShadow: "0px 6px 12px 0px rgba(64,41,20,0.22)", ...at("ticket") }}>
         <div className="absolute" style={{ left: -12, top: 21, width: 24, height: 24, backgroundColor: "#d5b68a", borderRadius: "50%" }} />
-        <div className="absolute" style={{ left: 1068, top: 21, width: 24, height: 24, backgroundColor: "#d5b68a", borderRadius: "50%" }} />
+        <div className="absolute" style={{ left: "calc(var(--ticket-end, 1080px) - 12px)", top: 21, width: 24, height: 24, backgroundColor: "#d5b68a", borderRadius: "50%" }} />
         <p className="absolute" style={{ left: 44, top: 25, width: 36, height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 12, lineHeight: "13.48px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 2.4 }}>CALL</p>
         <a href="tel:+917290002168" className="absolute transition-colors hover:text-[#d16a42]" style={{ left: 94, top: 21, width: 144, height: 22, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 18, lineHeight: "21.96px", color: "#2b2825", whiteSpace: "pre" }}>+91 72900 02168</a>
         <span aria-hidden="true" className="absolute" style={{ left: 299.25, top: 8, width: 1.5, height: 50, backgroundImage: "repeating-linear-gradient(180deg, #b38f5c 0 2px, transparent 2px 6px)" }} />
@@ -309,11 +362,11 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline }: { onClose:
         <span aria-hidden="true" className="absolute" style={{ left: 559.25, top: 8, width: 1.5, height: 50, backgroundImage: "repeating-linear-gradient(180deg, #b38f5c 0 2px, transparent 2px 6px)" }} />
         <p className="absolute" style={{ left: 591, top: 26, width: 458, height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11.5, lineHeight: "12.92px", color: "#4a433d", whiteSpace: "pre", letterSpacing: 1.6 }}>CREATIVE THINKS MEDIA · SECTOR 142, NOIDA · SINCE 2008</p>
       </div>
-      <div data-menu="prop" className="absolute" style={{ left: 24, top: 900, width: 130, height: 117, transformOrigin: "0 0", transform: "matrix(0.99027, 0.13917, -0.13917, 0.99027, 0, 0)", backgroundImage: "url(/images/website/menu/prop-mug.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
-      <div data-menu="prop" className="absolute" style={{ left: 930, top: 800, width: 170, height: 72, transformOrigin: "0 0", transform: "matrix(0.98481, -0.17365, 0.17365, 0.98481, 0, 0)", backgroundImage: "url(/images/website/menu/prop-glasses.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
-      <div data-menu="prop" className="absolute" style={{ left: 1190, top: 790, width: 230, height: 44, transformOrigin: "0 0", transform: "matrix(0.91355, 0.40674, -0.40674, 0.91355, 0, 0)", backgroundImage: "url(/images/website/menu/prop-pencil.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
+      <div data-menu="prop" className="absolute" style={{ left: 24, top: 900, width: 130, height: 117, transformOrigin: "0 0", transform: "matrix(0.99027, 0.13917, -0.13917, 0.99027, 0, 0)", backgroundImage: "url(/images/website/menu/prop-mug.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", ...at("mug") }} />
+      <div data-menu="prop" className="absolute" style={{ left: 930, top: 800, width: 170, height: 72, transformOrigin: "0 0", transform: "matrix(0.98481, -0.17365, 0.17365, 0.98481, 0, 0)", backgroundImage: "url(/images/website/menu/prop-glasses.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", ...at("glasses") }} />
+      <div data-menu="prop" className="absolute" style={{ left: 1190, top: 790, width: 230, height: 44, transformOrigin: "0 0", transform: "matrix(0.91355, 0.40674, -0.40674, 0.91355, 0, 0)", backgroundImage: "url(/images/website/menu/prop-pencil.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", ...at("pencil") }} />
       {/* hovering a blog card opens its preview paper */}
-      <MenuBlogPreview onNavigate={onNavigate} />
+      <MenuBlogPreview onNavigate={onNavigate} blogs={blogs} frame={size} />
     </div>
   );
 }

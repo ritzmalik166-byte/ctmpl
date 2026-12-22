@@ -36,7 +36,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  * cut into layers in public/images/website/clients/presentation by
  * scripts/clients/cut.py: the scene (her presenting hand lifted off), our
  * colleague's head (brows painted out), her brow, a half-shut and a shut lid,
- * five mouth shapes (her lips are painted shut) and her open palm; the client's
+ * five mouth shapes (her lips are painted shut; drawn with teeth) and her open palm; the client's
  * head, brow, five mouth shapes and the hand on his chin. The client's eye is
  * drawn here: the creative leaves his lens empty. The view adds room above the
  * two of them for the talk.
@@ -80,17 +80,17 @@ const MOUTHS = {
     { shape: "oo", b: box(cliOo, ...CLI_MB) },
   ],
 } satisfies Record<"us" | "client", { shape: Exclude<Shape, "rest">; b: Box }[]>;
+/** Conversational speech: mostly half-open vowels, a wide one now and then, lips meeting on m/b/p. */
 const VOWELS: [Shape, number][] = [
-  ["wide", 0.18],
-  ["open", 0.3],
-  ["mid", 0.24],
-  ["oo", 0.14],
-  ["small", 0.14],
+  ["mid", 0.34],
+  ["open", 0.22],
+  ["small", 0.2],
+  ["oo", 0.12],
+  ["wide", 0.12],
 ];
 const CONSONANTS: [Shape, number][] = [
-  ["rest", 0.4],
-  ["small", 0.4],
-  ["mid", 0.2],
+  ["rest", 0.5],
+  ["small", 0.5],
 ];
 
 /** Pivots: her neck and wrist; his neck and wrist. */
@@ -98,6 +98,8 @@ const EMP_NECK = "345 148";
 const EMP_WRIST = "526 213";
 const CLI_NECK = "1478 168";
 const CLI_WRIST = "1412 197";
+/** His brow turns about its outer end, so the front of it settles down (focused, not worried). */
+const CLI_BROW_OUTER = "1455 91";
 
 /** The client's eye, drawn in his empty lens: the lash line and the iris, looking down at the table. */
 const CLI_EYE = { cx: 1436.9, cy: 98.6, rx: 1.75, ry: 2.15 };
@@ -190,6 +192,7 @@ function HeroPresentation({ alt }: { alt: string }) {
         gsap.set(cliHead, { svgOrigin: CLI_NECK });
         gsap.set(palm, { svgOrigin: EMP_WRIST });
         gsap.set(chinHand, { svgOrigin: CLI_WRIST });
+        gsap.set(cliBrows, { svgOrigin: CLI_BROW_OUTER });
         gsap.set(eye, { svgOrigin: `${CLI_EYE.cx} ${CLI_EYE.cy - 1}` });
         gsap.set(cloud, { svgOrigin: "1405 40", scale: 0.4, autoAlpha: 0 });
         gsap.set([...bubbles.us, ...bubbles.client], { autoAlpha: 0, scale: 0.6 });
@@ -230,13 +233,13 @@ function HeroPresentation({ alt }: { alt: string }) {
             t += hold;
           };
           const go = (target: Shape, hold: number) => {
-            if (Math.abs(level(target) - level(now)) >= 3) show(LEVELS[Math.round((level(target) + level(now)) / 2)], 0.05);
+            if (Math.abs(level(target) - level(now)) >= 2) show(LEVELS[Math.round((level(target) + level(now)) / 2)], 0.05);
             show(target, hold);
           };
           while (t < duration) {
-            go(pick(VOWELS), 0.1 + rand() * 0.06);
-            if (rand() < 0.65) go(pick(CONSONANTS), 0.07 + rand() * 0.04);
-            if (rand() < 0.1) go("rest", 0.14 + rand() * 0.08);
+            go(pick(VOWELS), 0.11 + rand() * 0.07);
+            if (rand() < 0.6) go(pick(CONSONANTS), 0.07 + rand() * 0.04);
+            if (rand() < 0.12) go("rest", 0.16 + rand() * 0.1); // a breath between words
           }
           go("rest", 0);
         };
@@ -250,7 +253,7 @@ function HeroPresentation({ alt }: { alt: string }) {
               { y: -6, duration: 0.25, ease: "sine.inOut", stagger: { each: 0.12, yoyo: true, repeat: Math.max(1, Math.round(length / 0.5)) } },
               at + 0.3,
             )
-            .to(cliBrows, { y: -3, duration: 0.25, ease: "back.out(2)" }, at + 0.1)
+            .to(cliBrows, { y: 0.8, rotation: -3, duration: 0.35, ease: "sine.out" }, at + 0.1)
             .to(cliHead, { rotation: -2.2, y: 1, duration: 0.6, ease: "sine.inOut" }, at)
             .to(chinHand, { rotation: -2.5, duration: 0.6, ease: "sine.inOut" }, at)
             .to(chinHand, { rotation: 1.5, duration: 0.32, ease: "sine.inOut", yoyo: true, repeat: 3 }, at + 0.6)
@@ -280,7 +283,7 @@ function HeroPresentation({ alt }: { alt: string }) {
           if (who === "us") {
             // the client stops thinking out loud and listens
             tl.to(cloud, { autoAlpha: 0, scale: 0.5, duration: 0.25 }, 0)
-              .to(cliBrows, { y: 0, duration: 0.4, ease: "power2.inOut" }, 0.1)
+              .to(cliBrows, { y: 0, rotation: 0, duration: 0.4, ease: "power2.inOut" }, 0.1)
               .to(cliHead, { rotation: 0, y: 0, duration: 0.6, ease: "sine.inOut" }, 0.1);
             // her head goes with the words, and a small nod to finish
             let h = 0;
@@ -304,8 +307,9 @@ function HeroPresentation({ alt }: { alt: string }) {
               .to(cloud, { autoAlpha: 0, scale: 0.5, duration: 0.25 }, 0)
               .to(cliHead, { rotation: 0.8, y: 0, duration: 0.5, ease: "sine.inOut" }, 0.2)
               .to(chinHand, { rotation: 0, duration: 0.5, ease: "sine.inOut" }, say + 0.4)
-              .to(cliBrows, { y: turn.text.startsWith("Hmm") ? -3 : 0, duration: 0.25 }, 0.3)
-              .to(cliBrows, { y: 0, duration: 0.4 }, say + 0.4)
+              // his brow stays level and settled as he talks (it already slopes up at the front: lifting it reads as worry)
+              .to(cliBrows, { y: turn.text.startsWith("Hmm") ? 0.6 : -0.6, rotation: turn.text.startsWith("Hmm") ? -2.5 : -1, duration: 0.3, ease: "sine.out" }, 0.3)
+              .to(cliBrows, { y: 0, rotation: 0, duration: 0.4 }, say + 0.4)
               .to(empHead, { rotation: 2, y: 2, duration: 0.3, ease: "sine.inOut" }, 0.35 + say)
               .to(empHead, { rotation: 0, y: 0, duration: 0.5, ease: "sine.inOut" }, 0.65 + say);
           }

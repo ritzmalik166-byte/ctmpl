@@ -8,6 +8,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { afterIntro } from "@/lib/helpers/afterIntro";
 import { floorHref, floors } from "@/features/service-floor/constants/floors";
 import { dialerContent, heroContent } from "../constants/service.constants";
+import { navigationServices } from "@/config/navigation";
+import { MenuServiceIcon } from "@/components/website/layout/menu/MenuServices";
 import baseImg from "@/public/images/website/services/dialer/base.webp";
 import handImg from "@/public/images/website/services/dialer/hand.webp";
 import stopImg from "@/public/images/website/services/dialer/stop.webp";
@@ -81,6 +83,15 @@ function grow(points: string, k: number) {
   const cy = p.reduce((s, [, y]) => s + y, 0) / p.length;
   return p.map(([x, y]) => `${(cx + (x - cx) * k).toFixed(1)},${(cy + (y - cy) * k).toFixed(1)}`).join(" ");
 }
+
+/** Each floor's paper tile on the call card: the same drawing and colours as its desk in the site menu (Creative Agency has its own). */
+type Tile = { icon: Parameters<typeof MenuServiceIcon>[0]["icon"]; color: string; shade: string };
+const TILES: Record<string, Tile> = Object.fromEntries(
+  floors.map((f) => {
+    const s = navigationServices.find((n) => n.href === floorHref(f.slug));
+    return [f.slug, s ? { icon: s.icon, color: s.color, shade: s.shade } : { icon: "palette", color: "#c2453a", shade: "#8c2a22" }];
+  }),
+);
 
 /** Where the card above the phone sits, as % of the stage. */
 const CARD = { left: (548 / STAGE.w) * 100, bottom: ((STAGE.h - 290) / STAGE.h) * 100, width: (572 / STAGE.w) * 100, tail: ((832 - 548) / 572) * 100 };
@@ -260,6 +271,7 @@ function HeroScene() {
 
   const floor = floors[active];
   const number = String(floor.number).padStart(2, "0");
+  const tile = TILES[floor.slug];
 
   return (
     <div ref={ref} role="group" aria-label={heroContent.sceneAlt} className="relative w-full @container" style={{ aspectRatio: `${STAGE.w} / ${STAGE.h}` }}>
@@ -357,8 +369,13 @@ function HeroScene() {
             aria-live="polite"
             className="group relative flex items-center gap-[3.2cqw] rounded-[2.4cqw] border-2 border-[#e8cf9f] bg-notepaper px-[3.2cqw] py-[2.6cqw] shadow-[0_10px_24px_rgb(61_41_20/0.16)] outline-offset-4 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_30px_rgb(61_41_20/0.22)] focus-visible:outline-3 focus-visible:outline-royal-blue"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={BUTTONS[active]} alt="" width={BTN} height={BTN} className="size-[12.5cqw] shrink-0 drop-shadow-[0_2px_2px_rgb(74_47_82/0.35)]" />
+            {/* the floor's service tile, as on its desk in the site menu: a coloured paper square over its darker, tilted shadow */}
+            <span aria-hidden="true" className="relative block size-[12.5cqw] shrink-0">
+              <span className="absolute inset-0 translate-x-[0.9cqw] translate-y-[0.9cqw] rotate-6 rounded-[1.8cqw]" style={{ backgroundColor: tile.shade }} />
+              <span className="absolute inset-0 rounded-[1.8cqw] bg-[url(/images/website/menu/paper-22.webp)] bg-cover bg-blend-multiply p-[2.6cqw] shadow-[0_2px_3px_rgb(64_41_20/0.2)]" style={{ backgroundColor: tile.color }}>
+                <MenuServiceIcon icon={tile.icon} />
+              </span>
+            </span>
             <span className="min-w-0 flex-1">
               <span className="flex items-center justify-between gap-[1.2cqw] font-inter text-[max(9px,2cqw)] leading-none font-bold tracking-[0.12em] whitespace-nowrap uppercase">
                 <span className="text-terracotta-deep">Floor {number}</span>

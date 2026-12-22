@@ -43,7 +43,7 @@ function RenderingHero({ floor, headline, intro, actions }: RenderingHeroProps) 
 
           <Eyebrow className="mt-[17px]">{floorLabel(floor)}</Eyebrow>
 
-          <h1 className="capitalize mt-[11px] text-[38px] leading-[44px] font-semibold tracking-[-1px] text-ink sm:text-[48px] sm:leading-[54px] lg:text-[56px] lg:leading-[59px]">
+          <h1 className="capitalize mt-[11px] text-[38px] leading-[normal] font-semibold tracking-[-1px] text-ink sm:text-[48px] lg:text-[52px]">
             <HeadlineText headline={headline} titleCase />
           </h1>
 

@@ -10,6 +10,7 @@ import KindWordsReveal from "./KindWords.Reveal";
  * pinned at the top and a little askew: a red quote mark, the words, a rule,
  * then who said it and their role, typed. Animated by KindWords.Reveal: the
  * cards are dealt out of one deck and pinned up; on hover each swings on its pin.
+ * On tablets (two columns) a last card left on its own row takes the full width.
  */
 function KindWordsSection() {
   const { eyebrow, headline, testimonials, pin } = kindWords;
@@ -24,7 +25,7 @@ function KindWordsSection() {
 
         <ul className="mt-14 grid items-start gap-x-6 gap-y-12 md:grid-cols-2 lg:mt-[66px] lg:grid-cols-[repeat(3,calc(396px*var(--hs)))] lg:justify-between lg:gap-y-0">
           {testimonials.map((item) => (
-            <li key={item.name} data-kind="item" className="relative wide-zoom lg:w-[396px]">
+            <li key={item.name} data-kind="item" className="relative wide-zoom md:max-lg:odd:last:col-span-2 lg:w-[396px]">
               <div data-kind="card" className="group relative">
                 <figure
                   className="relative rounded-[4px] bg-index-card px-7 pt-[70px] pb-[17px] shadow-[0_10px_24px_rgb(61_41_20/0.13)] transition-shadow duration-300 pointer-fine:group-hover:shadow-[0_22px_38px_rgb(61_41_20/0.22)]"

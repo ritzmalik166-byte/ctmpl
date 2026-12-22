@@ -18,7 +18,6 @@ export const aiServicesMetadata: Metadata = {
 export const aiServicesHero: HeroProps = {
   floor: "ai-services",
   headline: headline("[AI services] for businesses in Noida & Delhi NCR."),
-  headlineSize: "md",
   tagline: "Ideas powered by AI. Creativity driven by people.",
   intro:
     "We help businesses use artificial intelligence for better marketing content, smoother workflows and engaging brand experiences, from AI automation and content creation to AI-powered marketing solutions.",

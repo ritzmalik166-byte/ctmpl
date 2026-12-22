@@ -19,8 +19,9 @@ import { scrollToElement, scrollToRange } from "@/lib/scroll/smoothScroll";
  *  - xl: the Figma desktop frame, to its coordinates (1440 wide): the directory
  *    on the left, the floor's details in the middle, the lift on the right;
  *  - lg: the same three side by side, scaled to the screen's height;
- *  - md: the directory (rows of a fixed height) and the details stacked on the
- *    left, the lift beside them at its own shape;
+ *  - md (tablets): a grid: the directory (rows of a fixed height) down the
+ *    left, the lift on the right at its own shape, and the floor's details
+ *    under the lift;
  *  - phones: the floors as a dropdown on top, the lift in the middle (taking the
  *    height that's left), the floor's details under it.
  * Below xl the lift fits its box (as tall as the panel allows, never wider than
@@ -74,15 +75,15 @@ export function WhatWeMakeLobby() {
     <>
       {/* phones: the floors as a dropdown, above the lift */}
       <FloorSelect requested={requested} onSelect={select} className="shrink-0 max-md:order-1 md:hidden" />
-      {/* md: the directory over the details; from lg each is a column of its own */}
-      <div className="flex min-w-0 shrink-0 flex-col max-md:order-3 md:min-h-0 md:flex-1 md:justify-center md:gap-[clamp(1rem,3svh,2rem)] lg:contents">
+      {/* phones: the details under the lift; md: the directory down the left, the details under the lift (grid cells, see the panel); from lg each is a column of its own */}
+      <div className="flex min-w-0 shrink-0 flex-col max-md:order-3 md:min-h-0 md:flex-1 md:justify-center md:gap-[clamp(1rem,3svh,2rem)] md:max-lg:contents lg:contents">
         <BuildingDirectory
           current={current}
           requested={requested}
           onSelect={select}
-          className="max-md:hidden md:min-h-0 md:shrink lg:w-[clamp(290px,36%,400px)] lg:flex-none lg:shrink-0 xl:absolute xl:top-[calc(402px*var(--hs))] xl:left-[calc(101px*var(--hs))] xl:w-[calc(440px*var(--hs))]"
+          className="max-md:hidden md:min-h-0 md:shrink md:max-lg:col-start-1 md:max-lg:row-span-2 md:max-lg:row-start-1 md:max-lg:self-start lg:w-[clamp(290px,36%,400px)] lg:flex-none lg:shrink-0 xl:absolute xl:top-[calc(402px*var(--hs))] xl:left-[calc(101px*var(--hs))] xl:w-[calc(440px*var(--hs))]"
         />
-        <div ref={cardRef} data-wwm="card" className="lg:min-w-0 lg:flex-1 lg:self-center xl:absolute xl:top-[calc(472px*var(--hs))] xl:left-[calc((601px+var(--wide,0px)/2)*var(--hs))] xl:w-[calc(325px*var(--hs))]">
+        <div ref={cardRef} data-wwm="card" className="md:max-lg:col-start-2 md:max-lg:row-start-2 md:max-lg:min-w-0 lg:min-w-0 lg:flex-1 lg:self-center xl:absolute xl:top-[calc(472px*var(--hs))] xl:left-[calc((601px+var(--wide,0px)/2)*var(--hs))] xl:w-[calc(325px*var(--hs))]">
           <FloorDetails floor={current} onSelect={select} />
         </div>
       </div>
@@ -91,7 +92,7 @@ export function WhatWeMakeLobby() {
       <div
         ref={liftRef}
         data-wwm="lift"
-        className="flex w-full items-start justify-center max-md:order-2 max-md:h-[min(128vw,560px)] max-md:flex-none max-xl:[container-type:size] md:w-[45%] md:shrink-0 md:items-center md:justify-end md:max-lg:aspect-[1008/1182] md:max-lg:self-center lg:h-full lg:w-[32%] xl:absolute xl:top-[calc(390px*var(--hs))] xl:left-[calc((945px+var(--wide,0px))*var(--hs))] xl:block xl:h-auto xl:w-[calc(440px*var(--hs))]"
+        className="flex w-full items-start justify-center max-md:order-2 max-md:h-[min(128vw,560px)] max-md:flex-none max-xl:[container-type:size] md:w-[45%] md:shrink-0 md:items-center md:justify-end md:max-lg:col-start-2 md:max-lg:row-start-1 md:max-lg:w-full md:max-lg:aspect-[1008/1182] md:max-lg:self-start lg:h-full lg:w-[32%] xl:absolute xl:top-[calc(390px*var(--hs))] xl:left-[calc((945px+var(--wide,0px))*var(--hs))] xl:block xl:h-auto xl:w-[calc(440px*var(--hs))]"
       >
         <Lift
           target={requested} initialFloor={INITIAL_FLOOR} sceneFloor={scene} onSceneChange={setScene} onArrive={setCurrent} onDoorsOpen={doorsOpening}

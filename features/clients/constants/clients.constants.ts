@@ -73,15 +73,15 @@ export const visitorRegister = {
   eyebrow: "The visitor register",
   headline: { before: "A few names from the ", highlight: "register", after: "." },
   intro: "Some of the brands we have planned, written, designed, produced and placed for, across print, radio, film, events and digital.",
-  /** The sectors, on paper tags (their Figma width, paper and tilt). */
+  /** The sectors, on paper tags (their paper and tilt; each sizes to its label with even padding). */
   sectors: [
-    { label: "Real estate", width: 129, color: "card", rotate: 1.5 },
-    { label: "FMCG", width: 72, color: "yellow", rotate: -1 },
-    { label: "Manufacturing", width: 145, color: "pink", rotate: 0.5 },
-    { label: "Banking & insurance", width: 194, color: "green", rotate: -1.5 },
-    { label: "Government", width: 121, color: "card", rotate: 1.5 },
-    { label: "Retail & lifestyle", width: 186, color: "yellow", rotate: -1 },
-  ] satisfies { label: string; width: number; color: PaperColor; rotate: number }[],
+    { label: "Real estate", color: "card", rotate: 1.5 },
+    { label: "FMCG", color: "yellow", rotate: -1 },
+    { label: "Manufacturing", color: "pink", rotate: 0.5 },
+    { label: "Banking & insurance", color: "green", rotate: -1.5 },
+    { label: "Government", color: "card", rotate: 1.5 },
+    { label: "Retail & lifestyle", color: "yellow", rotate: -1 },
+  ] satisfies { label: string; color: PaperColor; rotate: number }[],
   /** Signed into the register, in order (the book's two pages take 14 each). */
   visitors: [
     "Godrej Properties",

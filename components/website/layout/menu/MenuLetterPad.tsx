@@ -35,7 +35,7 @@ export function LetterPad({ className, style, children }: { className?: string; 
           <div role="status" className="absolute inset-x-[18px] top-[96px] bottom-[18px] flex animate-[service-in_0.45s_ease-out] flex-col items-center justify-center gap-3 bg-[#fffdf6] text-center">
             <span className="-rotate-6 rounded-sm border-[3px] border-[#d16a42] px-3 py-1 font-typewriter text-[22px] leading-none font-bold tracking-[0.2em] text-[#d16a42] uppercase">Sent!</span>
             <p className="font-instrument text-[20px] leading-tight font-bold text-[#2b2825]">{navigationCopy.sent.title}</p>
-            <p className="max-w-[220px] font-caveat text-[20px] leading-[1.15] font-bold text-[#3b3a6b]">{navigationCopy.sent.text}</p>
+            <p className="max-w-[220px] font-inter text-[15px] leading-[1.35] font-semibold text-[#3b3a6b]">{navigationCopy.sent.text}</p>
           </div>
         )}
       </form>

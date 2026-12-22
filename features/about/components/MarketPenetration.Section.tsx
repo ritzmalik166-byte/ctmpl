@@ -6,7 +6,7 @@ import { DESKTOP_FIT } from "../constants/about.layout";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { marketContent } from "../constants/about.constants";
 import { PaperWall, Tape } from "./Paper";
-import { BodyText, Eyebrow, SectionHeading } from "./SectionIntro";
+import { BodyText, Eyebrow, SectionHeading, titleCase } from "./SectionIntro";
 
 /** 10 · Brand market penetration: relationships, research, reach, and the green "meeting room" card (Figma 286:377). */
 function MarketPenetrationSection() {
@@ -38,9 +38,9 @@ function MarketPenetrationSection() {
           >
             <p className="font-typewriter text-[13px] leading-[14.5px] font-bold tracking-[1.6px] text-board-cream">{cta.label}</p>
             <h2 className="mt-[17.5px] text-[28px] leading-[34px] font-bold text-[#fbf7ee] sm:text-4xl sm:leading-10">
-              {cta.title[0]}
+              {titleCase(cta.title[0])}
               <br />
-              {cta.title[1]}
+              {titleCase(cta.title[1])}
             </h2>
 
             {cta.intro.map((text, index) => (

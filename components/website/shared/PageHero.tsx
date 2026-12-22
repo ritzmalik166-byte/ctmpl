@@ -23,8 +23,6 @@ export type PageHeroProps = {
   crumb: string;
   eyebrow: string;
   headline: Headline;
-  /** Headline size and line height in Figma px (62/66, 58/61, 64/68 or 60/64). */
-  headlineSize: readonly [size: number, leading: number];
   intro: string;
   actions: readonly [HeroAction, HeroAction];
   tint: keyof typeof tints;
@@ -46,8 +44,7 @@ type HeroAction = { label: string; href: string; width: number };
 /** The 1237 px column starts 101.5 px into the 1440 frame. */
 const COLUMN_X = 101.5;
 
-function PageHero({ crumb, eyebrow, headline, headlineSize, intro, actions, tint, scene, caption }: PageHeroProps) {
-  const [size, leading] = headlineSize;
+function PageHero({ crumb, eyebrow, headline, intro, actions, tint, scene, caption }: PageHeroProps) {
   const panel = {
     // (from the column's right edge, so the scene stays at the right of a wider column on large screens)
     // (and on wide pages, from 1450px, it grows by --hs: see globals.css)
@@ -77,10 +74,7 @@ function PageHero({ crumb, eyebrow, headline, headlineSize, intro, actions, tint
 
           <Eyebrow className="mt-[16.5px]">{eyebrow}</Eyebrow>
 
-          <h1
-            className="mt-[11px] text-[38px] leading-[44px] font-semibold tracking-[-1px] text-ink sm:text-[48px] sm:leading-[54px] lg:text-(length:--size) lg:leading-(--leading)"
-            style={{ "--size": `${size}px`, "--leading": `${leading}px` } as CSSProperties}
-          >
+          <h1 className="mt-[11px] text-[38px] leading-[normal] font-semibold tracking-[-1px] text-ink sm:text-[48px] lg:text-[52px]">
             <HeadlineText headline={headline} />
           </h1>
 

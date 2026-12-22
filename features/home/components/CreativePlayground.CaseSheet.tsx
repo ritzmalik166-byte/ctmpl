@@ -8,8 +8,6 @@ import { caseFileLabels, type PlaygroundCase } from "../constants/creativePlaygr
 const PER_CHAR = 0.016;
 /** Once its sheet is laid down, how long before the pen starts (s). */
 const START = 0.85;
-/** One ruled line of the sheet (px): every row of writing sits on one. */
-const ROW = 22;
 /** Fresh ink, and the colour it dries to. */
 const WET_INK = "#1b2fa8";
 const DRY_INK = "#3f3a36";
@@ -59,17 +57,24 @@ function Pen() {
   );
 }
 
+/** A docket caption ("THE WORK", "BRIEF"): small gold capitals, as on the production file's docket. */
+function Caption({ children }: { children: string }) {
+  return <p className="font-inter text-[7px] leading-none font-extrabold tracking-[1.8px] text-[#b08a55] uppercase">{children}</p>;
+}
+
 /**
- * The ruled sheet of one case, on the right of the open folder: the typed
- * labels, and the client's details (in the headings' Instrument Sans) and brief (in the body's Inter) written on the lines in ink.
+ * The docket of one case, clipped on the right board of the open file (the
+ * newspaper floor's production-file docket): its number, the client's name
+ * (in the headings' Instrument Sans) and campaign, the work and the brief (in
+ * the body's Inter), written on it in ink between dotted rules.
  * Each time its case is opened (`open`; the first one once the file scrolls
  * into view) a fountain pen writes them out: it glides along each word with
  * the little rise and fall of real strokes, lifts between words and swings
  * back to the start of each new line; the ink goes on wet and bright and dries
  * darker, and it ends by underlining the client's name before lifting away.
  */
-export function CaseSheet({ index, file, open, initiallyShown, style }: {
-  index: number; file: PlaygroundCase["file"]; open: boolean; initiallyShown: boolean; style: CSSProperties;
+export function CaseSheet({ index, total, file, open, initiallyShown, card, style }: {
+  index: number; total: number; file: PlaygroundCase["file"]; open: boolean; initiallyShown: boolean; card: string; style: CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const first = useRef(true);
@@ -162,56 +167,51 @@ export function CaseSheet({ index, file, open, initiallyShown, style }: {
     };
   }, [open, initiallyShown]);
 
-  const fields = [
-    [caseFileLabels.campaign, file.campaign],
-    [caseFileLabels.services, file.services],
-  ];
+  const number = String(index + 1).padStart(2, "0");
   return (
     <div
       ref={ref}
       data-sheet={index}
-      className="absolute rounded-[2px] bg-[#fdf9f0] shadow-[0_10px_18px_-10px_rgba(60,40,15,0.55),0_1px_2px_rgba(60,40,15,0.2)]"
-      style={style}
+      className="absolute overflow-hidden rounded-[5px] bg-[#f7f1e5] shadow-[0_2px_3px_rgba(31,22,12,0.22),0_8px_14px_rgba(31,22,12,0.14)]"
+      style={{ ...style, backgroundImage: `url(${card})`, backgroundSize: "256px 256px" }}
     >
-      {/* the red margin, and the punched holes down the left */}
-      <span className="absolute inset-y-0 left-[22px] w-[1.5px] bg-[rgba(217,87,63,0.45)]" />
-      {[72, 196, 320].map((top) => (
-        <span key={top} className="absolute left-[7px] size-[9px] rounded-full bg-[#e9ca8f] shadow-[inset_0_1px_2px_rgba(90,60,20,0.45)]" style={{ top }} />
-      ))}
-
-      {/* the typed header */}
-      <div className="absolute inset-x-[34px] top-[16px] flex items-baseline justify-between border-b-[1.5px] border-double border-[rgba(161,115,81,0.5)] pb-[7px] font-inter text-[10px] leading-none font-semibold tracking-[1.9px] text-[#a17351] uppercase">
-        <span>{caseFileLabels.title}</span>
-        <span className="tracking-[1px]">No. {String(index + 1).padStart(2, "0")}</span>
+      {/* its header band, under the binder clip */}
+      <span className="absolute inset-x-0 top-[16px] h-[0.8px] bg-[#e3d9c6]" />
+      <div className="absolute inset-x-[20px] top-[30px] flex items-center justify-between">
+        <p className="font-inter text-[8px] leading-none font-bold tracking-[1.5px] text-[#c2603e] uppercase">{`${caseFileLabels.title} ${number} / ${String(total).padStart(2, "0")}`}</p>
+        <span className="rounded-full bg-[#30435c] px-[8px] py-[4px] font-inter text-[7.4px] leading-none font-bold tracking-[0.5px] text-white">{`No. ${number}`}</span>
       </div>
 
-      {/* the writing, on ruled lines (one every ROW px) */}
-      <div
-        data-writing
-        className="absolute inset-x-[34px] top-[44px] pr-[2px]"
-        style={{ backgroundImage: `repeating-linear-gradient(to bottom, transparent 0 ${ROW - 1}px, rgba(79,127,174,0.26) ${ROW - 1}px ${ROW}px)`, backgroundSize: `100% ${ROW * 15}px`, backgroundRepeat: "no-repeat" }}
-      >
-        <dl className="grid grid-cols-[66px_1fr]" style={{ lineHeight: `${ROW}px` }}>
-          <dt className="font-inter text-[9px] font-semibold tracking-[1.1px] text-[#625d58] uppercase">{caseFileLabels.client}</dt>
-          <dd className="font-instrument text-[17px] font-bold tracking-[-0.01em] text-ink-soft">
-            <span className="relative inline-block">
-              <Written text={file.client} />
-              {/* the flourish the pen underlines the name with */}
-              <svg viewBox="0 0 100 8" preserveAspectRatio="none" className="absolute -bottom-[1px] -left-[3px] h-[7px] w-[calc(100%+14px)] overflow-visible" aria-hidden="true">
-                <path data-flourish d="M2 5 C 22 1.5, 48 7.5, 70 3.5 S 92 2, 98 4.5" pathLength={100} fill="none" stroke={DRY_INK} strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </span>
-          </dd>
-          {fields.map(([label, value]) => (
-            <div key={label} className="contents">
-              <dt className="font-inter text-[9px] font-semibold tracking-[1.1px] text-[#625d58] uppercase">{label}</dt>
-              <dd className="font-instrument text-[14.5px] font-semibold text-ink-soft"><Written text={value} /></dd>
-            </div>
-          ))}
-        </dl>
-        {/* the brief, written out underneath */}
-        <p className="font-inter text-[9px] font-semibold tracking-[1.1px] text-[#625d58] uppercase" style={{ lineHeight: `${ROW}px` }}>{caseFileLabels.brief}</p>
-        <p className="font-inter text-[12.5px] tracking-[-0.1px] text-stone" style={{ lineHeight: `${ROW}px` }}><Written text={file.brief} /></p>
+      {/* the writing */}
+      <div data-writing className="absolute inset-x-[20px] top-[50px]">
+        {/* the client's name, underlined with a flourish at the end */}
+        <p className="font-instrument text-[22px] leading-[30px] font-bold tracking-[-0.3px] text-ink-soft">
+          <span className="relative inline-block">
+            <Written text={file.client} />
+            <svg viewBox="0 0 100 8" preserveAspectRatio="none" className="absolute -bottom-[1px] -left-[3px] h-[7px] w-[calc(100%+14px)] overflow-visible" aria-hidden="true">
+              <path data-flourish d="M2 5 C 22 1.5, 48 7.5, 70 3.5 S 92 2, 98 4.5" pathLength={100} fill="none" stroke={DRY_INK} strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </span>
+        </p>
+        <p className="mt-[3px] font-inter text-[10px] leading-[16px] text-stone">
+          <span className="font-bold text-ink-soft">{caseFileLabels.campaign} · </span>
+          <Written text={file.campaign} />
+        </p>
+        <span className="mt-[10px] block border-t border-dashed border-[#e3d9c6]" />
+
+        <div className="mt-[11px]">
+          <Caption>{caseFileLabels.services}</Caption>
+          <p className="mt-[6px] border-b border-dotted border-[#e3d9c6] pb-[7px] font-inter text-[10.6px] leading-[16px] font-medium text-ink-soft">
+            <Written text={file.services} />
+          </p>
+        </div>
+
+        <div className="mt-[11px]">
+          <Caption>{caseFileLabels.brief}</Caption>
+          <p className="mt-[6px] font-inter text-[10.6px] leading-[17px] tracking-[-0.1px] text-stone">
+            <Written text={file.brief} />
+          </p>
+        </div>
 
         {/* the pen (its box's bottom-left corner is the nib) */}
         <div data-pen className="pointer-events-none invisible absolute top-0 left-0 z-10 size-0 origin-bottom-left">
@@ -220,6 +220,9 @@ export function CaseSheet({ index, file, open, initiallyShown, style }: {
           </div>
         </div>
       </div>
+
+      {/* the footer: the studio's job reference */}
+      <p className="absolute right-[20px] bottom-[12px] font-inter text-[6.4px] leading-none font-bold tracking-[1.2px] text-[#b4a892] uppercase">{`CTM · ${caseFileLabels.title} · ${number}`}</p>
     </div>
   );
 }

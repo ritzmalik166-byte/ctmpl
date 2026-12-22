@@ -9,6 +9,7 @@ import { useSignatureInk } from "../animations/CompanyWeKeep.Ink";
 import paperWall from "@/public/images/website/home/who-we-are/paper-wall.jpg";
 import lamp from "@/public/images/website/home/visitor-register/lamp.webp";
 import plant from "@/public/images/website/home/visitor-register/plant.webp";
+import { titleCase } from "@/features/about/components/SectionIntro";
 
 const SIG_HEIGHT = 52;
 
@@ -233,11 +234,11 @@ function CompanyWeKeepRegister() {
               <SectionLabel className="font-bold!">{copy.label}</SectionLabel>
             </div>
             <h2 className="mt-5 text-[#343330] xl:mt-[19px]">
-              <span data-sr="words" className="block text-[clamp(2rem,1.05rem+3.9vw,4rem)] leading-[1.06] font-bold tracking-[-0.03em] xl:text-[72px] xl:leading-[72px]">
-                {copy.headingFirst}
+              <span data-sr="words" className="block text-[clamp(2rem,1.05rem+3.9vw,4rem)] leading-[normal] font-bold tracking-[-0.03em] lg:text-[48px]">
+                {titleCase(copy.headingFirst)}
               </span>
-              <span data-sr="words" className="-ml-[0.09em] block font-serif-italic text-[clamp(2.4rem,1.2rem+4.9vw,5rem)] leading-[1.06] font-normal tracking-[-0.01em] text-[#bf5d3a] xl:mt-[3px] xl:text-[81px] xl:leading-[80px]">
-                {copy.headingSecond}
+              <span data-sr="words" className="-ml-[0.09em] block font-serif-italic text-[clamp(2.4rem,1.2rem+4.9vw,5rem)] leading-[normal] font-normal tracking-[-0.01em] text-[#bf5d3a] xl:mt-[3px] lg:text-[48px]">
+                {titleCase(copy.headingSecond)}
               </span>
             </h2>
           </div>

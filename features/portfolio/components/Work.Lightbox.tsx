@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, type PointerEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import gsap from "gsap";
@@ -34,8 +34,8 @@ function NavButton({ dir, onClick, className }: { dir: -1 | 1; onClick: () => vo
  * A piece seen up close: the print laid on a dimmed desk, its name and place
  * in the drawer below. Arrows (or ←/→, or a swipe) go through the drawer; Esc,
  * the close button or a click on the desk put it back. A website's whole page
- * scrolls inside the print; a film plays when its file is there, otherwise its
- * still shows. Rendered only in the browser (once a piece is clicked).
+ * scrolls inside the print; a film shows its still with a play button (when it
+ * has a file or a YouTube id, see FILMS) and plays on the click, in its own shape. Rendered only in the browser (once a piece is clicked).
  */
 function WorkLightbox({ items, index, onIndex, onClose }: { items: readonly WorkItem[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -45,6 +45,16 @@ function WorkLightbox({ items, index, onIndex, onClose }: { items: readonly Work
   const swipe = useRef<number | null>(null);
   const item = items[index];
   const category = categoryById[item.category];
+  const playable = Boolean(item.video || item.youtube);
+  /* a film plays only once its play button is clicked; another piece starts on its still again */
+  const [playing, setPlaying] = useState(false);
+  const [shown, setShown] = useState(index);
+  if (shown !== index) {
+    setShown(index);
+    setPlaying(false);
+  }
+  /* while it plays the frame takes the film's shape, wide or tall */
+  const ratio = playing ? (item.aspect ?? 16 / 9) : 4 / 5;
 
   const close = useCallback(() => {
     const root = rootRef.current;
@@ -87,6 +97,7 @@ function WorkLightbox({ items, index, onIndex, onClose }: { items: readonly Work
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
+      else if ((e.target as HTMLElement | null)?.tagName === "VIDEO") return;
       else if (e.key === "ArrowLeft") go(-1);
       else if (e.key === "ArrowRight") go(1);
       else if (e.key === "Tab") {
@@ -109,7 +120,8 @@ function WorkLightbox({ items, index, onIndex, onClose }: { items: readonly Work
   }, [close, go]);
 
   const onDown = (e: PointerEvent) => {
-    if (e.pointerType !== "mouse") swipe.current = e.clientX;
+    // (not on a playing film's controls, where a drag is a seek)
+    if (e.pointerType !== "mouse" && !(e.target as HTMLElement).closest("video, iframe")) swipe.current = e.clientX;
   };
   const onUp = (e: PointerEvent) => {
     if (swipe.current === null) return;
@@ -124,7 +136,8 @@ function WorkLightbox({ items, index, onIndex, onClose }: { items: readonly Work
       role="dialog"
       aria-modal="true"
       aria-label={`${item.title}, ${category.label}`}
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-[rgb(28_22_17/0.86)] px-4 py-6 backdrop-blur-[6px] sm:px-8"
+      data-lenis-prevent=""
+      className="fixed inset-0 z-[200] flex overflow-y-auto overscroll-contain bg-[rgb(28_22_17/0.86)] px-4 py-6 backdrop-blur-[6px] sm:px-8 [@media(max-height:520px)]:py-3"
       onClick={(e) => e.target === e.currentTarget && close()}
       onPointerDown={onDown}
       onPointerUp={onUp}
@@ -134,41 +147,70 @@ function WorkLightbox({ items, index, onIndex, onClose }: { items: readonly Work
         type="button"
         onClick={close}
         aria-label="Close"
-        className="absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-index-card text-ink shadow-[0_8px_18px_rgb(0_0_0/0.3)] transition-transform duration-300 hover:rotate-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:top-6 sm:right-6"
+        className="fixed top-3 right-3 z-10 grid size-10 sm:size-11 place-items-center rounded-full bg-index-card text-ink shadow-[0_8px_18px_rgb(0_0_0/0.3)] transition-transform duration-300 hover:rotate-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:top-6 sm:right-6 [@media(max-height:520px)]:top-3 [@media(max-height:520px)]:right-3"
       >
         <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
           <path d="M4 4l8 8M12 4l-8 8" />
         </svg>
       </button>
 
-      <div className="flex items-center gap-6 lg:gap-10">
+      {/* (m-auto centres it, and lets the desk scroll rather than clip if a screen is too short) */}
+      <div className="m-auto flex items-center gap-6 lg:gap-10" onClick={(e) => e.target === e.currentTarget && close()}>
         <NavButton dir={-1} onClick={() => go(-1)} className="hidden sm:grid" />
 
-        <div ref={cardRef} className="flex flex-col items-center">
+        <div ref={cardRef} className="flex min-w-0 flex-col items-center">
           {/* the print */}
           <div className="relative rounded-[6px] bg-index-card p-2.5 shadow-[0_30px_60px_rgb(0_0_0/0.45)] sm:p-3.5">
             <span aria-hidden="true" className="absolute -top-3 left-1/2 z-10 h-6 w-24 -translate-x-1/2 -rotate-2 bg-tape" />
-            <div className="relative aspect-[4/5] h-[min(70svh,calc((100vw-2rem-20px)*1.25))] overflow-hidden rounded-[3px] bg-[#e9dfcf] sm:h-[min(74svh,calc((100vw-12rem)*1.25))]">
+            <div
+              style={{ "--ar": ratio, aspectRatio: ratio } as CSSProperties}
+              className="relative h-[min(calc(100svh-15rem),calc((100vw-2rem-20px)/var(--ar)))] min-h-[180px] overflow-hidden rounded-[3px] bg-[#e9dfcf] sm:h-[min(calc(100svh-11rem),calc((100vw-15.5rem)/var(--ar)),880px)] lg:h-[min(calc(100svh-11rem),calc((100vw-18rem)/var(--ar)),880px)] [@media(max-height:520px)]:h-[min(calc(100svh-6.5rem),calc((100vw-15.5rem)/var(--ar)))] [@media(max-height:520px)]:min-h-0"
+            >
               {item.full ? (
                 <div data-lenis-prevent="" tabIndex={0} aria-label={`${item.title}: the whole page, scroll to read`} className="absolute inset-0 overflow-y-auto overscroll-contain [scrollbar-width:thin]">
                   <Image src={item.full} alt={`${category.label}: ${item.title}, the whole page`} width={650} height={1699} sizes="600px" className="block h-auto w-full" />
                 </div>
-              ) : item.video ? (
+              ) : playing && item.youtube ? (
+                <iframe
+                  key={item.youtube}
+                  src={`https://www.youtube-nocookie.com/embed/${item.youtube}?autoplay=1&rel=0&playsinline=1&modestbranding=1`}
+                  title={`${item.title}, ${category.label}`}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                  className="absolute inset-0 size-full bg-black"
+                />
+              ) : playing && item.video ? (
                 <video key={item.video} src={item.video} poster={item.src} controls autoPlay playsInline className="absolute inset-0 size-full bg-black object-contain" />
               ) : (
-                <Image key={item.src} src={item.src} alt={`${category.label}: ${item.title}`} fill sizes="(min-width: 640px) 600px, 92vw" className="object-cover" priority />
+                <>
+                  <Image key={item.src} src={item.src} alt={`${category.label}: ${item.title}`} fill sizes="(min-width: 640px) 720px, 92vw" className="object-contain" priority />
+                  {playable && (
+                    <button
+                      type="button"
+                      onClick={() => setPlaying(true)}
+                      aria-label={`Play ${item.title}`}
+                      className="group/play absolute inset-0 grid place-items-center bg-black/10 transition-colors duration-300 hover:bg-black/25 focus-visible:outline-none"
+                    >
+                      <span className="grid size-16 place-items-center rounded-full bg-white/95 pl-1 text-terracotta-deep shadow-[0_10px_30px_rgb(0_0_0/0.35)] transition-transform duration-300 group-hover/play:scale-110 group-focus-visible/play:outline-2 group-focus-visible/play:outline-offset-4 group-focus-visible/play:outline-white sm:size-20">
+                        <svg aria-hidden="true" viewBox="0 0 12 12" className="size-6 sm:size-7" fill="currentColor">
+                          <path d="M2.5 1.5v9l8-4.5z" />
+                        </svg>
+                      </span>
+                    </button>
+                  )}
+                </>
               )}
             </div>
           </div>
 
           {/* its label */}
-          <div className="mt-5 flex w-full items-end justify-between gap-4 px-1 text-white">
+          <div className="mt-4 flex w-full items-end justify-between gap-4 px-1 text-white sm:mt-5 [@media(max-height:520px)]:mt-2">
             <div className="min-w-0">
               <p className="font-typewriter text-[11px] font-bold tracking-[1.6px] text-[#f0c9a8] uppercase">
                 {category.label}
-                {item.full ? " · scroll the page" : ""}
+                {item.full ? " · scroll the page" : playable && !playing ? " · press play" : ""}
               </p>
-              <p className={`${HANDWRITING} mt-1 truncate text-2xl leading-7 font-bold sm:text-[28px] sm:leading-8`}>{item.title}</p>
+              <p className={`${HANDWRITING} mt-1 truncate text-xl leading-6 font-bold sm:text-[28px] sm:leading-8 [@media(max-height:520px)]:text-lg [@media(max-height:520px)]:leading-6`}>{item.title}</p>
             </div>
             <p className="shrink-0 font-typewriter text-sm font-bold text-white/70" aria-live="polite">
               {String(index + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
@@ -176,7 +218,7 @@ function WorkLightbox({ items, index, onIndex, onClose }: { items: readonly Work
           </div>
 
           {/* phones: the arrows go below */}
-          <div className="mt-5 flex gap-4 sm:hidden">
+          <div className="mt-4 flex gap-4 sm:hidden">
             <NavButton dir={-1} onClick={() => go(-1)} />
             <NavButton dir={1} onClick={() => go(1)} />
           </div>

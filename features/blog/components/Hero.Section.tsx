@@ -7,6 +7,7 @@ import { BodyText, Eyebrow, HeadlineText } from "@/features/about/components/Sec
 import HeroReveal from "@/features/service-floor/components/Hero.Reveal";
 import paperAirplane from "@/public/images/website/about/paper-airplane.png";
 import { blogHero } from "../constants/blog.constants";
+import { BLOG_BODY, BLOG_H1 } from "../constants/blog.type";
 import type { HeroSearch } from "../lib/heroSearch";
 import HeroThinker from "./Hero.Thinker";
 
@@ -45,12 +46,12 @@ function HeroSection({ searches }: { searches: HeroSearch[] }) {
 
           <h1
             data-hero="heading"
-            className="mt-[11px] text-[38px] leading-[44px] font-semibold tracking-[-1px] text-ink sm:text-[48px] sm:leading-[54px] xl:text-[60px] xl:leading-[64px]"
+            className={`mt-[11px] ${BLOG_H1} text-ink`}
           >
-            <HeadlineText headline={headline} />
+            <HeadlineText headline={headline} titleCase />
           </h1>
 
-          <BodyText data-hero="intro" className="mt-[26px] max-w-[calc(540px*var(--hs))]">
+          <BodyText data-hero="intro" type={BLOG_BODY} className="mt-[26px] max-w-[calc(540px*var(--hs))]">
             {intro}
           </BodyText>
 

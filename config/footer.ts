@@ -9,6 +9,7 @@ export type SceneSpeaker = "lead" | "producer" | "caller";
 export type SceneLine = { who: SceneSpeaker; line: string };
 type FooterScene = {
   greeting: SceneLine[];
+  welcomeBack: SceneLine[];
   caller: string;
   calling: string;
   stories: { service: string; talk: SceneLine[]; call: SceneLine[] }[];
@@ -151,10 +152,10 @@ export const footerContent = {
   },
   /**
    * The little scene by the board (useFooterScene). Round and round, one
-   * story per service: he walks in from the right and waves (the first time in
-   * a session, they say hello too), they talk the service through, he walks
-   * back off, and while he's away her phone rings (the CTM team) and she takes
-   * the call; then he comes back with the next.
+   * story per service: he walks in from the right and waves hello, she waves
+   * back (`greeting` the first time in a session, `welcomeBack` after), they talk
+   * the service through; then her phone rings (the CTM team), and as she takes
+   * the call he walks back off; she stands quietly till he comes back with the next.
    * Lines are short: they're written in bubbles.
    */
   scene: {
@@ -162,6 +163,11 @@ export const footerContent = {
     greeting: [
       { who: "producer", line: "Hey! Good morning!" },
       { who: "lead", line: "Morning! Good to see you!" },
+    ],
+    /** Each time he comes back. */
+    welcomeBack: [
+      { who: "producer", line: "Hi, I'm back!" },
+      { who: "lead", line: "Hello! Welcome back!" },
     ],
     /** Her phone ringing: who's calling. */
     caller: "CTM Team",

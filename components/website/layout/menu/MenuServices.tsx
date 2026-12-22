@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { navigationServices, type NavigationService } from "@/config/navigation";
 
-/** The white line drawings on the service tiles (24 × 24). */
-function MenuServiceIcon({ icon }: { icon: NavigationService["icon"] }) {
+/** The white line drawings on the service tiles (24 × 24); "palette" is Creative Agency's (it has no tile in the menu grid). */
+export function MenuServiceIcon({ icon }: { icon: NavigationService["icon"] | "palette" }) {
   const p = { fill: "none", stroke: "#ffffff", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="size-full">
@@ -51,6 +51,14 @@ function MenuServiceIcon({ icon }: { icon: NavigationService["icon"] }) {
         <>
           <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" {...p} />
           <path d="M4 7.5l8 4.5 8-4.5M12 12v9" {...p} />
+        </>
+      )}
+      {icon === "palette" && (
+        <>
+          <path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.6 0-.9.7-1.5 1.7-1.5H17a4 4 0 0 0 4-4c0-4.5-4-8.2-9-8.2z" {...p} />
+          <circle cx="7.5" cy="11" r="1.2" {...p} />
+          <circle cx="10.5" cy="7" r="1.2" {...p} />
+          <circle cx="15.5" cy="7.5" r="1.2" {...p} />
         </>
       )}
       {icon === "ai" && (

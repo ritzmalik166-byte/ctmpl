@@ -15,6 +15,7 @@ import { afterIntro } from "@/lib/helpers/afterIntro";
 import { cn } from "@/lib/utils/cn";
 import corkBoard from "@/public/images/website/about/cork-board.png";
 import { board, topicPaper } from "../constants/blog.constants";
+import { BLOG_BODY, BLOG_H2 } from "../constants/blog.type";
 import type { BlogPost, Topic } from "../types";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
@@ -282,9 +283,9 @@ function BoardSection({ posts }: { posts: readonly BlogPost[] }) {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="lg:max-w-[calc(640px*var(--hs))]">
             <Eyebrow data-head="label">{board.eyebrow}</Eyebrow>
-            <SectionHeading data-head="heading" headline={board.headline} />
+            <SectionHeading data-head="heading" type={BLOG_H2} headline={board.headline} />
           </div>
-          <BodyText data-head="lead" className="lg:mt-11 lg:w-[calc(460px*var(--hs))] lg:shrink-0">
+          <BodyText data-head="lead" type={BLOG_BODY} className="lg:mt-11 lg:w-[calc(460px*var(--hs))] lg:shrink-0">
             {board.lead}
           </BodyText>
         </div>

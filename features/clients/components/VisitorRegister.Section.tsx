@@ -56,7 +56,8 @@ function RegisterPage({ visitors, from }: { visitors: readonly string[]; from: n
  * sectors on paper tags on the left; the reception's leather-bound register
  * open on the right, a name hand-written on each ruled line, and a sticky
  * note pinned over its corner ("…and 200+ more brands"). Animated by
- * VisitorRegister.Reveal: the tags are hung up, the register opened and signed with the scroll.
+ * VisitorRegister.Reveal: the tags are hung up, and a brass loupe glides down the
+ * register bringing each faint name into focus; after that it follows the mouse.
  */
 function VisitorRegisterSection() {
   const { eyebrow, headline, intro, sectors, visitors, more } = visitorRegister;
@@ -78,21 +79,13 @@ function VisitorRegisterSection() {
                 key={sector.label}
                 data-reg="tag"
                 className={cn(
-                  "group relative h-[42px] shrink-0 rounded-[6px] shadow-[0_4px_10px_rgb(61_41_20/0.12)] transition-shadow duration-300 pointer-fine:hover:shadow-[0_10px_18px_rgb(61_41_20/0.2)]",
+                  "group relative flex h-[42px] shrink-0 items-center gap-2.5 rounded-[6px] pr-[18px] pl-3 shadow-[0_4px_10px_rgb(61_41_20/0.12)] transition-shadow duration-300 pointer-fine:hover:shadow-[0_10px_18px_rgb(61_41_20/0.2)]",
                   paperColors[sector.color],
                 )}
-                style={{ width: sector.width, rotate: `${sector.rotate}deg` }}
+                style={{ rotate: `${sector.rotate}deg` }}
               >
-                <Image
-                  src={tagDot}
-                  alt=""
-                  width={8}
-                  height={8}
-                  className="absolute top-[17px] left-3 size-2 transition-transform duration-300 pointer-fine:group-hover:scale-150"
-                />
-                <span className="absolute top-[11px] left-7 font-inter text-sm leading-[17px] font-semibold whitespace-nowrap text-ink-warm">
-                  {sector.label}
-                </span>
+                <Image src={tagDot} alt="" width={8} height={8} className="size-2 shrink-0 transition-transform duration-300 pointer-fine:group-hover:scale-150" />
+                <span className="font-inter text-sm leading-[17px] font-semibold whitespace-nowrap text-ink-warm">{sector.label}</span>
               </li>
             ))}
           </ul>
@@ -100,28 +93,34 @@ function VisitorRegisterSection() {
 
         {/* the register: 700 × 680 from (640, 96), tilted 1° */}
         <div data-reg="book" className="relative mt-16 wide-zoom lg:absolute lg:top-24 lg:left-[538.5px] lg:mt-0 lg:w-[700px]">
-          <div className="origin-top-left rotate-1 rounded-[8px] bg-[#6b3f2a] px-4 pt-3.5 pb-3.5 shadow-[0_16px_34px_rgb(61_41_20/0.25)] lg:h-[680px]">
-            <div className="grid rounded-[4px] bg-notepaper pb-4 sm:grid-cols-2 sm:pb-0 lg:h-[652px]">
+          <div
+            data-reg="leather"
+            className="relative origin-top-left rotate-1 rounded-[8px] bg-[#6b3f2a] px-4 pt-3.5 pb-3.5 shadow-[0_16px_34px_rgb(61_41_20/0.25)] lg:h-[680px]"
+          >
+            <div data-reg="paper" className="grid rounded-[4px] bg-notepaper pb-4 sm:grid-cols-2 sm:pb-0 lg:h-[652px]">
               {pages.map((names, index) => (
                 <div
                   key={index}
-                  {...(index === 1 ? { "data-reg": "cover" } : {})}
                   className={cn(index === 1 && "rounded-r-[4px] border-[#e2d6c3] bg-notepaper max-sm:border-t-2 sm:border-l-2")}
                 >
                   <RegisterPage visitors={names} from={index * ROWS_PER_PAGE + 1} />
                 </div>
               ))}
             </div>
+            {/* the brass loupe: glides down the pages bringing each name into focus, then follows the mouse (run by the reveal) */}
+            <div data-reg="loupe" aria-hidden="true" className="pointer-events-none invisible absolute top-0 left-0 z-20 size-[190px] opacity-0">
+              {/* its handle, out from the lower right */}
+              <span className="absolute top-[163px] left-[156px] h-[96px] w-[24px] origin-top -rotate-45 rounded-[11px] bg-[linear-gradient(90deg,#3a2216,#6b4026_45%,#2b180f)] shadow-[4px_8px_10px_rgb(40_26_10/0.35)]" />
+              <span className="absolute top-[158px] left-[151px] h-[16px] w-[30px] origin-top-left rotate-45 rounded-[4px] bg-[linear-gradient(180deg,#e7c574,#a87c30)]" />
+              {/* the glass: the page under it, magnified */}
+              <div data-reg="glass" className="absolute inset-0 overflow-hidden rounded-full bg-notepaper">
+                <div data-reg="zoom" className="absolute top-0 left-0 origin-top-left" />
+                <span className="absolute inset-0 rounded-full bg-[radial-gradient(circle_at_32%_28%,rgb(255_255_255/0.55),transparent_38%),radial-gradient(circle_at_50%_50%,transparent_58%,rgb(61_41_20/0.22))]" />
+              </div>
+              {/* the brass rim */}
+              <span className="absolute -inset-[7px] rounded-full border-[8px] border-[#b8893a] shadow-[0_14px_26px_rgb(40_26_10/0.35),inset_0_0_0_1.5px_#7a5a26,0_0_0_1.5px_#7a5a26]" />
+            </div>
           </div>
-
-          {/* the fountain pen's nib, running along each line as its name is written (placed by the reveal) */}
-          <span data-reg="nib" aria-hidden="true" className="pointer-events-none invisible absolute top-0 left-0 z-20 opacity-0">
-            <svg width="34" height="40" viewBox="0 0 34 40" className="absolute -top-[36px] -left-[2px] drop-shadow-[2px_4px_3px_rgb(40_26_10/0.3)]">
-              <path d="M2 38 L10 18 L30 2 L33 5 L18 26 Z" fill="#c9a24f" stroke="#7a5a26" strokeWidth="1.2" strokeLinejoin="round" />
-              <path d="M2 38 L17 13" stroke="#7a5a26" strokeWidth="1" />
-              <circle cx="16" cy="15" r="1.8" fill="#7a5a26" />
-            </svg>
-          </span>
 
           {/* the sticky note over the register's corner: 190 × 96 from (1180, 700), tilted -4° */}
           <div className="absolute -right-2 -bottom-14 lg:top-[604px] lg:right-auto lg:bottom-auto lg:left-[540px]">

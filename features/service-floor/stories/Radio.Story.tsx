@@ -385,10 +385,9 @@ function RadioStory() {
         <Container className="relative grid grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-6 xl:gap-16">
           <div>
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading titleCase
+            <SectionHeading
               data-head="heading"
               headline={headline}
-              className="xl:text-[44px] xl:leading-[50px]"
             />
 
             {/* the station list */}
@@ -486,7 +485,7 @@ function RadioStory() {
         <PaperWall tint="blue" />
         <Container className="relative pt-20 pb-24">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-          <SectionHeading titleCase data-head="heading" headline={headline} />
+          <SectionHeading data-head="heading" headline={headline} />
           <BodyText data-head="lead" className="mt-5 max-w-[640px]">
             {lead}
           </BodyText>

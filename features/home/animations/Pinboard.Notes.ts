@@ -58,7 +58,6 @@ export function usePinboardNotes() {
       }));
       const setters = notes.map((note) => ({
         rotation: gsap.quickSetter(note, "rotation", "deg"),
-        skewY: gsap.quickSetter(note, "skewY", "deg"),
         y: gsap.quickSetter(note, "y", "px"),
       }));
       const hovered = notes.map(() => false);
@@ -69,7 +68,6 @@ export function usePinboardNotes() {
         swings.forEach((s, i) => {
           const angle = s.strength * s.reach * Math.sin((t / s.period) * Math.PI * 2 + s.phase);
           setters[i].rotation(angle);
-          setters[i].skewY(angle * 0.25);
           setters[i].y(s.strength * s.gust);
         });
       };
@@ -91,6 +89,15 @@ export function usePinboardNotes() {
         }
       });
       observer.observe(board);
+
+      // while the page scrolls, mark the board so notes sliding under a still pointer aren't hovered (and don't roll up)
+      let scrollEnd = 0;
+      const onScroll = () => {
+        board.dataset.scrolling = "";
+        window.clearTimeout(scrollEnd);
+        scrollEnd = window.setTimeout(() => delete board.dataset.scrolling, 160);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
 
       // hovered, a note eases to rest; left, the breeze takes it up again
       const calm = links.map((link, i) => {
@@ -141,6 +148,9 @@ export function usePinboardNotes() {
       return () => {
         stopWaiting();
         observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+        window.clearTimeout(scrollEnd);
+        delete board.dataset.scrolling;
         calm.forEach((off) => off());
         gsap.ticker.remove(breeze);
         gust?.kill();

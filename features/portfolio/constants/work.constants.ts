@@ -42,8 +42,12 @@ export type WorkItem = {
   full?: string;
   /** Just the page, cropped out of `full` (scripts/portfolio/pages.py), for the scroll on hover. */
   page?: { src: string; width: number; height: number };
-  /** A film's video file, when there is one (it then plays in the viewer). */
+  /** A film's video file, when there is one (it then plays in the viewer, on a click). */
   video?: string;
+  /** Or the film's YouTube video id (the part after "v=" or "youtu.be/"). */
+  youtube?: string;
+  /** The film's width ÷ height (16 / 9 when not given; 9 / 16 for a vertical reel). */
+  aspect?: number;
 };
 
 export const workCategories: readonly WorkCategory[] = [
@@ -181,6 +185,17 @@ const TITLES: Partial<Record<string, string>> = {
   "logo-12": "Highway Greens",
 };
 
+/**
+ * The brand films and walk-throughs that can play. Either drop the file next to
+ * its still (public/portfolio/brand-films/film-1.mp4) and give its path, or give
+ * its YouTube id. A film not listed here shows its still only.
+ *
+ *   "film-1": { video: "/portfolio/brand-films/film-1.mp4" },
+ *   "walk-3": { youtube: "dQw4w9WgXcQ" },
+ *   "film-4": { youtube: "abc123", aspect: 9 / 16 },   // a vertical reel
+ */
+const FILMS: Partial<Record<string, Pick<WorkItem, "video" | "youtube" | "aspect">>> = {};
+
 /** The cropped pages' sizes (scripts/portfolio/pages.py prints them). */
 const PAGES: Record<number, [number, number]> = { 1: [244, 1699], 2: [332, 1699], 3: [494, 1684], 4: [486, 1699], 5: [404, 1684], 6: [482, 1699] };
 
@@ -207,6 +222,7 @@ const byCategory = workCategories.map((c) =>
       title: TITLES[id] ?? `${c.singular} ${String(number).padStart(2, "0")}`,
       src: `/portfolio/${dir}/${id}.jpg`,
       full: c.kind === "site" ? `/portfolio/${dir}/${id}-full.jpg` : undefined,
+      ...(c.kind === "film" ? FILMS[id] : undefined),
       page: c.kind === "site" && PAGES[number] ? { src: `/images/website/portfolio/pages/${id}.webp`, width: PAGES[number][0], height: PAGES[number][1] } : undefined,
     };
   }),

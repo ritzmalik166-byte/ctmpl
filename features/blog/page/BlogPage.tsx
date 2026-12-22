@@ -6,6 +6,7 @@ import BoardSection from "../components/Board.Section";
 import CabinetSection from "../components/Cabinet.Section";
 import InTraySection from "../components/InTray.Section";
 import { blogCta } from "../constants/blog.constants";
+import { BLOG_BODY, BLOG_H2 } from "../constants/blog.type";
 import { getBlogPosts } from "../lib/posts";
 import { heroSearchResults } from "../lib/heroSearch";
 
@@ -28,7 +29,7 @@ async function BlogPage() {
       <BoardSection posts={posts} />
       <CabinetSection posts={posts} />
       <InTraySection />
-      <MeetingRoomSection {...blogCta} />
+      <MeetingRoomSection {...blogCta} type={{ heading: BLOG_H2, body: BLOG_BODY }} />
     </>
   );
 }

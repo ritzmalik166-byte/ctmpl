@@ -9,8 +9,10 @@ gsap.registerPlugin(useGSAP);
 
 /** Listening to Arjun (to its left): head tipped his way (its hand cupped at its ear), a lean towards him. */
 const LISTEN = { head: { rotation: -2.5 }, robot: { rotation: -1.2 } };
-/** Talking to us: its head is drawn tilted (eye line 18° up to the right), so turned this far it faces straight ahead. */
-const FACE_FORWARD = 18;
+/** Talking to us: its head is drawn tilted (eye line and mouth about 17° up to the right), so turned this far it faces straight ahead. */
+const FACE_FORWARD = 17;
+/** Its forearm turns at the elbow: opened away from its ear to explain, and the reach on each point. */
+const ARM = { open: -22, reach: [-24, -16, -28] };
 
 /** The robot at rest: it breathes, and now and then it blinks (its eyes squash shut for a moment). */
 export function useRobotIdle() {
@@ -73,7 +75,7 @@ export function useRobotReaction(signal: number, listen: number, talk: number) {
       tl.to(robot, { rotation: 0, ...settle }, t0 - 0.35)
         .to(head, { rotation: FACE_FORWARD, y: 0, ...settle }, t0 - 0.35)
         .to(lookAhead, { opacity: 1, duration: 0.3, ease: "power1.out" }, t0 - 0.2) // eyes straight ahead, at us
-        .to(arm, { rotation: -26, duration: 0.55, ease: "power2.out" }, t0);
+        .to(arm, { rotation: ARM.open, duration: 0.55, ease: "power2.out" }, t0);
 
       // phrases: the mouth opens and closes, syllable by syllable, with a breath between phrases
       let t = t0 + 0.35;
@@ -82,7 +84,7 @@ export function useRobotReaction(signal: number, listen: number, talk: number) {
       while (t < end - 0.4) {
         const syllables = Math.round(r(4, 7));
         // each phrase is one point: the hand reaches out on it and beats with the words
-        const reach = [-30, -20, -34][point % 3];
+        const reach = ARM.reach[point % 3];
         tl.to(arm, { rotation: reach, duration: 0.35, ease: "power2.out" }, t);
         // a small nod as it makes the point (it keeps looking straight ahead)
         tl.to(head, { y: 1.2, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 1 }, t + 0.05);

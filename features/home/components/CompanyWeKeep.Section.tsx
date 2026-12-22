@@ -7,6 +7,7 @@ import { PassBoard } from "./CompanyWeKeep.PassBoard";
 import { useCompanyWeKeepReveal } from "../animations/CompanyWeKeep.Reveal";
 import paperWall from "@/public/images/website/home/who-we-are/paper-wall.jpg";
 import paperAirplane from "@/public/images/website/home/who-we-are/paper-airplane-clean.png";
+import { titleCase } from "@/features/about/components/SectionIntro";
 
 function CompanyWeKeepSection() {
   const ref = useCompanyWeKeepReveal();
@@ -22,7 +23,7 @@ function CompanyWeKeepSection() {
           <div data-cwk="label">
             <SectionLabel className="font-bold!">{companyWeKeepCopy.label}</SectionLabel>
           </div>
-          <h2 data-cwk="heading" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-tight font-bold text-ink-soft xl:leading-[normal]">{companyWeKeepCopy.heading}</h2>
+          <h2 data-cwk="heading" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-[normal] font-bold text-ink-soft lg:text-[48px]">{titleCase(companyWeKeepCopy.heading)}</h2>
         </div>
         <p data-cwk="intro" className="max-w-[calc(575px*var(--hs))] font-inter text-lg leading-8 tracking-[-0.3px] text-stone md:text-xl md:leading-9 xl:w-[calc(575px*var(--hs))] xl:shrink-0 xl:pt-[100px] xl:text-2xl xl:leading-10">
           {companyWeKeepCopy.intro}

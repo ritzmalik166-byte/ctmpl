@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -11,7 +11,8 @@ import { HANDWRITING } from "@/components/website/shared/handwriting";
 import { PaperWall, Pin, Tape, type PinColor } from "@/features/about/components/Paper";
 import { BodyText, Eyebrow, SectionHeading } from "@/features/about/components/SectionIntro";
 import { cn } from "@/lib/utils/cn";
-import { countOf, coverItems, OPEN_DRAWER_EVENT, workCategories, workStackCopy, type CategoryId, type WorkCategory } from "../constants/work.constants";
+import { countOf, coverItems, OPEN_DRAWER_EVENT, workCategories, workItems, workStackCopy, type CategoryId, type WorkCategory, type WorkItem } from "../constants/work.constants";
+import WorkLightbox from "./Work.Lightbox";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -33,7 +34,7 @@ function openDrawer(id: CategoryId) {
 }
 
 /** One folder: its tab, number, name and count, a line on it, the open button, and three of its pieces fanned out. */
-function Folder({ category, index }: { category: WorkCategory; index: number }) {
+function Folder({ category, index, onView }: { category: WorkCategory; index: number; onView: (item: WorkItem) => void }) {
   const covers = coverItems(category);
   const film = category.kind === "film";
   return (
@@ -84,15 +85,17 @@ function Folder({ category, index }: { category: WorkCategory; index: number }) 
       </div>
 
       {/* three of its pieces, pinned up in a fan */}
-      <div data-stack-fan className="relative z-10 mt-4 min-h-[150px] flex-1 lg:mt-0 lg:h-full">
+      <div data-stack-fan className="@container relative z-10 mt-4 min-h-[150px] flex-1 lg:mt-0 lg:h-full">
         {covers.map((item, k) => {
           const f = FAN[k];
           return (
             <figure
               key={item.id}
               className={cn(
+                // as tall as the folder allows, but never wider than its own column (cqw = the fan's
+                // width): the three prints, fanned (and spread on hover), take ~1.8 / 2 / 2.6 print widths
                 // (phones: smaller and closer together, so the fan stays on the folder)
-                "absolute top-[10%] left-1/2 aspect-[4/5] h-[min(84%,calc((100vw-4rem)*0.62))] transition-[translate,rotate,scale] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] [--fan:0.62] sm:top-[6%] sm:h-[84%] sm:[--fan:0.8] lg:h-[88%] lg:[--fan:1]",
+                "absolute top-[10%] left-1/2 aspect-[4/5] h-[min(84%,68cqw)] transition-[translate,rotate,scale] duration-500 ease-[cubic-bezier(.2,.8,.2,1)] [--fan:0.62] sm:top-[6%] sm:h-[min(84%,60cqw)] sm:[--fan:0.8] lg:h-[min(88%,46cqw)] lg:[--fan:1]",
                 "[translate:calc(-50%_+_var(--dx)_*_var(--fan))_var(--dy)] [rotate:var(--r)]",
                 "lg:pointer-fine:group-hover/folder:[translate:calc(-50%_+_var(--dx)_+_var(--spread))_calc(var(--dy)_-_4%)] lg:pointer-fine:group-hover/folder:[rotate:calc(var(--r)_*_1.45)]",
                 k === 1 ? "z-[2] lg:pointer-fine:group-hover/folder:scale-[1.05]" : "z-[1]",
@@ -100,13 +103,19 @@ function Folder({ category, index }: { category: WorkCategory; index: number }) 
               style={{ "--dx": f.dx, "--dy": f.dy, "--r": `${f.r}deg`, "--spread": f.spread } as CSSProperties}
             >
               {/* (GSAP moves this inner print as the folder arrives; the figure keeps the CSS placing and hover) */}
-              <span data-stack-print className="relative block size-full rounded-[5px] bg-index-card p-1.5 shadow-[0_12px_24px_-6px_rgb(61_41_20/0.35)] sm:p-2">
+              <button
+                type="button"
+                data-stack-print
+                onClick={() => onView(item)}
+                aria-label={`View ${item.title} full size`}
+                className="relative block size-full cursor-zoom-in rounded-[5px] bg-index-card p-1.5 text-left shadow-[0_12px_24px_-6px_rgb(61_41_20/0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marker-navy sm:p-2"
+              >
                 {k === 1 ? <Tape width={64} rotate={-3} className="-top-2.5 left-1/2 -translate-x-1/2" /> : <Pin color={f.pin} className="-top-1.5 left-1/2 -translate-x-1/2" />}
                 <span className="relative block size-full overflow-hidden rounded-[3px] bg-[#e9dfcf]">
                   <Image src={item.src} alt={`${category.label}: ${item.title}`} fill sizes="(min-width: 1024px) 300px, 40vw" className="object-cover" />
                   {film && <FilmBadge />}
                 </span>
-              </span>
+              </button>
             </figure>
           );
         })}
@@ -148,10 +157,17 @@ export function FilmBadge({ className }: { className?: string }) {
  * before as you scroll, so they stack like a filing drawer (CSS sticky; GSAP
  * pushes the covered folder back, shades and tilts it, and fans each folder's
  * pieces out as it arrives). Hover a folder (desktop, mouse) and its fan
- * spreads; "Open the drawer" shows that category in the archive below.
+ * spreads; click a piece to see it full size (Work.Lightbox, through its
+ * drawer); "Open the drawer" shows that category in the archive below.
  */
 function WorkStackSection() {
   const ref = useRef<HTMLElement>(null);
+  /* a fanned piece clicked: its drawer's pieces in the viewer, starting at that one */
+  const [view, setView] = useState<{ items: readonly WorkItem[]; index: number } | null>(null);
+  const onView = (item: WorkItem) => {
+    const items = workItems.filter((w) => w.category === item.category);
+    setView({ items, index: Math.max(items.indexOf(item), 0) });
+  };
 
   useGSAP(
     () => {
@@ -243,11 +259,15 @@ function WorkStackSection() {
               )}
               style={{ top: `calc(var(--stack-top) + ${i} * var(--step))` }}
             >
-              <Folder category={category} index={i} />
+              <Folder category={category} index={i} onView={onView} />
             </li>
           ))}
         </ol>
       </Container>
+
+      {view && (
+        <WorkLightbox items={view.items} index={view.index} onIndex={(index) => setView((v) => v && { ...v, index })} onClose={() => setView(null)} />
+      )}
     </section>
   );
 }

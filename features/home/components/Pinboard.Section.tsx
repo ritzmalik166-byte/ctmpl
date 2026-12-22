@@ -6,8 +6,9 @@ import SectionLabel from "@/components/website/shared/SectionLabel";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { useScrollReveal } from "@/lib/animations/scrollReveal";
 import { usePinboardNotes } from "../animations/Pinboard.Notes";
-import { pinboardCopy, pinboardNotes } from "../constants/pinboard.constants";
+import { pinboardCopy, type PinboardNote } from "../constants/pinboard.constants";
 import paperWall from "@/public/images/website/home/who-we-are/paper-wall.jpg";
+import { titleCase } from "@/features/about/components/SectionIntro";
 
 /** The paper itself: the note's colour over the paper texture. */
 const PAPER = "bg-(color:--paper) bg-[url(/images/website/home/who-we-are/paper-wall.jpg)] bg-size-[420px] bg-blend-multiply";
@@ -16,13 +17,14 @@ const EASE = "cubic-bezier(0.65,0,0.25,1)";
 const ROLL_MS = 720;
 
 /*
- * The paper roll (the note is 250 px tall): hovered, the sheet rolls up from its bottom edge to the pin like a
+ * The paper roll (the note is --note-h tall): hovered, the sheet rolls up from its bottom edge to the pin like a
  * blind, the roll travelling up with it and thickening as it gathers paper, and ends tucked under the pin.
- * The sheet is clipped at the roll's middle (from 250 px at rest up to 14 px), so the two always meet.
+ * The sheet is clipped at the roll's middle (from the full note at rest up to 14 px), so the two always meet.
  */
-const SHEET_CLIP = "[clip-path:inset(0_0_0_0)] group-hover:[clip-path:inset(0_0_236px_0)] group-focus-visible:[clip-path:inset(0_0_236px_0)]";
+const SHEET_CLIP =
+  "[clip-path:inset(0_0_0_0)] group-hover:[clip-path:inset(0_0_calc(100%_-_14px)_0)] group-focus-visible:[clip-path:inset(0_0_calc(100%_-_14px)_0)]";
 const ROLL_MOVE =
-  "translate-y-[239px] scale-y-[0.3] opacity-0 group-hover:translate-y-[3px] group-hover:scale-y-100 group-hover:opacity-100 group-focus-visible:translate-y-[3px] group-focus-visible:scale-y-100 group-focus-visible:opacity-100";
+  "translate-y-[calc(var(--note-h)_-_11px)] scale-y-[0.3] opacity-0 group-hover:translate-y-[3px] group-hover:scale-y-100 group-hover:opacity-100 group-focus-visible:translate-y-[3px] group-focus-visible:scale-y-100 group-focus-visible:opacity-100";
 /** The roll shows as soon as it starts rolling up, and fades only once it's back down at the bottom edge. */
 const rollTransition = (opacityDelay: number) => `translate ${ROLL_MS}ms ${EASE}, scale ${ROLL_MS}ms ${EASE}, opacity 140ms linear ${opacityDelay}ms`;
 
@@ -45,23 +47,26 @@ function splitTag(tag: string) {
  * usePinboardNotes, which also calms the sway while hovered), and the tilt,
  * growth and roll live on elements inside that.
  */
-function Note({ tag, title, href, paper, tilt, pin, image }: (typeof pinboardNotes)[number]) {
+function Note({ tag, title, href, paper, tilt, pin, image }: PinboardNote) {
   const { category, date } = splitTag(tag);
   return (
     <a
       href={href}
       data-note-link
-      className="group relative block h-[250px] xl:h-[calc(250px*var(--hs))] text-ink-soft no-underline outline-none [transition:z-index_0s_linear_720ms] before:absolute before:-inset-x-4 before:-top-3 before:-bottom-8 before:content-[''] hover:z-10 hover:[transition-delay:0s] focus-visible:z-10 focus-visible:[transition-delay:0s]"
+      className="group relative block h-(--note-h) text-ink-soft [--note-h:calc(280px*var(--hs))] no-underline outline-none [transition:z-index_0s_linear_720ms] before:absolute before:-inset-x-4 before:-top-3 before:-bottom-8 before:content-[''] hover:z-10 hover:[transition-delay:0s] focus-visible:z-10 focus-visible:[transition-delay:0s]"
       style={{ "--paper": paper, "--tilt": `${tilt}deg` } as CSSProperties}
     >
       {/* swayed by the breeze (GSAP) */}
-      <span data-note className="absolute inset-0 block">
+      <span data-note className="absolute inset-0 block backface-hidden will-change-transform">
         {/* the note: tilted; hovered, it straightens and grows about its pin */}
         <span className="absolute inset-0 origin-[50%_20px] rounded-[3px] shadow-[0_1px_1px_rgba(58,42,48,0.1),0_8px_16px_-6px_rgba(58,42,48,0.22),0_24px_40px_-24px_rgba(58,42,48,0.38)] transition-[rotate,scale,box-shadow] duration-[720ms] ease-[cubic-bezier(0.65,0,0.25,1)] rotate-(--tilt) will-change-transform group-hover:scale-[1.1] group-hover:rotate-0 group-hover:shadow-[0_2px_3px_rgba(58,42,48,0.12),0_18px_28px_-10px_rgba(58,42,48,0.32),0_40px_60px_-30px_rgba(58,42,48,0.45)] group-focus-visible:scale-[1.1] group-focus-visible:rotate-0 group-focus-visible:ring-2 group-focus-visible:ring-[#b96245] motion-reduce:transition-none">
           {/* beneath the paper: the article's card */}
           <span className="absolute inset-0 flex flex-col overflow-hidden rounded-[3px] bg-[#fbf6ea] bg-[url(/images/website/home/who-we-are/paper-wall.jpg)] bg-size-[360px] px-3 pt-[30px] pb-3 bg-blend-multiply">
-            <span className="relative block h-[100px] shrink-0 xl:h-[calc(100px*var(--hs))] overflow-hidden rounded-[2px] shadow-[inset_0_0_0_1px_rgba(58,42,48,0.08)]">
-              <Image src={image} alt="" fill sizes="(min-width: 1024px) 300px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+            {/* the post's banner, whole (16:9); where the frame is wider, a blurred copy of it fills the sides */}
+            <span className="relative block aspect-video max-h-[calc(160px*var(--hs))] w-full shrink-0 overflow-hidden rounded-[2px] bg-[#efe6d6]">
+              <Image src={image} alt="" fill aria-hidden="true" sizes="64px" className="scale-110 object-cover opacity-70 blur-md" />
+              <Image src={image} alt="" fill sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw" className="object-contain" />
+              <span aria-hidden="true" className="absolute inset-0 rounded-[2px] shadow-[inset_0_0_0_1px_rgba(58,42,48,0.08)]" />
             </span>
             <span className="mt-2.5 flex items-center gap-1.5 font-inter text-[10.5px] leading-none font-bold tracking-[0.12em] uppercase">
               <span className="truncate text-[#b96245]">{category}</span>
@@ -124,6 +129,8 @@ function Note({ tag, title, href, paper, tilt, pin, image }: (typeof pinboardNot
  * On phones the notes stack, then two across, then four across from lg.
  */
 type PinboardProps = {
+  /** The latest live blog posts, as notes (see toPinboardNotes). No notes: the section is left out. */
+  notes: PinboardNote[];
   label?: string;
   heading?: string;
   /** The button by the heading ("Read the blog"; "Older notes" on the Blog page). */
@@ -132,6 +139,7 @@ type PinboardProps = {
 };
 
 function PinboardSection({
+  notes,
   label = pinboardCopy.label,
   heading = pinboardCopy.heading,
   action = { label: pinboardCopy.readBlog, href: "/blog" },
@@ -139,6 +147,7 @@ function PinboardSection({
 }: PinboardProps) {
   const ref = useScrollReveal<HTMLElement>();
   const boardRef = usePinboardNotes();
+  if (!notes.length) return null;
   return (
     <section ref={ref} id={id} className="relative isolate overflow-hidden py-16 md:py-24 xl:py-[120px]">
       {/* paper wall, washed a soft warm blush */}
@@ -151,8 +160,8 @@ function PinboardSection({
             <div data-sr="label" data-sr-flight="left">
               <SectionLabel>{label}</SectionLabel>
             </div>
-            <h2 data-sr="words" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-tight font-bold text-ink-soft xl:leading-[normal]">
-              {heading}
+            <h2 data-sr="words" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-[normal] font-bold text-ink-soft lg:text-[48px]">
+              {titleCase(heading)}
             </h2>
           </div>
           <div data-sr="rise">
@@ -167,9 +176,13 @@ function PinboardSection({
           data-sr="rise"
           className="mt-10 rounded-[10px] border-[12px] border-[#a17b57] bg-[#c4986a] bg-[url(/images/website/home/pinboard/cork.webp)] bg-size-[320px] p-6 shadow-[inset_0_0_0_2px_#795739,inset_0_6px_14px_rgba(60,40,20,0.35),0_18px_34px_-14px_rgba(59,48,46,0.45)] sm:p-8 md:mt-12 md:border-[14px] xl:p-14"
         >
-          <div ref={boardRef} className="grid gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-[calc(30px*var(--hs))] lg:gap-y-[calc(40px*var(--hs))]">
-            {pinboardNotes.map((note) => (
-              <Note key={note.title} {...note} />
+          {/* while the page scrolls, notes passing under the pointer don't roll up (data-scrolling, see usePinboardNotes) */}
+          <div
+            ref={boardRef}
+            className="grid gap-7 [&[data-scrolling]_[data-note-link]:not(:hover)]:pointer-events-none sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-[calc(30px*var(--hs))] lg:gap-y-[calc(40px*var(--hs))]"
+          >
+            {notes.map((note) => (
+              <Note key={note.href} {...note} />
             ))}
           </div>
         </div>

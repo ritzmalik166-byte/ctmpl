@@ -44,7 +44,7 @@ function HeroSection() {
 
           <h1
             data-hero="heading"
-            className="mt-[11px] text-[38px] leading-[44px] font-semibold tracking-[-1px] text-ink sm:text-[48px] sm:leading-[54px] xl:text-[64px] xl:leading-[68px]"
+            className="mt-[11px] text-[38px] leading-[normal] font-semibold tracking-[-1px] text-ink sm:text-[48px] xl:text-[52px]"
           >
             <HeadlineText headline={headline} />
           </h1>

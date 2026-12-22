@@ -18,11 +18,11 @@ function AgencyRosterSection() {
         <div className="grid gap-y-6 lg:grid-cols-[minmax(0,calc(560px*var(--hs)))_minmax(0,calc(578px*var(--hs)))] lg:justify-between lg:gap-x-12">
           <div>
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading titleCase data-head="heading" headline={headline} />
+            <SectionHeading data-head="heading" headline={headline} />
           </div>
           <div data-roster="body" className="lg:mt-6">
             {paragraphs.map((paragraph, index) => (
-              <BodyText key={index} className={index > 0 ? "mt-4 lg:mt-[16.5px]" : undefined}>
+              <BodyText key={index} className={`lg:text-[19px] lg:leading-[30px] ${index > 0 ? "mt-4 lg:mt-[16.5px]" : ""}`}>
                 {paragraph}
               </BodyText>
             ))}

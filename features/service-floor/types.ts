@@ -18,8 +18,6 @@ export type HeroProps = {
   /** Which floor this is (breadcrumb, label). */
   floor: FloorSlug;
   headline: Headline;
-  /** Figma uses 58 / 61 px on the shorter headlines and 56 / 59 on the longer ones. */
-  headlineSize?: "lg" | "md";
   /** A bold line under the headline. */
   tagline?: string;
   /** One paragraph, or several. */

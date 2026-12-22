@@ -295,7 +295,7 @@ function PrintStory() {
           <div>
             <div data-head-group>
               <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-              <SectionHeading titleCase data-head="heading" headline={headline} className="xl:text-[42px] xl:leading-[48px]" />
+              <SectionHeading data-head="heading" headline={headline} />
             </div>
 
             <ol className="mt-6 space-y-0.5 [@media(min-height:820px)]:mt-8">
@@ -334,7 +334,7 @@ function PrintStory() {
         <PaperWall tint="peach" />
         <Container data-head-group className="relative pt-20 pb-24">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-          <SectionHeading titleCase data-head="heading" headline={headline} />
+          <SectionHeading data-head="heading" headline={headline} />
           <BodyText data-head="lead" className="mt-5 max-w-[640px]">
             {lead}
           </BodyText>

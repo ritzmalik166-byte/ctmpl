@@ -15,47 +15,64 @@ import { WALKER, type WalkerClip } from "./Footer.Walker.data";
  */
 export type WalkerClipName = keyof typeof WALKER.clips;
 
-const HEIGHT = WALKER.bottom - WALKER.top;
-/** The canvas, as a share of the box: the GIF's 1080px width, his standing middle over the box's middle (box 475:1000). */
-const BOX_ASPECT = 475 / 1000;
-const WIDTH = 1080 / HEIGHT / BOX_ASPECT;
-const LEFT = 0.5 - ((WALKER.center / HEIGHT) / BOX_ASPECT);
+/** A GIF cut into clips (Footer.Walker.data.ts for him, Footer.Girl.data.ts for her). */
+export type Sprite<Name extends string = string> = { top: number; bottom: number; center: number; clips: Record<Name, WalkerClip> };
 
-export function FooterWalker() {
+/**
+ * A figure played from its GIF's clips, filling its parent's height. The box (`aspect`, width : height)
+ * is where they stand; the canvas spans the GIF's whole width, drawn wider than the box, with the
+ * sprite's `center` over the box's middle. `part` names the canvas (`data-part`) for the scene.
+ */
+export function FooterWalker({ sprite = WALKER, aspect = 475 / 1000, part = "walker" }: { sprite?: Sprite; aspect?: number; part?: string }) {
+  const height = sprite.bottom - sprite.top;
+  const width = 1080 / height / aspect;
+  const left = 0.5 - sprite.center / height / aspect;
   return (
-    <div className="relative h-full" style={{ aspectRatio: `${BOX_ASPECT}` }}>
+    <div className="relative h-full" style={{ aspectRatio: `${aspect}` }}>
       <canvas
-        data-part="walker"
+        data-part={part}
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 h-full"
-        style={{ left: `${LEFT * 100}%`, width: `${WIDTH * 100}%` }}
+        style={{ left: `${left * 100}%`, width: `${width * 100}%` }}
       />
     </div>
   );
 }
 
-/** Source px (the GIF's) to the canvas's own px. */
-const scaleOf = (canvas: HTMLCanvasElement) => canvas.height / HEIGHT;
-
 /**
- * Draws his clips into the canvas. Each sheet is decoded once, off the page, into
+ * Draws a sprite's clips into the canvas. Each sheet is decoded once, off the page, into
  * an ImageBitmap (an image this size moved about on the page paints in tiles and
  * shimmers); `load` fetches the named ones, `draw` puts up one cell.
+ *
+ * `blend` (ms): when the cell drawn jumps (another clip, or not the next cell of this
+ * one), the last one fades into it over that long rather than snapping, so takes that
+ * weren't framed quite alike join smoothly. (Not for his walks, whose cells jump by
+ * design.) Draws keep coming every frame while a clip plays, which runs the fade.
  */
-export function createWalkerPlayer(canvas: HTMLCanvasElement) {
-  const sheets = new Map<WalkerClipName, ImageBitmap>();
-  const loading = new Map<WalkerClipName, Promise<unknown>>();
-  let shown: [WalkerClipName, number] | null = null;
+export function createWalkerPlayer<Name extends string = WalkerClipName>(
+  canvas: HTMLCanvasElement,
+  sprite: Sprite<Name> = WALKER as unknown as Sprite<Name>,
+  { blend = 0 }: { blend?: number } = {}
+) {
+  const HEIGHT = sprite.bottom - sprite.top;
+  /** Source px (the GIF's) to the canvas's own px. */
+  const scaleOf = () => canvas.height / HEIGHT;
+  const sheets = new Map<Name, ImageBitmap>();
+  const loading = new Map<Name, Promise<unknown>>();
+  let shown: [Name, number] | null = null;
+  /** The cell fading out (`blend`), and when it started to. */
+  let from: [Name, number] | null = null;
+  let fromAt = 0;
   /** What's actually painted: skip repainting the same cell at the same size. */
   let painted = "";
   let dead = false;
 
-  const load = (...names: WalkerClipName[]) =>
+  const load = (...names: Name[]) =>
     Promise.all(
       names.map((name) => {
         if (!loading.has(name)) {
           const img = new Image();
-          img.src = WALKER.clips[name].src;
+          img.src = sprite.clips[name].src;
           loading.set(
             name,
             img
@@ -78,26 +95,56 @@ export function createWalkerPlayer(canvas: HTMLCanvasElement) {
     );
 
   /** Cell `frame` of `name` (wrapped round its count). Stays on the last frame drawn until the sheet is in. */
-  const draw = (name: WalkerClipName, frame: number) => {
-    const clip: WalkerClip = WALKER.clips[name];
+  const draw = (name: Name, frame: number) => {
+    const clip: WalkerClip = sprite.clips[name];
     const n = ((Math.floor(frame) % clip.count) + clip.count) % clip.count;
+    const now = performance.now();
+    if (blend && shown && (shown[0] !== name || Math.abs(shown[1] - n) > 4) && sheets.has(shown[0])) {
+      from = shown;
+      fromAt = now;
+    }
     shown = [name, n];
     const sheet = sheets.get(name);
     const ctx = canvas.getContext("2d");
     if (!sheet || !ctx) return;
+    // how far the fade from the last cell has come (1: done)
+    const a = from ? Math.min(1, (now - fromAt) / blend) : 1;
+    if (a >= 1) from = null;
     // the canvas matches its box in device pixels, so the frame is resampled once, crisp
     const w = Math.round(canvas.clientWidth * devicePixelRatio);
     const h = Math.round(canvas.clientHeight * devicePixelRatio);
     if (!w || !h) return;
-    const key = `${name}:${n}:${w}x${h}`;
+    const key = `${name}:${n}:${w}x${h}:${from ? `${from[0]}:${from[1]}:${a.toFixed(2)}` : ""}`;
     if (key === painted) return;
     painted = key;
     if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
-    const k = scaleOf(canvas);
+    const k = scaleOf();
     ctx.clearRect(0, 0, w, h);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(sheet, (n % clip.cols) * clip.cellW, Math.floor(n / clip.cols) * clip.cellH, clip.cellW, clip.cellH, Math.round((clip.ox + clip.shift) * k), 0, Math.round(clip.ow * k), h);
+    const cell = (c: WalkerClip, img: ImageBitmap, i: number) =>
+      ctx.drawImage(
+        img,
+        (i % c.cols) * c.cellW,
+        Math.floor(i / c.cols) * c.cellH,
+        c.cellW,
+        c.cellH,
+        Math.round((c.ox + c.shift) * k),
+        0,
+        Math.round(c.ow * k),
+        h
+      );
+    const old = from && sheets.get(from[0]);
+    if (from && old) {
+      // a crossfade: the two added up ("lighter" sums them), weighted, so where they overlap she stays solid
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = 1 - a;
+      cell(sprite.clips[from[0]], old, from[1]);
+      ctx.globalAlpha = a;
+      cell(clip, sheet, n);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+    } else cell(clip, sheet, n);
   };
 
   /** His box's px per source px (for moving him in step with his feet). */
@@ -118,7 +165,7 @@ export function createWalkerPlayer(canvas: HTMLCanvasElement) {
   return { load, draw, redraw, boxScale, close };
 }
 
-export type WalkerPlayer = ReturnType<typeof createWalkerPlayer>;
+export type WalkerPlayer<Name extends string = WalkerClipName> = ReturnType<typeof createWalkerPlayer<Name>>;
 
 /**
  * A stride, by ground covered: where he is in it (`m`, source px from its first

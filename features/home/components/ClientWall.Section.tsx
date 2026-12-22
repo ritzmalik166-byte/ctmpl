@@ -8,6 +8,7 @@ import { useClientWall } from "../animations/ClientWall";
 import { ClientWallSign } from "./ClientWall.Sign";
 import { clientWallCopy, frameStyles, wallLights, wallRows, type WallClient } from "../constants/clientWall.constants";
 import paperWall from "@/public/images/website/home/who-we-are/paper-wall.jpg";
+import { titleCase } from "@/features/about/components/SectionIntro";
 
 /** Paper grain, laid over a coloured sheet. */
 const GRAIN = "bg-[url(/images/website/menu/paper-45.webp)] bg-cover mix-blend-multiply";
@@ -105,10 +106,10 @@ function ClientWallSection() {
           <div data-sr="label" data-sr-flight="left">
             <SectionLabel>{clientWallCopy.label}</SectionLabel>
           </div>
-          <h2 data-sr="words" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-tight font-bold text-ink-soft xl:leading-[normal]">
-            {clientWallCopy.heading}
+          <h2 data-sr="words" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-[normal] font-bold text-ink-soft lg:text-[48px]">
+            {titleCase(clientWallCopy.heading)}
           </h2>
-          <p data-sr="rise" className="text-[17px] leading-[1.6] text-stone md:text-lg">
+          <p data-sr="rise" className="text-[17px] leading-[1.6] text-stone md:text-lg lg:text-[19px]">
             {clientWallCopy.intro}
           </p>
         </div>

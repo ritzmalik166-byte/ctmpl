@@ -7,6 +7,7 @@ import { whatWeMakeCopy } from "../constants/whatWeMake.constants";
 import { WhatWeMakeLobby } from "./WhatWeMake.Lobby";
 import { useWhatWeMakeReveal } from "../animations/WhatWeMake.Reveal";
 import paperWall from "@/public/images/website/home/who-we-are/paper-wall.jpg";
+import { titleCase } from "@/features/about/components/SectionIntro";
 
 /**
  * "What we make": ten floors, one service on each (the same services as the header and footer menus). Pick one in the building
@@ -46,20 +47,20 @@ function WhatWeMakeSection() {
           </div>
           <h2
             data-wwm="heading"
-            className="mt-[clamp(0.75rem,2svh,1.25rem)] max-w-[640px] text-[min(clamp(1.9rem,1.1rem+3.6vw,4rem),6svh)] leading-[1.02] font-bold tracking-[-0.027em] text-[#2d2c27] xl:mt-[14px] xl:w-[calc(900px*var(--hs))] xl:max-w-none xl:text-[64px] xl:leading-[65px]"
+            className="mt-[clamp(0.75rem,2svh,1.25rem)] max-w-[640px] text-[min(clamp(1.9rem,1.1rem+3.6vw,4rem),6svh)] leading-[normal] font-bold tracking-[-0.027em] text-[#2d2c27] xl:mt-[14px] xl:w-[calc(900px*var(--hs))] xl:max-w-none lg:text-[48px]"
           >
             {/* two lines: "Ten floors." / "Pick one and ride up." */}
-            {headingFirst}
+            {titleCase(headingFirst)}
             <br />
-            {headingRest}
+            {titleCase(headingRest)}
           </h2>
-          <p className="mt-[clamp(0.5rem,1.6svh,1rem)] font-inter text-[15px] max-md:[@media(max-height:700px)]:hidden leading-snug text-stone md:text-[clamp(15px,2.2svh,18px)] xl:mt-[19px] xl:text-lg">{whatWeMakeCopy.intro}</p>
+          <p className="mt-[clamp(0.5rem,1.6svh,1rem)] font-inter text-[15px] max-md:[@media(max-height:700px)]:hidden leading-snug text-stone md:text-[clamp(15px,2.2svh,18px)] lg:text-[19px] xl:mt-[19px]">{whatWeMakeCopy.intro}</p>
         </div>
 
         {/* the lobby: directory, the floor's details, the lift */}
         <div
           data-wwm="panel"
-          className="mt-[clamp(1rem,3.5svh,2.5rem)] flex min-h-0 flex-1 flex-col gap-[clamp(0.75rem,2.2svh,1.5rem)] md:flex-row md:gap-8 lg:gap-[clamp(2rem,4vw,3.5rem)] xl:absolute xl:inset-0 xl:mt-0 xl:block"
+          className="mt-[clamp(1rem,3.5svh,2.5rem)] flex min-h-0 flex-1 flex-col gap-[clamp(0.75rem,2.2svh,1.5rem)] md:flex-row md:gap-8 md:max-lg:grid md:max-lg:grid-cols-[minmax(0,1fr)_45%] md:max-lg:content-start md:max-lg:gap-y-7 lg:gap-[clamp(2rem,4vw,3.5rem)] xl:absolute xl:inset-0 xl:mt-0 xl:block"
         >
           <WhatWeMakeLobby />
         </div>

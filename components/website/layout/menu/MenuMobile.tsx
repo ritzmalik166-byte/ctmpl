@@ -1,17 +1,27 @@
 "use client";
 
-// GENERATED from the Figma menu frame ("Mega Menu · Paper Art (Mobile 390)") by codegen.py: every layer at its Figma place and size,
-// styled as drawn. Edit the generator (or the Figma frame) rather than this file.
+// Generated from the Figma menu frame ("Mega Menu · Paper Art (Mobile 390)"): every layer at its Figma place and size, styled as drawn.
+// Since edited by hand: the blog cards are drawn from the live posts (BLOG_SLOTS).
 
 import Link from "next/link";
 import { MenuServiceGrid } from "./MenuServices";
-import type { Ref } from "react";
+import { Fragment, type Ref } from "react";
+import { menuBlogTitle, type MenuBlog } from "@/config/navigation";
 import { LetterPad, PadField, PadSubmit } from "./MenuLetterPad";
 import { MenuTab } from "./MenuTab";
 
 export const MENU_MOBILE_SIZE = { width: 390, height: 3072 } as const;
 
-export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClose: () => void; onNavigate: () => void; closeRef: Ref<HTMLButtonElement>; dateline: string }) {
+/** The tilt of each blog card in the sideways-scrolling strip (all one height, so any title fits in three lines). */
+const BLOG_SLOTS = [
+  "matrix(0.99978, 0.02094, -0.02094, 0.99978, 0, 0)",
+  "matrix(0.99985, -0.01745, 0.01745, 0.99985, 0, 0)",
+  "matrix(0.9999, 0.01396, -0.01396, 0.9999, 0, 0)",
+  "matrix(0.99982, -0.0192, 0.0192, 0.99982, 0, 0)",
+  "matrix(0.99985, 0.01745, -0.01745, 0.99985, 0, 0)",
+];
+
+export function MenuMobile({ onClose, onNavigate, closeRef, dateline, blogs }: { onClose: () => void; onNavigate: () => void; closeRef: Ref<HTMLButtonElement>; dateline: string; blogs: MenuBlog[] }) {
   return (
     <div className="relative" style={{ width: 390, height: 3072 }}>
       <div data-menu="masthead" className="absolute" style={{ left: 0, top: 0, width: 390, height: 124, backgroundImage: "url(/images/website/menu/paper-55.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", boxShadow: "0px 6px 14px 0px rgba(64,41,20,0.2)" }}>
@@ -47,7 +57,7 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
         <MenuTab index={5} color="#7b5ea7" mobile={true} onNavigate={onNavigate} style={{ left: 12, top: 356, width: 334, height: 50, transformOrigin: "0 0", transform: "matrix(0.99996, 0.00873, -0.00873, 0.99996, 0, 0)" }} />
         <MenuTab index={6} color="#b95534" mobile={true} onNavigate={onNavigate} style={{ left: 12, top: 416, width: 334, height: 50, transformOrigin: "0 0", transform: "matrix(0.99998, -0.00698, 0.00698, 0.99998, 0, 0)" }} />
         <div className="absolute" style={{ left: 150, top: 478, width: 190, height: 84, transformOrigin: "0 0", transform: "matrix(0.99863, -0.05234, 0.05234, 0.99863, 0, 0)", backgroundColor: "#f7e08a", boxShadow: "0px 6px 10px 0px rgba(64,41,20,0.22)" }}>
-          <p className="absolute" style={{ left: 12, top: 16, width: 166, height: 46, fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 21, lineHeight: "23px", color: "#3b3a6b", whiteSpace: "pre-wrap", textAlign: "center" }}>Not sure which page? Ask at reception.</p>
+          <p className="absolute" style={{ left: 12, top: 16, width: 166, height: 46, fontFamily: "var(--font-inter)", fontWeight: 600, fontSize: 15, lineHeight: "20px", color: "#3b3a6b", whiteSpace: "pre-wrap", textAlign: "center" }}>Not sure which page? Ask at reception.</p>
         </div>
         <div className="absolute" style={{ left: 214, top: 468, width: 64, height: 18, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "rgba(233,184,166,0.85)" }} />
         <div className="absolute" style={{ left: 6, top: 470, width: 120, height: 108, transformOrigin: "0 0", transform: "matrix(0.99027, 0.13917, -0.13917, 0.99027, 0, 0)", backgroundImage: "url(/images/website/menu/prop-mug.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
@@ -78,7 +88,7 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
               <p className="absolute" style={{ left: 20, top: 184, width: 94, height: 17, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 14, lineHeight: "16.94px", color: "#ffffff", whiteSpace: "pre" }}>Learn more →</p>
               <div className="absolute" style={{ left: 20, top: 204, width: 94, height: 1.5, backgroundColor: "#fbf3e6" }} />
               <div className="absolute" style={{ left: 222, top: 22, width: 82, height: 76, transformOrigin: "0 0", transform: "matrix(0.99452, -0.10453, 0.10453, 0.99452, 0, 0)", backgroundColor: "#f7e08a", boxShadow: "0px 4px 6px 0px rgba(64,41,20,0.25)" }}>
-                <p className="absolute" style={{ left: 7, top: 11, width: 68, height: 54, fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 17, lineHeight: "18px", color: "#3b3a6b", whiteSpace: "pre-wrap", textAlign: "center" }}>Made in Noida since 2008</p>
+                <p className="absolute" style={{ left: 7, top: 11, width: 68, height: 54, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 11.5, lineHeight: "15px", color: "#3b3a6b", whiteSpace: "pre-wrap", textAlign: "center" }}>Made in Noida since 2008</p>
               </div>
             </Link>
           </div>
@@ -91,51 +101,19 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
         <div data-lenis-prevent className="absolute overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ left: 0, top: 46, width: 390, height: 205 }}>
           <div className="relative" style={{ width: 1336, height: 205 }}>
             <div className="absolute" style={{ left: 18, top: 16, width: 1300, height: 173 }}>
-            <Link href="/blog" onClick={onNavigate} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: 0, top: 8, width: 236, height: 127, transformOrigin: "0 0", transform: "matrix(0.99978, 0.02094, -0.02094, 0.99978, 0, 0)", backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fffdf7", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
-              <p className="absolute" style={{ left: 16, top: 22, width: 194, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2 }}>REAL ESTATE · 01 NOV 2026</p>
-              <p className="absolute" style={{ left: 16, top: 42, width: 204, height: 44, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 17, lineHeight: "22px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Creative marketing for real estate</p>
-              <p className="absolute" style={{ left: 16, top: 96, width: 46, height: 15, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 12.5, lineHeight: "15.13px", color: "#2b2825", whiteSpace: "pre" }}>Read →</p>
-            </Link>
-            <div className="absolute" style={{ left: 110, top: 0, width: 16, height: 16 }}>
-              <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: "#d9472b", borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
-              <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
-            </div>
-            <Link href="/blog" onClick={onNavigate} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: 252, top: 8, width: 236, height: 149, transformOrigin: "0 0", transform: "matrix(0.99985, -0.01745, 0.01745, 0.99985, 0, 0)", backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
-              <p className="absolute" style={{ left: 16, top: 22, width: 155, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2 }}>AGENCY · 24 OCT 2026</p>
-              <p className="absolute" style={{ left: 16, top: 42, width: 204, height: 66, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 17, lineHeight: "22px", color: "#2b2825", whiteSpace: "pre-wrap" }}>How to find the right creative digital marketing agency</p>
-              <p className="absolute" style={{ left: 16, top: 118, width: 46, height: 15, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 12.5, lineHeight: "15.13px", color: "#2b2825", whiteSpace: "pre" }}>Read →</p>
-            </Link>
-            <div className="absolute" style={{ left: 362, top: 0, width: 16, height: 16 }}>
-              <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: "#1d5bb5", borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
-              <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
-            </div>
-            <Link href="/blog" onClick={onNavigate} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: 504, top: 8, width: 236, height: 127, transformOrigin: "0 0", transform: "matrix(0.9999, 0.01396, -0.01396, 0.9999, 0, 0)", backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
-              <p className="absolute" style={{ left: 16, top: 22, width: 147, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2 }}>RADIO · 17 OCT 2026</p>
-              <p className="absolute" style={{ left: 16, top: 42, width: 204, height: 44, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 17, lineHeight: "22px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Why a good jingle still beats a big budget</p>
-              <p className="absolute" style={{ left: 16, top: 96, width: 46, height: 15, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 12.5, lineHeight: "15.13px", color: "#2b2825", whiteSpace: "pre" }}>Read →</p>
-            </Link>
-            <div className="absolute" style={{ left: 614, top: 0, width: 16, height: 16 }}>
-              <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: "#e2a90f", borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
-              <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
-            </div>
-            <Link href="/blog" onClick={onNavigate} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: 756, top: 8, width: 236, height: 149, transformOrigin: "0 0", transform: "matrix(0.99982, -0.0192, 0.0192, 0.99982, 0, 0)", backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
-              <p className="absolute" style={{ left: 16, top: 22, width: 155, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2 }}>EVENTS · 09 OCT 2026</p>
-              <p className="absolute" style={{ left: 16, top: 42, width: 204, height: 66, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 17, lineHeight: "22px", color: "#2b2825", whiteSpace: "pre-wrap" }}>What makes a product launch worth showing up for</p>
-              <p className="absolute" style={{ left: 16, top: 118, width: 46, height: 15, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 12.5, lineHeight: "15.13px", color: "#2b2825", whiteSpace: "pre" }}>Read →</p>
-            </Link>
-            <div className="absolute" style={{ left: 866, top: 0, width: 16, height: 16 }}>
-              <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: "#1f7a3d", borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
-              <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
-            </div>
-            <Link href="/blog" onClick={onNavigate} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: 1008, top: 8, width: 236, height: 127, transformOrigin: "0 0", transform: "matrix(0.99985, 0.01745, -0.01745, 0.99985, 0, 0)", backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
-              <p className="absolute" style={{ left: 16, top: 22, width: 163, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2 }}>DIGITAL · 02 OCT 2026</p>
-              <p className="absolute" style={{ left: 16, top: 42, width: 204, height: 44, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 17, lineHeight: "22px", color: "#2b2825", whiteSpace: "pre-wrap" }}>Reels that sell: short videos for local brands</p>
-              <p className="absolute" style={{ left: 16, top: 96, width: 46, height: 15, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 12.5, lineHeight: "15.13px", color: "#2b2825", whiteSpace: "pre" }}>Read →</p>
-            </Link>
-            <div className="absolute" style={{ left: 1118, top: 0, width: 16, height: 16 }}>
-              <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: "#f26b1d", borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
-              <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
-            </div>
+            {blogs.slice(0, BLOG_SLOTS.length).map((blog, i) => (
+              <Fragment key={blog.href + i}>
+                <Link href={blog.href} onClick={onNavigate} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: i * 252, top: 8, width: 236, height: 149, transformOrigin: "0 0", transform: BLOG_SLOTS[i], backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: i === 0 ? "#fffdf7" : "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
+                  <p className="absolute overflow-hidden text-ellipsis" style={{ left: 16, top: 22, width: 204, height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2, textTransform: "uppercase" }}>{blog.tag}</p>
+                  <p className="absolute line-clamp-3" style={{ left: 16, top: 42, width: 204, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 17, lineHeight: "22px", color: "#2b2825" }}>{menuBlogTitle(blog.title)}</p>
+                  <p className="absolute" style={{ left: 16, top: 118, height: 15, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 12.5, lineHeight: "15.13px", color: "#2b2825", whiteSpace: "pre" }}>Read →</p>
+                </Link>
+                <div className="absolute" style={{ left: i * 252 + 110, top: 0, width: 16, height: 16 }}>
+                  <div className="absolute" style={{ left: 0, top: 0, width: 16, height: 16, backgroundColor: blog.pin, borderRadius: "50%", boxShadow: "0px 3px 3px 0px rgba(64,41,20,0.35)" }} />
+                  <div className="absolute" style={{ left: 4, top: 3, width: 5, height: 5, backgroundColor: "rgba(255,255,255,0.55)", borderRadius: "50%" }} />
+                </div>
+              </Fragment>
+            ))}
             </div>
           </div>
         </div>
@@ -146,7 +124,7 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
           <div className="absolute" style={{ left: 48, top: 0, width: 8, height: 8, backgroundColor: "rgba(138,106,67,0.4)", borderRadius: "50%" }} />
           <div className="absolute" style={{ left: 64, top: 0, width: 8, height: 8, backgroundColor: "rgba(138,106,67,0.4)", borderRadius: "50%" }} />
         </div>
-        <p className="absolute" style={{ left: 254, top: 239, width: 123, height: 25, fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 20, lineHeight: "25.2px", color: "#3d3026", whiteSpace: "pre" }}>swipe for more →</p>
+        <p className="absolute" style={{ left: 254, top: 239, width: 123, height: 25, fontFamily: "var(--font-inter)", fontWeight: 600, fontSize: 13, lineHeight: "25.2px", color: "#3d3026", whiteSpace: "pre" }}>swipe for more →</p>
       </div>
       <div data-menu="part" className="absolute" style={{ left: 20, top: 2211, width: 350, height: 605 }}>
         <div className="absolute" style={{ left: 24, top: 6, width: 300, height: 170, transformOrigin: "0 0", transform: "matrix(0.99756, -0.06976, 0.06976, 0.99756, 0, 0)", backgroundColor: "#f3ead6", overflow: "hidden", boxShadow: "0px 5px 10px 0px rgba(64,41,20,0.22)" }}>
@@ -203,21 +181,21 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
             <p className="absolute" style={{ left: 0, top: 10, width: 32, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>NAME</p>
             <div className="absolute" style={{ left: 0, top: 24, width: 282, height: 40 }}>
               <div className="absolute" style={{ left: 0, top: 34, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="name" placeholder="Your name" multiline={false} style={{ fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 21, color: "#a39a90" }} />
+              <PadField name="name" placeholder="Your name" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 15, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 36, top: 191, width: 282, height: 64 }}>
             <p className="absolute" style={{ left: 0, top: 10, width: 40, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>PHONE</p>
             <div className="absolute" style={{ left: 0, top: 24, width: 282, height: 40 }}>
               <div className="absolute" style={{ left: 0, top: 34, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="phone" placeholder="+91" multiline={false} style={{ fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 21, color: "#a39a90" }} />
+              <PadField name="phone" placeholder="+91" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 15, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 36, top: 255, width: 282, height: 64 }}>
             <p className="absolute" style={{ left: 0, top: 10, width: 40, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>EMAIL</p>
             <div className="absolute" style={{ left: 0, top: 24, width: 282, height: 40 }}>
               <div className="absolute" style={{ left: 0, top: 34, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="email" placeholder="you@company.com" multiline={false} style={{ fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 21, color: "#a39a90" }} />
+              <PadField name="email" placeholder="you@company.com" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 15, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 36, top: 319, width: 282, height: 120 }}>
@@ -226,7 +204,7 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline }: { onClos
               <div className="absolute" style={{ left: 0, top: 34, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
               <div className="absolute" style={{ left: 0, top: 64, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
               <div className="absolute" style={{ left: 0, top: 94, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="message" placeholder="A few lines about your idea" multiline={true} style={{ fontFamily: "var(--font-caveat)", fontWeight: 700, fontSize: 21, color: "#a39a90" }} />
+              <PadField name="message" placeholder="A few lines about your idea" multiline={true} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 15, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 36, top: 439, width: 10, height: 20 }} />
