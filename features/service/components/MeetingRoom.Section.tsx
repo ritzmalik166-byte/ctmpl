@@ -40,6 +40,8 @@ type MeetingRoomProps = {
   reveal?: "door" | "register";
   /** The heading's and paragraphs' size classes, for a page with its own fixed type (the Blog page). */
   type?: { heading: string; body: string };
+  /** The call / mail / visit card spans the column below lg (the service floor pages). */
+  fullCard?: boolean;
 };
 
 /**
@@ -58,6 +60,7 @@ function MeetingRoomSection({
   secondaryAction,
   reveal = "door",
   type,
+  fullCard = false,
 }: MeetingRoomProps) {
   const { card } = meetingRoomContent;
   const actions = card.actions.map((item, index) => {
@@ -87,7 +90,7 @@ function MeetingRoomSection({
         </div>
 
         {/* 518 × 370, from y 90 of the section, tilted -1.2° */}
-        <div data-meet="door" className="relative w-full max-w-[518px] wide-zoom lg:-mt-3.5 lg:-mr-[2.8px] lg:w-[518px] lg:shrink-0">
+        <div data-meet="door" className={`relative w-full max-w-[518px] ${fullCard ? "max-lg:max-w-none" : ""} wide-zoom lg:-mt-3.5 lg:-mr-[2.8px] lg:w-[518px] lg:shrink-0`}>
           <div data-meet="card" className="relative rounded-[14px] px-6 pt-[45px] pb-10 drop-shadow-note sm:px-[41px] lg:min-h-[370px]" style={{ ...FILE_COVER, rotate: "-1.2deg" }}>
             {/* the cover's foil stitch, inset round the edge */}
             <span aria-hidden="true" className="pointer-events-none absolute inset-[7px] rounded-[10px] border border-dashed border-[rgb(201_168_98/0.45)]" />

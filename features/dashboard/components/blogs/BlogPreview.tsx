@@ -35,15 +35,15 @@ function Article({ data }: { data: PreviewData }) {
     .toUpperCase();
   return (
     <div className="min-h-screen bg-[#f6efe4] bg-[repeating-linear-gradient(90deg,transparent_0_46px,rgba(120,90,60,0.035)_46px_92px)] font-inter text-[#2b2825]">
-      <header className="sticky top-0 z-10 border-b-2 border-dashed border-[#eadfcd] bg-[#faf4ea]/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-[#eadfcd] bg-[#faf4ea]/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-[1100px] items-center justify-between px-5">
           <span className="font-instrument text-[17px] font-bold tracking-[-0.3px]">Creative Thinks Media</span>
-          <span className="font-typewriter text-[11px] font-bold tracking-[1.6px] text-[#67625e] uppercase">Blogs</span>
+          <span className="text-[11px] font-semibold tracking-[0.05em] text-[#67625e] uppercase">Blogs</span>
         </div>
       </header>
 
       <article className="mx-auto max-w-[780px] px-5 pt-10 pb-20 sm:pt-14">
-        <p className="flex flex-wrap items-center gap-2 font-typewriter text-[11px] font-bold tracking-[1.6px] text-[#9d948c] uppercase">
+        <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-[0.05em] text-[#9d948c] uppercase">
           <span>Blogs</span>
           {data.categoryName && (
             <>
@@ -78,12 +78,12 @@ function Article({ data }: { data: PreviewData }) {
           // Rendered inside a sandboxed iframe: scripts and inline handlers can't run
           <div className="blog-prose mt-10" dangerouslySetInnerHTML={{ __html: data.content }} />
         ) : (
-          <p className="mt-10 font-caveat text-[24px] text-[#9d948c]">The story is empty so far.</p>
+          <p className="mt-10 text-[16px] text-[#9d948c]">The story is empty so far.</p>
         )}
 
         {data.tags.length > 0 && (
-          <div className="mt-12 flex flex-wrap items-center gap-2 border-t-2 border-dashed border-[#eadfcd] pt-6">
-            <span className="mr-1 font-typewriter text-[11px] font-bold tracking-[1.6px] text-[#9d948c] uppercase">Tags</span>
+          <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-[#eadfcd] pt-6">
+            <span className="mr-1 text-[11px] font-semibold tracking-[0.05em] text-[#9d948c] uppercase">Tags</span>
             {data.tags.map((tag) => (
               <span key={tag} className="rounded-full bg-[#d9e6f5] px-3 py-1 text-[13px] font-semibold text-[#22466b]">
                 {tag}

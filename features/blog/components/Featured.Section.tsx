@@ -138,7 +138,7 @@ function FeaturedSection({ post }: { post: BlogPost }) {
   return (
     <section ref={ref} id="latest-note" className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="cream" />
-      <Container className="relative grid items-center gap-14 py-20 lg:grid-cols-[minmax(0,calc(720px*var(--hs)))_minmax(0,1fr)] lg:gap-14 lg:py-28">
+      <Container className="relative grid items-center gap-14 py-20 lg:grid-cols-2 lg:gap-10 lg:py-28 xl:grid-cols-[minmax(0,calc(720px*var(--hs)))_minmax(0,1fr)] xl:gap-14">
         {/* the clipboard */}
         <div data-ft="board" className="relative mx-auto w-full max-w-[calc(720px*var(--hs))] rounded-[18px] bg-[#b98a5c] p-4 pt-10 shadow-[0_18px_34px_rgb(61_41_20/0.25)] sm:p-6 sm:pt-12">
           <span aria-hidden="true" className="absolute inset-0 rounded-[18px] bg-[repeating-linear-gradient(100deg,rgb(255_255_255/0.05)_0_2px,transparent_2px_9px)]" />
@@ -180,7 +180,7 @@ function FeaturedSection({ post }: { post: BlogPost }) {
             {post.topic}
           </p>
           <h2 className="relative mt-4">
-            <span data-ft="title" className={`block ${BLOG_H2} text-ink-soft`}>
+            <span data-ft="title" className={`block ${BLOG_H2} text-ink-soft [overflow-wrap:anywhere]`}>
               {titleCase(post.title)}
             </span>
             <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" className="mt-2 h-3 w-[60%] overflow-visible">

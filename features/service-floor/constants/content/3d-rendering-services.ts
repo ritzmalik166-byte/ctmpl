@@ -182,16 +182,6 @@ export const renderingFaq: FaqProps = {
       answer:
         "You can share architectural drawings, floor plans, elevations, reference images, material specifications and project details. Our team will review your requirements and guide you through the next steps.",
     },
-    {
-      question: "How long does it take to complete a 3D rendering project?",
-      answer:
-        "The timeline depends on the project size, complexity, number of views and required deliverables. A single exterior or interior render may take less time than a complete township visualisation project. We confirm the estimated timeline after reviewing your brief.",
-    },
-    {
-      question: "Do you provide 3D rendering services across India?",
-      answer:
-        "Yes. Creative Thinks Media is headquartered in Noida and works with businesses and real estate clients across India. You can contact our team to discuss your project requirements.",
-    },
   ],
 };
 

@@ -11,18 +11,22 @@ import kitImg from "@/public/images/website/careers/welcome/kit.webp";
 import palmImg from "@/public/images/website/careers/welcome/hr-palm.webp";
 import hrHeadImg from "@/public/images/website/careers/welcome/hr-head.webp";
 import hrBrowsImg from "@/public/images/website/careers/welcome/hr-brows.webp";
+import hrMouthRest from "@/public/images/website/careers/welcome/hr-mouth-rest.webp";
 import hrMouthSmall from "@/public/images/website/careers/welcome/hr-mouth-small.webp";
 import hrMouthMid from "@/public/images/website/careers/welcome/hr-mouth-mid.webp";
-import hrMouthClosed from "@/public/images/website/careers/welcome/hr-mouth-closed.webp";
+import hrMouthOpen from "@/public/images/website/careers/welcome/hr-mouth-open.webp";
+import hrMouthWide from "@/public/images/website/careers/welcome/hr-mouth-wide.webp";
 import hrEyeLHalf from "@/public/images/website/careers/welcome/hr-eye-l-half.webp";
 import hrEyeLClosed from "@/public/images/website/careers/welcome/hr-eye-l-closed.webp";
 import hrEyeRHalf from "@/public/images/website/careers/welcome/hr-eye-r-half.webp";
 import hrEyeRClosed from "@/public/images/website/careers/welcome/hr-eye-r-closed.webp";
 import njHeadImg from "@/public/images/website/careers/welcome/nj-head.webp";
 import njBrowsImg from "@/public/images/website/careers/welcome/nj-brows.webp";
+import njMouthRest from "@/public/images/website/careers/welcome/nj-mouth-rest.webp";
 import njMouthSmall from "@/public/images/website/careers/welcome/nj-mouth-small.webp";
 import njMouthMid from "@/public/images/website/careers/welcome/nj-mouth-mid.webp";
-import njMouthClosed from "@/public/images/website/careers/welcome/nj-mouth-closed.webp";
+import njMouthOpen from "@/public/images/website/careers/welcome/nj-mouth-open.webp";
+import njMouthWide from "@/public/images/website/careers/welcome/nj-mouth-wide.webp";
 import njEyeLHalf from "@/public/images/website/careers/welcome/nj-eye-l-half.webp";
 import njEyeLClosed from "@/public/images/website/careers/welcome/nj-eye-l-closed.webp";
 import njEyeRHalf from "@/public/images/website/careers/welcome/nj-eye-r-half.webp";
@@ -67,25 +71,48 @@ const LIDS: Record<Speaker, { half: Box[]; closed: Box[] }> = {
 };
 
 /**
- * Lip-sync: mouth shapes warped from each painted smile (the lower lip and jaw
- * rise to meet the upper lip): lips just parted, half open, closed. "open" is
- * the smile as painted (no frame on top). Exactly one shows at a time.
+ * Lip-sync: mouth shapes warped from each painted smile by
+ * scripts/careers/welcome-visemes.py (drawn at 4x): lips together in a soft
+ * smile, lips parted, and three openings where the jaw drops (the chin moves
+ * with it, the dark of the mouth and, wider, the lower teeth show). "smile" is
+ * the smile as painted (no patch on top). Exactly one shows at a time; the
+ * patches fade out at their edges into the painting.
  */
-type Shape = "open" | "small" | "mid" | "closed";
-const MOUTHS: Record<Speaker, { shape: Exclude<Shape, "open">; b: Box }[]> = {
+type Shape = "rest" | "small" | "smile" | "mid" | "open" | "wide";
+/** Shapes from shut to widest: talking steps through the in-between when it jumps more than one. */
+const LADDER: Shape[] = ["rest", "small", "smile", "mid", "open", "wide"];
+const HR_MOUTH = (src: { src: string }) => box(src, 548, 328, 122, 106);
+const NJ_MOUTH = (src: { src: string }) => box(src, 1058, 316, 116, 108);
+const MOUTHS: Record<Speaker, { shape: Exclude<Shape, "smile">; b: Box }[]> = {
   hr: [
-    { shape: "small", b: box(hrMouthSmall, 573, 343, 74, 61) },
-    { shape: "mid", b: box(hrMouthMid, 573, 343, 74, 61) },
-    { shape: "closed", b: box(hrMouthClosed, 573, 343, 74, 61) },
+    { shape: "rest", b: HR_MOUTH(hrMouthRest) },
+    { shape: "small", b: HR_MOUTH(hrMouthSmall) },
+    { shape: "mid", b: HR_MOUTH(hrMouthMid) },
+    { shape: "open", b: HR_MOUTH(hrMouthOpen) },
+    { shape: "wide", b: HR_MOUTH(hrMouthWide) },
   ],
   nj: [
-    { shape: "small", b: box(njMouthSmall, 1082, 329, 80, 65) },
-    { shape: "mid", b: box(njMouthMid, 1082, 329, 80, 65) },
-    { shape: "closed", b: box(njMouthClosed, 1082, 329, 80, 65) },
+    { shape: "rest", b: NJ_MOUTH(njMouthRest) },
+    { shape: "small", b: NJ_MOUTH(njMouthSmall) },
+    { shape: "mid", b: NJ_MOUTH(njMouthMid) },
+    { shape: "open", b: NJ_MOUTH(njMouthOpen) },
+    { shape: "wide", b: NJ_MOUTH(njMouthWide) },
   ],
 };
-/** Talking picks shapes like syllables: mostly half-open and parted, some closed, now and then wide open. */
-const SYLLABLES: Shape[] = ["mid", "small", "closed", "mid", "open", "small", "mid", "closed", "small", "mid"];
+/** A syllable opens to a vowel (mostly half or a little more, now and then the painted smile, rarely wide)… */
+const VOWELS: [Shape, number][] = [
+  ["mid", 0.42],
+  ["open", 0.32],
+  ["smile", 0.13],
+  ["small", 0.07],
+  ["wide", 0.06],
+];
+/** …and closes on a consonant (lips parted or together). */
+const CONSONANTS: [Shape, number][] = [
+  ["small", 0.55],
+  ["rest", 0.3],
+  ["smile", 0.15],
+];
 /** The side table stands on the floor: it is drawn this much lower than painted, behind her legs. */
 const TABLE_DY = 170;
 
@@ -243,35 +270,68 @@ function HeroWelcome({ alt }: { alt: string }) {
         return tl;
       };
 
-      /** Talking: whole mouth shapes switch like syllables (never blended), the head moves with the words. */
+      /**
+       * Talking, syllable by syllable: open to a vowel, hold it, close on a
+       * consonant; words of one to three syllables, sometimes a short pause
+       * with the lips together. Whole shapes switch (never blended), with the
+       * in-between shape for a frame when the mouth jumps more than one step.
+       * The brows lift a touch on some stressed words and the head moves with
+       * the phrase.
+       */
       let seed = 11;
       const rand = () => ((seed = (seed * 9301 + 49297) % 233280), seed / 233280);
+      const pick = (table: [Shape, number][]) => {
+        let r = rand();
+        for (const [shape, p] of table) if ((r -= p) <= 0) return shape;
+        return table[0][0];
+      };
       const shapeAt = (tl: gsap.core.Timeline, who: Speaker, shape: Shape, t: number) =>
         mouths[who].forEach((m) => tl.set(m, { opacity: m.dataset.shape === shape ? 1 : 0 }, t));
-      const talk = (who: Speaker, duration: number) => {
+      /** Move the mouth from one shape to another at t; returns when the target shape is up. */
+      const moveTo = (tl: gsap.core.Timeline, who: Speaker, from: Shape, to: Shape, t: number) => {
+        const a = LADDER.indexOf(from);
+        const b = LADDER.indexOf(to);
+        if (Math.abs(b - a) > 1) {
+          shapeAt(tl, who, LADDER[a + Math.sign(b - a) * Math.ceil(Math.abs(b - a) / 2)], t);
+          t += 0.045;
+        }
+        shapeAt(tl, who, to, t);
+        return t;
+      };
+      const talk = (who: Speaker, duration: number, browsBusy = false) => {
         const tl = gsap.timeline();
         let t = 0;
-        let last: Shape = "open";
-        let k = Math.floor(rand() * SYLLABLES.length);
+        let cur: Shape = "smile";
         while (t < duration) {
-          let shape = SYLLABLES[k++ % SYLLABLES.length];
-          if (shape === last) shape = SYLLABLES[k++ % SYLLABLES.length];
-          shapeAt(tl, who, shape, t);
-          last = shape;
-          // a syllable, and now and then a short pause between words with the lips together
-          t += 0.075 + rand() * 0.07;
-          if (rand() < 0.12) {
-            shapeAt(tl, who, "closed", t);
-            last = "closed";
-            t += 0.12 + rand() * 0.08;
+          const syllables = 1 + Math.floor(rand() * 3);
+          if (!browsBusy && rand() < 0.3) tl.add(browsUp(who, -2.5, 0.12), t);
+          for (let s = 0; s < syllables && t < duration; s++) {
+            let vowel = pick(VOWELS);
+            if (vowel === cur) vowel = vowel === "mid" ? "open" : "mid";
+            t = moveTo(tl, who, cur, vowel, t) + 0.09 + rand() * 0.07;
+            const consonant = pick(CONSONANTS);
+            t = moveTo(tl, who, vowel, consonant, t) + 0.055 + rand() * 0.045;
+            cur = consonant;
+          }
+          // between words: now and then the lips rest together a moment
+          if (rand() < 0.3) {
+            t = moveTo(tl, who, cur, "rest", t) + 0.1 + rand() * 0.08;
+            cur = "rest";
           }
         }
-        shapeAt(tl, who, "small", t);
-        shapeAt(tl, who, "open", t + 0.08);
-        // the head goes with the words
+        moveTo(tl, who, cur, "smile", t);
+        // the head goes with the phrase
         tl.to(head[who], { rotation: -NOD[who] * 0.7, svgOrigin: pivot[who], duration: duration * 0.35, ease: "sine.inOut" }, 0)
           .to(head[who], { rotation: NOD[who] * 0.6, svgOrigin: pivot[who], duration: duration * 0.4, ease: "sine.inOut" }, duration * 0.35)
           .to(head[who], { rotation: 0, svgOrigin: pivot[who], duration: duration * 0.3, ease: "sine.inOut" }, duration * 0.75);
+        return tl;
+      };
+
+      /** Listening: the grin softens to a closed-lip smile, and comes back as the line lands. */
+      const listen = (who: Speaker, duration: number) => {
+        const tl = gsap.timeline();
+        moveTo(tl, who, "smile", "rest", 0.35);
+        moveTo(tl, who, "rest", "smile", Math.max(0.9, duration - 0.1));
         return tl;
       };
 
@@ -279,7 +339,7 @@ function HeroWelcome({ alt }: { alt: string }) {
         const note = notes[i];
         const line = welcomeLines[i];
         const listener: Speaker = line.who === "hr" ? "nj" : "hr";
-        const speak = 0.5 + line.text.join(" ").length * 0.055;
+        const speak = 0.5 + line.text.join(" ").length * 0.06;
         const tl = gsap
           .timeline()
           .fromTo(
@@ -288,9 +348,13 @@ function HeroWelcome({ alt }: { alt: string }) {
             { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(1.7)" },
             0,
           )
-          .add(talk(line.who, speak), 0.12);
+          .add(talk(line.who, speak, !!line.brows), 0.12);
         if (line.brows) tl.add(browsUp(line.who, -6), 0.2);
-        tl.add(nod(listener, 1, 1.2), speak * 0.55 + 0.1).to(note, { autoAlpha: 0, y: -14, duration: 0.3, ease: "power1.in" }, speak + 0.75);
+        // the one handed the kit keeps grinning; otherwise the listener's smile softens while they listen
+        if (!line.handover) tl.add(listen(listener, speak), 0.12);
+        tl.add(nod(listener, 1, 1.2), speak * 0.55 + 0.1)
+          // and blinks as the line ends
+          .add(blink(listener), speak + 0.25).to(note, { autoAlpha: 0, y: -14, duration: 0.3, ease: "power1.in" }, speak + 0.75);
         return { tl, length: speak + 1.15 };
       };
 

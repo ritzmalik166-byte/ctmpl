@@ -7,6 +7,7 @@ import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
 import { floorLabel, getFloor, links } from "../constants/floors";
 import RenderingHeroScene from "./Rendering.HeroScene";
 import type { RenderingHeroProps } from "./types";
+import { FLOOR_H1_TYPE, FLOOR_LEAD_TYPE } from "../constants/type";
 
 /**
  * 01 · Page hero of the 3D rendering floor (Figma CTM Radio file, 3:3).
@@ -43,11 +44,11 @@ function RenderingHero({ floor, headline, intro, actions }: RenderingHeroProps) 
 
           <Eyebrow className="mt-[17px]">{floorLabel(floor)}</Eyebrow>
 
-          <h1 className="capitalize mt-[11px] text-[38px] leading-[normal] font-semibold tracking-[-1px] text-ink sm:text-[48px] lg:text-[52px]">
+          <h1 className={`mt-[11px] ${FLOOR_H1_TYPE} text-ink`}>
             <HeadlineText headline={headline} titleCase />
           </h1>
 
-          <BodyText className="mt-[22px] max-w-[calc(560px*var(--hs))]">{intro}</BodyText>
+          <BodyText type={FLOOR_LEAD_TYPE} className="mt-[22px] max-w-[calc(560px*var(--hs))]">{intro}</BodyText>
 
           <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
             <ButtonLink href={actions.primary.href} variant="gradient" className="max-sm:w-full sm:min-w-[185px]">

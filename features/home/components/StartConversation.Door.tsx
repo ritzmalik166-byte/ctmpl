@@ -67,12 +67,12 @@ function DoorHanger({ booked }: { booked: boolean }) {
  * appears through the gap by the handle.
  *
  * Drawn at full size (the door's own px) and scaled as one piece with its
- * hand: xl 1:1 at its place; lg 65% beside the board. Not shown below lg
+ * hand: xl 1:1 at its place; lg 78%, the board drawn at 78% too (see MeetingRoom). Not shown below lg
  * (there the form is simply filled in and torn off).
  */
 export function MeetingRoomDoor({ children, booked = false }: { children?: ReactNode; booked?: boolean }) {
   return (
-    <div data-sr="slide-left" className="absolute top-[9.5px] left-0 z-10 hidden h-[674px] w-[495px] origin-top-left scale-65 lg:block xl:top-[390px] xl:left-[161px] xl:scale-100">
+    <div data-sr="slide-left" className="absolute top-0 left-0 z-10 hidden h-[674px] w-[495px] origin-top-left scale-78 lg:block xl:top-[390px] xl:left-[161px] xl:scale-100">
       {/* the room beyond, seen as the door opens: the meeting room itself */}
       <div aria-hidden="true" className="absolute overflow-hidden bg-[#2e2520]" style={{ left: LEAF.left, top: LEAF.top, width: LEAF.width, height: LEAF.height }}>
         <MeetingRoomInside />

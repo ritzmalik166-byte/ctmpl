@@ -1,7 +1,12 @@
 "use client";
 
-import type { FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
+import gsap from "gsap";
 import { cn } from "@/lib/utils/cn";
+import { DEFAULT_COUNTRY, cleanContact, validateContact } from "@/lib/enquiry/rules";
+import { useVerification, type FormResult } from "@/lib/enquiry/client";
+import { CountryPhone } from "@/components/website/forms/CountryPhone";
+import { OtpPanel } from "@/components/website/forms/OtpPanel";
 import { bookingFields, startConversationCopy } from "../constants/startConversation.constants";
 import { TORN_STUB } from "../animations/StartConversation.Booking";
 import { PaperLoader } from "@/components/ui/PaperLoader";
@@ -9,6 +14,18 @@ import { CrumpleButton } from "@/components/ui/CrumpleButton";
 import { PadEnvelope, PadStamp } from "./StartConversation.PadEnvelope";
 
 export type BookingStatus = "idle" | "sending" | "taking" | "booked";
+
+/** What the pad sends: the fields plus the token from the code step. */
+export type BookingRequest = { name: string; country: string; phone: string; email: string; message: string; verification: string };
+
+type FieldName = "name" | "phone" | "email" | "message";
+
+/** The handwritten line every field (and the code box) is written on. */
+const padInput =
+  "h-[38px] w-full border-b-[1.2px] border-[#8fb3d9] bg-transparent pt-[6px] pl-[2px] font-inter text-[15px] leading-[26px] font-normal text-[#2b2825] outline-none placeholder:text-[#a39a90] focus:border-[#d16a42] aria-invalid:border-[#e05a47] disabled:text-[#78716c]";
+
+/** A field's error, beside its label (so the sheet keeps its height). */
+const padError = "font-inter text-[11.5px] leading-[12px] font-semibold text-[#c7412f] text-right";
 
 /**
  * A sheet of the letter pad (the form, its torn stub, the booked note), styled
@@ -19,7 +36,7 @@ const paper =
   "absolute top-5 right-5 left-5 h-[471px] bg-[#fffdf6] bg-[linear-gradient(90deg,transparent_22px,#e58a80_22px,#e58a80_23.5px,transparent_23.5px)] py-[30px] pr-[30px] pl-[42px] shadow-[0_8px_16px_rgba(64,41,20,0.25)]";
 
 /** The pad's labels, in typewriter caps (as NAME, EMAIL... in the menu). */
-const padLabel = "font-typewriter text-[10.5px] leading-[12px] font-bold tracking-[1.6px] text-[#67625e] uppercase";
+const padLabel = "font-inter text-[10.5px] leading-[12px] font-medium tracking-[1.6px] text-[#67625e] uppercase";
 
 /** The pad's button (as "Send it in" in the menu): a two-tone burnt-orange pill with a paper plane; crumples on hover. */
 const padButton =
@@ -67,10 +84,183 @@ function BookedNote({ onAnother }: { onAnother: () => void }) {
 }
 
 /**
+ * The request on the sheet: name, phone (with its country), email and message,
+ * checked as they're sent; then the code step (an SMS code for Indian numbers,
+ * an email code for UAE, UK, Singapore and USA), then the request itself.
+ * Everything is disabled while a step is in flight, with paper-craft loading
+ * in the button.
+ */
+function RequestFields({ status, onSubmit }: { status: BookingStatus; onSubmit: (request: BookingRequest) => Promise<FormResult> }) {
+  const uid = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+  const v = useVerification("contact");
+  const [values, setValues] = useState({ name: "", country: DEFAULT_COUNTRY as string, phone: "", email: "", message: "" });
+  const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
+  const [formError, setFormError] = useState("");
+  const sending = status === "sending";
+  const busy = status !== "idle" || v.requesting;
+
+  const set = (field: keyof typeof values) => (value: string) => {
+    setValues((all) => ({ ...all, [field]: value }));
+    if (errors[field as FieldName]) setErrors((all) => ({ ...all, [field]: undefined }));
+    setFormError("");
+  };
+
+  const showErrors = (found: Record<string, string>) => {
+    setErrors(found as Partial<Record<FieldName, string>>);
+    const first = bookingFields.find((f) => found[f.name]);
+    if (!first) return;
+    if (formRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) gsap.fromTo(formRef.current, { x: 0 }, { keyframes: { x: [-7, 6, -4, 2, 0] }, duration: 0.4, ease: "power1.out" });
+    formRef.current?.querySelector<HTMLElement>(`[name="${first.name}"]`)?.focus();
+  };
+
+  /** Step 1: check the fields, then ask for a code. */
+  const requestCode = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (busy) return;
+    setFormError("");
+    const found = validateContact("meeting-room", cleanContact(values));
+    if (Object.keys(found).length) return showErrors(found);
+    const result = await v.request({ country: values.country, phone: values.phone, email: values.email, name: values.name });
+    if (!result.ok) {
+      if (Object.keys(result.errors).length) showErrors(result.errors);
+      else setFormError(result.message);
+    }
+  };
+
+  /** Step 2: the code was right, send the request. */
+  const send = async (token: string) => {
+    const result = await onSubmit({ ...values, verification: token });
+    if (result.ok) return;
+    if (Object.keys(result.errors).length) {
+      v.edit();
+      showErrors(result.errors);
+    } else if (result.code === "NOT_VERIFIED") {
+      v.reset();
+      setFormError(result.message);
+    } else v.setError(result.message);
+  };
+
+  if (v.step === "code") {
+    return (
+      <div className="mt-3">
+        <OtpPanel
+          v={v}
+          onVerified={send}
+          submitting={sending}
+          submitLabel={startConversationCopy.verify}
+          busyLabel={(stage) => (
+            <>
+              <PaperLoader />
+              {stage === "checking" ? startConversationCopy.checking : startConversationCopy.sending}
+            </>
+          )}
+          styles={{
+            title: "mt-4 font-instrument text-[26px] leading-[1.1] font-bold text-[#2b2825]",
+            text: "mt-2 max-w-[440px] font-serif-roman text-[18px] leading-[1.3] text-[#3d3026]",
+            label: padLabel,
+            input: cn(padInput, "h-[46px] text-[22px]"),
+            error: "mt-1.5 min-h-[14px] font-inter text-[12px] leading-[14px] font-semibold text-[#c7412f]",
+            link: "cursor-pointer font-inter text-[13px] font-semibold text-[#3b3a6b] underline underline-offset-2 hover:text-[#d16a42]",
+          }}
+          renderButton={({ busy: working, children, ...button }) => (
+            <div className="pt-3">
+              <CrumpleButton {...button} aria-busy={working} crumple={!button.disabled} chunkColors={["#d16a42", "var(--color-paper-cream)", "#b95534"]} className={cn(padButton, "disabled:cursor-not-allowed aria-busy:cursor-wait")}>
+                {children}
+              </CrumpleButton>
+            </div>
+          )}
+        />
+      </div>
+    );
+  }
+
+  const err = (name: FieldName) =>
+    errors[name] ? (
+      <span id={`${uid}-${name}-err`} className={padError}>
+        {errors[name]}
+      </span>
+    ) : null;
+
+  return (
+    <form ref={formRef} onSubmit={requestCode} noValidate className="mt-3">
+      <fieldset disabled={busy} className="flex flex-col">
+        {bookingFields.map(({ name, label, type, placeholder, autoComplete }) => {
+          const field = name as FieldName;
+          const describedBy = errors[field] ? `${uid}-${field}-err` : undefined;
+          return (
+            <div key={name} className="flex flex-col pt-[14px]">
+              <span className="flex items-start justify-between gap-3">
+                <label htmlFor={`${uid}-${field}`} className={cn(padLabel, "shrink-0")}>
+                  {label}
+                </label>
+                {err(field)}
+              </span>
+              {field === "phone" ? (
+                <CountryPhone
+                  id={`${uid}-phone`}
+                  country={values.country}
+                  onCountry={set("country")}
+                  phone={values.phone}
+                  onPhone={set("phone")}
+                  invalid={!!errors.phone}
+                  describedBy={describedBy}
+                  disabled={busy}
+                  selectClassName="h-[38px] border-b-[1.2px] border-[#8fb3d9] pt-[6px] pr-1 font-inter text-[15px] leading-[26px] font-normal text-[#2b2825] focus-within:border-[#d16a42]"
+                  inputClassName={padInput}
+                />
+              ) : (
+                <input
+                  id={`${uid}-${field}`}
+                  name={name}
+                  type={type}
+                  autoComplete={autoComplete}
+                  placeholder={placeholder}
+                  maxLength={field === "message" ? 2000 : field === "email" ? 254 : 80}
+                  value={values[field]}
+                  onChange={(e) => set(field)(e.target.value)}
+                  aria-invalid={errors[field] ? true : undefined}
+                  aria-describedby={describedBy}
+                  className={padInput}
+                />
+              )}
+            </div>
+          );
+        })}
+
+        <div className="relative pt-[22px]">
+          {formError && (
+            <p role="alert" className="absolute inset-x-0 top-[4px] truncate font-inter text-[12px] leading-[14px] font-semibold text-[#c7412f]" title={formError}>
+              {formError}
+            </p>
+          )}
+          {/* two-tone burnt orange like "View all projects"; paper crumple on hover (not while sending) */}
+          <CrumpleButton type="submit" aria-busy={v.requesting} crumple={!busy} chunkColors={["#d16a42", "var(--color-paper-cream)", "#b95534"]} className={padButton}>
+            {v.requesting ? (
+              <>
+                <PaperLoader />
+                {startConversationCopy.requestingCode}
+              </>
+            ) : (
+              <>
+                {startConversationCopy.submit}
+                <PlaneIcon />
+              </>
+            )}
+          </CrumpleButton>
+        </div>
+      </fieldset>
+    </form>
+  );
+}
+
+/**
  * The meeting request on a spiral letter pad, styled as the menu's "Letters
  * to the editor" pad (580.67 × 532 here, where the clipboard was): wire rings
  * along its top, a red margin line, typewriter labels over handwritten
  * placeholders on blue rules, and a two-tone pill button with a paper plane.
+ *  - first the details are checked and a code is sent (SMS for India, email for
+ *    UAE / UK / Singapore / USA); the sheet asks for it (RequestFields);
  *  - sending: the fields and button are disabled, paper-craft loading in the button;
  *  - taking: the hand tears the paper off (see useBookingSequence), leaving a stub;
  *  - booked: a "room booked" note is clipped on, with a way to send another.
@@ -85,15 +275,11 @@ export function BookingForm({
 }: {
   status: BookingStatus;
   sheetKey: number;
-  onSubmit: () => void;
+  /** Sends the verified request; resolves with the server's answer. */
+  onSubmit: (request: BookingRequest) => Promise<FormResult>;
   onAnother: () => void;
   className?: string;
 }) {
-  const busy = status !== "idle";
-  const submit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!busy) onSubmit();
-  };
 
   return (
     <div
@@ -109,47 +295,9 @@ export function BookingForm({
       <div key={sheetKey}>
         <div aria-hidden="true" data-anim="stub" className={cn(paper, "invisible p-0 opacity-0")} style={{ clipPath: TORN_STUB }} />
         <div data-anim="sheet" className={cn(paper, "origin-top lg:origin-[21px_191px]")}>
-          <h3 className="font-typewriter text-[12px] leading-[14px] font-bold tracking-[2px] text-[#2b2825] uppercase">{startConversationCopy.formTitle}</h3>
+          <h3 className="font-inter text-[12px] leading-[14px] font-semibold tracking-[2px] text-[#2b2825] uppercase">{startConversationCopy.formTitle}</h3>
 
-          <form onSubmit={submit} noValidate className="mt-3">
-            <fieldset disabled={busy} className="flex flex-col">
-              {bookingFields.map(({ name, label, type, placeholder, autoComplete }) => (
-                <label key={name} className="flex flex-col pt-[14px]">
-                  <span className={padLabel}>{label}</span>
-                  <input
-                    name={name}
-                    type={type}
-                    autoComplete={autoComplete}
-                    placeholder={placeholder}
-                    className="h-[38px] w-full border-b-[1.2px] border-[#8fb3d9] bg-transparent pt-[6px] pl-[2px] font-caveat text-[21px] leading-[26px] font-bold text-[#2b2825] outline-none placeholder:text-[#a39a90] focus:border-[#d16a42] disabled:text-[#78716c]"
-                  />
-                </label>
-              ))}
-
-              <div className="pt-[22px]">
-                {/* two-tone burnt orange like "View all projects"; paper crumple on hover (not while sending) */}
-                <CrumpleButton
-                  type="submit"
-                  aria-busy={status === "sending"}
-                  crumple={!busy}
-                  chunkColors={["#d16a42", "var(--color-paper-cream)", "#b95534"]}
-                  className={padButton}
-                >
-                  {status === "sending" ? (
-                    <>
-                      <PaperLoader />
-                      {startConversationCopy.sending}
-                    </>
-                  ) : (
-                    <>
-                      {startConversationCopy.submit}
-                      <PlaneIcon />
-                    </>
-                  )}
-                </CrumpleButton>
-              </div>
-            </fieldset>
-          </form>
+          <RequestFields key={sheetKey} status={status} onSubmit={onSubmit} />
         </div>
       </div>
 

@@ -13,6 +13,7 @@ import PaperGrain from "@/features/web-design/components/PaperGrain";
 import { afterIntro } from "@/lib/helpers/afterIntro";
 import { cn } from "@/lib/utils/cn";
 import { headerParts, revealHeader, settleHeader } from "../animations/header";
+import { FLOOR_H2_TYPE, FLOOR_LEAD_TYPE, TABLET_LONE_CARD } from "../constants/type";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
@@ -257,7 +258,7 @@ function DigitalStory() {
         <Container className="relative grid grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-8 xl:gap-16">
           <div>
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading data-head="heading" headline={headline} />
+            <SectionHeading data-head="heading" headline={headline} type={FLOOR_H2_TYPE} />
 
             <ol className="relative mt-7 space-y-0.5">
               <span aria-hidden="true" className="absolute top-3.5 bottom-3.5 left-[15px] w-[3px] rounded-full bg-[#c9d4dc]" />
@@ -298,12 +299,12 @@ function DigitalStory() {
         <PaperWall tint="blue" />
         <Container className="relative pt-20 pb-24">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <SectionHeading headline={headline} />
-          <BodyText className="mt-5 max-w-[640px]">{lead}</BodyText>
+          <SectionHeading headline={headline} type={FLOOR_H2_TYPE} />
+          <BodyText type={FLOOR_LEAD_TYPE} className="mt-5 max-w-[640px]">{lead}</BodyText>
 
           <ol className="mt-14 grid gap-14 md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
             {steps.map((step, i) => (
-              <li key={step.number} data-m-step>
+              <li key={step.number} data-m-step className={TABLET_LONE_CARD}>
                 <MiniPart index={i} />
                 <div data-m-text className="mt-5 flex items-baseline gap-3">
                   <span className="font-inter text-sm font-bold text-marker-green">{step.number}</span>

@@ -12,6 +12,7 @@ import { headerParts, revealHeader, settleHeader } from "@/features/service-floo
 import { afterIntro } from "@/lib/helpers/afterIntro";
 import { cn } from "@/lib/utils/cn";
 import { ARTIFACT_VIEW, FILE_H, FILE_W, PrintFile, fileParts, playScene, type FileStep } from "./Print.File";
+import { FLOOR_H2_TYPE, FLOOR_LEAD_TYPE } from "../constants/type";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -295,7 +296,7 @@ function PrintStory() {
           <div>
             <div data-head-group>
               <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-              <SectionHeading data-head="heading" headline={headline} />
+              <SectionHeading data-head="heading" headline={headline} type={FLOOR_H2_TYPE} />
             </div>
 
             <ol className="mt-6 space-y-0.5 [@media(min-height:820px)]:mt-8">
@@ -332,15 +333,15 @@ function PrintStory() {
       {/* ---------------- phones, tablets, reduced motion: one close-up per stage ---------------- */}
       <div className="relative overflow-hidden lg:motion-safe:hidden">
         <PaperWall tint="peach" />
-        <Container data-head-group className="relative pt-20 pb-24">
+        <Container data-head-group className="relative pt-0 pb-24 lg:pt-20">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-          <SectionHeading data-head="heading" headline={headline} />
-          <BodyText data-head="lead" className="mt-5 max-w-[640px]">
+          <SectionHeading data-head="heading" headline={headline} type={FLOOR_H2_TYPE} />
+          <BodyText data-head="lead" type={FLOOR_LEAD_TYPE} className="mt-5 max-w-[640px]">
             {lead}
           </BodyText>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3">
             {steps.map((step, i) => (
-              <li key={step.number} data-press-card data-stage={step.stage} className="relative">
+              <li key={step.number} data-press-card data-stage={step.stage} className="relative sm:max-lg:odd:last:col-span-2">
                 <div className={cn("relative rounded-[14px] bg-[#24303f] p-2.5 shadow-[0_14px_28px_rgb(90_53_24/0.28)] ring-1 ring-[#c9a862]/40 ring-inset", i % 2 ? "rotate-[0.5deg]" : "-rotate-[0.5deg]")}>
                   <div className="relative overflow-hidden rounded-[9px] bg-[#f6efe2]">
                     <PrintFile uid={`${uid}m${i}`} steps={steps} only={step.stage} viewBox={ARTIFACT_VIEW} className="block h-auto w-full" />

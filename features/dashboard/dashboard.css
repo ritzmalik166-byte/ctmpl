@@ -1,77 +1,90 @@
 /*
- * Admin dashboard: the website's paper-craft office.
- * Light = the cream office wall with paper sheets; dark = the lobby at night
- * ("What we make": night panel, brass, chalk). Colours are variables so every
- * component flips with the `dark` class on <html>.
+ * Admin dashboard theme: neutral, premium surfaces with one brand accent.
+ * Colours are variables so every component flips with the `dark` class on <html>.
  */
 
 :root {
-  --d-bg: #f6efe4;
-  --d-stripe: rgba(120, 90, 60, 0.035);
-  --d-paper: #fffdf6;
-  --d-paper-2: #f8f1e3;
-  --d-line: #eadfcd;
-  --d-rule: #dbe6f2;
-  --d-margin: #e58a80;
-  --d-ink: #2b2825;
-  --d-ink-2: #67625e;
-  --d-ink-3: #9d948c;
-  --d-shadow: rgba(64, 41, 20, 0.16);
-  --d-accent: #d16a42;
-  --d-accent-deep: #b95534;
-  --d-hover: rgba(209, 106, 66, 0.06);
-  --d-chip: #f2ead9;
-  --d-topbar: rgba(250, 244, 234, 0.88);
-  --d-input: transparent;
-  --d-board: #f7f0e1;
-  --d-board-ink: #2d2c28;
-  --d-board-hover: #eee2ca;
+  --d-bg: #f7f7f8;
+  --d-paper: #ffffff;
+  --d-paper-2: #fafafa;
+  --d-line: #e9e9ec;
+  --d-line-strong: #d6d6db;
+  --d-rule: #f0f0f2;
+  --d-margin: transparent;
+  --d-ink: #111114;
+  --d-ink-2: #55555f;
+  --d-ink-3: #8a8a95;
+  --d-shadow: rgba(16, 24, 40, 0.1);
+  --d-accent: #d4592c;
+  --d-accent-deep: #b9481f;
+  --d-hover: rgba(17, 17, 20, 0.04);
+  --d-chip: #f2f2f4;
+  --d-topbar: rgba(247, 247, 248, 0.82);
+  --d-input: #ffffff;
+  --d-board: #ffffff;
+  --d-board-ink: #111114;
+  --d-board-hover: #f2f2f4;
 }
 
 .dark {
-  --d-bg: #1c1a1d;
-  --d-stripe: rgba(255, 255, 255, 0.018);
-  --d-paper: #2a272b;
-  --d-paper-2: #322e33;
-  --d-line: rgba(200, 162, 82, 0.2);
-  --d-rule: rgba(143, 179, 217, 0.13);
-  --d-margin: rgba(229, 138, 128, 0.45);
-  --d-ink: #f3f1ea;
-  --d-ink-2: #c2b9ac;
-  --d-ink-3: #8f867a;
-  --d-shadow: rgba(0, 0, 0, 0.45);
-  --d-accent: #e38a63;
-  --d-accent-deep: #c86b45;
-  --d-hover: rgba(200, 162, 82, 0.07);
-  --d-chip: #3a353a;
-  --d-topbar: rgba(28, 26, 29, 0.88);
-  --d-board: #2f2c30;
-  --d-board-ink: #f3f1ea;
-  --d-board-hover: rgba(200, 162, 82, 0.14);
+  --d-bg: #0b0b0d;
+  --d-paper: #141417;
+  --d-paper-2: #19191d;
+  --d-line: #26262c;
+  --d-line-strong: #34343b;
+  --d-rule: #1e1e23;
+  --d-ink: #f4f4f6;
+  --d-ink-2: #a5a5b0;
+  --d-ink-3: #71717c;
+  --d-shadow: rgba(0, 0, 0, 0.5);
+  --d-accent: #ec7346;
+  --d-accent-deep: #d95f32;
+  --d-hover: rgba(255, 255, 255, 0.045);
+  --d-chip: #1f1f24;
+  --d-topbar: rgba(11, 11, 13, 0.8);
+  --d-input: #111114;
+  --d-board: #141417;
+  --d-board-ink: #f4f4f6;
+  --d-board-hover: #1f1f24;
 }
 
-/* the office wall: soft vertical wallpaper stripes */
+/* page background: flat neutral with a faint accent glow at the top */
 .dash-wall {
   background-color: var(--d-bg);
-  background-image: repeating-linear-gradient(90deg, transparent 0 46px, var(--d-stripe) 46px 92px);
+  background-image: radial-gradient(1200px 380px at 70% -120px, color-mix(in srgb, var(--d-accent) 7%, transparent), transparent 70%);
+  background-repeat: no-repeat;
 }
 
 @keyframes dialog-in {
   from {
     opacity: 0;
-    transform: translateY(10px) rotate(-1.5deg) scale(0.97);
+    transform: translateY(8px) scale(0.98);
   }
 }
 @keyframes toast-in {
   from {
     opacity: 0;
-    transform: translateY(14px) rotate(2deg);
+    transform: translateY(10px);
   }
 }
 @keyframes rise-in {
   from {
     opacity: 0;
     transform: translateY(10px);
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@media (max-width: 639px) {
+  @keyframes sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
   }
 }
 @keyframes stamp-thump {

@@ -92,7 +92,7 @@ export function CoverImagePicker({
   return (
     <div className="space-y-4">
       <div>
-        <p className="mb-1.5 font-typewriter text-[11px] font-bold tracking-[1.4px] text-(--d-ink-2) uppercase">Store the banner on</p>
+        <p className="mb-1.5 text-[11px] font-semibold tracking-[0.05em] text-(--d-ink-2) uppercase">Store the banner on</p>
         <div role="radiogroup" aria-label="Banner storage" className="grid grid-cols-2 gap-1 rounded-lg bg-(color:--d-chip) p-1">
           {STORAGES.map((s) => (
             <button
@@ -132,7 +132,7 @@ export function CoverImagePicker({
             <button type="button" onClick={() => fileRef.current?.click()} disabled={uploading} className="flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-white/95 px-3 text-[12.5px] font-bold text-[#2b2825] shadow hover:bg-white disabled:opacity-60">
               <Icon name="upload" className="size-3.5" /> Change
             </button>
-            <button type="button" onClick={clear} disabled={uploading} className="flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-white/95 px-3 text-[12.5px] font-bold text-[#c7412f] shadow hover:bg-white disabled:opacity-60">
+            <button type="button" onClick={clear} disabled={uploading} className="flex h-8 cursor-pointer items-center gap-1.5 rounded-full bg-white/95 px-3 text-[12.5px] font-bold text-[#d92d20] shadow hover:bg-white disabled:opacity-60">
               <Icon name="close" className="size-3.5" /> {pendingFile && value ? "Undo" : "Remove"}
             </button>
           </div>
@@ -155,7 +155,7 @@ export function CoverImagePicker({
           }}
           className={cn(
             "flex aspect-[16/10] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed px-4 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-60",
-            dragging ? "border-(--d-accent) bg-(color:--d-hover)" : error ? "border-[#e05a47] bg-[#e05a47]/5" : "border-(--d-line) bg-(color:--d-paper-2) hover:border-(--d-accent)"
+            dragging ? "border-(--d-accent) bg-(color:--d-hover)" : error ? "border-[#f04438] bg-[#f04438]/5" : "border-(--d-line) bg-(color:--d-paper-2) hover:border-(--d-accent)"
           )}
         >
           {uploading ? (
@@ -168,13 +168,13 @@ export function CoverImagePicker({
           <span className="text-[14px] font-semibold text-(--d-ink)">
             {uploading ? "Uploading to the cloud…" : storage === "cloud" && !slug ? "Add a title first" : "Drop the banner image or click to browse"}
           </span>
-          <span className="font-typewriter text-[11px] text-(--d-ink-3)">JPG, JPEG or WEBP · max 600 KB · 1200×750 works well</span>
+          <span className="tabular-nums text-[11px] text-(--d-ink-3)">JPG, JPEG or WEBP · max 600 KB · 1200×750 works well</span>
         </button>
       )}
 
       {storage === "cloud" && (
         <div>
-          <label htmlFor="cover-url" className="mb-1.5 block font-typewriter text-[11px] font-bold tracking-[1.4px] text-(--d-ink-2) uppercase">
+          <label htmlFor="cover-url" className="mb-1.5 block text-[11px] font-semibold tracking-[0.05em] text-(--d-ink-2) uppercase">
             Cloud image URL
           </label>
           <input
@@ -186,14 +186,14 @@ export function CoverImagePicker({
             }}
             placeholder="https://<account>.blob.core.windows.net/…"
             aria-invalid={Boolean(error)}
-            className={cn(inputClass, "h-10 font-typewriter text-[12.5px]")}
+            className={cn(inputClass, "h-10 font-mono text-[12.5px]")}
           />
           <p className="mt-1.5 text-[12.5px] text-(--d-ink-3)">Fills in automatically after uploading, or paste a full cloud link.</p>
         </div>
       )}
 
       {error && (
-        <p role="alert" className="flex items-center gap-1.5 text-[13px] font-medium text-[#c7412f] dark:text-[#f08a78]">
+        <p role="alert" className="flex items-center gap-1.5 text-[13px] font-medium text-[#d92d20] dark:text-[#f97066]">
           <Icon name="alert" className="size-3.5" />
           {error}
         </p>

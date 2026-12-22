@@ -6,6 +6,7 @@ import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
 import type { FaqProps } from "../types";
 import FaqList from "./Faq.List";
 import FaqReveal from "./Faq.Reveal";
+import { FLOOR_H2_TYPE, FLOOR_LEAD_TYPE } from "../constants/type";
 
 /** Paper question marks on the wall behind the headline (desktop): size, place and tilt. */
 const MARKS = [
@@ -43,9 +44,9 @@ function FaqSection({ eyebrow = "Frequently asked questions", headline, intro, i
           ))}
           <div className="relative">
             <Eyebrow data-faq="label">{eyebrow}</Eyebrow>
-            <SectionHeading data-faq="heading" headline={headline} />
+            <SectionHeading data-faq="heading" headline={headline} type={FLOOR_H2_TYPE} />
             {intro && (
-              <BodyText data-faq="intro" className="mt-[22px] max-w-[calc(420px*var(--hs))]">
+              <BodyText data-faq="intro" type={FLOOR_LEAD_TYPE} className="mt-[22px] max-w-[calc(420px*var(--hs))]">
                 {intro}
               </BodyText>
             )}

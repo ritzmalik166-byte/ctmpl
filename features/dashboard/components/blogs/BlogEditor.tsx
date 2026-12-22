@@ -21,7 +21,7 @@ import {
 } from "../../lib/blogsApi";
 import { deleteImage, isLocalImage, replaceImage, uploadImage } from "../../lib/blogsApi";
 import { useDashboardUser } from "../DashboardContext";
-import { Button, Card, ConfirmDialog, Field, Icon, Panel, Spinner, Switch, Tape, Toast, buttonClasses, inputClass, useToast } from "../ui";
+import { Button, Card, ConfirmDialog, Field, Icon, Panel, Spinner, Switch, Toast, buttonClasses, inputClass, useToast } from "../ui";
 import { BLOGS_HOME, BlogStamps, editHref } from "./BlogManagement";
 import { ChipInput } from "./ChipInput";
 import { BlogPreviewFrame } from "./BlogPreview";
@@ -99,7 +99,7 @@ function useHost() {
 function ChecklistItem({ done, children }: { done: boolean; children: React.ReactNode }) {
   return (
     <li className={cn("flex items-center gap-2 text-[13px]", done ? "text-(--d-ink-2)" : "text-(--d-ink-3)")}>
-      <span className={cn("flex size-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px]", done ? "border-[#3e805f] bg-[#3e805f] text-white" : "border-(--d-ink-3)/50")}>
+      <span className={cn("flex size-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px]", done ? "border-[#17b26a] bg-[#17b26a] text-white" : "border-(--d-ink-3)/50")}>
         {done && <Icon name="check" className="size-3" />}
       </span>
       <span className={cn(done && "line-through decoration-(--d-ink-3)/50")}>{children}</span>
@@ -124,11 +124,11 @@ function PreviewOverlay({ data, unsaved, onClose }: { data: React.ComponentProps
     <div role="dialog" aria-modal="true" aria-label="Blog preview" className="dash-wall fixed inset-0 z-[70] flex flex-col p-3 animate-[rise-in_0.25s_ease-out] sm:p-5">
       <div className="mb-3 flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-typewriter text-[10.5px] font-bold tracking-[1.6px] text-(--d-ink-3) uppercase">Preview</p>
-          <p className="truncate font-instrument text-[20px] leading-tight font-bold text-(--d-ink)">{data.title || "Untitled story"}</p>
+          <p className="text-[11.5px] font-semibold tracking-[0.05em] text-(--d-ink-3) uppercase">Preview</p>
+          <p className="truncate text-[16px] leading-tight font-semibold tracking-[-0.01em] text-(--d-ink)">{data.title || "Untitled story"}</p>
         </div>
         <div className="flex shrink-0 items-center gap-3">
-          {unsaved && <span className="hidden rounded-full bg-[#fbe9a6] px-3 py-1 text-[12px] font-bold text-[#5a4716] sm:inline">Showing unsaved changes</span>}
+          {unsaved && <span className="hidden rounded-full bg-[#fffaeb] px-3 py-1 text-[12px] font-medium text-[#b54708] ring-1 ring-[#b54708]/15 ring-inset dark:bg-[#f79009]/12 dark:text-[#fdb022] sm:inline">Showing unsaved changes</span>}
           <Button onClick={onClose} className="px-4">
             <Icon name="close" className="size-4" />
             Close
@@ -418,11 +418,10 @@ export function BlogEditor() {
 
   if (status === "missing" || status === "error") {
     return (
-      <div className="relative mx-auto mt-10 max-w-[520px] rotate-[-0.8deg] bg-[#f9d6cc] px-6 pt-7 pb-6 text-[#8f2a1c] shadow-[0_10px_18px_-8px_rgba(64,41,20,0.45)]">
-        <Tape />
-        <p className="font-caveat text-[26px] leading-tight font-bold">{status === "missing" ? "This story isn't on file." : loadError}</p>
-        <p className="mt-1 font-caveat text-[20px]">{status === "missing" ? "It may have been deleted." : "Please try again."}</p>
-        <div className="mt-4 flex gap-2">
+      <div className="mx-auto mt-10 max-w-[520px] rounded-xl border border-(--d-line) bg-(color:--d-paper) px-6 py-10 text-center shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+        <p className="text-[16px] leading-snug font-semibold text-(--d-ink)">{status === "missing" ? "This story isn't on file." : loadError}</p>
+        <p className="mt-1 text-[14px] text-(--d-ink-2)">{status === "missing" ? "It may have been deleted." : "Please try again."}</p>
+        <div className="mt-5 flex justify-center gap-2">
           <Link href={BLOGS_HOME} className={buttonClasses("secondary", "sm")}>
             All blogs
           </Link>
@@ -463,7 +462,7 @@ export function BlogEditor() {
       <span className="size-2 rounded-full bg-current" /> Unsaved changes
     </span>
   ) : saved ? (
-    <span className="flex items-center gap-1.5 text-[#3e805f] dark:text-[#6fc28d]">
+    <span className="flex items-center gap-1.5 text-[#17b26a] dark:text-[#47cd89]">
       <Icon name="check" className="size-3.5" /> All changes saved
     </span>
   ) : (
@@ -493,7 +492,7 @@ export function BlogEditor() {
     <div className="space-y-6 pb-24 lg:pb-0">
       {/* top row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <button type="button" onClick={goBack} className="group flex cursor-pointer items-center gap-1.5 font-typewriter text-[11px] font-bold tracking-[1.6px] text-(--d-ink-2) uppercase hover:text-(--d-accent)">
+        <button type="button" onClick={goBack} className="group flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold tracking-[0.05em] text-(--d-ink-2) uppercase hover:text-(--d-accent)">
           <Icon name="chevronLeft" className="size-4 transition-transform group-hover:-translate-x-0.5" />
           All blogs
         </button>
@@ -509,15 +508,15 @@ export function BlogEditor() {
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <p className="font-typewriter text-[11px] font-bold tracking-[1.6px] text-(--d-ink-3) uppercase">{isNew ? "New story" : "Editing story"}</p>
-          <h1 className="mt-1 line-clamp-2 font-instrument text-[28px] leading-[1.1] font-bold tracking-[-0.5px] text-(--d-ink) sm:text-[34px]">{form.title.trim() || "Untitled story"}</h1>
+          <p className="text-[11px] font-semibold tracking-[0.05em] text-(--d-ink-3) uppercase">{isNew ? "New story" : "Editing story"}</p>
+          <h1 className="mt-1 line-clamp-2 text-[24px] leading-[1.1] font-semibold tracking-[-0.01em] tracking-[-0.5px] text-(--d-ink) sm:text-[30px]">{form.title.trim() || "Untitled story"}</h1>
         </div>
         {saved && <BlogStamps blog={saved} />}
       </div>
 
       {notVerified && (
-        <div role="alert" className="flex items-start gap-3 rounded-[3px] border-2 border-dashed border-[#e05a47]/50 bg-(color:--d-paper) px-4 py-3">
-          <Icon name="shield" className="mt-0.5 size-5 shrink-0 text-[#e05a47]" />
+        <div role="alert" className="flex items-start gap-3 rounded-lg border-2 border-dashed border-[#f04438]/50 bg-(color:--d-paper) px-4 py-3">
+          <Icon name="shield" className="mt-0.5 size-5 shrink-0 text-[#f04438]" />
           <p className="text-[14px] leading-snug text-(--d-ink-2)">
             <b className="text-(--d-ink)">Your account can&apos;t post yet.</b> Blogs can only be saved by authors whose email <i>and</i> mobile number are verified. Ask an admin to check your account.
           </p>
@@ -527,7 +526,7 @@ export function BlogEditor() {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start">
         {/* ---------------- writing (sticks on xl once its bottom is in view) ---------------- */}
         <div ref={writingRef} className="min-w-0 space-y-6 xl:sticky xl:top-(--stick-top)">
-          <Card ledger className="pt-6 pr-5 pb-5 pl-11 sm:pr-7">
+          <Card className="pt-6 pr-5 pb-5 pl-5 sm:pr-7">
             <div id="field-title">
               <label htmlFor="blog-title" className="sr-only">
                 Title
@@ -541,16 +540,16 @@ export function BlogEditor() {
                 placeholder="Your headline goes here…"
                 maxLength={200}
                 aria-invalid={Boolean(errors.title)}
-                className="block w-full resize-none overflow-hidden bg-transparent font-instrument text-[26px] leading-[1.15] font-bold text-(--d-ink) outline-none [field-sizing:content] placeholder:text-(--d-ink-3)/70 sm:text-[34px]"
+                className="block w-full resize-none overflow-hidden bg-transparent text-[22px] leading-[1.15] font-semibold tracking-[-0.01em] text-(--d-ink) outline-none [field-sizing:content] placeholder:text-(--d-ink-3)/70 sm:text-[30px]"
               />
-              {errors.title && <p className="mt-1 text-[13px] font-medium text-[#c7412f] dark:text-[#f08a78]">{errors.title}</p>}
+              {errors.title && <p className="mt-1 text-[13px] font-medium text-[#d92d20] dark:text-[#f97066]">{errors.title}</p>}
             </div>
 
-            <div id="field-slug" className="mt-4 border-t border-dashed border-(--d-line) pt-4">
+            <div id="field-slug" className="mt-4 border-t border-(--d-line) pt-4">
               <Field label="URL slug" htmlFor="blog-slug" error={errors.slug} hint={`${host}/blogs/${form.slug || "your-slug"}`}>
                 <div className="flex gap-2">
                   <div className="flex min-w-0 flex-1 items-center overflow-hidden rounded-md border border-(--d-line) bg-(color:--d-paper-2) focus-within:border-(--d-accent)">
-                    <span className="shrink-0 border-r border-(--d-line) px-2.5 font-typewriter text-[12.5px] text-(--d-ink-3)">/blogs/</span>
+                    <span className="shrink-0 border-r border-(--d-line) px-2.5 tabular-nums text-[12.5px] text-(--d-ink-3)">/blogs/</span>
                     <input
                       id="blog-slug"
                       value={form.slug}
@@ -561,7 +560,7 @@ export function BlogEditor() {
                       onBlur={() => set("slug", form.slug.replace(/^-+|-+$/g, ""))}
                       aria-invalid={Boolean(errors.slug)}
                       placeholder="your-blog-slug"
-                      className="h-10 min-w-0 flex-1 bg-transparent px-2.5 font-typewriter text-[13.5px] text-(--d-ink) outline-none"
+                      className="h-10 min-w-0 flex-1 bg-transparent px-2.5 tabular-nums text-[13.5px] text-(--d-ink) outline-none"
                     />
                   </div>
                   <button
@@ -599,7 +598,7 @@ export function BlogEditor() {
               insertRef={insertImageRef}
             />
             {errors.content && (
-              <p role="alert" className="mt-2 flex items-center gap-1.5 text-[13px] font-medium text-[#c7412f] dark:text-[#f08a78]">
+              <p role="alert" className="mt-2 flex items-center gap-1.5 text-[13px] font-medium text-[#d92d20] dark:text-[#f97066]">
                 <Icon name="alert" className="size-3.5" />
                 {errors.content}
               </p>
@@ -621,13 +620,13 @@ export function BlogEditor() {
 
               <div className="rounded-md bg-(color:--d-paper-2) px-3.5 py-3">
                 <div className="mb-2 flex items-center justify-between">
-                  <span className="font-typewriter text-[10.5px] font-bold tracking-[1.4px] text-(--d-ink-2) uppercase">Ready to publish</span>
-                  <span className={cn("font-typewriter text-[11px] font-bold", ready === checklist.length ? "text-[#3e805f] dark:text-[#6fc28d]" : "text-(--d-ink-3)")}>
+                  <span className="text-[11.5px] font-semibold tracking-[0.05em] text-(--d-ink-2) uppercase">Ready to publish</span>
+                  <span className={cn("tabular-nums text-[11px] font-bold", ready === checklist.length ? "text-[#17b26a] dark:text-[#47cd89]" : "text-(--d-ink-3)")}>
                     {ready}/{checklist.length}
                   </span>
                 </div>
                 <div className="mb-3 h-1 rounded-full bg-(color:--d-chip)">
-                  <div className="h-full rounded-full bg-[#3e805f] transition-[width] duration-500" style={{ width: `${(ready / checklist.length) * 100}%` }} />
+                  <div className="h-full rounded-full bg-[#17b26a] transition-[width] duration-500" style={{ width: `${(ready / checklist.length) * 100}%` }} />
                 </div>
                 <ul className="space-y-1.5">
                   {checklist.map((c) => (
@@ -663,7 +662,7 @@ export function BlogEditor() {
                 </dl>
               )}
 
-              <div className="hidden flex-wrap gap-2 border-t-2 border-dashed border-(--d-line) pt-4 lg:flex [&>button]:flex-1">{actionButtons()}</div>
+              <div className="hidden flex-wrap gap-2 border-t border-(--d-line) pt-4 lg:flex [&>button]:flex-1">{actionButtons()}</div>
 
               {!isNew && (
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-(--d-rule) pt-3">
@@ -679,7 +678,7 @@ export function BlogEditor() {
                     onClick={() => setConfirm("delete")}
                     disabled={!canDelete}
                     title={canDelete ? "Delete this blog" : "Only admins can delete a published blog"}
-                    className="flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-[#c7412f] underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:text-(--d-ink-3) disabled:no-underline dark:text-[#f08a78]"
+                    className="flex cursor-pointer items-center gap-1.5 text-[13px] font-semibold text-[#d92d20] underline-offset-4 hover:underline disabled:cursor-not-allowed disabled:text-(--d-ink-3) disabled:no-underline dark:text-[#f97066]"
                   >
                     <Icon name="trash" className="size-3.5" />
                     Delete
@@ -775,7 +774,7 @@ export function BlogEditor() {
 
               {/* how it could look on Google */}
               <div>
-                <p className="mb-1.5 font-typewriter text-[11px] font-bold tracking-[1.4px] text-(--d-ink-2) uppercase">Search preview</p>
+                <p className="mb-1.5 text-[11px] font-semibold tracking-[0.05em] text-(--d-ink-2) uppercase">Search preview</p>
                 <div className="rounded-md border border-(--d-line) bg-white px-4 py-3.5 font-[arial,sans-serif] dark:bg-[#202124]">
                   <p className="flex items-center gap-2 text-[12px] text-[#4d5156] dark:text-[#bdc1c6]">
                     <span className="flex size-6 items-center justify-center rounded-full bg-[#f1f3f4] dark:bg-[#303134]">
@@ -802,7 +801,7 @@ export function BlogEditor() {
       </div>
 
       {/* phones / tablets: actions pinned to the bottom */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-dashed border-(--d-line) bg-(color:--d-topbar) px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-(--d-line) bg-(color:--d-topbar) px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-[640px] items-center gap-3">
           <span className="hidden text-[12.5px] font-semibold sm:block">{saveState}</span>
           <div className="flex flex-1 gap-2 sm:flex-none sm:justify-end [&>button]:px-3">{actionButtons(true)}</div>

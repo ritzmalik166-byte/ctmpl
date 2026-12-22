@@ -54,7 +54,7 @@ export function flyLabelPlane(plane: HTMLElement, flight: LabelFlight, scrollTri
   const [before, last] = flight.slice(-2);
   const landing = (Math.atan2(last.y - before.y, last.x - before.x) * 180) / Math.PI;
   gsap.set(plane, { autoAlpha: 0 });
-  gsap
+  const flightTl = gsap
     .timeline({ scrollTrigger, delay: 0.1 })
     .to(plane, {
       motionPath: { path, curviness: 1.3, autoRotate: -landing, fromCurrent: false },
@@ -65,4 +65,8 @@ export function flyLabelPlane(plane: HTMLElement, flight: LabelFlight, scrollTri
     .fromTo(plane, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: "sine.out" }, 0)
     // level off exactly into its resting pose
     .to(plane, { rotation: 0, x: 0, y: 0, duration: 0.5, ease: "sine.out" });
+  // a timeline's ScrollTrigger waits a tick to measure itself; measure it now, or the next trigger made in
+  // this pass measures it mid-way through its own refresh and, if it is already scrolled past, this
+  // once-only trigger kills itself there and ScrollTrigger crashes ("reading 'end'")
+  flightTl.scrollTrigger?.refresh();
 }

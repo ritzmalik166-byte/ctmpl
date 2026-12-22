@@ -482,7 +482,7 @@ export function BoardFooter() {
       <div className="bg-[#2e2420]">
         <div className="mx-auto flex flex-col items-center gap-2 px-5 py-4 text-center font-instrument text-[14px] leading-[19px] text-[#ebe2d8] sm:flex-row sm:justify-between sm:px-8 sm:text-left lg:site-container lg:px-0 xl:h-[51px] xl:py-0 xl:text-[13.5px]">
           <p>{copyright}</p>
-          <Link href="#" className="underline underline-offset-[3px] transition-colors hover:text-white">
+          <Link href="/privacy-policy" className="underline underline-offset-[3px] transition-colors hover:text-white">
             {privacy}
           </Link>
         </div>

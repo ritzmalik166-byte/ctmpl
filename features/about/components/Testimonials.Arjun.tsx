@@ -1,45 +1,106 @@
-import Image, { type StaticImageData } from "next/image";
-import { testimonialsContent } from "../constants/about.constants";
-import body from "@/public/images/website/about/arjun-body.png";
-import head from "@/public/images/website/about/arjun-head.png";
-import arm from "@/public/images/website/about/arjun-arm.png";
-import eyeLeft from "@/public/images/website/about/arjun-eye-left.png";
-import eyeRight from "@/public/images/website/about/arjun-eye-right.png";
+"use client";
 
-/** One 302.5 × 453.8 layer of the puppet, at its Figma place in the clip (tilted around its centre). */
-function Layer({ src, left, top, rotate }: { src: StaticImageData; left: number; top: number; rotate: number }) {
-  return (
-    <div className="absolute h-[453.818px] w-[302.545px]" style={{ left, top, rotate: `${rotate}deg` }}>
-      <Image src={src} alt="" fill sizes="303px" className="pointer-events-none select-none" />
-    </div>
-  );
-}
+import { useEffect, useRef, useState } from "react";
+import { testimonialsContent } from "../constants/about.constants";
+import { useArjunPuppet, useArjunSpeech } from "@/features/home/animations/KindWords.Arjun";
+import { Layer } from "@/features/home/components/Puppet";
+// the home page's Kind words Arjun (arjun-wave: cut from "Friendly Professional Waving with Coffee (1).png", 1002 × 1569)
+import body from "@/public/images/website/home/kind-words/arjun-wave/body.webp";
+import head from "@/public/images/website/home/kind-words/arjun-wave/head.webp";
+import arm from "@/public/images/website/home/kind-words/arjun-wave/arm.webp";
+import eyeLeft from "@/public/images/website/home/kind-words/arjun-wave/eye-left.webp";
+import eyeRight from "@/public/images/website/home/kind-words/arjun-wave/eye-right.webp";
+import mouthS from "@/public/images/website/home/kind-words/arjun-wave/mouth-s.webp";
+import mouthE from "@/public/images/website/home/kind-words/arjun-wave/mouth-e.webp";
+import mouthAh from "@/public/images/website/home/kind-words/arjun-wave/mouth-ah.webp";
+import mouthA from "@/public/images/website/home/kind-words/arjun-wave/mouth-a.webp";
+import mouthO from "@/public/images/website/home/kind-words/arjun-wave/mouth-o.webp";
+
+const sizes = "270px";
+const mouths = { s: mouthS, e: mouthE, ah: mouthAh, a: mouthA, o: mouthO };
+/** How long he talks for the bubble's line (s). */
+const LINE_SECONDS = 3.2;
 
 /**
- * Arjun waving with his coffee, and his speech bubble inviting your story
- * (Figma "character · Arjun", a 320 × 470 clip, and "speech bubble").
+ * Arjun waving with his coffee (the home page's Kind words puppet) and his speech bubble
+ * inviting your story. At rest he blinks, breathes and sways; once he has popped up (the
+ * section's scroll entrance) he says the bubble's line, lip-synced, his raised hand marking
+ * the words and his head nodding, and again every so often while he's on screen. Click him
+ * to hear it again.
  */
-function TestimonialsArjun({ className }: { className?: string }) {
+function TestimonialsArjun() {
+  const box = useRef<HTMLDivElement>(null);
+  const [said, setSaid] = useState(0);
+  const idleRef = useArjunPuppet();
+  const speechRef = useArjunSpeech(said, LINE_SECONDS);
+
+  // say it when he's on screen (after his entrance), then now and then while he stays there
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const say = () => setSaid((n) => n + 1);
+    let first: number | undefined;
+    let again: number | undefined;
+    const quiet = () => {
+      window.clearTimeout(first);
+      window.clearInterval(again);
+    };
+    const io = new IntersectionObserver(
+      ([e]) => {
+        quiet();
+        if (!e.isIntersecting) return;
+        first = window.setTimeout(say, 1500);
+        again = window.setInterval(say, 9000);
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      quiet();
+    };
+  }, []);
+
   return (
-    <div className={`relative h-[470px] w-[340px] shrink-0 ${className ?? ""}`}>
-      <div
+    <div ref={box} className="relative h-[460px] w-[340px] shrink-0">
+      <button
+        type="button"
         data-ab="puppet"
-        role="img"
-        aria-label="Arjun, holding a cup of coffee, waving hello."
-        className="absolute top-0 left-0 h-[470px] w-[320px] overflow-clip"
+        aria-label={`Arjun, holding a cup of coffee, waving hello: “${testimonialsContent.bubble}”`}
+        onClick={() => setSaid((n) => n + 1)}
+        className="absolute bottom-0 left-0 aspect-[1002/1569] w-[270px] cursor-pointer"
       >
-        <Layer src={body} left={7.18} top={13.52} rotate={0.4} />
-        <Layer src={head} left={4.66} top={13.33} rotate={1.4} />
-        <Layer src={arm} left={-1.36} top={15.56} rotate={4.2} />
-        <Layer src={eyeLeft} left={4.66} top={13.33} rotate={1.4} />
-        <Layer src={eyeRight} left={4.66} top={13.33} rotate={1.4} />
-      </div>
+        <div ref={idleRef} className="absolute inset-0">
+          <div ref={speechRef} data-part="arjun" className="absolute inset-0" style={{ transformOrigin: "51.5% 99.17%" }}>
+            <Layer src={body} sizes={sizes} />
+            <div data-part="head" className="absolute inset-0" style={{ transformOrigin: "49.1% 15.17%" }}>
+              <Layer src={head} sizes={sizes} />
+              <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "45.61% 8.48%" }}>
+                <Layer src={eyeLeft} sizes={sizes} />
+              </div>
+              <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "51.6% 8.03%" }}>
+                <Layer src={eyeRight} sizes={sizes} />
+              </div>
+              {Object.entries(mouths).map(([name, src]) => (
+                <div key={name} data-viseme={name} className="absolute inset-0 opacity-0">
+                  <Layer src={src} sizes={sizes} />
+                </div>
+              ))}
+            </div>
+            <div data-part="arm" className="absolute inset-0" style={{ transformOrigin: "37.92% 20.71%" }}>
+              <Layer src={arm} sizes={sizes} />
+            </div>
+          </div>
+        </div>
+      </button>
 
       <p
         data-ab="bubble"
-        className="absolute top-[22px] left-[170px] h-24 w-[170px] rounded-[18px] bg-white px-4 pt-3.5 font-instrument text-[21px] leading-[23px] font-bold text-marker-navy drop-shadow-note"
+        className="absolute top-0 right-0 w-[168px] rounded-[18px] bg-white px-4 pt-3.5 pb-4 font-instrument text-[20px] leading-[23px] font-bold text-marker-navy drop-shadow-note"
       >
         {testimonialsContent.bubble}
+        {/* the bubble's tail, toward him */}
+        <span aria-hidden="true" className="absolute -bottom-[7px] left-[26px] size-[16px] rotate-45 rounded-[3px] bg-white" />
       </p>
     </div>
   );

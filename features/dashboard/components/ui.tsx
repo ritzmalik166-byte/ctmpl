@@ -1,17 +1,14 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/utils/cn";
-import paperPlaneAccent from "@/public/icons/paper-plane-accent.svg";
 
 /*
- * Dashboard UI kit in the website's paper-craft style: paper sheets with a red
- * margin line, sticky notes, rubber stamps, typewriter labels and the
- * terracotta two-tone pill. Colours come from the --d-* variables
- * (dashboard.css), so everything flips to "lobby at night" in dark mode.
+ * Dashboard UI kit: a calm, premium admin look. Neutral surfaces with hairline
+ * borders and soft shadows, Inter throughout, and one brand accent (CTM
+ * terracotta). Colours come from the --d-* variables (dashboard.css), so
+ * everything flips with the `dark` class on <html>.
  */
-
 /* ---------------- icons (24px stroke, currentColor) ---------------- */
 
 const iconPaths = {
@@ -68,6 +65,12 @@ const iconPaths = {
   cloud: "M7 18a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18 8.5a4.75 4.75 0 0 1-.5 9.5H7Z",
   server: "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01",
   rows: "M4 5h16v5H4zM4 14h16v5H4z",
+  inbox: "M3 13h5l1.5 3h5L16 13h5M5.5 5h13L21 13v6H3v-6l2.5-8Z",
+  briefcase: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
+  mail: "M4 6h16v12H4zM4 7l8 6 8-6",
+  phone: "M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5L16 13l4 1.5v3A2 2 0 0 1 18 19.5 15.5 15.5 0 0 1 4.5 6 2 2 0 0 1 6.5 4Z",
+  download: "M12 4v12M7 11l5 5 5-5M4 20h16",
+  note: "M5 4h14v11l-5 5H5zM14 20v-5h5",
 } as const;
 
 export type IconName = keyof typeof iconPaths;
@@ -80,17 +83,16 @@ export function Icon({ name, className }: { name: IconName; className?: string }
   );
 }
 
-/* ---------------- buttons: two-tone paper pills ---------------- */
+
+/* ---------------- buttons ---------------- */
 
 const buttonVariants = {
-  /** terracotta two-tone, as "View all projects" / "Send it in" */
-  primary: "bg-[linear-gradient(100deg,var(--d-accent)_50%,var(--d-accent-deep)_50.3%)] text-white shadow-[0_6px_12px_-4px_var(--d-shadow)] hover:-translate-y-0.5",
-  /** paper cream with a terracotta outline */
-  secondary: "bg-(color:--d-paper) text-(--d-ink) shadow-[inset_0_0_0_1.5px_var(--d-accent),0_3px_8px_-4px_var(--d-shadow)] hover:bg-(color:--d-paper-2)",
-  /** whiteboard-marker green */
-  success: "bg-[linear-gradient(100deg,#3e805f_50%,#346f52_50.3%)] text-white shadow-[0_6px_12px_-4px_rgba(30,70,45,0.45)] hover:-translate-y-0.5",
-  /** brand red */
-  danger: "bg-[linear-gradient(100deg,#e05a47_50%,#c7412f_50.3%)] text-white shadow-[0_6px_12px_-4px_rgba(150,40,25,0.45)] hover:-translate-y-0.5",
+  primary:
+    "bg-(color:--d-accent) text-white shadow-[0_1px_2px_rgba(16,24,40,0.12),inset_0_1px_0_rgba(255,255,255,0.18)] hover:bg-(color:--d-accent-deep)",
+  secondary:
+    "border border-(--d-line) bg-(color:--d-paper) text-(--d-ink) shadow-[0_1px_2px_rgba(16,24,40,0.05)] hover:border-(--d-line-strong) hover:bg-(color:--d-paper-2)",
+  success: "bg-[#16825d] text-white shadow-[0_1px_2px_rgba(16,24,40,0.12),inset_0_1px_0_rgba(255,255,255,0.15)] hover:bg-[#126f4f]",
+  danger: "bg-[#d92d20] text-white shadow-[0_1px_2px_rgba(16,24,40,0.12),inset_0_1px_0_rgba(255,255,255,0.15)] hover:bg-[#b42318]",
   ghost: "text-(--d-ink-2) hover:bg-(color:--d-hover) hover:text-(--d-ink)",
 } as const;
 
@@ -99,8 +101,8 @@ export type ButtonVariant = keyof typeof buttonVariants;
 /** Button styles, also used for links that look like buttons. */
 export function buttonClasses(variant: ButtonVariant = "secondary", size: "sm" | "md" = "md", className?: string) {
   return cn(
-    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-inter font-bold whitespace-nowrap transition-[translate,background-color,box-shadow] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--d-accent) active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:translate-y-0",
-    size === "sm" ? "h-8 px-3.5 text-[13px]" : "h-10 px-5 text-sm",
+    "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-inter font-semibold whitespace-nowrap transition-[background-color,border-color,box-shadow,color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--d-accent) active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50",
+    size === "sm" ? "h-8 px-3 text-[13px]" : "h-9.5 px-4 text-[14px]",
     buttonVariants[variant],
     className
   );
@@ -119,68 +121,48 @@ export function Spinner({ className }: { className?: string }) {
   return <span aria-hidden="true" className={cn("inline-block size-4 animate-spin rounded-full border-2 border-current border-r-transparent", className)} />;
 }
 
-/* ---------------- rubber stamps (badges) ---------------- */
+/* ---------------- badges ---------------- */
 
-const stampTones = {
-  green: "border-[#2f8a4f] text-[#2f8a4f] dark:border-[#6fc28d] dark:text-[#6fc28d]",
-  amber: "border-[#e05a47] text-[#e05a47] dark:border-[#f08a78] dark:text-[#f08a78]",
-  blue: "border-[#2b6391] text-[#2b6391] dark:border-[#8fb3d9] dark:text-[#8fb3d9]",
-  gray: "border-(--d-ink-3) text-(--d-ink-2)",
-  brass: "border-[#a8852f] text-[#a8852f] dark:border-[#c8a252] dark:text-[#c8a252]",
+const badgeTones = {
+  green: "bg-[#ecfdf3] text-[#067647] ring-[#067647]/15 dark:bg-[#12b76a]/12 dark:text-[#47cd89] dark:ring-[#47cd89]/20",
+  amber: "bg-[#fef3f2] text-[#b42318] ring-[#b42318]/15 dark:bg-[#f04438]/12 dark:text-[#f97066] dark:ring-[#f97066]/20",
+  blue: "bg-[#eff8ff] text-[#175cd3] ring-[#175cd3]/15 dark:bg-[#2e90fa]/12 dark:text-[#84caff] dark:ring-[#84caff]/20",
+  gray: "bg-(color:--d-chip) text-(--d-ink-2) ring-(--d-line)",
+  brass: "bg-[#fffaeb] text-[#b54708] ring-[#b54708]/15 dark:bg-[#f79009]/12 dark:text-[#fdb022] dark:ring-[#fdb022]/20",
 } as const;
 
-/** A small rubber stamp: ACTIVE, PENDING, ADMIN… */
-export function Badge({ tone = "gray", children, className }: { tone?: keyof typeof stampTones; dot?: boolean; children: ReactNode; className?: string }) {
+const badgeDots = { green: "bg-[#17b26a]", amber: "bg-[#f04438]", blue: "bg-[#2e90fa]", gray: "bg-(color:--d-ink-3)", brass: "bg-[#f79009]" } as const;
+
+/** A status pill: Active, Pending, Admin… */
+export function Badge({ tone = "gray", dot = true, children, className }: { tone?: keyof typeof badgeTones; dot?: boolean; children: ReactNode; className?: string }) {
   return (
-    <span
-      className={cn(
-        "inline-flex rotate-[-3deg] items-center gap-1 rounded-[4px] border-2 px-1.5 py-[3px] font-inter text-[10px] leading-none font-extrabold tracking-[1.6px] whitespace-nowrap uppercase mix-blend-multiply dark:mix-blend-normal",
-        stampTones[tone],
-        className
-      )}
-    >
+    <span className={cn("inline-flex h-[22px] items-center gap-1.5 rounded-full px-2 font-inter text-[12px] leading-none font-medium whitespace-nowrap ring-1 ring-inset", badgeTones[tone], className)}>
+      {dot && <span aria-hidden="true" className={cn("size-1.5 rounded-full", badgeDots[tone])} />}
       {children}
     </span>
   );
 }
 
-/* ---------------- paper ---------------- */
+/* ---------------- surfaces ---------------- */
 
-/** A sheet of paper. `ledger` adds the red margin line down its left, `tape` a strip of tape on top. */
-export function Card({ className, ledger, tape, children, ...props }: ComponentProps<"div"> & { ledger?: boolean; tape?: boolean }) {
+/** A surface card. */
+export function Card({ className, children, ...props }: ComponentProps<"div">) {
   return (
-    <div
-      className={cn(
-        "relative rounded-[3px] bg-(color:--d-paper) shadow-[0_10px_24px_-10px_var(--d-shadow),0_1px_2px_var(--d-shadow)]",
-        ledger && "bg-[linear-gradient(90deg,transparent_22px,var(--d-margin)_22px,var(--d-margin)_23.5px,transparent_23.5px)] bg-(color:--d-paper)",
-        className
-      )}
-      {...props}
-    >
-      {tape && <Tape />}
+    <div className={cn("relative rounded-xl border border-(--d-line) bg-(color:--d-paper) shadow-[0_1px_2px_rgba(16,24,40,0.04),0_1px_3px_rgba(16,24,40,0.03)]", className)} {...props}>
       {children}
     </div>
   );
 }
 
-export function Tape({ className }: { className?: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={cn("absolute -top-2.5 left-1/2 z-10 h-5 w-16 -translate-x-1/2 rotate-[-3deg] bg-[#fffaf0]/75 shadow-[0_1px_2px_rgba(64,41,20,0.15)] dark:bg-[#e9dcc0]/25", className)}
-    />
-  );
-}
-
 const avatarColors = [
-  "from-[#f2ded7] to-[#e9c9b8] text-[#bc6544]",
-  "from-[#dfeadb] to-[#c7dcc3] text-[#3e805f]",
-  "from-[#dde7f3] to-[#c4d6ea] text-[#2b6391]",
-  "from-[#f6e8c4] to-[#ecd49a] text-[#8a6a1c]",
-  "from-[#ecdfee] to-[#dcc6e0] text-[#7a4a86]",
+  "bg-[#fdead7] text-[#b93815] dark:bg-[#ef6820]/15 dark:text-[#f7b27a]",
+  "bg-[#dcfae6] text-[#067647] dark:bg-[#17b26a]/15 dark:text-[#75e0a7]",
+  "bg-[#d1e9ff] text-[#175cd3] dark:bg-[#2e90fa]/15 dark:text-[#84caff]",
+  "bg-[#fef0c7] text-[#93370d] dark:bg-[#f79009]/15 dark:text-[#fec84b]",
+  "bg-[#ebe9fe] text-[#5925dc] dark:bg-[#7a5af8]/15 dark:text-[#bdb4fe]",
 ];
 
-/** A paper cut-out photo: initials on a pastel card with a folded corner. */
+/** Initials in a soft tinted circle. */
 export function Avatar({ name, size = "md", className }: { name: string; size?: "sm" | "md" | "lg"; className?: string }) {
   const parts = name.trim().split(/\s+/);
   const initials = ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
@@ -188,47 +170,41 @@ export function Avatar({ name, size = "md", className }: { name: string; size?: 
   return (
     <span
       className={cn(
-        "relative flex shrink-0 items-center justify-center rounded-md border-2 border-white bg-linear-to-br font-instrument font-bold shadow-[0_2px_4px_rgba(64,41,20,0.2)] dark:border-[#3a353a]",
-        size === "sm" ? "size-8 text-[13px]" : size === "lg" ? "size-12 text-lg" : "size-10 text-[15px]",
+        "flex shrink-0 items-center justify-center rounded-full font-inter font-semibold ring-1 ring-black/5 dark:ring-white/10",
+        size === "sm" ? "size-8 text-[12px]" : size === "lg" ? "size-12 text-[16px]" : "size-10 text-[14px]",
         color,
         className
       )}
     >
       {initials}
-      <span aria-hidden="true" className="absolute -top-0.5 -right-0.5 size-2.5 bg-[linear-gradient(225deg,var(--d-bg)_50%,#d9c1ad_50%)]" />
     </span>
   );
 }
 
-/** Eyebrow with the site's little paper plane, an Instrument headline and a serif intro. */
+/** Page title block: small accent eyebrow, title, one-line description and actions on the right. */
 export function PageHeader({ eyebrow, title, description, actions }: { eyebrow?: string; icon?: IconName; title: string; description?: string; actions?: ReactNode }) {
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        {eyebrow && (
-          <p className="flex items-center gap-2.5 text-xs font-semibold tracking-[0.08em] text-(--d-ink) uppercase">
-            <Image src={paperPlaneAccent} alt="" width={24} height={24} unoptimized className="dark:brightness-150" />
-            {eyebrow}
-          </p>
-        )}
-        <h1 className="mt-2 font-instrument text-[30px] leading-[1.1] font-bold tracking-[-0.5px] text-(--d-ink) sm:text-[38px]">{title}</h1>
-        {description && <p className="mt-1.5 max-w-[640px] font-serif-roman text-[18px] leading-[1.35] text-(--d-ink-2) sm:text-[19px]">{description}</p>}
+        {eyebrow && <p className="text-[12.5px] font-semibold tracking-[0.06em] text-(--d-accent) uppercase">{eyebrow}</p>}
+        <h1 className="mt-1.5 text-[26px] leading-[1.15] font-semibold tracking-[-0.025em] text-(--d-ink) sm:text-[30px]">{title}</h1>
+        {description && <p className="mt-1.5 max-w-[640px] text-[15px] leading-relaxed text-(--d-ink-2)">{description}</p>}
       </div>
-      {actions && <div className="flex shrink-0 gap-2">{actions}</div>}
+      {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
     </div>
   );
 }
 
-/* ---------------- sticky-note stat ---------------- */
+/* ---------------- stat card ---------------- */
 
-const noteTones = {
-  yellow: { note: "bg-[#fbe9a6] text-[#4a3b17]", bar: "bg-[#b98b29]", tilt: "-1.4deg" },
-  green: { note: "bg-[#d6ecd2] text-[#1f5a32]", bar: "bg-[#3e805f]", tilt: "1deg" },
-  pink: { note: "bg-[#f9d6cc] text-[#8f2a1c]", bar: "bg-[#e05a47]", tilt: "-0.6deg" },
-  blue: { note: "bg-[#d9e6f5] text-[#22466b]", bar: "bg-[#2b6391]", tilt: "1.5deg" },
+const statTones = {
+  yellow: { tile: "bg-[#fffaeb] text-[#dc6803] dark:bg-[#f79009]/12 dark:text-[#fdb022]", bar: "bg-[#f79009]" },
+  green: { tile: "bg-[#ecfdf3] text-[#079455] dark:bg-[#17b26a]/12 dark:text-[#47cd89]", bar: "bg-[#17b26a]" },
+  pink: { tile: "bg-[#fef3f2] text-[#d92d20] dark:bg-[#f04438]/12 dark:text-[#f97066]", bar: "bg-[#f04438]" },
+  blue: { tile: "bg-[#eff8ff] text-[#1570ef] dark:bg-[#2e90fa]/12 dark:text-[#84caff]", bar: "bg-[#2e90fa]" },
 } as const;
 
-/** A sticky note taped to the wall: the number, a handwritten caption and a pencil-line share bar. */
+/** A KPI tile: icon, label, big number and a thin share bar. Clickable when it filters a list. */
 export function StatCard({
   label,
   value,
@@ -242,42 +218,90 @@ export function StatCard({
   value: number | undefined;
   total?: number;
   icon: IconName;
-  tone: keyof typeof noteTones;
+  tone: keyof typeof statTones;
   hint?: string;
   onClick?: () => void;
 }) {
-  const t = noteTones[tone];
+  const t = statTones[tone];
   const share = value !== undefined && total ? Math.round((value / total) * 100) : null;
   const Tag = onClick ? "button" : "div";
   return (
     <Tag
       {...(onClick ? { type: "button" as const, onClick } : {})}
-      style={{ ["--tilt" as string]: t.tilt, rotate: t.tilt }}
       className={cn(
-        "group relative block px-4 pt-5 pb-4 text-left shadow-[0_10px_16px_-8px_rgba(64,41,20,0.45)] transition-[translate,rotate,box-shadow] duration-300 dark:brightness-[0.92]",
-        t.note,
-        onClick && "cursor-pointer hover:-translate-y-1 hover:rotate-0! hover:shadow-[0_16px_24px_-10px_rgba(64,41,20,0.5)]"
+        "group relative block rounded-xl border border-(--d-line) bg-(color:--d-paper) p-4 text-left shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-[border-color,box-shadow] duration-200 sm:p-5",
+        onClick && "cursor-pointer hover:border-(--d-line-strong) hover:shadow-[0_4px_12px_-2px_rgba(16,24,40,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--d-accent)"
       )}
     >
-      <Tape className="w-14" />
-      <div className="flex items-start justify-between gap-2">
-        <span className="font-instrument text-[38px] leading-none font-bold sm:text-[44px]">
-          {value ?? <span className="inline-block h-9 w-10 animate-pulse rounded bg-black/10 align-middle" />}
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[13px] leading-tight font-medium text-(--d-ink-2)">{label}</span>
+        <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-lg", t.tile)}>
+          <Icon name={icon} className="size-4" />
         </span>
-        <Icon name={icon} className="size-6 opacity-60 transition-transform duration-300 group-hover:rotate-[-10deg]" />
       </div>
-      <span className="mt-1.5 block font-caveat text-[20px] leading-tight font-bold sm:text-[22px]">{label}</span>
-      <div className="mt-2.5 h-[3px] rounded-full bg-black/10">
+      <div className="mt-3 text-[28px] leading-none font-semibold tracking-[-0.02em] text-(--d-ink) tabular-nums sm:text-[32px]">
+        {value ?? <span className="inline-block h-7 w-12 animate-pulse rounded-md bg-(color:--d-chip) align-middle" />}
+      </div>
+      <div className="mt-4 h-1 overflow-hidden rounded-full bg-(color:--d-chip)">
         <div className={cn("h-full rounded-full transition-[width] duration-700", t.bar)} style={{ width: `${share ?? 0}%` }} />
       </div>
-      <span className="mt-1.5 block font-typewriter text-[10px] font-bold tracking-[1.2px] uppercase opacity-70">
-        {hint ?? (share !== null ? `${share}% of everyone` : " ")}
+      <span className="mt-2 flex items-center justify-between gap-2 text-[12px] text-(--d-ink-3)">
+        <span className="truncate">{hint ?? (share !== null ? `${share}% of total` : " ")}</span>
+        {onClick && <Icon name="arrowRight" className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" />}
       </span>
     </Tag>
   );
 }
 
-/* ---------------- confirm dialog: a taped-on letter-pad sheet ---------------- */
+/* ---------------- notice (empty / error / no-access states) ---------------- */
+
+export function Notice({ tone = "neutral", icon, title, text, action, className }: { tone?: "neutral" | "error"; icon?: IconName; title: string; text?: ReactNode; action?: ReactNode; className?: string }) {
+  return (
+    <div role={tone === "error" ? "alert" : undefined} className={cn("flex flex-col items-center px-6 py-14 text-center", className)}>
+      <span
+        className={cn(
+          "flex size-11 items-center justify-center rounded-full ring-8",
+          tone === "error" ? "bg-[#fee4e2] text-[#d92d20] ring-[#fef3f2] dark:bg-[#f04438]/15 dark:text-[#f97066] dark:ring-[#f04438]/5" : "bg-(color:--d-chip) text-(--d-ink-2) ring-(--d-paper-2)"
+        )}
+      >
+        <Icon name={icon ?? (tone === "error" ? "alert" : "inbox")} className="size-5" />
+      </span>
+      <p className="mt-5 text-[16px] font-semibold text-(--d-ink)">{title}</p>
+      {text && <p className="mt-1 max-w-[380px] text-[14px] leading-relaxed text-(--d-ink-2)">{text}</p>}
+      {action && <div className="mt-5">{action}</div>}
+    </div>
+  );
+}
+
+/* ---------------- tabs + search ---------------- */
+
+export const tabListClass = "flex max-w-full gap-1 overflow-x-auto border-b border-(--d-line) [scrollbar-width:none]";
+
+export function tabClass(selected: boolean) {
+  return cn(
+    "relative -mb-px flex h-10 shrink-0 cursor-pointer items-center gap-2 border-b-2 px-3 font-inter text-[13.5px] font-medium transition-colors",
+    selected ? "border-(--d-accent) text-(--d-ink)" : "border-transparent text-(--d-ink-3) hover:text-(--d-ink)"
+  );
+}
+
+export function tabCountClass(selected: boolean, alert?: boolean) {
+  return cn(
+    "inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-semibold tabular-nums",
+    alert ? "bg-[#f04438] text-white" : selected ? "bg-(color:--d-accent)/12 text-(--d-accent)" : "bg-(color:--d-chip) text-(--d-ink-2)"
+  );
+}
+
+export function SearchInput({ value, onChange, placeholder, className }: { value: string; onChange: (v: string) => void; placeholder: string; className?: string }) {
+  return (
+    <label className={cn("relative flex w-full items-center", className)}>
+      <span className="sr-only">{placeholder}</span>
+      <Icon name="search" className="pointer-events-none absolute left-3 size-4 text-(--d-ink-3)" />
+      <input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className={cn(inputClass, "h-10 pl-9 text-[14px]")} />
+    </label>
+  );
+}
+
+/* ---------------- confirm dialog ---------------- */
 
 export function ConfirmDialog({
   open,
@@ -308,8 +332,11 @@ export function ConfirmDialog({
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
-  const eyebrow = { danger: "Please confirm", warning: "Before you go", primary: "Please confirm" }[tone];
-  const iconTone = { danger: "text-[#e05a47]", warning: "text-[#b98b29]", primary: "text-[#2b6391]" }[tone];
+  const iconTone = {
+    danger: "bg-[#fee4e2] text-[#d92d20] ring-[#fef3f2] dark:bg-[#f04438]/15 dark:text-[#f97066] dark:ring-[#f04438]/5",
+    warning: "bg-[#fef0c7] text-[#dc6803] ring-[#fffaeb] dark:bg-[#f79009]/15 dark:text-[#fdb022] dark:ring-[#f79009]/5",
+    primary: "bg-[#d1e9ff] text-[#1570ef] ring-[#eff8ff] dark:bg-[#2e90fa]/15 dark:text-[#84caff] dark:ring-[#2e90fa]/5",
+  }[tone];
 
   return (
     <dialog
@@ -321,25 +348,24 @@ export function ConfirmDialog({
       onClick={(e) => {
         if (e.target === e.currentTarget && !busy) onCancel(); // click on the backdrop
       }}
-      className="m-auto w-[min(460px,calc(100vw-32px))] overflow-visible bg-transparent p-0 font-inter backdrop:bg-[#1c1a1d]/55 backdrop:backdrop-blur-[2px] open:animate-[dialog-in_0.25s_ease-out]"
+      className="m-auto w-[min(440px,calc(100vw-32px))] overflow-visible bg-transparent p-0 font-inter backdrop:bg-[#0c111d]/60 backdrop:backdrop-blur-sm open:animate-[dialog-in_0.2s_ease-out]"
     >
       {open && (
-        <Card ledger tape className="rotate-[-0.6deg] pt-8 pr-6 pb-6 pl-11">
-          <p className="flex items-center gap-2 font-typewriter text-[11px] font-bold tracking-[2px] text-(--d-ink-2) uppercase">
-            <Icon name={icon} className={cn("size-4", iconTone)} />
-            {eyebrow}
-          </p>
-          <h2 className="mt-2 font-instrument text-[26px] leading-tight font-bold text-(--d-ink)">{title}</h2>
-          <div className="mt-2 font-serif-roman text-[18px] leading-snug text-(--d-ink-2)">{children}</div>
-          <div className="mt-6 flex flex-wrap justify-end gap-3">
+        <div className="rounded-2xl border border-(--d-line) bg-(color:--d-paper) p-6 shadow-[0_24px_48px_-12px_rgba(16,24,40,0.25)]">
+          <span className={cn("flex size-11 items-center justify-center rounded-full ring-8", iconTone)}>
+            <Icon name={icon} className="size-5" />
+          </span>
+          <h2 className="mt-5 text-[18px] leading-snug font-semibold text-(--d-ink)">{title}</h2>
+          <div className="mt-1.5 text-[14px] leading-relaxed text-(--d-ink-2)">{children}</div>
+          <div className="mt-7 grid grid-cols-2 gap-3">
             <Button disabled={busy} onClick={onCancel} autoFocus>
               Cancel
             </Button>
-            <Button variant={tone === "primary" ? "primary" : "danger"} disabled={busy} onClick={onConfirm} className="min-w-[120px]">
+            <Button variant={tone === "primary" ? "primary" : tone === "warning" ? "primary" : "danger"} disabled={busy} onClick={onConfirm}>
               {busy ? <Spinner /> : confirmLabel}
             </Button>
           </div>
-        </Card>
+        </div>
       )}
     </dialog>
   );
@@ -347,9 +373,9 @@ export function ConfirmDialog({
 
 /* ---------------- form pieces ---------------- */
 
-/** Boxed paper input used across forms. */
+/** Boxed input used across forms. */
 export const inputClass =
-  "w-full rounded-md border border-(--d-line) bg-(color:--d-paper-2) px-3 text-[15px] text-(--d-ink) outline-none transition-[border-color,box-shadow] placeholder:text-(--d-ink-3) focus:border-(--d-accent) focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--d-accent)_18%,transparent)] disabled:opacity-60 aria-invalid:border-[#e05a47]";
+  "w-full rounded-lg border border-(--d-line) bg-(color:--d-input) px-3 text-[14.5px] text-(--d-ink) shadow-[0_1px_2px_rgba(16,24,40,0.04)] outline-none transition-[border-color,box-shadow] placeholder:text-(--d-ink-3) hover:border-(--d-line-strong) focus:border-(--d-accent) focus:shadow-[0_0_0_4px_color-mix(in_srgb,var(--d-accent)_14%,transparent)] disabled:opacity-60 aria-invalid:border-[#f04438]";
 
 export function Field({
   label,
@@ -373,18 +399,18 @@ export function Field({
   return (
     <div className={className}>
       <div className="mb-1.5 flex items-baseline justify-between gap-3">
-        <label htmlFor={htmlFor} className="font-typewriter text-[11px] font-bold tracking-[1.4px] text-(--d-ink-2) uppercase">
+        <label htmlFor={htmlFor} className="text-[13.5px] font-medium text-(--d-ink)">
           {label}
         </label>
         {counter && (
-          <span className={cn("font-typewriter text-[11px] font-bold tabular-nums", over ? "text-[#e05a47]" : good ? "text-[#3e805f] dark:text-[#6fc28d]" : "text-(--d-ink-3)")}>
+          <span className={cn("text-[12px] font-medium tabular-nums", over ? "text-[#d92d20]" : good ? "text-[#079455] dark:text-[#47cd89]" : "text-(--d-ink-3)")}>
             {counter.value}/{counter.ideal ?? counter.max}
           </span>
         )}
       </div>
       {children}
       {error ? (
-        <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-[13px] font-medium text-[#c7412f] dark:text-[#f08a78]">
+        <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-[13px] font-medium text-[#d92d20] dark:text-[#f97066]">
           <Icon name="alert" className="size-3.5" />
           {error}
         </p>
@@ -411,7 +437,7 @@ export function Switch({
   disabled?: boolean;
   tone?: "green" | "brass" | "accent";
 }) {
-  const on = { green: "bg-[#3e805f]", brass: "bg-[#b98b29]", accent: "bg-(color:--d-accent)" }[tone];
+  const on = { green: "bg-[#17b26a]", brass: "bg-[#f79009]", accent: "bg-(color:--d-accent)" }[tone];
   const control = (
     <button
       type="button"
@@ -421,18 +447,18 @@ export function Switch({
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 shadow-[inset_0_1px_3px_rgba(0,0,0,0.2)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--d-accent) disabled:cursor-not-allowed disabled:opacity-50",
-        checked ? on : "bg-(color:--d-chip)"
+        "relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--d-accent) disabled:cursor-not-allowed disabled:opacity-50",
+        checked ? on : "bg-(color:--d-line-strong)"
       )}
     >
-      <span className={cn("size-5 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.35)] transition-transform duration-200", checked && "translate-x-5")} />
+      <span className={cn("size-5 rounded-full bg-white shadow-[0_1px_3px_rgba(16,24,40,0.2)] transition-transform duration-200", checked && "translate-x-5")} />
     </button>
   );
   if (!description) return control;
   return (
     <div className="flex items-start justify-between gap-4">
       <span className="min-w-0">
-        <span className="block text-[14px] font-semibold text-(--d-ink)">{label}</span>
+        <span className="block text-[14px] font-medium text-(--d-ink)">{label}</span>
         <span className="mt-0.5 block text-[12.5px] leading-snug text-(--d-ink-3)">{description}</span>
       </span>
       {control}
@@ -440,7 +466,7 @@ export function Switch({
   );
 }
 
-/** A paper panel with a typewriter eyebrow and a title row. */
+/** A card with a title row (icon, eyebrow, title, actions) and a body. */
 export function Panel({
   eyebrow,
   title,
@@ -460,16 +486,16 @@ export function Panel({
 }) {
   return (
     <Card className={className}>
-      <div className="flex items-center justify-between gap-3 border-b-2 border-dashed border-(--d-line) px-5 py-3.5">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="flex items-center justify-between gap-3 border-b border-(--d-line) px-5 py-3.5">
+        <div className="flex min-w-0 items-center gap-3">
           {icon && (
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-(color:--d-chip) text-(--d-accent)">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-(--d-line) bg-(color:--d-paper-2) text-(--d-ink-2)">
               <Icon name={icon} className="size-4" />
             </span>
           )}
           <div className="min-w-0">
-            {eyebrow && <p className="font-typewriter text-[10px] font-bold tracking-[1.6px] text-(--d-ink-3) uppercase">{eyebrow}</p>}
-            <h2 className="truncate font-instrument text-[18px] leading-tight font-bold text-(--d-ink)">{title}</h2>
+            {eyebrow && <p className="text-[11.5px] font-medium text-(--d-ink-3)">{eyebrow}</p>}
+            <h2 className="truncate text-[15px] leading-tight font-semibold text-(--d-ink)">{title}</h2>
           </div>
         </div>
         {actions}
@@ -479,7 +505,7 @@ export function Panel({
   );
 }
 
-/* ---------------- toast: a sticky note in the corner ---------------- */
+/* ---------------- toast ---------------- */
 
 export type ToastState = { id: number; tone: "success" | "error"; text: string } | null;
 
@@ -496,16 +522,16 @@ export function useToast() {
 
 export function Toast({ toast }: { toast: ToastState }) {
   if (!toast) return null;
+  const ok = toast.tone === "success";
   return (
     <div
       key={toast.id}
-      role={toast.tone === "error" ? "alert" : "status"}
-      className={cn(
-        "fixed right-4 bottom-4 z-[60] max-w-[min(380px,calc(100vw-32px))] rotate-[-1deg] px-4 pt-4 pb-3 font-caveat text-[21px] leading-tight font-bold shadow-[0_12px_20px_-8px_rgba(64,41,20,0.5)] animate-[toast-in_0.3s_ease-out] max-lg:bottom-24",
-        toast.tone === "success" ? "bg-[#d6ecd2] text-[#1f5a32]" : "bg-[#f9d6cc] text-[#8f2a1c]"
-      )}
+      role={ok ? "status" : "alert"}
+      className="fixed right-4 bottom-4 z-[60] flex max-w-[min(400px,calc(100vw-32px))] items-start gap-3 rounded-xl border border-white/10 bg-[#18181b] py-3 pr-4 pl-3 font-inter text-[14px] leading-snug text-white shadow-[0_16px_32px_-8px_rgba(16,24,40,0.35)] animate-[toast-in_0.25s_ease-out] max-lg:bottom-24 dark:bg-[#27272a]"
     >
-      <Tape className="w-14" />
+      <span className={cn("mt-px flex size-5 shrink-0 items-center justify-center rounded-full", ok ? "bg-[#17b26a]" : "bg-[#f04438]")}>
+        <Icon name={ok ? "check" : "alert"} className="size-3" />
+      </span>
       {toast.text}
     </div>
   );

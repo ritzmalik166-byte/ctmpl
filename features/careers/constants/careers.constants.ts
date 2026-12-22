@@ -138,10 +138,10 @@ export const applySlip = {
   title: "Application slip",
   fields: {
     name: { label: "Full name", placeholder: "e.g. Vikram Sharma" },
-    phone: { label: "Phone", placeholder: "e.g. +91 98XXX XXXXX" },
+    phone: { label: "Phone", placeholder: "e.g. 98765 43210" },
     email: { label: "Email", placeholder: "e.g. you@email.com" },
     position: { label: "Position", options: ["Ad Sales Manager", "Ad Sales Executive", "Creative Director", "Something else"] },
-    cv: { label: "Upload CV", placeholder: "Attach PDF or DOC, up to 5 MB" },
+    cv: { label: "Upload CV", placeholder: "Attach your CV as a PDF, up to 5 MB" },
     note: { label: "A note for us", placeholder: "Tell us a little about yourself" },
   },
   submit: "Send application",

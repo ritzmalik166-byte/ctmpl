@@ -175,36 +175,36 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline, blogs }: {
         <LetterPad className="absolute" style={{ left: 0, top: 58, width: 340, height: 537, backgroundColor: "#fffdf6", boxShadow: "0px 8px 16px 0px rgba(64,41,20,0.25)" }}>
           <div className="absolute" style={{ left: 36, top: 42, width: 282, height: 85 }}>
             <p className="absolute" style={{ left: 0, top: 0, width: 192, height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 12, lineHeight: "13.48px", color: "#2b2825", whiteSpace: "pre", letterSpacing: 2 }}>LETTERS TO THE EDITOR</p>
-            <p className="absolute" style={{ left: 0, top: 21, width: 282, height: 50, fontFamily: "var(--font-serif-roman)", fontWeight: 400, fontSize: 21, lineHeight: "25px", color: "#3d3026", whiteSpace: "pre-wrap", fontStyle: "italic" }}>{"Tell us what you're making. We write back within a working day."}</p>
+            <p className="absolute" style={{ left: 0, top: 21, width: 282, height: 50, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 16, lineHeight: "23px", color: "#57534e", whiteSpace: "pre-wrap" }}>{"Tell us what you're making. We write back within a working day."}</p>
           </div>
           <div className="absolute" style={{ left: 36, top: 127, width: 282, height: 64 }}>
-            <p className="absolute" style={{ left: 0, top: 10, width: 32, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>NAME</p>
+            <p className="absolute" style={{ left: 0, top: 10, width: 32, height: 12, fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 11, lineHeight: "12.35px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>NAME</p>
             <div className="absolute" style={{ left: 0, top: 24, width: 282, height: 40 }}>
               <div className="absolute" style={{ left: 0, top: 34, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="name" placeholder="Your name" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 15, color: "#a39a90" }} />
+              <PadField name="name" placeholder="Your name" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 15, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 36, top: 191, width: 282, height: 64 }}>
-            <p className="absolute" style={{ left: 0, top: 10, width: 40, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>PHONE</p>
+            <p className="absolute" style={{ left: 0, top: 10, width: 40, height: 12, fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 11, lineHeight: "12.35px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>PHONE</p>
             <div className="absolute" style={{ left: 0, top: 24, width: 282, height: 40 }}>
               <div className="absolute" style={{ left: 0, top: 34, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="phone" placeholder="+91" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 15, color: "#a39a90" }} />
+              <PadField name="phone" placeholder="+91" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 15, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 36, top: 255, width: 282, height: 64 }}>
-            <p className="absolute" style={{ left: 0, top: 10, width: 40, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>EMAIL</p>
+            <p className="absolute" style={{ left: 0, top: 10, width: 40, height: 12, fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 11, lineHeight: "12.35px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>EMAIL</p>
             <div className="absolute" style={{ left: 0, top: 24, width: 282, height: 40 }}>
               <div className="absolute" style={{ left: 0, top: 34, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="email" placeholder="you@company.com" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 15, color: "#a39a90" }} />
+              <PadField name="email" placeholder="you@company.com" multiline={false} style={{ fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 15, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 36, top: 319, width: 282, height: 120 }}>
-            <p className="absolute" style={{ left: 0, top: 10, width: 56, height: 12, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>MESSAGE</p>
+            <p className="absolute" style={{ left: 0, top: 10, width: 56, height: 12, fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 11, lineHeight: "12.35px", color: "#67625e", whiteSpace: "pre", letterSpacing: 1.6 }}>MESSAGE</p>
             <div className="absolute" style={{ left: 0, top: 24, width: 282, height: 96 }}>
               <div className="absolute" style={{ left: 0, top: 34, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
               <div className="absolute" style={{ left: 0, top: 64, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
               <div className="absolute" style={{ left: 0, top: 94, width: 282, height: 1.2, backgroundColor: "#8fb3d9" }} />
-              <PadField name="message" placeholder="A few lines about your idea" multiline={true} style={{ fontFamily: "var(--font-inter)", fontWeight: 500, fontSize: 15, color: "#a39a90" }} />
+              <PadField name="message" placeholder="A few lines about your idea" multiline={true} style={{ fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 15, color: "#a39a90" }} />
             </div>
           </div>
           <div className="absolute" style={{ left: 36, top: 439, width: 10, height: 20 }} />

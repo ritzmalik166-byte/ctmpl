@@ -6,6 +6,7 @@ import { BodyText, Eyebrow, SectionHeading } from "@/features/about/components/S
 import RenderingPicture from "./Rendering.Picture";
 import { ServicesReveal } from "./Rendering.Reveal";
 import type { RenderingService, RenderingServicesProps } from "./types";
+import { FLOOR_H2_TYPE, FLOOR_LEAD_TYPE, TABLET_LONE_CARD } from "../constants/type";
 
 /**
  * How a card is laid out (Figma 3:62, all cards 14 px of paper round the picture):
@@ -86,9 +87,9 @@ function RenderingServices({ eyebrow, headline, lead, items }: RenderingServices
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="lg:w-[calc(700px*var(--hs))]">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading data-head="heading" headline={headline} />
+            <SectionHeading data-head="heading" headline={headline} type={FLOOR_H2_TYPE} />
           </div>
-          <BodyText data-head="lead" className="lg:mt-12 lg:w-[calc(420px*var(--hs))] lg:shrink-0">{lead}</BodyText>
+          <BodyText data-head="lead" type={FLOOR_LEAD_TYPE} className="lg:mt-12 lg:w-[calc(420px*var(--hs))] lg:shrink-0">{lead}</BodyText>
         </div>
 
         <div className="mt-14 grid gap-x-6 gap-y-9 md:grid-cols-2 lg:mt-[72px] lg:grid-cols-[816fr_396fr]">
@@ -96,7 +97,7 @@ function RenderingServices({ eyebrow, headline, lead, items }: RenderingServices
             <ServiceCard item={architecture} layout="feature" className="h-full lg:min-h-[573px]" />
             <Tape data-svc="tape" width={72.65} rotate={-3} className="-top-2.5 left-[calc(50%-36px)] lg:left-[372px]" />
           </div>
-          <div data-svc="slot" data-render-slot className="relative">
+          <div data-svc="slot" data-render-slot className="relative md:max-lg:col-span-2">
             <ServiceCard item={exterior} layout="stack" className="h-full" />
             <Tape data-svc="tape" width={72.65} rotate={3} className="-top-2.5 left-[calc(50%-36px)]" />
           </div>
@@ -104,7 +105,7 @@ function RenderingServices({ eyebrow, headline, lead, items }: RenderingServices
 
         <div className="mt-9 grid gap-x-6 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
           {[interior, floorPlan, landscape].map((item, index) => (
-            <div key={item.title} data-svc="slot" data-render-slot className="relative">
+            <div key={item.title} data-svc="slot" data-render-slot className={`relative ${TABLET_LONE_CARD}`}>
               <ServiceCard item={item} layout="stack" className="h-full lg:min-h-[549px]" />
               <Tape data-svc="tape" width={72.65} rotate={index % 2 ? -3 : 3} className="-top-2.5 left-[calc(50%-36px)]" />
             </div>

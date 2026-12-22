@@ -5,6 +5,7 @@ import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
 import { cardLook } from "../constants/paper";
 import type { OfferProps } from "../types";
 import SectionHeader from "./SectionHeader";
+import { TABLET_LONE_CARD } from "../constants/type";
 import OfferReveal from "./Offer.Reveal";
 
 /** Card width per row size (Figma: 396 px three to a row, 291 px four to a row; rows fill the 1237 px column). */
@@ -37,7 +38,7 @@ function OfferSection({ eyebrow = "What we offer", headline, lead, markers = "le
           {items.map((item, index) => {
             const look = cardLook(index);
             return (
-              <li key={item.title} data-offer="slot" className="flex wide-zoom lg:w-(--card)">
+              <li key={item.title} data-offer="slot" className={`flex wide-zoom lg:w-(--card) ${TABLET_LONE_CARD}`}>
                 {/* the card and its tape sit a pixel or two off their slot, as pinned up by hand */}
                 <div data-offer="card" className="relative flex w-full" style={{ translate: `${look.x * scale}px ${look.y * scale}px` }}>
                   <article

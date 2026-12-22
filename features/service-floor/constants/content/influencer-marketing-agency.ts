@@ -141,11 +141,6 @@ export const influencerMarketingFaq: FaqProps = {
       answer:
         "Yes. Creative Thinks Media is based in Noida and works with brands looking for influencer marketing services across Delhi NCR and other parts of India. Campaigns can be planned around local, regional or national audiences.",
     },
-    {
-      question: "How do you measure the success of an influencer campaign?",
-      answer:
-        "Campaign performance can be evaluated through reach, impressions, engagement, video views, website visits, enquiries and conversions. We use relevant campaign metrics to understand what worked and where improvements can be made.",
-    },
   ],
 };
 

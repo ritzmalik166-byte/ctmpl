@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils/cn";
 import { floorLabel, getFloor, links } from "../constants/floors";
 import type { HeroProps } from "../types";
 import HeroReveal from "./Hero.Reveal";
+import { FLOOR_H1_TYPE, FLOOR_LEAD_TYPE } from "../constants/type";
 
 /**
  * 01 · Page hero (Figma 314:6 and its sisters): breadcrumb, floor label,
@@ -59,7 +60,7 @@ function HeroSection({ floor, headline, tagline, intro, actions, scene, caption,
 
           <h1
             data-hero="heading"
-            className="capitalize mt-[11px] text-[38px] leading-[normal] font-semibold tracking-[-1px] text-ink sm:text-[48px] lg:text-[52px]"
+            className={`mt-[11px] ${FLOOR_H1_TYPE} text-ink`}
           >
             <HeadlineText headline={headline} titleCase />
           </h1>
@@ -67,7 +68,7 @@ function HeroSection({ floor, headline, tagline, intro, actions, scene, caption,
           <div data-hero="intro" className="mt-[26px] max-w-[calc(560px*var(--hs))]">
             {tagline && <p className="mb-3 text-xl leading-7 font-semibold text-ink sm:text-[22px] sm:leading-[30px]">{tagline}</p>}
             {(typeof intro === "string" ? [intro] : intro).map((text, index) => (
-              <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
+              <BodyText key={index} type={FLOOR_LEAD_TYPE} className={index > 0 ? "mt-4" : undefined}>
                 {text}
               </BodyText>
             ))}

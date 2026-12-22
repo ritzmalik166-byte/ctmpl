@@ -17,6 +17,7 @@ import {
   contentMarketingOffer,
   contentMarketingReasons,
 } from "@/features/service-floor/constants/content/content-marketing";
+import { FLOOR_MEETING_TYPE } from "@/features/service-floor/constants/type";
 
 export const metadata: Metadata = contentMarketingMetadata;
 
@@ -30,7 +31,7 @@ export default function ContentMarketingPage() {
       <ReasonsSection {...contentMarketingReasons} />
       <FaqSection {...contentMarketingFaq} />
       <ElevatorSection current="content-marketing" />
-      <MeetingRoomSection eyebrow={floorLabel("content-marketing")} {...contentMarketingCta} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("content-marketing")} {...contentMarketingCta} />
     </>
   );
 }

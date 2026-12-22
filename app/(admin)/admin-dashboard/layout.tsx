@@ -17,8 +17,8 @@ async function SessionShell({ children }: { children: React.ReactNode }) {
 
 function ShellLoading() {
     return (
-        <div className="flex min-h-svh items-center justify-center gap-3 text-sm text-[#67625e] dark:text-[#c2b9ac]">
-            <span aria-hidden="true" className="size-5 animate-spin rounded-full border-2 border-[#d16a42] border-r-transparent" />
+        <div className="flex min-h-svh items-center justify-center gap-3 text-sm text-[#55555f] dark:text-[#a5a5b0]">
+            <span aria-hidden="true" className="size-5 animate-spin rounded-full border-2 border-[#d4592c] border-r-transparent" />
             Loading dashboard…
         </div>
     );

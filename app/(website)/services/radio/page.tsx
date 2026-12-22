@@ -21,6 +21,7 @@ import {
   radioRates,
   radioReasons,
 } from "@/features/service-floor/constants/content/radio";
+import { FLOOR_MEETING_TYPE } from "@/features/service-floor/constants/type";
 
 export const metadata: Metadata = radioMetadata;
 
@@ -37,7 +38,7 @@ export default function RadioPage() {
       <RatesSection {...radioRates} />
       <FaqSection {...radioFaq} />
       <ElevatorSection current="radio" />
-      <MeetingRoomSection eyebrow={floorLabel("radio")} {...radioCta} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("radio")} {...radioCta} />
     </>
   );
 }

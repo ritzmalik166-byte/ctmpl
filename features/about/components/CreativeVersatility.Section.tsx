@@ -13,13 +13,14 @@ function CreativeVersatilitySection() {
   const { eyebrow, headline, quote, paragraphs, tagsLabel, tags, closing } = versatilityContent;
 
   return (
-    <AboutReveal kind="versatility" id="creative-versatility" className="relative overflow-hidden bg-paper-wall">
+    <AboutReveal kind="versatility" id="creative-versatility" className="relative overflow-clip bg-paper-wall">
       <PaperWall tint="blue" />
 
       <Container
         className={`${DESKTOP_FIT} relative grid gap-y-14 pt-20 pb-20 lg:grid-cols-[minmax(0,calc(560px*var(--hs)))_minmax(0,calc(578px*var(--hs)))] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:min-h-[calc(860px*var(--hs))] lg:pb-24`}
       >
-        <div>
+        {/* from lg the heading and quote stay pinned below the header while the longer right column scrolls past (as in How we grew); overflow-clip, not hidden, so sticky works */}
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
           <SectionHeading data-head="heading" headline={headline} />
           <QuoteCard

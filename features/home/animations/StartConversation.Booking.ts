@@ -34,14 +34,11 @@ const INTO_ROOM = 400;
 /** The door and its hand are shown from lg (64rem) up; below that the form is just torn off the board. */
 const WITH_DOOR = "(min-width: 64rem)";
 /**
- * How big the door and its hand are drawn (see MeetingRoomDoor): xl 1:1 as in
- * Figma, lg 65%. The torn paper moves with the hand, so its moves (given
- * along the arm, at full size) are scaled the same way.
+ * The torn paper moves with the hand (moves given along the arm, in the
+ * door's px). The door and the board are drawn at the same scale (xl 1:1, lg
+ * both 78%), so the arm's px are the sheet's px too.
  */
-const alongArm = (x: number, y: number) => {
-  const scale = window.matchMedia("(min-width: 80rem)").matches ? 1 : 0.65;
-  return { x: x * scale, y: y * scale };
-};
+const alongArm = (x: number, y: number) => ({ x, y });
 
 /**
  * Below lg (no door): the request is torn off the board by itself: a couple of

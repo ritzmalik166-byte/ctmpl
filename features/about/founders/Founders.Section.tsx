@@ -47,9 +47,10 @@ function FoundersSection() {
         {/* the newspaper on the desk */}
         <div className="relative mt-12 lg:mt-16">
           <div aria-hidden="true" data-fd-under="" className="absolute inset-0 translate-x-2 translate-y-3 rotate-[1.2deg] rounded-[3px] bg-[#e9dfcb] shadow-[0_10px_24px_rgb(61_41_20/0.12)]" />
+          {/* the sheet itself stays square: a rotated sheet draws all its text off the pixel grid, blurred (the tilt is the sheet under it) */}
           <article
             data-fd-paper=""
-            className="relative overflow-hidden rounded-[3px] bg-[#f8f3e7] px-4 pt-6 pb-8 text-[#26221d] shadow-[0_22px_50px_rgb(61_41_20/0.2)] sm:px-8 sm:pt-8 lg:-rotate-[0.4deg] lg:px-12 lg:pt-10 lg:pb-12"
+            className="relative overflow-hidden rounded-[3px] bg-[#f8f3e7] px-4 pt-6 pb-8 text-[#26221d] shadow-[0_22px_50px_rgb(61_41_20/0.2)] sm:px-8 sm:pt-8 lg:px-12 lg:pt-10 lg:pb-12"
           >
             <PaperGrain className="opacity-35" />
             {/* the paper's folded corner and a coffee ring someone left on it */}
@@ -208,7 +209,9 @@ function Story({ founder, side }: { founder: Leader; side: "left" | "right" }) {
 /**
  * The third story, below the fold: a small square mugshot (the photo is only
  * 400 px, so it is printed column-width), the story in columns and a boxed
- * "at a glance" panel. Desktop: three columns in a row; phones: stacked.
+ * "at a glance" panel. xl: three columns in a row; lg to xl: the panel goes under the mugshot
+ * and the story takes the rest of the width beside both; tablets: mugshot beside the story,
+ * panel under both; phones: stacked.
  */
 function Desk({ leader }: { leader: Leader }) {
   return (
@@ -220,9 +223,9 @@ function Desk({ leader }: { leader: Leader }) {
         <span className="h-[5px] flex-1 border-y border-[#26221d]" />
       </div>
 
-      <div className="mt-7 grid gap-8 md:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[210px_minmax(0,1fr)_250px] lg:gap-10">
+      <div className="mt-7 grid gap-8 md:grid-cols-[200px_minmax(0,1fr)] lg:grid-cols-[210px_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-8 xl:grid-cols-[210px_minmax(0,1fr)_250px] xl:grid-rows-1 xl:gap-10">
         {/* mugshot */}
-        <figure data-fd-photo="" className="group/photo relative mx-auto w-[180px] md:mx-0 md:w-full">
+        <figure data-fd-photo="" className="group/photo relative mx-auto w-[180px] md:mx-0 md:w-full lg:col-start-1 lg:row-start-1">
           <div className="relative -rotate-[1.2deg] bg-white p-2 pb-8 shadow-[0_10px_22px_rgb(61_41_20/0.22)] transition-[rotate,translate,box-shadow] duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover/photo:-translate-y-1 group-hover/photo:rotate-0 group-hover/photo:shadow-[0_18px_34px_rgb(61_41_20/0.28)]">
             <div className="relative aspect-square overflow-hidden bg-[#ddd5c6]">
               <Image
@@ -245,8 +248,8 @@ function Desk({ leader }: { leader: Leader }) {
           <Tape data-fd-tape="" width={64} rotate={4} className="-top-2.5 left-[calc(50%-32px)] z-10" />
         </figure>
 
-        {/* story */}
-        <div className="min-w-0">
+        {/* story (lg to xl: beside the mugshot and the panel under it) */}
+        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 xl:row-span-1">
           <p data-fd-kicker="" className="flex items-center gap-2 font-typewriter text-[11px] font-bold tracking-[1.6px] text-brand-red uppercase">
             <span className="rounded-[2px] bg-brand-red px-1.5 py-0.5 text-white">{leader.number}</span>
             {leader.kicker}
@@ -260,7 +263,8 @@ function Desk({ leader }: { leader: Leader }) {
             <p className="text-[19px] leading-6 font-bold tracking-[-0.2px] sm:text-[21px]">{leader.name}</p>
             <p className="mt-0.5 font-typewriter text-[10.5px] font-bold tracking-[1px] text-[#4a4239] uppercase sm:text-[11px]">{leader.role}</p>
           </div>
-          <div data-fd-body="" className="mt-5 gap-6 font-serif-roman text-[17px] leading-[26px] text-[#2f2922] sm:columns-2 [&>p+p]:mt-3">
+          {/* lg to xl: one column, a size up, so the story runs down beside the mugshot and the panel under it */}
+          <div data-fd-body="" className="mt-5 gap-6 font-serif-roman text-[17px] leading-[26px] text-[#2f2922] sm:columns-2 lg:max-xl:columns-1 lg:max-xl:text-[19px] lg:max-xl:leading-[31px] [&>p+p]:mt-3">
             {leader.paragraphs.map((text, i) => (
               <p
                 key={i}
@@ -278,7 +282,7 @@ function Desk({ leader }: { leader: Leader }) {
 
         {/* at a glance */}
         {leader.facts && (
-          <aside data-fd-quote="" aria-label={`${leader.name} at a glance`} className="relative self-start border-2 border-[#26221d] bg-[#f3ebda] p-5 md:col-span-2 lg:col-span-1">
+          <aside data-fd-quote="" aria-label={`${leader.name} at a glance`} className="relative self-start border-2 border-[#26221d] bg-[#f3ebda] p-5 md:col-span-2 lg:col-span-1 lg:col-start-1 lg:row-start-2 xl:col-start-3 xl:row-start-1">
             <p className="border-b border-[#26221d] pb-2 font-typewriter text-[11px] font-bold tracking-[1.6px] text-brand-red uppercase">At a glance</p>
             <dl className="mt-1 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-1">
               {leader.facts.map((f) => (

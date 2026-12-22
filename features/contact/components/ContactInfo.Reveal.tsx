@@ -54,6 +54,10 @@ function ContactInfoReveal({ children, ...props }: ComponentPropsWithoutRef<"sec
           split = SplitText.create(title, { type: "lines,words", mask: "lines", aria: "auto" });
           head.from(split.words, { yPercent: 115, rotation: 3, duration: 0.9, stagger: 0.05, ease: "power3.out" }, 0.1);
         }
+        // a timeline's ScrollTrigger waits a tick to measure itself; measure it now, or the next trigger made
+        // in this pass measures it mid-way through its own refresh and, if it is already scrolled past, this
+        // once-only trigger kills itself there and ScrollTrigger crashes ("reading 'end'")
+        head.scrollTrigger?.refresh();
 
         /* the cards */
         all("[data-ci-item]").forEach((item, i) => {
@@ -87,6 +91,7 @@ function ContactInfoReveal({ children, ...props }: ComponentPropsWithoutRef<"sec
           }
           if (words.length) tl.fromTo(words, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.55, stagger: 0.08, ease: "power3.out" }, 0.5);
           if (link) tl.fromTo(link, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% 0% -20% 0%)", duration: 0.8, ease: "power2.inOut" }, 0.85);
+          tl.scrollTrigger?.refresh(); // measured now (see the header's)
         });
 
         /* desktop depth: the cards drift against each other */

@@ -6,6 +6,7 @@ import { BodyText, Eyebrow, HeadlineText } from "@/features/about/components/Sec
 import { floorLabel, getFloor, links } from "@/features/service-floor/constants/floors";
 import { webDesignHero } from "../constants/webDesign.constants";
 import HeroDeveloper from "./Hero.Developer";
+import { FLOOR_H1_TYPE, FLOOR_LEAD_TYPE } from "@/features/service-floor/constants/type";
 
 const FLOOR = "web-designing-and-development";
 
@@ -44,13 +45,13 @@ function HeroSection() {
 
           <Eyebrow className="mt-[17px]">{floorLabel(FLOOR)}</Eyebrow>
 
-          <h1 className="capitalize mt-[11px] text-[38px] leading-[normal] font-semibold tracking-[-1px] text-ink sm:text-[48px] xl:text-[52px]">
+          <h1 className={`mt-[11px] ${FLOOR_H1_TYPE} text-ink`}>
             <HeadlineText headline={headline} titleCase />
           </h1>
 
           <div className="mt-[26px] max-w-[540px]">
             {intro.map((text, index) => (
-              <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
+              <BodyText key={index} type={FLOOR_LEAD_TYPE} className={index > 0 ? "mt-4" : undefined}>
                 {text}
               </BodyText>
             ))}

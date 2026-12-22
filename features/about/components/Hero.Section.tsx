@@ -61,8 +61,8 @@ function HeroSection() {
           </div>
         </div>
 
-        {/* the meeting scene: beside the copy from lg, under it below */}
-        <div className="mx-auto mt-12 max-w-[660px] lg:mx-0 lg:mt-0 lg:ml-[-24px] lg:max-w-none lg:flex-1">
+        {/* the meeting scene: beside the copy from lg (held to 594px so it doesn't crowd the copy), under it below */}
+        <div className="mx-auto mt-12 max-w-[600px] lg:mx-0 lg:mt-0 lg:ml-auto lg:w-[calc(594px*var(--hs))] lg:max-w-none lg:shrink-0 lg:self-center">
           <HeroScene />
         </div>
       </Container>
