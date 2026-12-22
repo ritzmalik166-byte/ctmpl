@@ -136,7 +136,7 @@ export function FooterCounter() {
       <div className="mt-8 border-t-[3px] border-[#7d5039] bg-[#9c6a52] bg-[url(/images/website/home/who-we-are/paper-wall.jpg)] bg-size-[380px] bg-blend-multiply shadow-[inset_0_2px_0_rgba(255,220,200,0.22),inset_0_-6px_10px_rgba(40,20,10,0.25)]">
         <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-1.5 px-5 py-3 text-center font-inter text-[12.5px] leading-[18px] text-[#f6e4d6] [text-shadow:0_1px_0_rgba(50,22,10,0.55)] sm:flex-row sm:justify-between sm:px-8 sm:text-left xl:px-[88px]">
           <p>{copyright}</p>
-          <Link href="#" className="font-semibold underline underline-offset-2 transition-colors hover:text-white">
+          <Link href="/privacy-policy" className="font-semibold underline underline-offset-2 transition-colors hover:text-white">
             {privacy}
           </Link>
         </div>

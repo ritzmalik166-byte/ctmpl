@@ -17,6 +17,7 @@ import {
   influencerMarketingOffer,
   influencerMarketingReasons,
 } from "@/features/service-floor/constants/content/influencer-marketing-agency";
+import { FLOOR_MEETING_TYPE } from "@/features/service-floor/constants/type";
 
 export const metadata: Metadata = influencerMarketingMetadata;
 
@@ -30,7 +31,7 @@ export default function InfluencerMarketingPage() {
       <ReasonsSection {...influencerMarketingReasons} />
       <FaqSection {...influencerMarketingFaq} />
       <ElevatorSection current="influencer-marketing-agency" />
-      <MeetingRoomSection eyebrow={floorLabel("influencer-marketing-agency")} {...influencerMarketingCta} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("influencer-marketing-agency")} {...influencerMarketingCta} />
     </>
   );
 }

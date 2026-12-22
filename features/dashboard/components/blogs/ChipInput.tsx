@@ -54,7 +54,7 @@ export function ChipInput({
     <div
       className={cn(
         "flex min-h-11 flex-wrap items-center gap-1.5 rounded-md border bg-(color:--d-paper-2) px-2 py-1.5 transition-[border-color,box-shadow] focus-within:border-(--d-accent) focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--d-accent)_18%,transparent)]",
-        invalid ? "border-[#e05a47]" : "border-(--d-line)"
+        invalid ? "border-[#f04438]" : "border-(--d-line)"
       )}
     >
       {values.map((value, i) => (

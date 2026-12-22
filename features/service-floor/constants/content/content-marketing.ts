@@ -140,21 +140,6 @@ export const contentMarketingFaq: FaqProps = {
       answer:
         "Yes. We write content for homepages, service pages, landing pages, about us sections and other website pages. Our focus is on clear communication, natural language and relevant SEO keywords.",
     },
-    {
-      question: "Can you create content for different social media platforms?",
-      answer:
-        "Yes. We develop social media captions, post ideas, carousel content and campaign messaging. Content is planned according to the platform, target audience and communication goals.",
-    },
-    {
-      question: "What is included in an SEO content strategy?",
-      answer:
-        "An SEO content strategy typically includes keyword research, search intent analysis, competitor research, topic selection, content planning and internal linking recommendations. It helps businesses organise their content around relevant search opportunities.",
-    },
-    {
-      question: "Which businesses need content marketing services?",
-      answer:
-        "Almost every business that communicates with customers online can benefit from content marketing. Startups, real estate companies, educational institutions, healthcare brands, retailers and corporate businesses can all use content to explain their offerings and build audience trust.",
-    },
   ],
 };
 

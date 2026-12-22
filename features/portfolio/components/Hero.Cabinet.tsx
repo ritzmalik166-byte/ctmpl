@@ -518,11 +518,11 @@ function HeroCabinet({ alt }: { alt: string }) {
           <div
             data-bubble={who}
             className={cn(
-              "relative rounded-[1.1em] border-2 px-[0.95em] py-[0.6em] font-instrument text-[clamp(9px,1.95cqw,15px)] leading-[1.22] font-bold shadow-[0_8px_18px_rgb(61_41_20/0.2)]",
+              "relative rounded-[1.1em] border-2 px-[0.95em] py-[0.6em] font-inter text-[clamp(9px,1.95cqw,15px)] leading-[1.3] font-semibold tracking-[-0.2px] shadow-[0_8px_18px_rgb(61_41_20/0.2)]",
               who === "us" ? "border-[#ead9bf] bg-[#fffaf1] text-[#1b2150]" : "border-[#d9cbb2] bg-white text-ink-warm",
             )}
           >
-            <span className="mb-[0.25em] block font-typewriter text-[0.62em] tracking-[0.12em] text-terracotta-deep uppercase">{who === "us" ? "CTM team" : "Client"}</span>
+            <span className="mb-[0.25em] block font-inter text-[0.62em] font-bold tracking-[0.12em] text-terracotta-deep uppercase">{who === "us" ? "CTM team" : "Client"}</span>
             <span data-bubble-text={who}>{(cabinetTalk.find((t) => t.who === who) ?? cabinetTalk[0]).text}</span>
             <span
               className={cn(

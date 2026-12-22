@@ -17,6 +17,7 @@ import {
   digitalMarketingOffer,
   digitalMarketingReasons,
 } from "@/features/service-floor/constants/content/digital-marketing";
+import { FLOOR_MEETING_TYPE } from "@/features/service-floor/constants/type";
 
 export const metadata: Metadata = digitalMarketingMetadata;
 
@@ -31,7 +32,7 @@ export default function DigitalMarketingPage() {
       <ReasonsSection {...digitalMarketingReasons} />
       <FaqSection {...digitalMarketingFaq} />
       <ElevatorSection current="digital-marketing" />
-      <MeetingRoomSection eyebrow={floorLabel("digital-marketing")} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("digital-marketing")} />
     </>
   );
 }

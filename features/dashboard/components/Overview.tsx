@@ -1,13 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import officeBackground from "@/public/images/website/home/hero/office-background-empty.png";
 import { announceUsersChanged, USERS_CHANGED_EVENT } from "../lib/preferences";
 import { fetchUsers, setUserActive, type DashboardUser, type UsersResponse } from "../lib/usersApi";
 import { useDashboardUser } from "./DashboardContext";
-import { Avatar, Badge, Button, Card, Icon, Spinner, StatCard, Tape } from "./ui";
+import { Avatar, Badge, Button, Card, Icon, Notice, Spinner, StatCard, buttonClasses } from "./ui";
 
 function greeting(hour: number) {
   if (hour < 12) return "Good morning";
@@ -17,7 +15,7 @@ function greeting(hour: number) {
 
 const longDate = new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long" });
 
-/** Ring chart in whiteboard-marker colours: active vs pending. */
+/** Ring chart: active vs pending share of all accounts. */
 function AccessDonut({ counts }: { counts: UsersResponse["counts"] | undefined }) {
   const total = counts?.all ?? 0;
   const active = counts?.active ?? 0;
@@ -27,38 +25,38 @@ function AccessDonut({ counts }: { counts: UsersResponse["counts"] | undefined }
   const pct = total ? Math.round((active / total) * 100) : 0;
 
   const legend = [
-    { label: "Active", value: counts?.active, color: "bg-[#3e805f]" },
-    { label: "Pending", value: counts?.pending, color: "bg-[#e05a47]" },
-    { label: "Admins", value: counts?.admins, color: "bg-[#c8a252]" },
+    { label: "Active", value: counts?.active, color: "bg-[#17b26a]" },
+    { label: "Pending", value: counts?.pending, color: "bg-[#f04438]" },
+    { label: "Admins", value: counts?.admins, color: "bg-[#2e90fa]" },
   ];
 
   return (
-    <Card ledger className="p-6 pl-11">
-      <p className="font-typewriter text-[11px] font-bold tracking-[2px] text-(--d-ink-2) uppercase">Access breakdown</p>
-      <h2 className="mt-1 font-instrument text-[24px] leading-tight font-bold text-(--d-ink)">Who&apos;s in the building</h2>
-      <div className="mt-5 flex items-center gap-6">
+    <Card className="p-5 sm:p-6">
+      <h2 className="text-[15px] font-semibold text-(--d-ink)">Access breakdown</h2>
+      <p className="mt-0.5 text-[13px] text-(--d-ink-3)">Share of accounts with dashboard access</p>
+      <div className="mt-6 flex items-center gap-6">
         <div className="relative size-36 shrink-0">
           <svg viewBox="0 0 128 128" className="size-full -rotate-90">
-            <circle cx="64" cy="64" r={r} fill="none" strokeWidth="14" stroke="var(--d-line)" />
+            <circle cx="64" cy="64" r={r} fill="none" strokeWidth="12" stroke="var(--d-chip)" />
             {total > 0 && (
               <>
-                <circle cx="64" cy="64" r={r} fill="none" stroke="#e05a47" strokeWidth="14" />
-                <circle cx="64" cy="64" r={r} fill="none" stroke="#3e805f" strokeWidth="14" strokeDasharray={`${activeLen} ${c}`} className="transition-[stroke-dasharray] duration-700" />
+                <circle cx="64" cy="64" r={r} fill="none" stroke="#f04438" strokeWidth="12" opacity="0.85" />
+                <circle cx="64" cy="64" r={r} fill="none" stroke="#17b26a" strokeWidth="12" strokeLinecap="round" strokeDasharray={`${activeLen} ${c}`} className="transition-[stroke-dasharray] duration-700" />
               </>
             )}
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <span className="font-instrument text-[30px] leading-none font-bold text-(--d-ink)">{counts ? `${pct}%` : "—"}</span>
-            <span className="font-caveat text-[17px] font-bold text-(--d-ink-2)">active</span>
+            <span className="text-[26px] leading-none font-semibold tracking-[-0.02em] text-(--d-ink) tabular-nums">{counts ? `${pct}%` : "—"}</span>
+            <span className="mt-1 text-[12px] text-(--d-ink-3)">active</span>
           </div>
         </div>
-        <ul className="flex-1 space-y-3">
+        <ul className="flex-1 divide-y divide-(--d-rule)">
           {legend.map((item) => (
-            <li key={item.label} className="flex items-center justify-between gap-3 border-b border-(--d-rule) pb-2 last:border-b-0">
-              <span className="flex items-center gap-2 text-sm text-(--d-ink-2)">
-                <span className={`size-2.5 rounded-full ${item.color}`} /> {item.label}
+            <li key={item.label} className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
+              <span className="flex items-center gap-2 text-[13.5px] text-(--d-ink-2)">
+                <span className={`size-2 rounded-full ${item.color}`} /> {item.label}
               </span>
-              <span className="font-instrument text-[20px] font-bold text-(--d-ink)">{item.value ?? "—"}</span>
+              <span className="text-[15px] font-semibold text-(--d-ink) tabular-nums">{item.value ?? "—"}</span>
             </li>
           ))}
         </ul>
@@ -67,7 +65,14 @@ function AccessDonut({ counts }: { counts: UsersResponse["counts"] | undefined }
   );
 }
 
-/** The ground floor: a welcome in the office, the stats as sticky notes, and the approval queue. */
+const quickLinks = [
+  { href: "/admin-dashboard/blogs/new", label: "Write a blog", text: "Draft and publish a new story", icon: "pen" as const, adminOnly: false },
+  { href: "/admin-dashboard/blogs", label: "Manage blogs", text: "Edit, hide or feature posts", icon: "fileText" as const, adminOnly: false },
+  { href: "/admin-dashboard/enquiries", label: "Contact enquiries", text: "Leads from the website forms", icon: "inbox" as const, adminOnly: true },
+  { href: "/admin-dashboard/applications", label: "Career applications", text: "CVs sent through Careers", icon: "briefcase" as const, adminOnly: true },
+];
+
+/** Overview: greeting, the account KPIs and the approval queue. */
 export function Overview() {
   const user = useDashboardUser();
   const isAdmin = user.role === "admin";
@@ -101,58 +106,60 @@ export function Overview() {
   };
 
   const counts = data?.counts;
+  const links = quickLinks.filter((l) => !l.adminOnly || isAdmin);
 
   return (
-    <div className="space-y-8">
-      {/* welcome: a note pinned up in the office (the hero's room; lights off in dark mode) */}
-      <section className="relative overflow-hidden rounded-[4px] shadow-[0_18px_36px_-18px_var(--d-shadow)] animate-[rise-in_0.5s_ease-out]">
-        <Image src={officeBackground} alt="" fill priority sizes="(min-width: 1024px) 1100px, 100vw" className="object-cover object-[80%_100%] transition-[filter] duration-500 dark:brightness-[0.42] dark:saturate-[0.6]" />
-        {/* the lamps glow at night */}
-        <span aria-hidden="true" className="absolute top-0 right-[24%] hidden size-56 rounded-full bg-[radial-gradient(circle,rgba(255,214,140,0.45),transparent_65%)] dark:block" />
-        <span aria-hidden="true" className="absolute top-0 right-[6%] hidden size-48 rounded-full bg-[radial-gradient(circle,rgba(255,214,140,0.35),transparent_65%)] dark:block" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(252,239,230,0.85)_0%,rgba(252,239,230,0.35)_55%,transparent_80%)] dark:bg-[linear-gradient(90deg,rgba(28,26,29,0.85)_0%,rgba(28,26,29,0.4)_55%,transparent_80%)]" />
-
-        <div className="relative flex flex-col gap-6 p-5 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-          <Card ledger tape className="max-w-[520px] rotate-[-0.8deg] pt-7 pr-6 pb-6 pl-11">
-            <p className="flex items-center gap-2 font-typewriter text-[11px] font-bold tracking-[2px] text-(--d-ink-2) uppercase">
-              <Icon name="sparkles" className="size-3.5 text-(--d-accent)" />
+    <div className="space-y-6 animate-[rise-in_0.4s_ease-out] lg:space-y-8">
+      {/* welcome */}
+      <section className="relative overflow-hidden rounded-2xl bg-[#0f0f12] px-6 py-7 text-white shadow-[0_12px_32px_-12px_rgba(16,24,40,0.35)] ring-1 ring-black/5 sm:px-8 sm:py-9 dark:ring-white/[0.07]">
+        <span aria-hidden="true" className="absolute -top-32 -right-20 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(236,115,70,0.35),transparent_65%)]" />
+        <span aria-hidden="true" className="absolute -bottom-40 left-1/3 size-[360px] rounded-full bg-[radial-gradient(circle,rgba(46,144,250,0.14),transparent_65%)]" />
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[36px_36px] [mask-image:linear-gradient(90deg,transparent,black_60%)]"
+        />
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-[560px]">
+            <p className="flex items-center gap-2 text-[13px] font-medium text-[#a5a5b0]">
+              <Icon name="sparkles" className="size-4 text-[#ec7346]" />
               {today || "Today"}
             </p>
-            <h1 className="mt-2 font-instrument text-[30px] leading-[1.08] font-bold tracking-[-0.5px] text-(--d-ink) sm:text-[38px]">
-              {hello}, {user.name.split(" ")[0]}.
+            <h1 className="mt-3 text-[28px] leading-[1.15] font-semibold tracking-[-0.025em] sm:text-[34px]">
+              {hello}, {user.name.split(" ")[0]}
             </h1>
-            <p className="mt-2 font-serif-roman text-[18px] leading-snug text-(--d-ink-2) sm:text-[19px]">
+            <p className="mt-2 text-[15px] leading-relaxed text-[#b4b4be]">
               {isAdmin
                 ? counts?.pending
-                  ? `${counts.pending} new ${counts.pending === 1 ? "person is" : "people are"} waiting at reception for your approval.`
-                  : "The reception is quiet. Nobody is waiting for approval."
-                : "Your desk is ready. New floors will open here as they're built."}
+                  ? `${counts.pending} new ${counts.pending === 1 ? "sign-up is" : "sign-ups are"} waiting for your approval.`
+                  : "You're all caught up. No sign-ups are waiting for approval."
+                : "Here's your workspace. Jump back into the blog from the shortcuts below."}
             </p>
-            {isAdmin && (
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              {isAdmin && (
+                <Link href="/admin-dashboard/users" className={buttonClasses("primary", "md")}>
+                  {counts?.pending ? "Review requests" : "Manage users"}
+                  <Icon name="arrowRight" className="size-4" />
+                </Link>
+              )}
               <Link
-                href="/admin-dashboard/users"
-                className="mt-5 inline-flex h-10 items-center gap-2 rounded-full bg-[linear-gradient(100deg,var(--d-accent)_50%,var(--d-accent-deep)_50.3%)] px-5 text-sm font-bold text-white shadow-[0_6px_12px_-4px_var(--d-shadow)] transition hover:-translate-y-0.5"
+                href="/admin-dashboard/blogs/new"
+                className="inline-flex h-9.5 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] px-4 text-[14px] font-semibold text-white transition hover:bg-white/[0.12]"
               >
-                {counts?.pending ? "Review requests" : "Open the staff register"}
-                <Icon name="plane" className="size-4" />
+                <Icon name="plus" className="size-4" />
+                New blog
               </Link>
-            )}
-            <p className="mt-4 font-caveat text-[24px] leading-none font-bold text-[#3b3a6b] dark:text-[#a9b4e8]">— Team CTM</p>
-          </Card>
+            </div>
+          </div>
 
-          {/* who's waiting: a visitor pass of faces */}
           {isAdmin && data && data.pending.length > 0 && (
-            <div className="relative w-fit rotate-[2deg] self-start bg-[#fbe9a6] px-4 pt-5 pb-4 text-[#4a3b17] shadow-[0_10px_16px_-8px_rgba(64,41,20,0.5)] lg:self-center dark:brightness-[0.92]">
-              <Tape className="w-14" />
-              <p className="font-caveat text-[20px] font-bold">Waiting at reception</p>
-              <div className="mt-2 flex -space-x-2">
+            <div className="w-fit rounded-xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur">
+              <p className="text-[12.5px] font-medium text-[#a5a5b0]">Waiting for approval</p>
+              <div className="mt-3 flex -space-x-2">
                 {data.pending.slice(0, 4).map((u) => (
-                  <Avatar key={u.id} name={u.name} />
+                  <Avatar key={u.id} name={u.name} className="ring-2 ring-[#0f0f12]" />
                 ))}
                 {data.counts.pending > 4 && (
-                  <span className="flex size-10 items-center justify-center rounded-md border-2 border-white bg-[#e05a47] font-instrument text-[15px] font-bold text-white">
-                    +{data.counts.pending - 4}
-                  </span>
+                  <span className="flex size-10 items-center justify-center rounded-full bg-[#ec7346] text-[13px] font-semibold text-white ring-2 ring-[#0f0f12]">+{data.counts.pending - 4}</span>
                 )}
               </div>
             </div>
@@ -162,27 +169,27 @@ export function Overview() {
 
       {isAdmin && (
         <>
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 xl:grid-cols-4">
-            <StatCard label="Everyone on the register" value={counts?.all} icon="users" tone="yellow" hint="All sign-ups" total={counts?.all} />
-            <StatCard label="Active passes" value={counts?.active} total={counts?.all} icon="userCheck" tone="green" />
-            <StatCard label="Waiting at reception" value={counts?.pending} total={counts?.all} icon="clock" tone="pink" />
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+            <StatCard label="Total accounts" value={counts?.all} icon="users" tone="yellow" hint="All sign-ups" total={counts?.all} />
+            <StatCard label="Active" value={counts?.active} total={counts?.all} icon="userCheck" tone="green" />
+            <StatCard label="Pending approval" value={counts?.pending} total={counts?.all} icon="clock" tone="pink" />
             <StatCard label="Admins" value={counts?.admins} total={counts?.all} icon="shield" tone="blue" />
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[400px_minmax(0,1fr)]">
+          <div className="grid gap-4 sm:gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
             <AccessDonut counts={counts} />
 
-            <Card ledger className="overflow-hidden">
-              <div className="flex items-center justify-between gap-3 border-b-2 border-(--d-line) py-4 pr-5 pl-11">
+            <Card className="overflow-hidden">
+              <div className="flex items-center justify-between gap-3 border-b border-(--d-line) px-5 py-4">
                 <div>
-                  <p className="flex items-center gap-2 font-typewriter text-[11px] font-bold tracking-[2px] text-(--d-ink-2) uppercase">
+                  <h2 className="flex items-center gap-2 text-[15px] font-semibold text-(--d-ink)">
                     Approval queue
                     {!!counts?.pending && <Badge tone="amber">{counts.pending} waiting</Badge>}
-                  </p>
-                  <h2 className="mt-1 font-instrument text-[22px] leading-tight font-bold text-(--d-ink)">Approve new sign-ups</h2>
+                  </h2>
+                  <p className="mt-0.5 text-[13px] text-(--d-ink-3)">Newest sign-ups that need access</p>
                 </div>
-                <Link href="/admin-dashboard/users" className="inline-flex items-center gap-1 border-b-2 border-[#b84530] pb-0.5 text-sm font-medium text-(--d-ink) hover:text-[#b84530]">
-                  View all <Icon name="arrowRight" className="size-4" />
+                <Link href="/admin-dashboard/users" className={buttonClasses("secondary", "sm")}>
+                  View all <Icon name="arrowRight" className="size-3.5" />
                 </Link>
               </div>
               {!data && (
@@ -190,24 +197,21 @@ export function Overview() {
                   <Spinner />
                 </div>
               )}
-              {data && data.pending.length === 0 && (
-                <div className="px-5 py-12 pl-11 text-center">
-                  <Badge tone="green" className="px-3 py-1.5 text-[14px]">
-                    All clear
-                  </Badge>
-                  <p className="mt-3 font-caveat text-[22px] font-bold text-(--d-ink-2)">Nobody&apos;s waiting. Nice work.</p>
-                </div>
-              )}
-              <ul>
+              {data && data.pending.length === 0 && <Notice icon="check" title="All clear" text="Nobody is waiting for approval right now." />}
+              <ul className="divide-y divide-(--d-rule)">
                 {data?.pending.map((u) => (
-                  <li key={u.id} className="flex items-center gap-3 border-b border-(--d-rule) py-3 pr-5 pl-11 transition last:border-b-0 hover:bg-(color:--d-hover)">
+                  <li key={u.id} className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-(color:--d-hover)">
                     <Avatar name={u.name} />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-(--d-ink)">{u.name}</p>
-                      <p className="truncate text-xs text-(--d-ink-2)">{u.email}</p>
+                      <p className="truncate text-[14px] font-medium text-(--d-ink)">{u.name}</p>
+                      <p className="truncate text-[13px] text-(--d-ink-3)">{u.email}</p>
                     </div>
-                    <Button size="sm" variant="success" disabled={approving === u.id} onClick={() => void approve(u)} className="min-w-[92px]">
-                      {approving === u.id ? <Spinner /> : "Approve"}
+                    <Button size="sm" variant="secondary" disabled={approving === u.id} onClick={() => void approve(u)} className="min-w-[88px]">
+                      {approving === u.id ? <Spinner /> : (
+                        <>
+                          <Icon name="check" className="size-3.5 text-[#17b26a]" /> Approve
+                        </>
+                      )}
                     </Button>
                   </li>
                 ))}
@@ -216,6 +220,28 @@ export function Overview() {
           </div>
         </>
       )}
+
+      <section>
+        <h2 className="mb-3 text-[15px] font-semibold text-(--d-ink)">Shortcuts</h2>
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="group flex items-center gap-3.5 rounded-xl border border-(--d-line) bg-(color:--d-paper) p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition hover:border-(--d-line-strong) hover:shadow-[0_4px_12px_-2px_rgba(16,24,40,0.08)]"
+            >
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-(--d-line) bg-(color:--d-paper-2) text-(--d-ink-2) transition-colors group-hover:text-(--d-accent)">
+                <Icon name={l.icon} className="size-[18px]" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[14px] font-semibold text-(--d-ink)">{l.label}</span>
+                <span className="block text-[12.5px] leading-snug text-(--d-ink-3)">{l.text}</span>
+              </span>
+              <Icon name="arrowRight" className="size-4 text-(--d-ink-3) transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

@@ -7,7 +7,9 @@ public/images/website/contact/desk/:
   head.webp      the head, brows painted out, fading out into the neck/collar
   brows.webp     both brows
   lid-{l,r}-{half,closed}.webp   a half-shut and a shut upper lid per eye
-  mouth-{closed,small,mid,wide}.webp  lip-sync visemes warped from the painted smile
+  mouth-{closed,small,mid,open,wide,oo}.webp  lip-sync visemes warped from the painted smile
+                 (open/wide/oo: the jaw drops, the upper lip relaxes over the teeth, a dark
+                 mouth with the tongue in it, tapering into the corners)
   fingers.webp   her left hand's fingers on the keys (they tap while she types)
 
 Every piece is drawn in the creative's own pixels (see BOXES printed at the end).
@@ -365,17 +367,107 @@ def jaw_open(d, pinch=0.0, close=0.0):
     return out
 
 
+MOUTH_DARK = np.array([30, 9, 12], np.float32)  # deep in the mouth, under the teeth
+MOUTH_BACK = np.array([66, 20, 26], np.float32)  # lower down, toward the tongue
+TONGUE = np.array([156, 72, 78], np.float32)
+TONGUE_LIT = np.array([182, 98, 100], np.float32)
+
+
+def speak(d, ul=0.0, pinch=0.0):
+    """An open mouth while talking. The opening runs corner to corner (it tapers to nothing at
+    each corner, as a mouth does). The lower lip drops by d px at the middle and the chin goes
+    with it (60%). The upper lip relaxes down over the teeth by ul px, so less of the painted
+    smile's teeth shows. Inside, it is dark under the teeth and lighter low down, where the tongue
+    rounds up in the middle; the corners are in shadow. pinch pulls the corners in (an "oo")."""
+    xs_abs = np.arange(PW, dtype=np.float32) + px0
+    cl, cr = lo + mx0 - 1.5, hi + mx0 + 1.5  # the mouth's corners
+    uu = np.clip((xs_abs - cl) / (cr - cl), 0, 1)
+    # skewed toward the middle of the teeth (the mouth is seen in three quarters)
+    prof = np.sin(np.pi * uu) ** 0.85
+    lip_p = prof * d
+    chin_p = col_profile(xs_abs, 46) * d * 0.6
+    ci = np.clip(np.round(xs_abs - mx0).astype(int), 0, w - 1)
+    inmouth = (xs_abs - mx0 >= 0) & (xs_abs - mx0 < w)
+    gapw = np.where(inmouth, gap_f[ci], 0)
+    gb = gap_bottom(xs_abs)  # top of the lower lip
+    tt = gb - gapw  # the upper lip's edge (top of the teeth)
+    up_p = np.minimum(prof * ul, gapw * 0.45)
+
+    s = np.arange(PH, dtype=np.float32)[:, None]
+    t1 = np.clip((s - LIP_BOTTOM) / (CHIN - LIP_BOTTOM), 0, 1)
+    t2 = np.clip((s - CHIN) / (NECK - CHIN), 0, 1)
+    lower = np.where(s < LIP_BOTTOM, lip_p[None, :], np.where(s < CHIN, lip_p * (1 - t1) + chin_p * t1, chin_p * (1 - t2)))
+    A = np.where(s >= gb[None, :] - 0.5, lower, 0)
+    # the upper lip slides down over the teeth: full at its edge, easing out 9 px up, and the
+    # teeth under it squeeze (their bottom edge stays)
+    UL_SPAN = 9.0
+    ramp_up = np.clip((s - (tt[None, :] - UL_SPAN)) / UL_SPAN, 0, 1)
+    ramp_teeth = np.clip((gb[None, :] - s) / np.maximum(gapw[None, :], 1e-3), 0, 1)
+    A = A + np.where(s < tt[None, :], up_p[None, :] * ramp_up, np.where(s < gb[None, :] - 0.5, up_p[None, :] * ramp_teeth, 0))
+
+    sy = np.zeros((PH, PW), np.float32)
+    for c in range(PW):
+        f = np.maximum.accumulate(np.arange(PH, dtype=np.float32) + A[:, c])
+        sy[:, c] = np.interp(np.arange(PH), f, np.arange(PH, dtype=np.float32))
+    sx = gx.copy()
+    if pinch:
+        bump = np.clip(1 - ((gx - CX) / 46) ** 2, 0, 1)
+        vy = np.clip(1 - np.abs(gy - (gb.mean() - 2)) / 22, 0, 1)
+        sx = CX + (gx - CX) * (1 + pinch * bump * vy)
+    out = remap(sx, sy)
+
+    # the inside of the mouth, painted over the opened rows (anti-aliased at both edges)
+    mid_x = CX
+    half_w = (cr - cl) / 2
+    row = int(np.clip(round(gb.mean()), 0, PH - 1))
+    cols = np.arange(PW, dtype=np.float32)
+    for c in range(PW):
+        # after a pinch the opening sits where the remap took it from
+        sc = float(sx[row, c])
+        h = float(np.interp(sc, cols, lip_p))
+        if h < 0.25:
+            continue
+        top = float(np.interp(sc, cols, gb))
+        pc = float(np.interp(sc, cols, prof))
+        v = (sc - mid_x) / half_w
+        for r in range(int(np.floor(top)), int(np.ceil(top + h)) + 1):
+            if r < 0 or r >= PH:
+                continue
+            cov = min(np.clip(r + 1 - top, 0, 1), np.clip(top + h - r, 0, 1))
+            if cov <= 0:
+                continue
+            t = np.clip((r + 0.5 - top) / h, 0, 1)
+            col = MOUTH_DARK * (1 - t) + MOUTH_BACK * t
+            # the tongue: rounds up in the middle, its top lit
+            t_top = 0.5 + 0.45 * min(1, v * v * 1.6)
+            if t > t_top and abs(v) < 0.8:
+                k = np.clip((t - t_top) * h / 1.2, 0, 1)  # a soft 1 px edge
+                tc = TONGUE_LIT if t - t_top < 0.22 else TONGUE
+                col = col * (1 - k) + tc * k
+            # the corners fall into shadow
+            col = col * (0.55 + 0.45 * pc)
+            out[r, c, :3] = out[r, c, :3] * (1 - cov) + col * cov
+            out[r, c, 3] = max(out[r, c, 3], 255 * cov)
+        # a soft shadow from the upper lip on the teeth' top row
+        upc = float(np.interp(sc, cols, up_p))
+        if upc > 0.2:
+            r = int(np.floor(float(np.interp(sc, cols, tt)) + upc))
+            if 0 <= r < PH:
+                out[r, c, :3] *= 0.86
+    return out
+
+
 VISEMES = {
-    "closed": dict(d=0.0, close=1.0),
-    "small": dict(d=0.0, close=0.6),
-    "mid": dict(d=0.0, close=0.3),
-    "open": dict(d=3.4),
-    "wide": dict(d=5.6),
-    "oo": dict(d=1.2, pinch=0.16, close=0.0),
+    "closed": lambda: jaw_open(d=0.0, close=1.0),
+    "small": lambda: jaw_open(d=0.0, close=0.6),
+    "mid": lambda: jaw_open(d=0.0, close=0.3),
+    "open": lambda: speak(3.2, ul=1.2),
+    "wide": lambda: speak(5.4, ul=2.0),
+    "oo": lambda: speak(2.0, ul=1.6, pinch=0.16),
 }
-for name, kw in VISEMES.items():
+for name, make in VISEMES.items():
     full = np.zeros((H, W, 4), np.float32)
-    full[py0:py1, px0:px1] = jaw_open(**kw)
+    full[py0:py1, px0:px1] = make()
     save(f"mouth-{name}", full, PB)
 
 # the head layer (brows painted out), fading out into the neck and collar

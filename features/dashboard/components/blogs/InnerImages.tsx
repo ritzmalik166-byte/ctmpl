@@ -102,7 +102,7 @@ export function InnerImages({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-typewriter text-[11px] font-bold tracking-[1.4px] text-(--d-ink-2) uppercase">Upload to</span>
+        <span className="text-[11px] font-semibold tracking-[0.05em] text-(--d-ink-2) uppercase">Upload to</span>
         <div role="radiogroup" aria-label="Story image storage" className="flex gap-1 rounded-full bg-(color:--d-chip) p-1">
           {(["server", "cloud"] as const).map((s) => (
             <button
@@ -149,7 +149,7 @@ export function InnerImages({
           <span className="block text-[14px] font-semibold text-(--d-ink)">
             {uploading ? `Uploading ${uploading} image${uploading > 1 ? "s" : ""}…` : slug ? "Upload story images" : "Add a title first"}
           </span>
-          <span className="block font-typewriter text-[11px] text-(--d-ink-3)">JPG / WEBP · max 600 KB each · you can pick several</span>
+          <span className="block tabular-nums text-[11px] text-(--d-ink-3)">JPG / WEBP · max 600 KB each · you can pick several</span>
         </span>
       </button>
 
@@ -173,19 +173,19 @@ export function InnerImages({
                     {image.usedBy && (
                       <span
                         className={cn(
-                          "shrink-0 rounded px-1.5 py-px font-typewriter text-[9px] font-bold tracking-[1px] uppercase",
-                          isCover ? "bg-[#fbe9a6] text-[#5a4716]" : "bg-[#d6ecd2] text-[#1f5a32]"
+                          "shrink-0 rounded px-1.5 py-px text-[9px] font-semibold tracking-[0.05em] uppercase",
+                          isCover ? "bg-[#fffaeb] text-[#b54708] dark:bg-[#f79009]/12 dark:text-[#fdb022]" : "bg-[#ecfdf3] text-[#067647] dark:bg-[#17b26a]/12 dark:text-[#47cd89]"
                         )}
                       >
                         {isCover ? "Banner" : "In story"}
                       </span>
                     )}
-                    <span className="ml-auto shrink-0 font-typewriter text-[10px] text-(--d-ink-3)">
+                    <span className="ml-auto shrink-0 tabular-nums text-[10px] text-(--d-ink-3)">
                       {image.storage === "cloud" ? "☁ " : ""}
                       {formatBytes(image.size)}
                     </span>
                   </div>
-                  <p className="mt-0.5 truncate font-typewriter text-[11px] text-(--d-ink-3)" title={link}>
+                  <p className="mt-0.5 truncate tabular-nums text-[11px] text-(--d-ink-3)" title={link}>
                     {link}
                   </p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -194,7 +194,7 @@ export function InnerImages({
                       onClick={() => void copy(image)}
                       className="flex h-7 cursor-pointer items-center gap-1 rounded-full bg-(color:--d-paper) px-2.5 text-[12px] font-bold text-(--d-ink-2) shadow-[inset_0_0_0_1px_var(--d-line)] transition hover:text-(--d-accent)"
                     >
-                      <Icon name={copied === image.url ? "check" : "copy"} className={cn("size-3.5", copied === image.url && "text-[#3e805f]")} />
+                      <Icon name={copied === image.url ? "check" : "copy"} className={cn("size-3.5", copied === image.url && "text-[#17b26a]")} />
                       {copied === image.url ? "Copied" : "Copy link"}
                     </button>
                     <button
@@ -211,7 +211,7 @@ export function InnerImages({
                         disabled={deleting === image.url}
                         aria-label={`Delete ${image.name}`}
                         title="Delete this image"
-                        className="ml-auto flex size-7 cursor-pointer items-center justify-center rounded-full text-(--d-ink-3) transition hover:bg-[#e05a47]/10 hover:text-[#e05a47]"
+                        className="ml-auto flex size-7 cursor-pointer items-center justify-center rounded-full text-(--d-ink-3) transition hover:bg-[#f04438]/10 hover:text-[#f04438]"
                       >
                         {deleting === image.url ? <Spinner className="size-3" /> : <Icon name="trash" className="size-3.5" />}
                       </button>

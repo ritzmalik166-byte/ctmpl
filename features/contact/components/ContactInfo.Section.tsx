@@ -51,7 +51,8 @@ function ContactInfoSection() {
           {cards.map((card) => {
             const [label, arrow] = splitArrow(card.link.label);
             return (
-              <li key={card.title} data-ci-item className="group/card relative wide-zoom lg:w-[396px]">
+              // on tablets (2 columns) the email card is left alone on the second row: it takes the full width there
+              <li key={card.title} data-ci-item className={cn("group/card relative wide-zoom lg:w-[396px]", card.kind === "email" && "md:max-lg:col-span-2")}>
                 <div data-ci-card>
                   <div
                     className={cn(

@@ -5,6 +5,9 @@ export const startConversationCopy = {
   intro: "Fill in the request and the sign on the door flips to yours. Someone from the team will call or write within a working day.",
   formTitle: "Meeting request",
   submit: "Book the room",
+  requestingCode: "Sending your code…",
+  verify: "Verify & book the room",
+  checking: "Checking the code…",
   sending: "Booking the room…",
   /** The note clipped on once the request is taken in. */
   booked: {
@@ -44,7 +47,7 @@ export type BookingField = {
 /** The meeting request's fields, in order. */
 export const bookingFields: BookingField[] = [
   { name: "name", label: "Name", type: "text", placeholder: "e.g. Vikram Sharma", required: true, autoComplete: "name" },
-  { name: "phone", label: "Phone", type: "tel", placeholder: "e.g. +91 98765 43210", required: true, autoComplete: "tel" },
+  { name: "phone", label: "Phone", type: "tel", placeholder: "e.g. 98765 43210", required: true, autoComplete: "tel" },
   { name: "email", label: "Email", type: "email", placeholder: "e.g. vikram@company.com", required: true, autoComplete: "email" },
   { name: "message", label: "Message", type: "text", placeholder: "Tell us a little about your project", required: true },
 ];

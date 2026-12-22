@@ -157,21 +157,6 @@ export const radioFaq: FaqProps = {
       answer:
         "FM radio advertising rates depend on the station, location, time slot, commercial duration and number of plays. Contact our team with your requirements to receive a customised media plan and estimated costs.",
     },
-    {
-      question: "Do you provide radio commercial production?",
-      answer:
-        "Yes. We manage radio commercial production, including concept development, scriptwriting, voice selection, studio recording, background music, sound effects and final audio mixing.",
-    },
-    {
-      question: "Can you plan radio advertising campaigns across India?",
-      answer:
-        "Yes. We help brands plan campaigns across multiple Indian cities by identifying suitable radio stations, understanding regional audiences and coordinating media bookings.",
-    },
-    {
-      question: "How do I choose the right FM radio station for advertising?",
-      answer:
-        "The right station depends on your target audience, campaign location, language, listening preferences and advertising budget. Our media planning team helps you identify suitable stations and advertising time slots.",
-    },
   ],
 };
 

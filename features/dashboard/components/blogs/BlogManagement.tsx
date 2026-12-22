@@ -17,7 +17,7 @@ import {
   type Pagination,
 } from "../../lib/blogsApi";
 import { useDashboardUser } from "../DashboardContext";
-import { Badge, Button, Card, ConfirmDialog, Icon, PageHeader, StatCard, Switch, Tape, Toast, buttonClasses, inputClass, useToast } from "../ui";
+import { Badge, Button, Card, ConfirmDialog, Icon, PageHeader, StatCard, Switch, Toast, buttonClasses, inputClass, useToast, tabClass, tabCountClass, tabListClass } from "../ui";
 import { BlogThumb } from "./BlogThumb";
 
 export const BLOGS_HOME = "/admin-dashboard/blogs";
@@ -28,9 +28,9 @@ const VIEW_KEY = "ctm-dash-blog-layout";
 
 const TABS: { view: BlogView; label: string; tab: string; count: keyof BlogCounts }[] = [
   { view: "all", label: "All", tab: "border-[#d16a42]", count: "all" },
-  { view: "live", label: "Live", tab: "border-[#3e805f]", count: "live" },
+  { view: "live", label: "Live", tab: "border-[#17b26a]", count: "live" },
   { view: "drafts", label: "Drafts", tab: "border-[#2b6391]", count: "drafts" },
-  { view: "hidden", label: "Hidden", tab: "border-[#e05a47]", count: "hidden" },
+  { view: "hidden", label: "Hidden", tab: "border-[#f04438]", count: "hidden" },
   { view: "trending", label: "Trending", tab: "border-[#b98b29]", count: "trending" },
 ];
 
@@ -50,10 +50,10 @@ export function BlogStamps({ blog, compact }: { blog: Pick<DashboardBlog, "blogS
         <Badge tone="blue">Draft</Badge>
       )}
       {!compact && blog.blogStatus === "draft" && blog.isActive && (
-        <span className="font-typewriter text-[10px] font-bold tracking-[1px] text-(--d-ink-3) uppercase">goes live when published</span>
+        <span className="text-[11px] font-semibold tracking-[0.05em] text-(--d-ink-3) uppercase">goes live when published</span>
       )}
       {blog.isTrending && (
-        <Badge tone="brass" className="rotate-[2deg]">
+        <Badge tone="brass">
           ★ Trending
         </Badge>
       )}
@@ -64,7 +64,7 @@ export function BlogStamps({ blog, compact }: { blog: Pick<DashboardBlog, "blogS
 function IconButton({ label, onClick, disabled, active, tone = "accent", children }: { label: string; onClick: () => void; disabled?: boolean; active?: boolean; tone?: "accent" | "danger" | "brass"; children: React.ReactNode }) {
   const tones = {
     accent: "hover:bg-(color:--d-hover) hover:text-(--d-accent)",
-    danger: "hover:bg-[#e05a47]/10 hover:text-[#e05a47]",
+    danger: "hover:bg-[#f04438]/10 hover:text-[#f04438]",
     brass: "hover:bg-[#b98b29]/12 hover:text-[#a8852f]",
   };
   return (
@@ -143,7 +143,7 @@ function ListSkeleton() {
   return (
     <div>
       {Array.from({ length: 5 }, (_, i) => (
-        <div key={i} className="flex items-center gap-4 border-b border-(--d-rule) py-4 pr-5 pl-11 last:border-b-0">
+        <div key={i} className="flex items-center gap-4 border-b border-(--d-rule) py-4 pr-5 pl-5 last:border-b-0">
           <span className="h-14 w-20 animate-pulse rounded bg-(color:--d-chip)" />
           <div className="flex-1 space-y-2">
             <span className="block h-3.5 w-2/3 max-w-[340px] animate-pulse rounded bg-(color:--d-chip)" />
@@ -277,7 +277,7 @@ export function BlogManagement() {
   return (
     <div className="space-y-8">
       <PageHeader
-        eyebrow="Editorial desk"
+        eyebrow="Content"
         title="Blogs"
         description="Write, publish and look after every story on the website, all from one desk."
         actions={
@@ -295,10 +295,10 @@ export function BlogManagement() {
       />
 
       <div className="grid grid-cols-2 gap-4 sm:gap-6 xl:grid-cols-4">
-        <StatCard label="Stories on file" value={counts?.all} total={counts?.all} icon="fileText" tone="yellow" hint="Drafts + published" onClick={() => pickView("all")} />
-        <StatCard label="Live on the site" value={counts?.live} total={counts?.all} icon="globe" tone="green" hint={counts ? `${counts.all ? Math.round((counts.live / counts.all) * 100) : 0}% of all stories` : undefined} onClick={() => pickView("live")} />
-        <StatCard label="Drafts in progress" value={counts?.drafts} total={counts?.all} icon="pen" tone="blue" hint={counts ? `${counts.drafts} waiting to publish` : undefined} onClick={() => pickView("drafts")} />
-        <StatCard label="Hidden from site" value={counts?.hidden} total={counts?.all} icon="eyeOff" tone="pink" hint="Switched off" onClick={() => pickView("hidden")} />
+        <StatCard label="Total posts" value={counts?.all} total={counts?.all} icon="fileText" tone="yellow" hint="Drafts + published" onClick={() => pickView("all")} />
+        <StatCard label="Live" value={counts?.live} total={counts?.all} icon="globe" tone="green" hint={counts ? `${counts.all ? Math.round((counts.live / counts.all) * 100) : 0}% of all stories` : undefined} onClick={() => pickView("live")} />
+        <StatCard label="Drafts" value={counts?.drafts} total={counts?.all} icon="pen" tone="blue" hint={counts ? `${counts.drafts} waiting to publish` : undefined} onClick={() => pickView("drafts")} />
+        <StatCard label="Hidden" value={counts?.hidden} total={counts?.all} icon="eyeOff" tone="pink" hint="Switched off" onClick={() => pickView("hidden")} />
       </div>
 
       <section>
@@ -306,13 +306,13 @@ export function BlogManagement() {
           <div className="flex flex-wrap items-end gap-3">
             <label className="relative flex min-w-0 basis-full items-end sm:max-w-[340px] sm:flex-1 sm:basis-auto">
               <span className="sr-only">Search by title</span>
-              <Icon name="search" className="absolute bottom-[10px] left-0.5 size-4 text-(--d-ink-3)" />
+              <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-(--d-ink-3)" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by title"
-                className="h-[40px] w-full border-b-[1.5px] border-[#8fb3d9] bg-transparent pl-7 font-caveat text-[21px] font-bold text-(--d-ink) outline-none placeholder:font-normal placeholder:text-(--d-ink-3) focus:border-(--d-accent)"
+                className={cn(inputClass, "h-10 pl-9 text-[14px]")}
               />
             </label>
             {categories.length > 0 && (
@@ -355,7 +355,7 @@ export function BlogManagement() {
             </div>
           </div>
         </div>
-        <div role="tablist" aria-label="Filter blogs" className="flex gap-1.5 overflow-x-auto [scrollbar-width:none]">
+        <div role="tablist" aria-label="Filter blogs" className={tabListClass}>
           {TABS.map((tab) => {
             const selected = view === tab.view;
             const count = counts?.[tab.count];
@@ -366,21 +366,18 @@ export function BlogManagement() {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => pickView(tab.view)}
-                className={cn(
-                  "flex shrink-0 cursor-pointer items-center gap-2 rounded-t-lg border-t-[3px] px-4 pt-2.5 pb-2 font-typewriter text-[11px] font-bold tracking-[1.4px] uppercase transition-colors",
-                  selected ? cn("bg-(color:--d-paper) text-(--d-ink) shadow-[0_-4px_10px_-6px_var(--d-shadow)]", tab.tab) : "border-transparent bg-(color:--d-chip) text-(--d-ink-3) hover:text-(--d-ink)"
-                )}
+                className={tabClass(selected)}
               >
                 {tab.label}
-                {count !== undefined && <span className="rounded-full bg-(color:--d-paper-2) px-1.5 py-0.5 text-[10px] tracking-normal text-(--d-ink-2)">{count}</span>}
+                {count !== undefined && <span className={tabCountClass(selected)}>{count}</span>}
               </button>
             );
           })}
         </div>
 
         {error && !loading ? (
-          <Card ledger className="rounded-tl-none px-6 py-12 text-center">
-            <p role="alert" className="font-caveat text-[22px] font-bold text-[#c7412f]">
+          <Card className="mt-4 overflow-hidden px-6 py-12 text-center">
+            <p role="alert" className="text-[15px] font-medium text-[#d92d20]">
               {error}
             </p>
             <Button size="sm" className="mt-3" onClick={refresh}>
@@ -388,17 +385,16 @@ export function BlogManagement() {
             </Button>
           </Card>
         ) : !data && loading ? (
-          <Card ledger className="rounded-tl-none">
+          <Card className="mt-4 overflow-hidden">
             <ListSkeleton />
           </Card>
         ) : blogs.length === 0 ? (
-          <Card ledger className="rounded-tl-none px-6 py-16 pl-11 text-center">
-            <div className="relative mx-auto w-fit rotate-[-1.5deg] bg-[#fbe9a6] px-7 pt-7 pb-5 text-[#4a3b17] shadow-[0_10px_16px_-8px_rgba(64,41,20,0.45)]">
-              <Tape className="w-14" />
-              <p className="font-caveat text-[26px] leading-tight font-bold">
+          <Card className="mt-4 overflow-hidden px-6 py-16 pl-5 text-center">
+            <div className="mx-auto w-fit">
+              <p className="text-[16px] leading-snug font-semibold text-(--d-ink)">
                 {filtered ? "No stories match that." : view === "all" ? "The desk is clear." : `Nothing in “${TABS.find((t) => t.view === view)?.label}”.`}
               </p>
-              <p className="mt-1 font-caveat text-[19px]">{filtered ? "Try another title or category." : "Your first story is one click away."}</p>
+              <p className="mt-1 text-[14px] text-(--d-ink-2)">{filtered ? "Try another title or category." : "Your first story is one click away."}</p>
             </div>
             {!filtered && (
               <Link href={`${BLOGS_HOME}/new`} className={buttonClasses("primary", "md", "mt-6")}>
@@ -408,13 +404,13 @@ export function BlogManagement() {
             )}
           </Card>
         ) : layout === "list" ? (
-          <Card ledger className={cn("rounded-tl-none transition-opacity", loading && "opacity-60")}>
+          <Card className={cn("mt-4 overflow-hidden transition-opacity", loading && "opacity-60")}>
             {/* tablet / desktop table */}
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b-2 border-(--d-line) font-typewriter text-[10px] font-bold tracking-[1.6px] text-(--d-ink-2) uppercase">
-                    <th className="py-4 pr-3 pl-11">Story</th>
+                  <tr className="border-b border-(--d-line) text-[11px] font-semibold tracking-[0.05em] text-(--d-ink-2) uppercase">
+                    <th className="py-4 pr-3 pl-5">Story</th>
                     <th className="hidden px-3 py-4 xl:table-cell">Category</th>
                     <th className="px-3 py-4">Status</th>
                     <th className="hidden px-3 py-4 text-right 2xl:table-cell">Views</th>
@@ -425,12 +421,12 @@ export function BlogManagement() {
                 <tbody>
                   {blogs.map((blog) => (
                     <tr key={blog.id} className="group border-b border-(--d-rule) transition-colors last:border-b-0 hover:bg-(color:--d-hover)">
-                      <td className="py-3 pr-3 pl-11">
+                      <td className="py-3 pr-3 pl-5">
                         <Link href={editHref(blog)} className="flex min-w-0 items-center gap-3.5">
-                          <BlogThumb src={blog.image} className="h-14 w-20 shrink-0 rounded-[3px] shadow-[0_2px_5px_var(--d-shadow)] ring-2 ring-white dark:ring-[#3a353a]" />
+                          <BlogThumb src={blog.image} className="h-14 w-20 shrink-0 rounded-lg shadow-[0_2px_5px_var(--d-shadow)] ring-2 ring-white dark:ring-[#3a353a]" />
                           <span className="min-w-0">
                             <span className="line-clamp-2 font-semibold text-(--d-ink) transition-colors group-hover:text-(--d-accent)">{blog.title}</span>
-                            <span className="mt-0.5 line-clamp-1 font-typewriter text-[11.5px] break-all text-(--d-ink-3)">/{blog.slug}</span>
+                            <span className="mt-0.5 line-clamp-1 tabular-nums text-[11.5px] break-all text-(--d-ink-3)">/{blog.slug}</span>
                           </span>
                         </Link>
                       </td>
@@ -451,14 +447,14 @@ export function BlogManagement() {
                             type="button"
                             onClick={() => void quickUpdate(blog, "publish")}
                             disabled={busy?.id === blog.id}
-                            className="mt-1.5 flex cursor-pointer items-center gap-1 text-[12px] font-bold whitespace-nowrap text-[#3e805f] hover:underline disabled:opacity-50 dark:text-[#6fc28d]"
+                            className="mt-1.5 flex cursor-pointer items-center gap-1 text-[12px] font-bold whitespace-nowrap text-[#17b26a] hover:underline disabled:opacity-50 dark:text-[#47cd89]"
                           >
                             <Icon name="plane" className="size-3.5" />
                             {busy?.id === blog.id && busy.what === "publish" ? "Publishing…" : "Publish now"}
                           </button>
                         )}
                       </td>
-                      <td className="hidden px-3 py-3 text-right font-typewriter text-[13px] text-(--d-ink-2) tabular-nums 2xl:table-cell">{blog.totalViews.toLocaleString("en-IN")}</td>
+                      <td className="hidden px-3 py-3 text-right tabular-nums text-[13px] text-(--d-ink-2) tabular-nums 2xl:table-cell">{blog.totalViews.toLocaleString("en-IN")}</td>
                       <td className="hidden px-3 py-3 whitespace-nowrap xl:table-cell">
                         <span className="block text-(--d-ink-2)" title={formatDate(blog.updatedAt)}>
                           {timeAgo(blog.updatedAt)}
@@ -475,9 +471,9 @@ export function BlogManagement() {
             {/* phones */}
             <ul className="md:hidden">
               {blogs.map((blog) => (
-                <li key={blog.id} className="border-b border-(--d-rule) py-4 pr-4 pl-10 last:border-b-0">
+                <li key={blog.id} className="border-b border-(--d-rule) py-4 pr-4 pl-4 last:border-b-0">
                   <Link href={editHref(blog)} className="flex gap-3">
-                    <BlogThumb src={blog.image} className="h-16 w-[88px] shrink-0 rounded-[3px] shadow-[0_2px_5px_var(--d-shadow)]" />
+                    <BlogThumb src={blog.image} className="h-16 w-[88px] shrink-0 rounded-lg shadow-[0_2px_5px_var(--d-shadow)]" />
                     <span className="min-w-0 flex-1">
                       <span className="line-clamp-2 text-[15px] leading-snug font-semibold text-(--d-ink)">{blog.title}</span>
                       <span className="mt-1 block text-[12px] text-(--d-ink-3)">
@@ -498,19 +494,18 @@ export function BlogManagement() {
           <div className={cn("grid gap-5 pt-3 sm:grid-cols-2 xl:grid-cols-3", loading && "opacity-60")}>
             {blogs.map((blog, i) => (
               <Card key={blog.id} className="group flex flex-col p-2.5 pb-0 transition-[translate,rotate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_30px_-14px_var(--d-shadow)]" style={{ rotate: `${[-0.6, 0.5, -0.3][i % 3]}deg` }}>
-                <Tape className="w-14" />
                 <Link href={editHref(blog)} className="relative block">
-                  <BlogThumb src={blog.image} alt="" className="aspect-[16/10] w-full rounded-[2px]" />
-                  <span className="absolute top-2.5 left-2.5 rounded-[4px] bg-(color:--d-paper)/92 px-1.5 py-1 shadow-sm backdrop-blur">
+                  <BlogThumb src={blog.image} alt="" className="aspect-[16/10] w-full rounded-lg" />
+                  <span className="absolute top-2.5 left-2.5 rounded-lg bg-(color:--d-paper)/92 px-1.5 py-1 shadow-sm backdrop-blur">
                     <BlogStamps blog={blog} compact />
                   </span>
                 </Link>
                 <div className="flex flex-1 flex-col px-2 pt-3.5 pb-1">
-                  {blog.category && <p className="font-typewriter text-[10.5px] font-bold tracking-[1.4px] text-(--d-accent) uppercase">{blog.category.name}</p>}
-                  <Link href={editHref(blog)} className="mt-1 line-clamp-2 font-instrument text-[20px] leading-tight font-bold text-(--d-ink) transition-colors group-hover:text-(--d-accent)">
+                  {blog.category && <p className="text-[11.5px] font-semibold tracking-[0.05em] text-(--d-accent) uppercase">{blog.category.name}</p>}
+                  <Link href={editHref(blog)} className="mt-1 line-clamp-2 text-[16px] leading-tight font-semibold tracking-[-0.01em] text-(--d-ink) transition-colors group-hover:text-(--d-accent)">
                     {blog.title}
                   </Link>
-                  <p className="mt-1.5 line-clamp-2 font-serif-roman text-[16px] leading-snug text-(--d-ink-2)">{blog.metaDescription}</p>
+                  <p className="mt-1.5 line-clamp-2 text-[14px] leading-snug text-(--d-ink-2)">{blog.metaDescription}</p>
                   <p className="mt-auto flex items-center gap-3 pt-3 text-[12px] text-(--d-ink-3)">
                     <span className="flex items-center gap-1">
                       <Icon name="eye" className="size-3.5" />
@@ -519,7 +514,7 @@ export function BlogManagement() {
                     <span>Updated {timeAgo(blog.updatedAt)}</span>
                   </p>
                 </div>
-                <div className="mt-3 border-t-2 border-dashed border-(--d-line) px-1 py-2">{actions(blog)}</div>
+                <div className="mt-3 border-t border-(--d-line) px-1 py-2">{actions(blog)}</div>
               </Card>
             ))}
           </div>
@@ -527,7 +522,7 @@ export function BlogManagement() {
 
         {pagination && pagination.total > 0 && (
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-            <p className="font-typewriter text-[11px] tracking-[1.2px] text-(--d-ink-2) uppercase">
+            <p className="text-[11px] tracking-[0.05em] text-(--d-ink-2) uppercase">
               {(pagination.page - 1) * pagination.limit + 1}–{Math.min(pagination.page * pagination.limit, pagination.total)} of {pagination.total} stories
             </p>
             <div className="flex items-center gap-2">
@@ -535,7 +530,7 @@ export function BlogManagement() {
                 <Icon name="chevronLeft" className="size-4" />
                 <span className="hidden sm:inline">Prev</span>
               </Button>
-              <span className="font-caveat text-[20px] font-bold text-(--d-ink)">
+              <span className="text-[14px] font-medium text-(--d-ink)">
                 Page {pagination.page} of {pagination.totalPages}
               </span>
               <Button size="sm" variant="ghost" disabled={!pagination.hasNextPage || loading} onClick={() => setPage((p) => p + 1)} aria-label="Next page">

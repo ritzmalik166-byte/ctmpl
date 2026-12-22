@@ -1,4 +1,5 @@
 import "server-only";
+import dns from "node:dns";
 import mongoose from "mongoose";
 
 /**
@@ -32,13 +33,28 @@ function getMongoUri(): string {
     return uri;
 }
 
+/**
+ * Atlas `mongodb+srv://` URIs need an SRV DNS lookup. On some Windows setups Node
+ * picks up only a loopback resolver (127.0.0.1) with nothing listening, so the
+ * lookup fails with `querySrv ECONNREFUSED` even though the OS resolves fine.
+ * Only in that case, fall back to public resolvers.
+ */
+function ensureSrvResolver(uri: string) {
+    if (!uri.startsWith("mongodb+srv://")) return;
+    const servers = dns.getServers();
+    const loopbackOnly = servers.length === 0 || servers.every((s) => /^(127\.|::1$|\[::1\])/.test(s));
+    if (loopbackOnly) dns.setServers(["8.8.8.8", "1.1.1.1"]);
+}
+
 export async function connectDB(): Promise<typeof mongoose> {
     if (cache.conn && mongoose.connection.readyState === 1) {
         return cache.conn;
     }
 
     if (!cache.promise) {
-        cache.promise = mongoose.connect(getMongoUri(), {
+        const uri = getMongoUri();
+        ensureSrvResolver(uri);
+        cache.promise = mongoose.connect(uri, {
             dbName: process.env.MONGODB_DB_NAME || undefined,
             // Fail fast instead of silently queueing queries while disconnected.
             bufferCommands: false,

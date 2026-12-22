@@ -137,11 +137,6 @@ export const celebrityEndorsementsFaq: FaqProps = {
       answer:
         "Yes. Our team can coordinate celebrity advertising shoots, including scheduling, production planning, creative requirements and on-set management.",
     },
-    {
-      question: "Which industries can benefit from celebrity endorsements?",
-      answer:
-        "Celebrity endorsements can work across industries such as real estate, fashion, lifestyle, FMCG, automobiles, healthcare, education, technology and consumer products. The right approach depends on the brand and its audience.",
-    },
   ],
 };
 

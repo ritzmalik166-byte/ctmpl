@@ -175,9 +175,9 @@ export const devicesContent = {
   headline: headline("A better website experience on [every screen]."),
   lead: "People visit websites from different devices, and your website should work comfortably on all of them. Our responsive approach adjusts your content, images, navigation and features to every screen size, with readable text, accessible buttons, well-organised sections and smooth navigation, so your site stays consistent with your brand wherever your customers find you.",
   notes: [
-    { text: "mobile-first design", device: "phone" },
-    { text: "tablet & desktop ready", device: "tablet" },
-    { text: "one brand, every screen", device: "laptop" },
+    { text: "Mobile-first design", device: "phone" },
+    { text: "Tablet & desktop ready", device: "tablet" },
+    { text: "One brand, every screen", device: "laptop" },
   ],
 } as const;
 
@@ -254,26 +254,6 @@ export const webDesignFaq: FaqProps = {
       question: "Do you offer e-commerce website designing services in Noida?",
       answer:
         "Yes. We offer e-commerce website design and development services for businesses in Noida and other locations. Our solutions can include product pages, shopping carts, payment gateway integration and order management features.",
-    },
-    {
-      question: "Will my website be mobile-friendly?",
-      answer:
-        "Yes. We follow a responsive design approach to make websites work across mobile phones, tablets, laptops and desktop screens. We also test important pages and features on different screen sizes before launch.",
-    },
-    {
-      question: "Do you provide SEO-friendly website development?",
-      answer:
-        "Yes. We consider important technical and on-page SEO elements during development, including website structure, page titles, meta descriptions, heading hierarchy, mobile responsiveness, loading performance and sitemap setup. However, rankings depend on several factors and are not guaranteed through development alone.",
-    },
-    {
-      question: "Can you redesign my existing website?",
-      answer:
-        "Yes. We can redesign your existing website with an improved visual identity, better navigation, updated layouts and improved functionality. We also consider existing URLs, redirects and SEO elements during the redesign process.",
-    },
-    {
-      question: "Do you provide website development services outside Noida?",
-      answer:
-        "Yes. We work with businesses across India, including clients looking for a website development agency in Delhi NCR. Project discussions, planning and coordination can be handled remotely.",
     },
   ],
 };

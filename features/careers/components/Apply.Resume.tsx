@@ -7,21 +7,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import sheetImg from "@/public/images/website/careers/resume/sheet.webp";
 import contentImg from "@/public/images/website/careers/resume/content.webp";
 import photoImg from "@/public/images/website/careers/resume/photo.webp";
-import handImg from "@/public/images/website/careers/resume/hand.webp";
 import lidsImg from "@/public/images/website/careers/resume/lids.webp";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 /*
- * The CV in hand ("image 1 (1).png", 1683 × 2103), cut into layers in
+ * The CV ("image 1 (1).png", 1683 × 2103), cut into layers in
  * public/images/website/careers/resume: the paper stack with every printed
- * mark painted out (sheet), the marks on their own (content), the photo, the
- * hand and cuff (drawn last, so the thumb stays over the page), and the photo
- * girl's shut lids. The big layers are saved at half size; everything is drawn
+ * mark painted out and the hand that held it taken out
+ * (sheet, see scripts/careers/resume-no-hand.py), the marks on their own
+ * (content), the photo, and the photo girl's shut lids. The big layers are saved at half size; everything is drawn
  * in the creative's own pixels. Each line, heading and bullet below was found
  * in the creative: it is revealed by clipping the content layer to it.
  */
-const VIEW = { x: 0, y: 130, w: 1650, h: 1973 };
+/** Cropped to the paper stack (x 292–1624, y 150–1828), with room for its shadow and the sparks. */
+const VIEW = { x: 262, y: 120, w: 1400, h: 1770 };
 
 type Box = { src: string; x: number; y: number; w: number; h: number };
 const box = (src: { src: string }, x: number, y: number, w: number, h: number): Box => ({ src: src.src, x, y, w, h });
@@ -29,7 +29,6 @@ const IMG = {
   sheet: box(sheetImg, 0, 148, 1626, 1955),
   content: box(contentImg, 478, 320, 978, 1322),
   photo: box(photoImg, 382, 364, 451, 513),
-  hand: box(handImg, 0, 964, 516, 1139),
   lids: box(lidsImg, 552, 556, 137, 45),
 };
 
@@ -76,8 +75,8 @@ const band = (s: Stroke) => {
   return { x: s.x0 - pad, y: s.y0 - s.t / 2 - pad - 2, w: len + pad * 2, h: s.t + pad * 2 + 4, angle };
 };
 
-/** Pivots: the arm swings from the wrist; the photo pops from its middle. */
-const WRIST = "150 1980";
+/** Pivots: the stack sways about the middle of its bottom edge; the photo pops from its middle. */
+const BASE = "960 1830";
 const PHOTO_MID = "605 620";
 /** The stamp, inked across the lower half of the page. */
 const STAMP = { x: 1010, y: 1290, angle: -14 };
@@ -100,11 +99,11 @@ function Img({ b, ...rest }: { b: Box; [k: `data-${string}`]: string | number | 
 /**
  * 03 · Apply: a CV held out to you.
  *
- * Scrolled into view, the hand brings the page up. Then the CV fills itself
+ * Scrolled into view, the page rises into place. Then the CV fills itself
  * in: the photo pops on with a camera flash, RESUME is wiped in, the
  * underline, each heading and line is drawn left to right and the bullets
  * pop. A SHORTLISTED stamp slams down, the page jolts and sparkles go off.
- * The girl in the photo blinks, the arm sways gently, and after a pause the
+ * The girl in the photo blinks, the page sways gently, and after a pause the
  * page clears and fills in again. Hover (or tap): the page tilts toward you
  * and she winks. Runs only on screen with the tab visible. Reduced motion:
  * the finished CV, stamped.
@@ -143,7 +142,7 @@ function ApplyResume({ alt }: { alt: string }) {
         gsap.set(ink, { autoAlpha: 1 });
       };
       blank();
-      gsap.set(arm, { y: 260, rotation: 9, svgOrigin: WRIST, autoAlpha: 0 });
+      gsap.set(arm, { y: 260, rotation: 9, svgOrigin: BASE, autoAlpha: 0 });
 
       const blink = () => gsap.timeline().set(lids, { opacity: 1 }).set(lids, { opacity: 0 }, 0.13);
 
@@ -195,7 +194,7 @@ function ApplyResume({ alt }: { alt: string }) {
         .add(() => blank(), 9.9)
         .set({}, {}, 10.3);
 
-      const idle = gsap.fromTo(sway, { rotation: -1 }, { rotation: 1.2, svgOrigin: WRIST, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true });
+      const idle = gsap.fromTo(sway, { rotation: -1 }, { rotation: 1.2, svgOrigin: BASE, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true });
 
       /* ---------------- blinks ---------------- */
       let running = false;
@@ -224,7 +223,7 @@ function ApplyResume({ alt }: { alt: string }) {
               y: 0,
               rotation: 0,
               autoAlpha: 1,
-              svgOrigin: WRIST,
+              svgOrigin: BASE,
               duration: 1.1,
               ease: "back.out(1.3)",
               onComplete: () => ((entered = true), sync()),
@@ -240,9 +239,9 @@ function ApplyResume({ alt }: { alt: string }) {
         if (!entered) return;
         gsap
           .timeline()
-          .to(arm, { rotation: -2.5, y: -14, svgOrigin: WRIST, duration: 0.45, ease: "back.out(2)" })
+          .to(arm, { rotation: -2.5, y: -14, svgOrigin: BASE, duration: 0.45, ease: "back.out(2)" })
           .add(blink(), 0.25)
-          .to(arm, { rotation: 0, y: 0, svgOrigin: WRIST, duration: 0.9, ease: "sine.inOut" }, 1.1);
+          .to(arm, { rotation: 0, y: 0, svgOrigin: BASE, duration: 0.9, ease: "sine.inOut" }, 1.1);
       });
       const onEnter = (e: PointerEvent) => void (e.pointerType === "mouse" && play());
       const onDown = (e: PointerEvent) => void (e.pointerType !== "mouse" && play());
@@ -336,7 +335,6 @@ function ApplyResume({ alt }: { alt: string }) {
               </g>
             </g>
 
-            <Img b={IMG.hand} />
           </g>
           {SPARKS.map((s) => (
             <path key={s.x} data-spark d={star(s.x, s.y, s.r)} fill="#f3b23a" opacity={0} />

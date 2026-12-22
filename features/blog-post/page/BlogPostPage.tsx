@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import Container from "@/components/ui/Container";
 import { PaperWall, Pin, Tape } from "@/features/about/components/Paper";
+import { titleCase } from "@/features/about/components/SectionIntro";
+import { BLOG_BODY, BLOG_H1 } from "@/features/blog/constants/blog.type";
 import PaperGrain from "@/features/web-design/components/PaperGrain";
 import { cn } from "@/lib/utils/cn";
 import { EnquiryCard } from "../components/EnquiryCard";
@@ -77,7 +79,7 @@ export async function BlogPostPage({ slug }: { slug: string }) {
       {/* ---------------- hero ---------------- */}
       <section id="post-hero" className="relative overflow-hidden bg-paper-wall">
         <PaperWall tint="peach" />
-        <Container className="relative grid gap-12 pt-[118px] pb-16 sm:pt-[132px] lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-center lg:gap-14 lg:pt-[150px] lg:pb-24 xl:grid-cols-[minmax(0,1fr)_540px]">
+        <Container className="relative grid gap-12 pt-[118px] pb-16 sm:pt-[132px] lg:grid-cols-[minmax(0,1fr)_minmax(0,400px)] lg:items-center lg:gap-10 lg:pt-[150px] lg:pb-24 xl:grid-cols-[minmax(0,1fr)_540px] xl:gap-14">
           <div className="min-w-0">
             <nav aria-label="Breadcrumb" data-hero-in>
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-typewriter text-[11.5px] font-bold tracking-[1.2px] text-terracotta-deep uppercase">
@@ -99,11 +101,11 @@ export async function BlogPostPage({ slug }: { slug: string }) {
               {post.isTrending && <span className="inline-flex rotate-1 items-center rounded-[4px] bg-[#fdf0b8] px-3 py-1.5 font-typewriter text-[11px] font-bold tracking-[1.4px] text-ink-warm uppercase shadow-[0_3px_6px_rgb(0_0_0/0.1)]">★ Trending</span>}
             </div>
 
-            <h1 data-hero-title className="mt-5 text-[34px] leading-[40px] font-semibold tracking-[-1px] text-ink sm:text-[46px] sm:leading-[52px] lg:text-[50px] lg:leading-[57px] xl:text-[54px] xl:leading-[61px]">
-              {post.title}
+            <h1 data-hero-title className={`mt-5 ${BLOG_H1} [overflow-wrap:anywhere] text-ink`}>
+              {titleCase(post.title)}
             </h1>
             {post.metaDescription && (
-              <p data-hero-in className="mt-5 max-w-[640px] font-inter text-[17px] leading-[28px] text-stone sm:text-lg sm:leading-[30px]">
+              <p data-hero-in className={`mt-5 max-w-[640px] font-inter ${BLOG_BODY} text-stone`}>
                 {post.metaDescription}
               </p>
             )}
@@ -151,9 +153,9 @@ export async function BlogPostPage({ slug }: { slug: string }) {
       {/* ---------------- the story, with share rail and sticky sidebar ---------------- */}
       <section className="relative bg-paper-wall">
         <PaperWall tint="cream" />
-        <Container className="relative grid gap-12 pt-12 pb-20 sm:pt-16 lg:grid-cols-[52px_minmax(0,1fr)_340px] lg:gap-10 lg:pb-28 xl:grid-cols-[52px_minmax(0,1fr)_360px] xl:gap-14">
+        <Container className="relative grid gap-12 pt-12 pb-20 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-8 lg:pb-28 xl:grid-cols-[52px_minmax(0,1fr)_340px] xl:gap-10 min-[1360px]:grid-cols-[52px_minmax(0,1fr)_360px] min-[1360px]:gap-14">
           {/* share rail (desktop) */}
-          <aside aria-label="Share this post" className="relative z-30 hidden lg:block">
+          <aside aria-label="Share this post" className="relative z-30 hidden xl:block">
             <div className="sticky top-28 flex flex-col items-center gap-4">
               <p className="font-typewriter text-[10px] font-bold tracking-[1.6px] text-stone uppercase [writing-mode:vertical-rl] rotate-180">Share</p>
               <ShareButtons url={url} title={post.title} slug={post.slug} variant="rail" />
@@ -161,7 +163,7 @@ export async function BlogPostPage({ slug }: { slug: string }) {
           </aside>
 
           <div className="min-w-0">
-            <article id="story" className="relative rounded-[14px] bg-index-card px-5 pt-8 pb-10 shadow-[0_16px_40px_rgb(61_41_20/0.12)] sm:px-10 sm:pt-12 sm:pb-14 lg:px-14">
+            <article id="story" className="relative rounded-[14px] bg-index-card px-5 pt-8 pb-10 shadow-[0_16px_40px_rgb(61_41_20/0.12)] sm:px-10 sm:pt-12 sm:pb-14 lg:px-10 xl:px-12 min-[1360px]:px-14">
               <PaperGrain className="rounded-[14px] opacity-25" />
               {/* the notebook's red margin line */}
               <span aria-hidden="true" className="pointer-events-none absolute top-0 bottom-0 left-3 w-px bg-[#f0b8ad] sm:left-6 lg:left-8" />

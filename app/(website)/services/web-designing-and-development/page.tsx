@@ -18,6 +18,7 @@ import {
   webDesignOffer,
   webDesignReasons,
 } from "@/features/web-design/constants/webDesign.constants";
+import { FLOOR_MEETING_TYPE } from "@/features/service-floor/constants/type";
 
 export const metadata: Metadata = webDesignMetadata;
 
@@ -38,7 +39,7 @@ export default function WebDesigningAndDevelopmentPage() {
       <ReasonsSection {...webDesignReasons} />
       <FaqSection {...webDesignFaq} />
       <ElevatorSection current="web-designing-and-development" />
-      <MeetingRoomSection eyebrow={floorLabel("web-designing-and-development")} {...webDesignCta} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("web-designing-and-development")} {...webDesignCta} />
     </>
   );
 }

@@ -17,6 +17,7 @@ import {
   creativeAgencyOffer,
   creativeAgencyReasons,
 } from "@/features/service-floor/constants/content/creative-agency";
+import { FLOOR_MEETING_TYPE } from "@/features/service-floor/constants/type";
 
 export const metadata: Metadata = creativeAgencyMetadata;
 
@@ -31,7 +32,7 @@ export default function CreativeAgencyPage() {
       <ReasonsSection {...creativeAgencyReasons} />
       <FaqSection {...creativeAgencyFaq} />
       <ElevatorSection current="creative-agency" />
-      <MeetingRoomSection eyebrow={floorLabel("creative-agency")} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("creative-agency")} />
     </>
   );
 }

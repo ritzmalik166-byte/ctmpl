@@ -5,6 +5,7 @@ import { BodyText, Eyebrow, SectionHeading } from "@/features/about/components/S
 import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
 import type { RatesProps } from "../types";
 import RatesReveal from "./Rates.Reveal";
+import { FLOOR_H2_TYPE, FLOOR_LEAD_TYPE } from "../constants/type";
 
 /**
  * 05 · Advertising rates (Figma 314:126): headline, a rate-card button and a
@@ -12,13 +13,13 @@ import RatesReveal from "./Rates.Reveal";
  * paragraphs come straight after the headline. The ink splat, the press
  * roller and the ink drops are hidden until Rates.Reveal plays them.
  */
-function RatesSection({ eyebrow, headline, paragraphs, action, note }: RatesProps) {
+function RatesSection({ eyebrow, headline, paragraphs, action, note, flushBottom = false }: RatesProps & { /** No bottom padding below lg (the newspaper page). */ flushBottom?: boolean }) {
   return (
     <RatesReveal className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="blue" />
 
       <Container
-        className={`${DESKTOP_FIT} relative grid gap-y-8 pt-20 pb-24 lg:min-h-[calc(560px*var(--hs))] lg:grid-cols-[calc(560px*var(--hs))_calc(578px*var(--hs))] lg:grid-rows-[auto_1fr] lg:justify-between lg:gap-x-12 lg:gap-y-0 lg:pt-[94px] lg:pb-20`}
+        className={`${DESKTOP_FIT} relative grid gap-y-8 pt-20 ${flushBottom ? "pb-0" : "pb-24"} lg:min-h-[calc(560px*var(--hs))] lg:grid-cols-[calc(560px*var(--hs))_calc(578px*var(--hs))] lg:grid-rows-[auto_1fr] lg:justify-between lg:gap-x-12 lg:gap-y-0 lg:pt-[94px] lg:pb-20`}
       >
         <div data-rates="head" className="relative isolate">
           {/* the red ink splat behind the stamped word (placed by the animation) */}
@@ -37,13 +38,13 @@ function RatesSection({ eyebrow, headline, paragraphs, action, note }: RatesProp
             <circle cx="6" cy="50" r="2.5" fill="rgb(199 95 60 / 0.2)" />
           </svg>
           <Eyebrow data-rates="label">{eyebrow}</Eyebrow>
-          <SectionHeading data-rates="heading" headline={headline} />
+          <SectionHeading data-rates="heading" headline={headline} type={FLOOR_H2_TYPE} />
         </div>
 
         <div className="relative lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-6">
           <div data-rates="copy">
             {paragraphs.map((text, index) => (
-              <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
+              <BodyText key={index} type={FLOOR_LEAD_TYPE} className={index > 0 ? "mt-4" : undefined}>
                 {text}
               </BodyText>
             ))}

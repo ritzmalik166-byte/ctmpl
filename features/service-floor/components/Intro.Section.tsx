@@ -9,6 +9,7 @@ import tagDot from "@/public/images/website/about/tag-dot.svg";
 import { tagLook } from "../constants/paper";
 import IntroReveal from "./Intro.Reveal";
 import type { IntroProps } from "../types";
+import { FLOOR_H2_TYPE, FLOOR_LEAD_TYPE } from "../constants/type";
 
 /**
  * 02 · Introduction (Figma 314:47): label, headline and an optional quote
@@ -16,16 +17,17 @@ import type { IntroProps } from "../types";
  */
 function IntroSection({ eyebrow, headline, quote, paragraphs, tags, height }: IntroProps) {
   return (
-    <IntroReveal className="relative overflow-hidden bg-paper-wall">
+    <IntroReveal className="relative overflow-clip bg-paper-wall">
       <PaperWall tint="cream" />
 
       <Container
         className={`${DESKTOP_FIT} relative grid gap-y-12 pt-20 pb-24 lg:min-h-(--h) lg:grid-cols-[calc(560px*var(--hs))_calc(578px*var(--hs))] lg:justify-between lg:gap-x-12 lg:pt-[94px] lg:pb-[104px]`}
         style={{ "--h": height ? `calc(${height}px * var(--hs))` : undefined } as CSSProperties}
       >
-        <div data-intro="left">
+        {/* when the right column runs longer, the heading stays in view (below the header) until it has scrolled past */}
+        <div data-intro="left" className="lg:sticky lg:top-[120px] lg:self-start">
           <Eyebrow data-intro="label">{eyebrow}</Eyebrow>
-          <SectionHeading data-intro="heading" headline={headline} />
+          <SectionHeading data-intro="heading" headline={headline} type={FLOOR_H2_TYPE} />
 
           {quote && (
             <div className="relative mt-12 lg:mt-[49.8px] lg:-ml-[1.2px]">
@@ -44,7 +46,7 @@ function IntroSection({ eyebrow, headline, quote, paragraphs, tags, height }: In
 
         <div data-intro="right" className="lg:mt-6">
           {paragraphs.map((text, index) => (
-            <BodyText key={index} data-intro="paragraph" className={index > 0 ? "mt-4" : undefined}>
+            <BodyText key={index} data-intro="paragraph" type={FLOOR_LEAD_TYPE} className={index > 0 ? "mt-4" : undefined}>
               {text}
             </BodyText>
           ))}

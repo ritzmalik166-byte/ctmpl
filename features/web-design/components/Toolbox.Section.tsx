@@ -10,6 +10,7 @@ import { BodyText, Eyebrow, SectionHeading } from "@/features/about/components/S
 import { cn } from "@/lib/utils/cn";
 import corkBoard from "@/public/images/website/about/cork-board.png";
 import { toolbox } from "../constants/webDesign.constants";
+import { FLOOR_H2_TYPE, FLOOR_LEAD_TYPE } from "@/features/service-floor/constants/type";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -58,8 +59,8 @@ function ToolboxSection() {
       <Container className="relative grid grid-cols-[minmax(0,1fr)] gap-12 pt-20 pb-24 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-end lg:gap-14 lg:pt-[94px] lg:pb-[110px]">
         <div className="lg:col-span-2">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <SectionHeading headline={headline} className="lg:max-w-[820px]" />
-          <BodyText className="mt-5 max-w-[760px]">{lead}</BodyText>
+          <SectionHeading headline={headline} type={FLOOR_H2_TYPE} className="lg:max-w-[820px]" />
+          <BodyText type={FLOOR_LEAD_TYPE} className="mt-5 max-w-[760px]">{lead}</BodyText>
         </div>
 
         {/* the cork board in its wooden frame */}

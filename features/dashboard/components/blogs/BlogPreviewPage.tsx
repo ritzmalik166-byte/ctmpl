@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { fetchBlog, timeAgo, type DashboardBlog } from "../../lib/blogsApi";
-import { Button, Icon, Tape, buttonClasses } from "../ui";
+import { Button, Icon, buttonClasses } from "../ui";
 import { BLOGS_HOME, BlogStamps, editHref } from "./BlogManagement";
 import { BlogPreviewFrame } from "./BlogPreview";
 
@@ -31,10 +31,9 @@ export function BlogPreviewPage() {
 
   if (error) {
     return (
-      <div className="relative mx-auto mt-10 max-w-[520px] rotate-[-0.8deg] bg-[#f9d6cc] px-6 pt-7 pb-6 text-[#8f2a1c] shadow-[0_10px_18px_-8px_rgba(64,41,20,0.45)]">
-        <Tape />
-        <p className="font-caveat text-[26px] leading-tight font-bold">{error.missing ? "This story isn't on file." : error.message}</p>
-        <div className="mt-4 flex gap-2">
+      <div className="mx-auto mt-10 max-w-[520px] rounded-xl border border-(--d-line) bg-(color:--d-paper) px-6 py-10 text-center shadow-[0_1px_2px_rgba(16,24,40,0.04)]">
+        <p className="text-[16px] leading-snug font-semibold text-(--d-ink)">{error.missing ? "This story isn't on file." : error.message}</p>
+        <div className="mt-5 flex justify-center gap-2">
           <Link href={BLOGS_HOME} className={buttonClasses("secondary", "sm")}>
             All blogs
           </Link>
@@ -62,7 +61,7 @@ export function BlogPreviewPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link href={BLOGS_HOME} className="group flex items-center gap-1.5 font-typewriter text-[11px] font-bold tracking-[1.6px] text-(--d-ink-2) uppercase hover:text-(--d-accent)">
+        <Link href={BLOGS_HOME} className="group flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.05em] text-(--d-ink-2) uppercase hover:text-(--d-accent)">
           <Icon name="chevronLeft" className="size-4 transition-transform group-hover:-translate-x-0.5" />
           All blogs
         </Link>
@@ -74,14 +73,14 @@ export function BlogPreviewPage() {
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <p className="font-typewriter text-[11px] font-bold tracking-[1.6px] text-(--d-ink-3) uppercase">Preview · saved {timeAgo(blog.updatedAt)}</p>
-          <h1 className="mt-1 line-clamp-2 font-instrument text-[26px] leading-[1.1] font-bold tracking-[-0.5px] text-(--d-ink) sm:text-[32px]">{blog.title}</h1>
+          <p className="text-[11px] font-semibold tracking-[0.05em] text-(--d-ink-3) uppercase">Preview · saved {timeAgo(blog.updatedAt)}</p>
+          <h1 className="mt-1 line-clamp-2 text-[22px] leading-[1.1] font-semibold tracking-[-0.01em] tracking-[-0.5px] text-(--d-ink) sm:text-[28px]">{blog.title}</h1>
         </div>
         <BlogStamps blog={blog} />
       </div>
 
       {!live && (
-        <p className="flex items-start gap-2 rounded-[3px] border-2 border-dashed border-[#b98b29]/50 bg-(color:--d-paper) px-4 py-2.5 text-[13.5px] text-(--d-ink-2)">
+        <p className="flex items-start gap-2 rounded-lg border-2 border-dashed border-[#b98b29]/50 bg-(color:--d-paper) px-4 py-2.5 text-[13.5px] text-(--d-ink-2)">
           <Icon name="eyeOff" className="mt-0.5 size-4 shrink-0 text-[#b98b29]" />
           {blog.blogStatus === "draft" ? "This is a draft. Readers can't see it until it's published." : "This blog is hidden. Switch “Show on website” on to make it visible."}
         </p>

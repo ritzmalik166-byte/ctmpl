@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils/cn";
 import baseImg from "@/public/images/website/about/meeting/base.webp";
 import hostHeadImg from "@/public/images/website/about/meeting/lhead.webp";
 import guestHeadImg from "@/public/images/website/about/meeting/rhead.webp";
+import laptopImg from "@/public/images/website/about/meeting/laptop.webp";
 import handImg from "@/public/images/website/about/meeting/hand.webp";
 import signImg from "@/public/images/website/about/meeting/sign.webp";
 import ScaledStage from "../components/ScaledStage";
@@ -24,20 +25,25 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
  * off and filled in behind), each head down to the collar, the hand from the
  * cuff, and the "Since 2008" sign. All are saved at 2/3 size and drawn in the
  * creative's own pixels; the view adds headroom above for the speech notes.
+ * The laptop is its own layer too (scripts/about/laptop.py), drawn at 84% of
+ * the painted one so it sits in scale with the two men.
  */
 const VIEW = { x: 0, y: -100, w: 2103, h: 1783 };
 
 type Box = { src: string; x: number; y: number; w: number; h: number };
 const box = (src: { src: string }, x: number, y: number, w: number, h: number): Box => ({ src: src.src, x, y, w, h });
+/** The painted laptop (laptop.webp: 620, 210, 902 × 714), shrunk about the middle of its front edge and set a touch further back. */
+const LAPTOP = { s: 0.84, x: 1070, y: 903, w: 902, h: 714 };
 const IMG = {
   base: box(baseImg, 0, 0, 2103, 1683),
   host: box(hostHeadImg, 313, 364, 397, 435),
   guest: box(guestHeadImg, 1460, 372, 369, 427),
   hand: box(handImg, 771, 830, 242, 196),
   sign: box(signImg, 107, 138, 471, 257),
+  laptop: box(laptopImg, LAPTOP.x - (LAPTOP.w * LAPTOP.s) / 2, LAPTOP.y - LAPTOP.h * LAPTOP.s, LAPTOP.w * LAPTOP.s, LAPTOP.h * LAPTOP.s),
 };
-/** The laptop's display, where the browser goes. */
-const SCREEN = { x: 709, y: 253, w: 731, h: 467 };
+/** The laptop's display, where the browser goes (x709 y253 731 × 467 on the painted one). */
+const SCREEN = { x: IMG.laptop.x + 89 * LAPTOP.s, y: IMG.laptop.y + 43 * LAPTOP.s, w: 731 * LAPTOP.s, h: 467 * LAPTOP.s };
 /** Pivots: heads on the neck, the hand on the wrist, the sign on its pin. */
 const PIVOT = { host: "510 792", guest: "1642 792", hand: "800 996", sign: "335 172" };
 /** Music notes drifting up out of the radio. */
@@ -355,6 +361,8 @@ function HeroMeeting({ alt }: { alt: string }) {
         <svg aria-hidden="true" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} className="pointer-events-none absolute inset-0 size-full overflow-visible">
           <ellipse cx={1050} cy={1665} rx={900} ry={26} fill="rgb(61 41 20 / 0.14)" style={{ filter: "blur(14px)" }} />
           <Img b={IMG.base} />
+          <ellipse cx={LAPTOP.x} cy={LAPTOP.y - 6} rx={370} ry={12} fill="rgb(61 31 12 / 0.35)" style={{ filter: "blur(6px)" }} />
+          <Img b={IMG.laptop} />
           {TUNES.map((t, k) => (
             <text key={k} data-tune x={t.x} y={t.y} fontSize={72} fontWeight={700} fill={t.color} opacity={0} style={{ fontFamily: "var(--font-instrument), system-ui, sans-serif" }}>
               {t.glyph}
@@ -367,8 +375,8 @@ function HeroMeeting({ alt }: { alt: string }) {
           </g>
         </svg>
 
-        {/* the laptop's screen: a live browser */}
-        <div className="absolute overflow-hidden rounded-[0.4%]" style={{ left: px(SCREEN.x), top: py(SCREEN.y), width: `${(SCREEN.w / VIEW.w) * 100}%`, height: `${(SCREEN.h / VIEW.h) * 100}%` }}>
+        {/* the laptop's screen: a live browser; hovered, it pops out of the laptop at about twice the size so the pages read */}
+        <div className="absolute z-[1] origin-[50%_85%] overflow-hidden rounded-[0.4%] transition-[scale,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:z-20 lg:hover:scale-[2.1] lg:hover:rounded-[4px] lg:hover:shadow-[0_18px_40px_rgb(61_41_20/0.35)] motion-reduce:transition-none" style={{ left: px(SCREEN.x), top: py(SCREEN.y), width: `${(SCREEN.w / VIEW.w) * 100}%`, height: `${(SCREEN.h / VIEW.h) * 100}%` }}>
           <div data-screen className="size-full">
             <ScaledStage width={BROWSER.w} height={BROWSER.h}>
               <Browser active={active} onPick={pick} />
@@ -399,7 +407,7 @@ function HeroMeeting({ alt }: { alt: string }) {
           <div key={who} aria-hidden="true" className="pointer-events-none absolute -translate-y-full" style={{ ...NOTE_AT[who], maxWidth: who === "host" ? "44%" : "33%" }}>
             <div
               data-note={who}
-              className="relative w-max max-w-full rounded-[1.1em] border-2 border-[#ead9bf] bg-[#fffaf1] px-[1em] py-[0.6em] font-instrument text-[clamp(11px,2.3cqw,15px)] leading-[1.25] font-bold text-[#1b2150] shadow-[0_8px_18px_rgb(61_41_20/0.2)]"
+              className="relative w-max max-w-full rounded-[1.1em] border-2 border-[#ead9bf] bg-[#fffaf1] px-[1em] py-[0.6em] font-inter text-[clamp(11px,2.3cqw,15px)] leading-[1.3] font-semibold tracking-[-0.2px] text-[#1b2150] shadow-[0_8px_18px_rgb(61_41_20/0.2)]"
               style={who === "guest" ? { opacity: 0, visibility: "hidden" } : undefined}
             >
               <span data-note-text={who}>{meetingBeats.google[who]}</span>

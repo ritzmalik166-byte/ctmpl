@@ -82,10 +82,10 @@ export const numbersContent = {
   intro:
     "Our journey is best reflected in the brands we have worked with, the campaigns we have delivered and the relationships we have built along the way.",
   stats: [
-    { value: "18+", label: "Years of Experience", text: "Growing with the changing world of advertising.", color: "yellow", pin: "red", rotate: 3, position: "lg:left-[32.76px] lg:top-[76.36px]", pinAt: { left: 125.24, top: -7.36 } },
-    { value: "1000+", label: "Events Organised", text: "Experiences planned and brought to life.", color: "pink", pin: "navy", rotate: -2, position: "lg:left-[346.64px] lg:top-[65.56px]", pinAt: { left: 113.36, top: 3.44 } },
-    { value: "2000+", label: "Happy Clients", text: "Relationships built through collaboration.", color: "green", pin: "tan", rotate: 1.5, position: "lg:left-[640.42px] lg:top-[73.23px]", pinAt: { left: 121.58, top: -4.23 } },
-    { value: "2008", label: "Year Established", text: "Our journey began in Noida, India.", color: "blue", pin: "green", rotate: -3, position: "lg:left-[952.9px] lg:top-[63.28px]", pinAt: { left: 111.11, top: 5.72 } },
+    { value: "18+", label: "Years of Experience", text: "Growing with the changing world of advertising.", color: "yellow", pin: "red", rotate: 3, position: "lg:left-[44.76px] lg:top-[76.36px]", pinAt: { left: 125.24, top: -7.36 } },
+    { value: "1000+", label: "Events Organised", text: "Experiences planned and brought to life.", color: "pink", pin: "navy", rotate: -2, position: "lg:left-[358.64px] lg:top-[65.56px]", pinAt: { left: 113.36, top: 3.44 } },
+    { value: "2000+", label: "Happy Clients", text: "Relationships built through collaboration.", color: "green", pin: "tan", rotate: 1.5, position: "lg:left-[652.42px] lg:top-[73.23px]", pinAt: { left: 121.58, top: -4.23 } },
+    { value: "2008", label: "Year Established", text: "Our journey began in Noida, India.", color: "blue", pin: "green", rotate: -3, position: "lg:left-[964.9px] lg:top-[63.28px]", pinAt: { left: 111.11, top: 5.72 } },
   ] satisfies readonly StatNote[],
 } as const;
 

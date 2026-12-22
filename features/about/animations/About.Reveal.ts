@@ -30,12 +30,37 @@ type Ctx = {
 
 const CLEAR = "transform,transformOrigin,opacity,visibility,clipPath";
 
-/** Shows `els` from `from` (always from hidden) to rest, on `b`'s timeline at `at`. */
+/**
+ * An element's resting tilt, its CSS `rotate` (the paper notes and cards are tilted that way).
+ * GSAP folds a CSS `rotate` into its own transform and drops it when it clears, so the tilt is
+ * read once, before GSAP touches the element, kept in data-ab-tilt and put back after (see beat).
+ */
+function tiltOf(el: El) {
+  el.dataset.abTilt ??= String(parseFloat(getComputedStyle(el).rotate) || 0);
+  return Number(el.dataset.abTilt);
+}
+
+/** Puts back the resting tilt GSAP dropped from these elements. */
+function restoreTilt(els: El[]) {
+  els.forEach((el) => {
+    const t = Number(el.dataset.abTilt);
+    if (t) el.style.rotate = `${t}deg`;
+  });
+}
+
+/** Shows `els` from `from` (always from hidden) to rest, on `b`'s timeline at `at`. Rotations are relative to each element's tilt. */
 function show(b: Beat, els: El | El[] | null | undefined, from: gsap.TweenVars, to: gsap.TweenVars, at: gsap.Position) {
   const list = (Array.isArray(els) ? els : [els]).filter((e): e is El => !!e);
   if (!list.length) return;
   b.done.push(...list);
-  b.tl.fromTo(list, { autoAlpha: 0, ...from }, { autoAlpha: 1, x: 0, y: 0, rotation: 0, scale: 1, ...to }, at);
+  const fromTurn = Number(from.rotation ?? 0);
+  const toTurn = Number(to.rotation ?? 0);
+  b.tl.fromTo(
+    list,
+    { autoAlpha: 0, ...from, rotation: (_: number, el: El) => tiltOf(el) + fromTurn },
+    { autoAlpha: 1, x: 0, y: 0, scale: 1, ...to, rotation: (_: number, el: El) => tiltOf(el) + toTurn },
+    at,
+  );
 }
 
 /** Paragraphs rise line by line from under their lines. */
@@ -146,7 +171,11 @@ const sections: Record<AboutKind, (c: Ctx) => void> = {
     });
   },
 
-  /** 03 · By the numbers: the cork board rises, each sticky note drops and is pinned, and its number rolls up. */
+  /**
+   * 03 · By the numbers: the cork board swings up into place and settles, each sticky note
+   * drops in turn, is pinned, flutters and settles at its tilt, its bar draws and its number
+   * rolls up with a pop; then the notes sway on their pins while the section is on screen.
+   */
   numbers({ root, q, beat, desktop, stops }) {
     const a = beat(root, "top 72%");
     header(a, root, a.tl.scrollTrigger!.vars);
@@ -155,21 +184,63 @@ const sections: Record<AboutKind, (c: Ctx) => void> = {
     const stats = q("[data-ab-group='stat']");
     if (board) {
       const b = beat(board, "top 82%");
-      show(b, board, { y: 70, scale: 0.97 }, { duration: 0.9, ease: "power3.out" }, 0);
-      if (desktop) stats.forEach((stat, i) => dropStat(b, stat, 0.45 + i * 0.22));
+      show(b, board, { y: 110, scale: 0.9, rotation: -2.5, transformOrigin: "50% 100%" }, { duration: 1.1, ease: "back.out(1.3)" }, 0);
+      if (desktop) stats.forEach((stat, i) => dropStat(b, stat, 0.6 + i * 0.28));
       else stats.forEach((stat) => dropStat(beat(stat, "top 85%"), stat, 0));
     }
 
     function dropStat(b: Beat, stat: El, at: number) {
       const note = q("[data-ab='sticky']", stat)[0];
       const flip = stat.dataset.abTurn === "l" ? -1 : 1;
-      show(b, note, { y: -150, rotation: 16 * flip, transformOrigin: "50% 0%" }, { duration: 0.9, ease: "back.out(1.4)" }, at);
-      pins(b, q("[data-ab='pin']", stat), at + 0.55);
-      show(b, q("[data-ab='bar']", stat)[0], { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, at + 0.8);
+      const tilt = note ? tiltOf(note) : 0;
+      show(b, note, { y: -260, scale: 1.1, rotation: 22 * flip, transformOrigin: "50% 0%" }, { duration: 1, ease: "back.out(1.5)" }, at);
+      pins(b, q("[data-ab='pin']", stat), at + 0.6);
+      if (note)
+        b.tl.to(
+          note,
+          {
+            keyframes: [
+              { rotation: tilt - 4 * flip, duration: 0.16, ease: "power2.out" },
+              { rotation: tilt + 2 * flip, duration: 0.2, ease: "sine.inOut" },
+              { rotation: tilt, duration: 0.7, ease: "elastic.out(1,0.35)" },
+            ],
+          },
+          at + 1,
+        );
+      show(b, q("[data-ab='bar']", stat)[0], { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, at + 0.85);
       const count = q("[data-ab-count]", stat)[0];
-      if (count) countUp(b, count, at + 0.6, stops);
-      show(b, q("[data-ab='label']", stat), { y: 14 }, { duration: 0.6, stagger: 0.08, ease: "power3.out" }, at + 0.9);
+      if (count) {
+        countUp(b, count, at + 0.65, stops);
+        b.tl.to(count, { scale: 1.12, transformOrigin: "0% 60%", duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, ">");
+      }
+      show(b, q("[data-ab='label']", stat), { y: 18 }, { duration: 0.6, stagger: 0.08, ease: "power3.out" }, at + 0.95);
     }
+
+    /* the notes sway on their pins while the board is on screen (the wrappers: the notes keep their own tilt and hover) */
+    if (!desktop) return;
+    const sways = stats.map((stat, i) =>
+      gsap.to(stat, {
+        rotation: i % 2 ? -0.8 : 0.8,
+        duration: 2.2 + i * 0.3,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+        paused: true,
+        force3D: false,
+        transformOrigin: "50% 2%",
+      }),
+    );
+    const st = ScrollTrigger.create({
+      trigger: board ?? root,
+      start: "top bottom",
+      end: "bottom top",
+      onToggle: (self) => sways.forEach((tw) => (self.isActive ? tw.play() : tw.pause())),
+    });
+    stops.push(() => {
+      st.kill();
+      sways.forEach((tw) => tw.kill());
+      gsap.set(stats, { clearProps: "transform,transformOrigin" });
+    });
   },
 
   /** 04 · How we grew: the words rise in, Azim Premji's card swings from its tape and the pink note is pinned up. */
@@ -260,7 +331,7 @@ const sections: Record<AboutKind, (c: Ctx) => void> = {
           { autoAlpha: 1, y: 20, duration: 0.45, ease: "power2.out" },
           i * 0.05,
         );
-        b.tl.to(card, { x: 0, y: 0, rotation: 0, duration: 0.9, ease: "power3.inOut" }, 0.55 + i * 0.12);
+        b.tl.to(card, { x: 0, y: 0, rotation: tiltOf(card), duration: 0.9, ease: "power3.inOut" }, 0.55 + i * 0.12);
         dress(b, card, 1.3 + i * 0.12);
       });
     } else {
@@ -334,7 +405,6 @@ const sections: Record<AboutKind, (c: Ctx) => void> = {
       const b = beat(file, "top 82%");
       const stage = q("[data-ab='folder']", file)[0];
       show(b, stage, { y: 90, rotation: -3 }, { duration: 1, ease: "power3.out" }, 0);
-      show(b, q("[data-ab='neha']", file)[0], { x: 140 }, { duration: 0.9, ease: "back.out(1.3)" }, 0.3);
       show(b, q("[data-ab='motto']", file)[0], { y: -90, rotation: -14 }, { duration: 0.8, ease: "back.out(1.6)" }, 0.6);
       show(
         b,
@@ -353,57 +423,64 @@ const sections: Record<AboutKind, (c: Ctx) => void> = {
   },
 
   /** 09 · Testimonials: each card is pinned up and swings still, Arjun pops up with his speech bubble, and the cards sway gently after. */
-  testimonials({ root, q, beat, desktop, stops }) {
+  testimonials({ root, q, beat, desktop }) {
     const a = beat(root, "top 72%");
     header(a, root, a.tl.scrollTrigger!.vars);
 
     const cards = q("[data-ab-group='quote-card']");
+    /*
+     * Each card is tossed up from its column's side (the left column from the left, the middle from
+     * below, the right from the right), spinning a little; the pin is pushed in and the card swings
+     * still on it. Then its quote mark pops, the quote wipes in from the top, the rule draws across and
+     * the name and role slide in under it.
+     */
     const pinUp = (b: Beat, card: El, at: number, i: number) => {
-      show(b, q("[data-ab='pin']", card), { y: -40, scale: 2.4 }, { duration: 0.3, ease: "power4.in" }, at);
+      const column = Number(card.dataset.abColumn) || 2;
+      const from = column === 1 ? { x: -160, y: 40 } : column === 3 ? { x: 160, y: 40 } : { x: 0, y: 150 };
+      const spin = column === 1 ? -16 : column === 3 ? 16 : i % 2 ? -10 : 10;
       show(
         b,
         q("[data-ab='sticky']", card)[0],
-        { y: -50, rotation: i % 2 ? -10 : 10, transformOrigin: "50% 0%" },
-        { duration: 1.4, ease: "elastic.out(1,0.45)" },
-        at + 0.1,
+        { ...from, rotation: spin, scale: 0.86, transformOrigin: "50% 0%" },
+        { duration: 0.75, ease: "power3.out" },
+        at,
       );
+      show(b, q("[data-ab='pin']", card), { y: -46, scale: 2.6 }, { duration: 0.28, ease: "power4.in" }, at + 0.6);
+      // the swing on the pin, once it's in
+      const sticky = q("[data-ab='sticky']", card)[0];
+      if (sticky) {
+        const tilt = tiltOf(sticky);
+        b.tl.to(
+          sticky,
+          {
+            keyframes: [
+              { rotation: tilt + spin * 0.35, duration: 0.18, ease: "power2.out" },
+              { rotation: tilt, duration: 1.1, ease: "elastic.out(1,0.4)" },
+            ],
+          },
+          at + 0.86,
+        );
+      }
+      show(b, q("[data-ab='quote-mark']", card)[0], { scale: 0, rotation: -30, transformOrigin: "50% 60%" }, { duration: 0.5, ease: "back.out(2.6)" }, at + 0.7);
+      // the quote wipes in from the top (a clip, not a line split: the card is still flying in and turning when this is built)
+      show(b, q("[data-ab='quote']", card)[0], { y: 14, clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "power2.out" }, at + 0.8);
+      show(b, q("[data-ab='rule']", card)[0], { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, at + 1.15);
+      show(b, q("[data-ab='who']", card), { x: -22 }, { duration: 0.5, stagger: 0.08, ease: "power3.out" }, at + 1.3);
     };
     if (desktop && cards[0]?.parentElement) {
       const b = beat(cards[0].parentElement, "top 80%");
-      cards.forEach((card, i) => pinUp(b, card, i * 0.16, i));
+      cards.forEach((card, i) => pinUp(b, card, i * 0.2, i));
     } else cards.forEach((card, i) => pinUp(beat(card, "top 88%"), card, 0, i));
 
+    /* Arjun pops up from below with a little bounce, and his bubble grows out toward him (then he says it: Testimonials.Arjun) */
     const arjun = q("[data-ab-group='arjun']")[0];
     if (arjun) {
       const b = beat(arjun, "top 88%");
-      show(b, q("[data-ab='puppet']", arjun)[0], { y: 140 }, { duration: 0.9, ease: "back.out(1.4)" }, 0);
-      show(b, q("[data-ab='bubble']", arjun)[0], { scale: 0, rotation: -12, transformOrigin: "0% 100%" }, { duration: 0.6, ease: "back.out(2.2)" }, 0.6);
+      show(b, q("[data-ab='puppet']", arjun)[0], { y: 180, rotation: -6, transformOrigin: "50% 100%" }, { duration: 1, ease: "back.out(1.5)" }, 0);
+      show(b, q("[data-ab='bubble']", arjun)[0], { scale: 0, rotation: -12, transformOrigin: "12% 100%" }, { duration: 0.65, ease: "back.out(2.2)" }, 0.75);
     }
 
-    /* the cards sway on their pins while the section is on screen */
-    const sways = cards.map((card, i) =>
-      gsap.to(card, {
-        rotation: i % 2 ? -0.7 : 0.7,
-        duration: 2.4 + i * 0.35,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-        paused: true,
-        force3D: false,
-        transformOrigin: "50% 0%",
-      }),
-    );
-    const st = ScrollTrigger.create({
-      trigger: root,
-      start: "top bottom",
-      end: "bottom top",
-      onToggle: (self) => sways.forEach((t) => (self.isActive ? t.play() : t.pause())),
-    });
-    stops.push(() => {
-      st.kill();
-      sways.forEach((t) => t.kill());
-      gsap.set(cards, { clearProps: "transform,transformOrigin" });
-    });
+    /* (no idle sway: a card that keeps turning keeps its words blurred) */
   },
 
   /** 10 · Market penetration: the words rise in and the green meeting-room card is slid across and taped up, its details rising in. */
@@ -430,7 +507,7 @@ function hoverCards(els: El[], stops: (() => void)[]) {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   els.forEach((el) => {
-    const tilt = parseFloat(getComputedStyle(el).rotate) || 0;
+    const tilt = tiltOf(el);
     const light = document.createElement("span");
     light.setAttribute("aria-hidden", "true");
     Object.assign(light.style, {
@@ -452,7 +529,7 @@ function hoverCards(els: El[], stops: (() => void)[]) {
       gsap.to(el, {
         y: -8,
         scale: 1.025,
-        rotation: -tilt,
+        rotation: 0, // straight (GSAP has folded the tilt into its rotation)
         duration: 0.45,
         ease: "power3.out",
         force3D: false,
@@ -467,7 +544,7 @@ function hoverCards(els: El[], stops: (() => void)[]) {
       light.style.setProperty("--my", `${Math.round(((e.clientY - r.top) / r.height) * 100)}%`);
       if (el.style.zIndex === "20")
         gsap.to(el, {
-          rotation: -tilt + (px - 0.5) * 2.4,
+          rotation: (px - 0.5) * 2.4,
           duration: 0.5,
           ease: "power2.out",
           force3D: false,
@@ -480,7 +557,7 @@ function hoverCards(els: El[], stops: (() => void)[]) {
       gsap.to(el, {
         y: 0,
         scale: 1,
-        rotation: 0,
+        rotation: tilt,
         duration: 0.8,
         ease: "elastic.out(1,0.6)",
         force3D: false,
@@ -488,6 +565,7 @@ function hoverCards(els: El[], stops: (() => void)[]) {
         onComplete: () => {
           el.style.zIndex = z;
           gsap.set(el, { clearProps: "transform" });
+          restoreTilt([el]);
         },
       });
     };
@@ -563,6 +641,7 @@ export function useAboutReveal<T extends El>(kind: AboutKind) {
                       onComplete: () => {
                         b.splits.forEach((s) => s.revert());
                         gsap.set(b.done, { clearProps: CLEAR });
+                        restoreTilt(b.done);
                       },
                     });
                     return b;

@@ -7,6 +7,7 @@ import { tagLook } from "../constants/paper";
 import RenderingPicture from "./Rendering.Picture";
 import { MarketingReveal } from "./Rendering.Reveal";
 import type { RenderingMarketingProps } from "./types";
+import { FLOOR_H2_TYPE, FLOOR_LEAD_TYPE } from "../constants/type";
 
 /**
  * 05 · Real estate marketing on the 3D rendering floor (Figma CTM Radio file, 3:168); motion in Rendering.Reveal:
@@ -24,10 +25,10 @@ function RenderingMarketing({ eyebrow, headline, paragraphs, polaroid, usesHeadi
         <div className="flex flex-col gap-16 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
           <div className="lg:w-[calc(580px*var(--hs))]">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading data-head="heading" headline={headline} />
+            <SectionHeading data-head="heading" headline={headline} type={FLOOR_H2_TYPE} />
             <div className="mt-7 lg:max-w-[calc(560px*var(--hs))]">
               {paragraphs.map((text, index) => (
-                <BodyText key={index} data-svc="para" className={index > 0 ? "mt-4" : undefined}>
+                <BodyText key={index} data-svc="para" type={FLOOR_LEAD_TYPE} className={index > 0 ? "mt-4" : undefined}>
                   {text}
                 </BodyText>
               ))}

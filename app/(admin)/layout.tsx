@@ -17,7 +17,7 @@ export default function AdminRootLayout({ children }: { children: React.ReactNod
             <head>
                 <script dangerouslySetInnerHTML={{ __html: preferencesScript }} />
             </head>
-            <body className="min-h-full bg-[#f6efe4] font-inter dark:bg-[#1c1a1d]">{children}</body>
+            <body className="min-h-full bg-[#f7f7f8] font-inter dark:bg-[#0b0b0d]">{children}</body>
         </html>
     );
 }

@@ -40,10 +40,11 @@ function HowWeGrewSection() {
             {...quote}
             rotate={1.5}
             tapeRotate={2}
-            className="w-full max-w-[540px] lg:mt-[23px] lg:-ml-[3.3px] lg:h-[calc(280px*var(--hs))] lg:max-w-none"
+            className="w-full max-w-[540px] md:max-lg:max-w-none lg:mt-[23px] lg:-ml-[3.3px] lg:h-[calc(280px*var(--hs))] lg:max-w-none"
           />
 
-          <div data-ab-drift="24" className="relative mt-14 w-full max-w-[400px] wide-zoom lg:mt-[84.2px] lg:ml-[71.6px]">
+          {/* the pink note: 400px on phones and desktop, the full width on tablets */}
+          <div data-ab-drift="24" className="relative mt-14 w-full max-w-[400px] wide-zoom md:max-lg:max-w-none lg:mt-[84.2px] lg:ml-[71.6px]">
             <Note data-ab="note" data-ab-hover="" color="pink" rotate={-2.5} className="min-h-[150px] px-6 pt-[26px] pb-6">
               <p className="font-instrument text-[28px] leading-[31px] font-bold text-marker-navy">{note}</p>
             </Note>

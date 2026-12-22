@@ -2,7 +2,8 @@
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import gsap from "gsap";
-import { floors } from "@/features/service-floor/constants/floors";
+import { SERVICE_OPTIONS, cleanContact, validateContact } from "@/lib/enquiry/rules";
+import { currentPage, postJson } from "@/lib/enquiry/client";
 import { CrumpleButton } from "@/components/ui/CrumpleButton";
 import { PaperLoader } from "@/components/ui/PaperLoader";
 import { BUTTON_SIZE } from "@/components/ui/buttonSize";
@@ -12,39 +13,31 @@ import { cn } from "@/lib/utils/cn";
 type Field = "name" | "phone" | "email" | "service" | "message";
 type Errors = Partial<Record<Field, string>>;
 
-const PHONE_RE = /^\+?[0-9][0-9\s-]{8,14}$/;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-function validate(data: Record<Field, string>): Errors {
-  const errors: Errors = {};
-  if (data.name.trim().length < 2) errors.name = "Please write your name.";
-  if (!PHONE_RE.test(data.phone.trim())) errors.phone = "A 10-digit phone number, please.";
-  if (data.email.trim() && !EMAIL_RE.test(data.email.trim())) errors.email = "That email doesn't look right.";
-  if (!data.service) errors.service = "Pick what you need help with.";
-  return errors;
-}
+/** The shared enquiry rules (lib/enquiry/rules): the API checks exactly the same. */
+const validate = (data: Record<Field, string>): Errors => validateContact("blog-enquiry", cleanContact(data));
 
 const fieldCls =
   "peer w-full rounded-none border-0 border-b-2 border-dashed border-[#cdbfa8] bg-transparent px-0 pt-1 pb-1.5 font-inter text-[15px] text-ink-warm outline-none transition-colors placeholder:text-[#ab9f8e] focus:border-solid focus:border-brand-red aria-invalid:border-brand-red disabled:text-stone";
-const labelCls = "font-typewriter text-[10.5px] leading-4 font-bold tracking-[1.4px] text-stone uppercase";
+const labelCls = "font-inter text-[10.5px] leading-4 font-medium tracking-[1.4px] text-stone uppercase";
 
 /**
  * The sticky enquiry form: a clipboard pinned beside the story. Name, phone,
  * email (optional), the floor they need and a short message; it checks the
  * fields, shakes when something is missing and stamps "Received" once sent.
  *
- * Sending is a stand-in for now (no enquiry endpoint exists yet): wire `send`
- * to the enquiry API when it is built. The post's title goes along as the source.
+ * Sent to POST /api/enquiries (form "blog-enquiry"), with the post's title as
+ * the source; the server's field errors and rate-limit message show here too.
  */
 export function EnquiryCard({ source, className, compact = false }: { source: string; className?: string; compact?: boolean }) {
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [errors, setErrors] = useState<Errors>({});
+  const [formError, setFormError] = useState("");
 
-  const send = async (data: Record<Field, string>) => {
-    void data; // TODO: POST { ...data, source } to the enquiry API once it exists
-    await new Promise((done) => setTimeout(done, 1400));
+  const shake = (found: Errors) => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) gsap.fromTo(formRef.current, { x: 0 }, { keyframes: { x: [-8, 7, -5, 3, 0] }, duration: 0.45, ease: "power1.out" });
+    formRef.current?.querySelector<HTMLElement>(`[name="${Object.keys(found)[0]}"]`)?.focus();
   };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -54,14 +47,27 @@ export function EnquiryCard({ source, className, compact = false }: { source: st
     const data = Object.fromEntries((["name", "phone", "email", "service", "message"] as Field[]).map((k) => [k, String(form.get(k) ?? "")])) as Record<Field, string>;
     const found = validate(data);
     setErrors(found);
-    if (Object.keys(found).length) {
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) gsap.fromTo(formRef.current, { x: 0 }, { keyframes: { x: [-8, 7, -5, 3, 0] }, duration: 0.45, ease: "power1.out" });
-      formRef.current?.querySelector<HTMLElement>(`[name="${Object.keys(found)[0]}"]`)?.focus();
-      return;
-    }
+    setFormError("");
+    if (Object.keys(found).length) return shake(found);
     setStatus("sending");
-    await send(data);
-    setStatus("sent");
+    const result = await postJson("/api/enquiries", { form: "blog-enquiry", ...data, sourceTitle: source, page: currentPage(), website: String(form.get("website") ?? "") });
+    if (result.ok) return setStatus("sent");
+    setStatus("idle");
+    if (Object.keys(result.errors).length) {
+      setErrors(result.errors as Errors);
+      shake(result.errors as Errors);
+    } else setFormError(result.message);
+  };
+
+  /** Clears a field's error as soon as it's edited. */
+  const clear = (event: FormEvent<HTMLFormElement>) => {
+    const name = (event.target as HTMLInputElement).name as Field;
+    if (errors[name]) setErrors((all) => {
+      const rest = { ...all };
+      delete rest[name];
+      return rest;
+    });
+    if (formError) setFormError("");
   };
 
   const id = (f: Field) => `${uid}-${f}`;
@@ -95,22 +101,22 @@ export function EnquiryCard({ source, className, compact = false }: { source: st
               </h2>
               {!compact && <p className="mt-2 font-inter text-[14px] leading-[21px] text-stone">Leave your details and the right floor will call you back.</p>}
 
-              <form ref={formRef} onSubmit={submit} noValidate aria-labelledby={`${uid}-title`} className="mt-5">
+              <form ref={formRef} onSubmit={submit} onInput={clear} noValidate aria-labelledby={`${uid}-title`} className="mt-5">
                 <fieldset disabled={status !== "idle"} className="grid gap-4">
                   <label htmlFor={id("name")} className="block">
                     <span className={labelCls}>Your name *</span>
-                    <input {...a11y("name")} type="text" autoComplete="name" placeholder="Full name" className={fieldCls} />
+                    <input {...a11y("name")} type="text" autoComplete="name" maxLength={80} placeholder="Full name" className={fieldCls} />
                     {err("name")}
                   </label>
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
                     <label htmlFor={id("phone")} className="block">
                       <span className={labelCls}>Phone *</span>
-                      <input {...a11y("phone")} type="tel" inputMode="tel" autoComplete="tel" placeholder="98765 43210" className={fieldCls} />
+                      <input {...a11y("phone")} type="tel" inputMode="tel" autoComplete="tel" maxLength={18} placeholder="98765 43210 or +971…" className={fieldCls} />
                       {err("phone")}
                     </label>
                     <label htmlFor={id("email")} className="block">
                       <span className={labelCls}>Email</span>
-                      <input {...a11y("email")} type="email" autoComplete="email" placeholder="you@company.com" className={fieldCls} />
+                      <input {...a11y("email")} type="email" autoComplete="email" maxLength={254} placeholder="you@company.com" className={fieldCls} />
                       {err("email")}
                     </label>
                   </div>
@@ -120,23 +126,25 @@ export function EnquiryCard({ source, className, compact = false }: { source: st
                       <option value="" disabled>
                         Choose a floor
                       </option>
-                      {floors.map((f) => (
-                        <option key={f.slug} value={f.slug}>
-                          {f.name}
+                      {SERVICE_OPTIONS.map((o) => (
+                        <option key={o.value} value={o.value}>
+                          {o.label}
                         </option>
                       ))}
-                      <option value="other">Something else</option>
                     </select>
                     {err("service")}
                   </label>
                   <label htmlFor={id("message")} className="block">
                     <span className={labelCls}>A line about it</span>
-                    <textarea {...a11y("message")} rows={compact ? 2 : 3} placeholder="Budget, timeline, anything useful" className={cn(fieldCls, "resize-none")} />
+                    <textarea {...a11y("message")} rows={compact ? 2 : 3} maxLength={2000} placeholder="Budget, timeline, anything useful" className={cn(fieldCls, "resize-none")} />
+                    {err("message")}
                   </label>
-                  <input type="hidden" name="source" value={source} />
+                  {/* a honeypot: hidden from people, bots fill it in */}
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                   <CrumpleButton
                     type="submit"
                     aria-busy={status === "sending"}
+                    crumple={status === "idle"}
                     chunkColors={["#d16a42", "var(--color-paper-cream)", "#b95534"]}
                     className={cn(
                       BUTTON_SIZE,
@@ -152,6 +160,11 @@ export function EnquiryCard({ source, className, compact = false }: { source: st
                       "Send my enquiry"
                     )}
                   </CrumpleButton>
+                  {formError && (
+                    <p role="alert" className="-mt-1 text-center font-inter text-[12.5px] leading-4 font-semibold text-brand-red">
+                      {formError}
+                    </p>
+                  )}
                   <p className="text-center font-inter text-[12px] leading-4 text-[#8f8478]">We never share your details. No spam, ever.</p>
                 </fieldset>
               </form>

@@ -142,21 +142,6 @@ export const aiServicesFaq: FaqProps = {
       answer:
         "Yes. Our AI video production services include promotional videos, product videos, AI avatar content, voice-overs and short-form videos for digital marketing campaigns.",
     },
-    {
-      question: "Do you provide AI implementation services for businesses?",
-      answer:
-        "Yes. We help businesses identify suitable AI applications, select relevant tools and explore their implementation across marketing, communication, creative production and business workflows.",
-    },
-    {
-      question: "Is AI-generated content reviewed by your team?",
-      answer:
-        "Yes. We combine AI-assisted production with human review and editing to ensure content is relevant, clear and aligned with your brand's communication requirements.",
-    },
-    {
-      question: "How can I get started with AI services?",
-      answer:
-        "Share your business requirements and objectives with our team. We will understand your needs and discuss suitable AI creative, marketing or automation solutions for your project.",
-    },
   ],
 };
 

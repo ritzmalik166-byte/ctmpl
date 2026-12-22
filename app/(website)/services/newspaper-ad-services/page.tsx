@@ -17,6 +17,7 @@ import {
   printOffer,
   printRates,
 } from "@/features/service-floor/constants/content/print";
+import { FLOOR_MEETING_TYPE } from "@/features/service-floor/constants/type";
 
 export const metadata: Metadata = printMetadata;
 
@@ -28,10 +29,10 @@ export default function NewspaperAdServicesPage() {
       <IntroSection {...printIntro} />
       <OfferSection {...printOffer} />
       <PrintStory />
-      <RatesSection {...printRates} />
+      <RatesSection {...printRates} flushBottom />
       <FaqSection {...printFaq} />
       <ElevatorSection current="newspaper-ad-services" />
-      <MeetingRoomSection eyebrow={floorLabel("newspaper-ad-services")} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("newspaper-ad-services")} />
     </>
   );
 }

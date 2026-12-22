@@ -17,6 +17,7 @@ import {
   celebrityEndorsementsOffer,
   celebrityEndorsementsReasons,
 } from "@/features/service-floor/constants/content/celebrity-endorsements";
+import { FLOOR_MEETING_TYPE } from "@/features/service-floor/constants/type";
 
 export const metadata: Metadata = celebrityEndorsementsMetadata;
 
@@ -30,7 +31,7 @@ export default function CelebrityEndorsementsPage() {
       <ReasonsSection {...celebrityEndorsementsReasons} />
       <FaqSection {...celebrityEndorsementsFaq} />
       <ElevatorSection current="celebrity-endorsements" />
-      <MeetingRoomSection eyebrow={floorLabel("celebrity-endorsements")} {...celebrityEndorsementsCta} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("celebrity-endorsements")} {...celebrityEndorsementsCta} />
     </>
   );
 }

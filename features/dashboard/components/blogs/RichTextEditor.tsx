@@ -81,7 +81,7 @@ function Toolbar({ editor, onLink, onImage, uploading, canUpload }: { editor: Ed
       <ToolButton label="Italic (Ctrl+I)" text={<i className="font-serif-italic text-[17px]">I</i>} active={s.italic} onClick={() => chain().toggleItalic().run()} />
       <ToolButton label="Underline (Ctrl+U)" text={<u className="text-[15px]">U</u>} active={s.underline} onClick={() => chain().toggleUnderline().run()} />
       <ToolButton label="Strikethrough" icon="strike" active={s.strike} onClick={() => chain().toggleStrike().run()} />
-      <ToolButton label="Inline code" text={<span className="font-typewriter text-[13px] font-bold">{"<>"}</span>} active={s.code} onClick={() => chain().toggleCode().run()} />
+      <ToolButton label="Inline code" text={<span className="tabular-nums text-[13px] font-bold">{"<>"}</span>} active={s.code} onClick={() => chain().toggleCode().run()} />
       <Divider />
       <ToolButton label="Bulleted list" icon="list" active={s.bullet} onClick={() => chain().toggleBulletList().run()} />
       <ToolButton label="Numbered list" icon="listOrdered" active={s.ordered} onClick={() => chain().toggleOrderedList().run()} />
@@ -225,11 +225,11 @@ export function RichTextEditor({
   return (
     <div
       className={cn(
-        "overflow-clip rounded-[3px] bg-(color:--d-paper) shadow-[0_10px_24px_-10px_var(--d-shadow),0_1px_2px_var(--d-shadow)]",
-        invalid && "shadow-[0_0_0_2px_#e05a47,0_10px_24px_-10px_var(--d-shadow)]"
+        "overflow-clip rounded-lg bg-(color:--d-paper) shadow-[0_10px_24px_-10px_var(--d-shadow),0_1px_2px_var(--d-shadow)]",
+        invalid && "shadow-[0_0_0_2px_#f04438,0_10px_24px_-10px_var(--d-shadow)]"
       )}
     >
-      <div className="sticky top-16 z-20 border-b-2 border-dashed border-(--d-line) bg-(color:--d-paper)/95 backdrop-blur">
+      <div className="sticky top-16 z-20 border-b border-(--d-line) bg-(color:--d-paper)/95 backdrop-blur">
         <div className="flex items-center justify-between gap-2 border-b border-(--d-rule) px-3 pt-2">
           <div role="tablist" aria-label="Editor mode" className="flex gap-1">
             {(["visual", "html"] as const).map((m) => (
@@ -240,7 +240,7 @@ export function RichTextEditor({
                 aria-selected={mode === m}
                 onClick={() => switchMode(m)}
                 className={cn(
-                  "-mb-px flex cursor-pointer items-center gap-1.5 rounded-t-md border-b-2 px-3 py-2 font-typewriter text-[11px] font-bold tracking-[1.4px] uppercase transition-colors",
+                  "-mb-px flex cursor-pointer items-center gap-1.5 rounded-t-md border-b px-3 py-2 text-[11px] font-semibold tracking-[0.05em] uppercase transition-colors",
                   mode === m ? "border-(--d-accent) text-(--d-ink)" : "border-transparent text-(--d-ink-3) hover:text-(--d-ink)"
                 )}
               >
@@ -249,7 +249,7 @@ export function RichTextEditor({
               </button>
             ))}
           </div>
-          <span className="hidden pb-1.5 font-typewriter text-[11px] text-(--d-ink-3) sm:block">
+          <span className="hidden pb-1.5 tabular-nums text-[11px] text-(--d-ink-3) sm:block">
             {stats.words.toLocaleString("en-IN")} words · {stats.minutes} min read
           </span>
         </div>
@@ -283,7 +283,7 @@ export function RichTextEditor({
       </div>
 
       {mode === "visual" && lossy && (
-        <p className="flex items-start gap-2 border-b border-(--d-rule) bg-[#fbe9a6]/60 px-5 py-2.5 text-[13px] leading-snug text-[#5a4716] dark:bg-[#b98b29]/15 dark:text-[#e9d49a]">
+        <p className="flex items-start gap-2 border-b border-(--d-rule) bg-[#eff8ff] px-5 py-2.5 text-[13px] leading-snug text-[#175cd3] dark:bg-[#2e90fa]/10 dark:text-[#84caff]">
           <Icon name="alert" className="mt-px size-4 shrink-0" />
           <span>
             This story has HTML the visual editor can&apos;t show exactly (custom classes, scripts, embeds…). It&apos;s saved untouched unless you type here. To keep it exact, edit in the <b>HTML</b> tab.
@@ -307,7 +307,7 @@ export function RichTextEditor({
             spellCheck={false}
             aria-label="Blog content HTML"
             placeholder="<h2>Your heading</h2>&#10;<p>Your paragraph…</p>"
-            className="block min-h-[460px] w-full resize-y bg-[#fbf8f1] px-5 py-5 font-typewriter text-[13.5px] leading-relaxed text-(--d-ink) outline-none placeholder:text-(--d-ink-3) sm:px-8 dark:bg-[#232024]"
+            className="block min-h-[460px] w-full resize-y bg-[#fbf8f1] px-5 py-5 tabular-nums text-[13.5px] leading-relaxed text-(--d-ink) outline-none placeholder:text-(--d-ink-3) sm:px-8 dark:bg-[#232024]"
           />
           <p className="border-t border-(--d-rule) px-5 py-2 text-[12px] text-(--d-ink-3)">This is exactly the HTML that will be saved. Nothing is removed or rewritten.</p>
         </div>

@@ -5,6 +5,7 @@ import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
 import { noteLook } from "../constants/paper";
 import type { ReasonsProps } from "../types";
 import SectionHeader from "./SectionHeader";
+import { TABLET_LONE_CARD } from "../constants/type";
 import ReasonsReveal from "./Reasons.Reveal";
 
 /** Note width per row size (Figma: 396 px three to a row, 291 px four to a row). */
@@ -34,7 +35,7 @@ function ReasonsSection({ eyebrow, headline, lead, columns = 3, items, height }:
           {items.map((item, index) => {
             const look = noteLook(index);
             return (
-              <li key={item.title} data-reasons="slot" className="relative wide-zoom lg:w-(--note)">
+              <li key={item.title} data-reasons="slot" className={`relative wide-zoom lg:w-(--note) ${TABLET_LONE_CARD}`}>
                 <div data-reasons="holder" style={{ translate: `${look.x * scale}px ${look.y * scale}px` }}>
                   <Note data-reasons="note" color={look.color} rotate={look.rotate} className="min-h-[180px] px-[26px] pt-7 pb-[30px]">
                     <h3 data-reasons="title" className="text-[22px] leading-[27px] font-bold text-ink-warm">{item.title}</h3>

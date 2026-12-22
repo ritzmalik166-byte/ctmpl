@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils/cn";
 import { useBookingSequence } from "../animations/StartConversation.Booking";
-import { BookingForm, type BookingStatus } from "./StartConversation.BookingForm";
+import { BookingForm, type BookingRequest, type BookingStatus } from "./StartConversation.BookingForm";
+import { currentPage, postJson } from "@/lib/enquiry/client";
 import { MeetingRoomDoor } from "./StartConversation.Door";
 import { ReachingArm } from "./StartConversation.ReachingArm";
 import { DOOR_BUSY_EVENT } from "../animations/StartConversation.WindowCat";
 
-/** How long the request takes to send (s; stands in for the real request for now). */
-const SENDING_SECONDS = 1.8;
+/** The button's loading shows at least this long (s), so a quick answer doesn't just flash. */
+const MIN_SENDING_SECONDS = 0.9;
 
 /**
  * The meeting room and its booking clipboard (Figma 75:325 / 75:326, px of the
@@ -18,7 +19,9 @@ const SENDING_SECONDS = 1.8;
  * it and tears the request off the board, takes it inside and the door
  * closes; below lg there's no door, the request is just torn off the board; a "room booked" note is clipped
  * on (see useBookingSequence). The note can be taken off to send another.
- * There's no checking of the fields yet, and nothing is sent anywhere.
+ * The request is checked, verified by a one-time code (SMS for India, email
+ * for UAE / UK / Singapore / USA) and sent to POST /api/enquiries (saved,
+ * shown in the dashboard, passed to the CRM); the hand only takes it once it's in.
  */
 export function MeetingRoom({ className }: { className?: string }) {
   const { scene, takeRequest, showBooked, clearBooked } = useBookingSequence();
@@ -35,17 +38,23 @@ export function MeetingRoom({ className }: { className?: string }) {
   /** Tells the cat in the door's window to keep out of sight (see useWindowCat). */
   const doorBusy = (busy: boolean) => window.dispatchEvent(new CustomEvent(DOOR_BUSY_EVENT, { detail: busy }));
 
-  const send = async () => {
+  const send = async (request: BookingRequest) => {
     doorBusy(true);
     setStatus("sending");
-    await new Promise((done) => setTimeout(done, SENDING_SECONDS * 1000)); // TODO: send the request here
-    if (!alive.current) return;
+    const [result] = await Promise.all([postJson("/api/enquiries", { form: "meeting-room", ...request, page: currentPage() }), new Promise((done) => setTimeout(done, MIN_SENDING_SECONDS * 1000))]);
+    if (!alive.current) return result;
+    if (!result.ok) {
+      doorBusy(false);
+      setStatus("idle");
+      return result;
+    }
     setStatus("taking");
     await takeRequest();
     doorBusy(false);
-    if (!alive.current) return;
+    if (!alive.current) return result;
     showBooked();
     setStatus("booked");
+    return result;
   };
 
   const another = async () => {
@@ -57,12 +66,13 @@ export function MeetingRoom({ className }: { className?: string }) {
 
   return (
     // the scene: below lg just the board (as wide as the screen allows, up to
-    // its 580.67; no door), lg the door and board side by side, xl the Figma layout
-    <div ref={scene} className={cn("relative mx-auto h-[547px] w-full max-w-[580.67px] lg:h-[523px] lg:max-w-none lg:w-[949px] xl:absolute xl:inset-0 xl:h-auto xl:w-auto", className)}>
+    // its 580.67; no door), lg the Figma layout at 78% (door and board both, so the
+    // hand still meets the board's clip), xl the Figma layout
+    <div ref={scene} className={cn("relative mx-auto h-[547px] w-full max-w-[580.67px] lg:h-[540px] lg:max-w-none lg:w-[912px] xl:absolute xl:inset-0 xl:h-auto xl:w-auto", className)}>
       <MeetingRoomDoor booked={status === "booked"}>
         <ReachingArm />
       </MeetingRoomDoor>
-      <BookingForm status={status} sheetKey={sheetKey} onSubmit={send} onAnother={another} className="absolute top-[15px] left-0 w-full lg:top-0 lg:left-[367.9px] lg:w-[580.67px] xl:top-[489px] xl:left-[749px]" />
+      <BookingForm status={status} sheetKey={sheetKey} onSubmit={send} onAnother={another} className="absolute top-[15px] left-0 w-full lg:top-[77.22px] lg:left-[458.64px] lg:w-[580.67px] lg:origin-top-left lg:scale-78 xl:top-[489px] xl:left-[749px] xl:scale-100" />
     </div>
   );
 }

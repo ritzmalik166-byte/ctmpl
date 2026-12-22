@@ -424,11 +424,11 @@ function HeroPresentation({ alt }: { alt: string }) {
 
   const bubbleClass = (who: "us" | "client") =>
     cn(
-      "relative rounded-[1.1em] border-2 px-[0.95em] py-[0.6em] font-instrument leading-[1.22] font-bold shadow-[0_8px_18px_rgb(61_41_20/0.2)]",
+      "relative rounded-[1.1em] border-2 px-[0.95em] py-[0.6em] font-inter leading-[1.3] font-semibold tracking-[-0.2px] shadow-[0_8px_18px_rgb(61_41_20/0.2)]",
       who === "us" ? "border-[#ead9bf] bg-[#fffaf1] text-[#1b2150]" : "border-[#d9cbb2] bg-white text-ink-warm",
     );
   const speaker = (who: "us" | "client") => (
-    <span className="mb-[0.25em] block font-typewriter text-[0.62em] tracking-[0.12em] text-terracotta-deep uppercase">
+    <span className="mb-[0.25em] block font-inter text-[0.62em] font-bold tracking-[0.12em] text-terracotta-deep uppercase">
       {who === "us" ? "CTM team" : "Client"}
     </span>
   );
@@ -646,7 +646,7 @@ function HeroPresentation({ alt }: { alt: string }) {
           {cardCase ? (
             <CaseCard c={cardCase} compact />
           ) : (
-            <p className="pt-2 text-center font-typewriter text-[11px] tracking-[0.12em] text-terracotta-deep uppercase">Tap a building to meet the client</p>
+            <p className="pt-2 text-center font-inter text-[11px] font-bold tracking-[0.12em] text-terracotta-deep uppercase">Tap a building to meet the client</p>
           )}
         </div>
       </div>
@@ -667,7 +667,7 @@ function CaseCard({ c, compact = false }: { c: (typeof CASES)[number]; compact?:
         <Image src={c.cover} alt="" fill sizes="(min-width: 1024px) 180px, 40vw" className="object-cover" />
       </div>
       <div className="flex min-w-0 flex-col justify-center">
-        <p className="font-typewriter text-[0.72em] leading-tight font-bold tracking-[0.12em] text-terracotta-deep uppercase">{clientsHero.cardLabel}</p>
+        <p className="font-inter text-[0.72em] leading-tight font-bold tracking-[0.12em] text-terracotta-deep uppercase">{clientsHero.cardLabel}</p>
         <div className="relative mt-[0.4em] h-[2.1em] w-full">
           <Image src={c.logo} alt="" fill sizes="140px" className="object-contain object-left" />
         </div>

@@ -17,6 +17,7 @@ import {
   aiServicesOffer,
   aiServicesReasons,
 } from "@/features/service-floor/constants/content/ai-services";
+import { FLOOR_MEETING_TYPE } from "@/features/service-floor/constants/type";
 
 export const metadata: Metadata = aiServicesMetadata;
 
@@ -30,7 +31,7 @@ export default function AiServicesPage() {
       <ReasonsSection {...aiServicesReasons} />
       <FaqSection {...aiServicesFaq} />
       <ElevatorSection current="ai-services" />
-      <MeetingRoomSection eyebrow={floorLabel("ai-services")} {...aiServicesCta} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("ai-services")} {...aiServicesCta} />
     </>
   );
 }

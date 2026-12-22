@@ -120,6 +120,11 @@ export const creativeAgencyFaq: FaqProps = {
       question: "Do you provide creative services in Delhi and Noida?",
       answer: "Yes. We work out of Noida and serve brands across Delhi, Noida and Greater Noida.",
     },
+    {
+      question: "How do we start a creative project with you?",
+      answer:
+        "Share your brief on a call, by email or on WhatsApp. We come back with questions, a scope and a timeline, and begin with a discovery session before any design work starts.",
+    },
   ],
   height: 588,
 };

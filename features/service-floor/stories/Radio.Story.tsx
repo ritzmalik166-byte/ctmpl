@@ -27,6 +27,7 @@ import recordingImg from "@/public/images/website/services/radio/story/recording
 import soundImg from "@/public/images/website/services/radio/story/sound-design.webp";
 import approvalImg from "@/public/images/website/services/radio/story/approval.webp";
 import onAirImg from "@/public/images/website/services/radio/story/on-air.webp";
+import { FLOOR_H2_TYPE, FLOOR_LEAD_TYPE, TABLET_LONE_CARD } from "../constants/type";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -90,32 +91,32 @@ export const radioStory = {
 const scenes: readonly { img: StaticImageData; alt: string; note: string }[] = [
   {
     img: scriptImg,
-    alt: "A copywriter at her desk writing a radio script beside a typewriter and a stopwatch",
+    alt: "A copywriter at the 88.4 FM studio desk drafting a radio script beside an on-air microphone",
     note: "Hook them in 3 seconds. Say the brand twice.",
   },
   {
     img: voiceImg,
-    alt: "A casting producer in headphones choosing between voice artists' headshots",
+    alt: "A producer in headphones choosing a warm female voice from three voice artists for the ad",
     note: "Match the voice to the brand, the language to the city.",
   },
   {
     img: recordingImg,
-    alt: "A voice artist recording the script at a studio microphone in a recording booth",
+    alt: "A voice artist reading the script at a studio microphone while an engineer records behind the glass",
     note: "Take 4 is the one: warm, clear, right on time.",
   },
   {
     img: soundImg,
-    alt: "A sound designer balancing voice, music and effects on a mixing desk",
+    alt: "Two sound designers adding background music and effects to the ad on a mixing desk",
     note: "Music sits under the voice, never over it.",
   },
   {
     img: approvalImg,
-    alt: "A client giving a thumbs up after listening to the final radio ad",
+    alt: "A client giving a thumbs up as the producer plays the final version of the radio ad",
     note: "Heard it, loved it, signed it off.",
   },
   {
     img: onAirImg,
-    alt: "A family in their car listening to the ad on the radio as it plays across the city",
+    alt: "A media planner on the phone booking airtime slots with radio stations on a campaign schedule",
     note: "Morning drive and evening commute: booked.",
   },
 ];
@@ -276,27 +277,6 @@ function RadioStory() {
             );
           }
           tl.set({}, {}, LAST + 0.6);
-
-          // the sticky note sways a little from its tape (paused off screen)
-          const sway = gsap.fromTo(
-            q("[data-sticky]"),
-            { rotation: 3 },
-            {
-              rotation: 5.5,
-              duration: 2.6,
-              repeat: -1,
-              yoyo: true,
-              ease: "sine.inOut",
-              paused: true,
-              transformOrigin: "50% 0%",
-            },
-          );
-          ScrollTrigger.create({
-            trigger: root,
-            start: "top bottom",
-            end: "bottom top",
-            onToggle: (self) => (self.isActive ? sway.play() : sway.pause()),
-          });
         },
       );
 
@@ -382,12 +362,12 @@ function RadioStory() {
         className="relative hidden overflow-hidden lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:items-center"
       >
         <PaperWall tint="blue" />
-        <Container className="relative grid grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-6 xl:gap-16">
-          <div>
+        <Container className="relative grid grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-6 xl:flex xl:justify-between xl:gap-16">
+          <div className="xl:w-[400px] xl:shrink-0">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
             <SectionHeading
               data-head="heading"
-              headline={headline}
+              headline={headline} type={FLOOR_H2_TYPE}
             />
 
             {/* the station list */}
@@ -435,8 +415,8 @@ function RadioStory() {
           </div>
 
           {/* the prints, the producer's note and the tuner strip; sized to the screen's height */}
-          <div className="relative mx-auto w-full max-w-[min(620px,calc((100svh_-_250px)*1.32))]">
-            <div className="relative aspect-[3/2.3]">
+          <div className="relative mx-auto w-full xl:mx-0 max-w-[min(620px,calc((100svh_-_250px)*1.32))]">
+            <div className="relative aspect-[3/2.37]">
               {steps.map((step, i) => (
                 <Print
                   key={step.number}
@@ -448,8 +428,8 @@ function RadioStory() {
             </div>
 
             {/* the producer's sticky note, its words change with the step */}
-            <div className="absolute -right-6 -bottom-4 z-20 w-[200px] xl:-right-10">
-              <Note data-sticky color="yellow" className="px-4 pt-5 pb-4">
+            <div className="absolute -right-6 -bottom-4 z-20 w-[224px] xl:-right-3">
+              <Note data-sticky color="yellow" rotate={2} className="px-4 pt-5 pb-4">
                 <Tape
                   width={64}
                   rotate={-4}
@@ -458,12 +438,12 @@ function RadioStory() {
                 <p className="font-inter text-[10.5px] font-bold tracking-[1.2px] text-terracotta-deep uppercase">
                   Producer&apos;s note
                 </p>
-                <div className="relative mt-1.5 min-h-[44px]">
+                <div className="mt-1.5 grid">
                   {scenes.map((scene, i) => (
                     <p
                       key={i}
                       data-note-text
-                      className="absolute inset-0 translate-y-1 text-[15px] leading-[21px] font-semibold text-ink-warm opacity-0 transition-[opacity,translate] duration-500 data-active:translate-y-0 data-active:opacity-100"
+                      className="col-start-1 row-start-1 translate-y-1 text-[15px] leading-[21px] font-semibold antialiased text-ink-warm opacity-0 transition-[opacity,translate] duration-500 data-active:translate-y-0 data-active:opacity-100"
                     >
                       {scene.note}
                     </p>
@@ -485,14 +465,14 @@ function RadioStory() {
         <PaperWall tint="blue" />
         <Container className="relative pt-20 pb-24">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-          <SectionHeading data-head="heading" headline={headline} />
-          <BodyText data-head="lead" className="mt-5 max-w-[640px]">
+          <SectionHeading data-head="heading" headline={headline} type={FLOOR_H2_TYPE} />
+          <BodyText data-head="lead" type={FLOOR_LEAD_TYPE} className="mt-5 max-w-[640px]">
             {lead}
           </BodyText>
 
           <ol className="mt-14 grid gap-16 md:grid-cols-2 md:gap-x-10">
             {steps.map((step, i) => (
-              <li key={step.number} data-stack-step>
+              <li key={step.number} data-stack-step className={TABLET_LONE_CARD}>
                 {/* a strip of paper tuning scale with this station marked */}
                 <div
                   data-stack-freq
@@ -561,7 +541,7 @@ function Print({
     >
       <Tape width={86} rotate={-38} className="-top-1 -left-5" />
       <Tape width={86} rotate={38} className="-top-1 -right-5" />
-      <div className="relative aspect-[3/2] overflow-hidden rounded-[2px] bg-[#e9dcc4]">
+      <div className="relative aspect-[1508/1043] overflow-hidden rounded-[2px] bg-[#e9dcc4]">
         <div data-photo className="absolute inset-0">
           <Image
             src={scene.img}
@@ -593,7 +573,7 @@ function TunerStrip() {
   return (
     <div
       aria-hidden="true"
-      className="relative mt-9 mr-[170px] h-14 rounded-[4px] bg-index-card px-4 drop-shadow-note xl:mr-[150px]"
+      className="relative mt-9 mr-[210px] h-14 rounded-[4px] bg-index-card px-4 drop-shadow-note xl:mr-[232px]"
     >
       <Tape width={54} rotate={-6} className="-top-2.5 left-6" />
       <div className="absolute inset-x-4 top-3 h-3 bg-[repeating-linear-gradient(90deg,rgb(42_35_29/0.3)_0_1px,transparent_1px_7px)]" />

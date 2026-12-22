@@ -26,16 +26,19 @@ function ByTheNumbersSection() {
 
         {/*
           The cork board (1236 × 420 below the intro, its 12 px frame drawn outside that box as in Figma). From lg it is the Figma board, notes at their pinned
-          places, scaled down as one piece on narrower desktops (and on wide pages, from 1450px, scaled up to fill the wider column); below lg the notes wrap across it.
+          places, scaled as one piece to the column's full width at every desktop size (down on narrow ones, up on wider columns); below lg the notes wrap across it.
         */}
         <div className="mt-10 lg:relative lg:-mx-3 lg:mt-12 lg:@container lg:aspect-[1260/444]">
-          <div
-            data-ab="board"
-            className="relative flex flex-wrap justify-center gap-x-10 gap-y-12 rounded-xl border-12 border-[#8a6038] bg-[#c4986a] bg-[url(/images/website/about/cork-board.png)] bg-size-[320px_320px] bg-blend-multiply px-4 py-12 shadow-[0_14px_30px_0_rgba(61,41,20,0.22)] lg:absolute lg:top-0 lg:left-0 lg:block lg:h-[444px] lg:w-[1260px] lg:origin-top-left lg:p-0 lg:[scale:min(1+(var(--hs)-1)*1e4,tan(atan2(100cqw,1260px)))]"
-          >
-            {stats.map((stat) => (
-              <StatSticky key={stat.label} stat={stat} />
-            ))}
+          {/* the CSS scale lives on this wrapper, never on the board GSAP animates (GSAP folds a `scale` into its own transform, which drew the board 1:1 until the entrance ended) */}
+          <div className="lg:absolute lg:top-0 lg:left-0 lg:h-[444px] lg:w-[1260px] lg:origin-top-left lg:[scale:tan(atan2(100cqw,1260px))]">
+            <div
+              data-ab="board"
+              className="relative flex flex-wrap justify-center gap-x-10 gap-y-12 rounded-xl border-12 border-[#8a6038] bg-[#c4986a] bg-[url(/images/website/about/cork-board.png)] bg-size-[320px_320px] bg-blend-multiply px-4 py-12 shadow-[0_14px_30px_0_rgba(61,41,20,0.22)] lg:block lg:size-full lg:p-0"
+            >
+              {stats.map((stat) => (
+                <StatSticky key={stat.label} stat={stat} />
+              ))}
+            </div>
           </div>
         </div>
       </Container>

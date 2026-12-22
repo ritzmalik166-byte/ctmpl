@@ -6,12 +6,13 @@ import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
 import { CrumpleButton } from "@/components/ui/CrumpleButton";
 import { Tape } from "@/features/about/components/Paper";
+import { PaperLoader } from "@/components/ui/PaperLoader";
 import { cn } from "@/lib/utils/cn";
+import { currentPage, postJson } from "@/lib/enquiry/client";
+import { validateNewsletter } from "@/lib/enquiry/rules";
 import { inTray } from "../constants/blog.constants";
 
 gsap.registerPlugin(useGSAP, SplitText);
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** The site's "gradient" pill (see ButtonLink), as a real submit button. */
 const GRADIENT_PILL =
@@ -26,22 +27,26 @@ const LETTERS = [
   { paper: "bg-index-card", rotate: 6, x: 8, y: -24, lines: true },
 ] as const;
 
-type Status = "idle" | "sending" | "sent";
+/** posting: the address is going to the server; sending: it's in, the letter flies to the tray. */
+type Status = "idle" | "posting" | "sending" | "sent";
 
 /**
  * The in-tray desk: the sign-up strip on the left (under the section's
  * header) and the wire in-tray on the right.
  *
- * DEMO ONLY: nothing is sent anywhere. On a valid email the address is typed
+ * The email is checked (lib/enquiry/rules) and sent to POST /api/enquiries
+ * (form "newsletter"; the button shows paper loading meanwhile). Once it's in, the address is typed
  * onto a letter, the letter folds into an envelope, a stamp thumps on, and it
  * flies into the tray, which bounces as it lands; then the thanks note shows.
- * An invalid email shakes the strip and a red handwritten note says why.
+ * An invalid email (or the server saying no: already rate-limited, offline…)
+ * shakes the strip and a red handwritten note says why.
  * The entrance and the tray's hover are in InTray.Reveal.
  */
 function InTrayDesk({ header }: { header: ReactNode }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const [thanks, setThanks] = useState<string>(inTray.thanks);
   const ref = useRef<HTMLDivElement>(null);
   const inputId = useId();
   const errorId = useId();
@@ -122,14 +127,24 @@ function InTrayDesk({ header }: { header: ReactNode }) {
     if (arrival) tl.fromTo(arrival, { autoAlpha: 0, y: -50 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "bounce.out" }, land);
   };
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (status !== "idle") return;
-    const address = email.trim();
     // wrapped at event time, so the tweens belong to this component's GSAP context (reverted on unmount)
-    if (!address) return contextSafe(complain)("Your email first, please!");
-    if (!EMAIL.test(address)) return contextSafe(complain)("Hmm, that doesn't look like an email yet.");
+    const safeComplain = contextSafe(complain);
+    const address = email.trim().toLowerCase();
+    const found = validateNewsletter(address);
+    if (found.email) return safeComplain(found.email);
     setError("");
+    setStatus("posting");
+    const honeypot = String(new FormData(e.currentTarget).get("website") ?? "");
+    const result = await postJson("/api/enquiries", { form: "newsletter", email: address, page: currentPage(), website: honeypot });
+    if (!result.ok) {
+      setStatus("idle");
+      return safeComplain(result.errors.email ?? result.message);
+    }
+    setThanks(result.message.startsWith("You're already") ? result.message : inTray.thanks);
     contextSafe(send)(address);
   };
 
@@ -151,7 +166,7 @@ function InTrayDesk({ header }: { header: ReactNode }) {
         {status === "sent" ? (
           <div data-tray="thanks" role="status" className="relative mt-10 max-w-[460px] wide-zoom rounded-[4px] bg-note-yellow px-7 pt-8 pb-7 shadow-[0_6px_14px_rgb(61_41_20/0.18)]" style={{ rotate: "-1.5deg" }}>
             <Tape width={80} rotate={3} className="-top-2.5 left-[calc(50%-40px)]" />
-            <p className="font-instrument text-2xl leading-8 font-bold text-marker-navy">{inTray.thanks}</p>
+            <p className="font-instrument text-2xl leading-8 font-bold text-marker-navy">{thanks}</p>
             <button
               type="button"
               onClick={() => {
@@ -172,7 +187,7 @@ function InTrayDesk({ header }: { header: ReactNode }) {
             >
               <Tape width={60} rotate={-8} className="-top-2 -left-3" />
               <Tape width={60} rotate={7} className="-top-2 -right-3" />
-              <label htmlFor={inputId} className="font-typewriter text-[11px] font-bold tracking-[1.2px] text-terracotta-deep uppercase">
+              <label htmlFor={inputId} className="font-inter text-[11px] font-medium tracking-[1.2px] text-terracotta-deep uppercase">
                 Your email
               </label>
               <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-end">
@@ -182,6 +197,7 @@ function InTrayDesk({ header }: { header: ReactNode }) {
                   name="email"
                   autoComplete="email"
                   inputMode="email"
+                  maxLength={254}
                   value={email}
                   placeholder={inTray.placeholder}
                   disabled={status !== "idle"}
@@ -191,10 +207,19 @@ function InTrayDesk({ header }: { header: ReactNode }) {
                   }}
                   aria-invalid={error ? true : undefined}
                   aria-describedby={errorId}
-                  className="min-w-0 flex-1 border-0 border-b-2 border-dashed border-marker-navy/35 bg-transparent py-2 font-instrument text-xl font-bold text-marker-navy placeholder:font-normal placeholder:text-stone/55 focus:border-marker-navy focus:outline-none"
+                  className="min-w-0 flex-1 border-0 border-b-2 border-dashed border-marker-navy/35 bg-transparent py-2 font-inter text-[15px] font-normal text-marker-navy placeholder:text-stone/55 focus:border-marker-navy focus:outline-none"
                 />
-                <CrumpleButton type="submit" chunkColors={CHUNKS} crumple={status === "idle"} disabled={status !== "idle"} className={GRADIENT_PILL}>
-                  {status === "sending" ? "Posting…" : inTray.button}
+                <CrumpleButton type="submit" aria-busy={status === "posting"} chunkColors={CHUNKS} crumple={status === "idle"} disabled={status !== "idle"} className={cn(GRADIENT_PILL, "gap-2 aria-busy:cursor-wait")}>
+                  {status === "posting" ? (
+                    <>
+                      <PaperLoader />
+                      Posting…
+                    </>
+                  ) : status === "sending" ? (
+                    "Posted!"
+                  ) : (
+                    inTray.button
+                  )}
                 </CrumpleButton>
               </div>
 
@@ -232,6 +257,8 @@ function InTrayDesk({ header }: { header: ReactNode }) {
             >
               {error}
             </p>
+            {/* a honeypot: hidden from people, bots fill it in */}
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
           </form>
         )}
       </div>

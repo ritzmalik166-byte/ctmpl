@@ -18,6 +18,7 @@ import {
   renderingReasons,
   renderingServices,
 } from "@/features/service-floor/constants/content/3d-rendering-services";
+import { FLOOR_MEETING_TYPE } from "@/features/service-floor/constants/type";
 
 export const metadata: Metadata = renderingMetadata;
 
@@ -32,7 +33,7 @@ export default function Rendering3dPage() {
       <ReasonsSection {...renderingReasons} />
       <FaqSection {...renderingFaq} />
       <ElevatorSection current="3d-rendering-services" />
-      <MeetingRoomSection eyebrow={floorLabel("3d-rendering-services")} {...renderingCta} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("3d-rendering-services")} {...renderingCta} />
     </>
   );
 }

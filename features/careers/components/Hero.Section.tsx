@@ -8,6 +8,7 @@ import HeroReveal from "@/features/service-floor/components/Hero.Reveal";
 import paperAirplane from "@/public/images/website/about/paper-airplane.png";
 import { careersHero } from "../constants/careers.constants";
 import HeroWelcome from "./Hero.Welcome";
+import { CAREERS_H1, CAREERS_PARA } from "./careers.type";
 
 /**
  * 01 · Careers hero, "the welcome": breadcrumb, label, headline, intro and
@@ -44,12 +45,12 @@ function HeroSection() {
 
           <h1
             data-hero="heading"
-            className="mt-[11px] text-[38px] leading-[normal] font-semibold tracking-[-1px] text-ink sm:text-[48px] xl:text-[52px]"
+            className={`mt-[11px] capitalize ${CAREERS_H1} text-ink`}
           >
-            <HeadlineText headline={headline} />
+            <HeadlineText headline={headline} titleCase />
           </h1>
 
-          <BodyText data-hero="intro" className="mt-[26px] max-w-[calc(560px*var(--hs))]">
+          <BodyText data-hero="intro" type={CAREERS_PARA} className="mt-[26px] max-w-[calc(560px*var(--hs))]">
             {intro}
           </BodyText>
 
@@ -74,7 +75,7 @@ function HeroSection() {
         </div>
 
         {/* the welcome */}
-        <div data-hero="panel" className="relative mx-auto w-full max-w-[360px] sm:max-w-[420px] lg:-mt-6 lg:max-w-[470px] xl:max-w-[calc(510px*var(--hs))]">
+        <div data-hero="panel" className="relative mx-auto w-full max-w-[290px] sm:max-w-[340px] lg:-mt-4 lg:max-w-[370px] xl:max-w-[calc(405px*var(--hs))]">
           <HeroWelcome alt={alt} />
         </div>
       </Container>

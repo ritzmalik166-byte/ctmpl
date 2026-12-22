@@ -4,11 +4,9 @@ import { DESKTOP_FIT } from "../constants/about.layout";
 import { bestOrNothingContent } from "../constants/about.constants";
 import { PaperWall } from "./Paper";
 import { BodyText, Eyebrow, SectionHeading } from "./SectionIntro";
-import ScaledStage from "./ScaledStage";
 import CaseFile from "./BestOrNothing.CaseFile";
-import Neha from "./BestOrNothing.Neha";
 
-/** 08 · Best or nothing: the TVC remade at our own cost, told as a case file (Figma 286:272). */
+/** 08 · Best or nothing: the TVC remade at our own cost, told as a case file in the home playground's case-file style. */
 function BestOrNothingSection() {
   const { eyebrow, headline, paragraphs, closing } = bestOrNothingContent;
 
@@ -17,7 +15,8 @@ function BestOrNothingSection() {
       <PaperWall tint="beige" />
 
       <Container className={`${DESKTOP_FIT} relative pt-20 pb-16 lg:pt-[94px] lg:min-h-[calc(860px*var(--hs))] lg:pb-24`}>
-        <div className="max-w-[640px] lg:w-[calc(520px*var(--hs))] lg:max-w-none">
+        {/* the heading and story: 640px on phones, the full width on tablets, 520px beside the file from lg */}
+        <div className="max-w-[640px] md:max-lg:max-w-none lg:w-[calc(520px*var(--hs))] lg:max-w-none">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
           <SectionHeading data-head="heading" headline={headline} />
           {paragraphs.map((text, index) => (
@@ -33,22 +32,15 @@ function BestOrNothingSection() {
           </p>
         </div>
 
-        {/* phones: the case file alone */}
-        <div data-ab-group="file" className="mx-auto mt-12 max-w-[616px] md:hidden">
-          <ScaledStage width={616} height={430}>
-            <CaseFile />
-          </ScaledStage>
-        </div>
-
-        {/* tablets up: the case file with Neha beside it (870 × 630, from x 650 / y 200 on desktop) */}
+        {/*
+          The case file (in the home page's creative-playground case-file style). Fluid HTML, not a scaled picture: below
+          lg it follows the copy; from lg it sits right of the copy (from x 548 / y 200, running to the screen's edge on wide pages).
+        */}
         <div
           data-ab-group="file"
-          className="mx-auto mt-12 hidden max-w-[870px] md:block lg:absolute lg:top-[calc(200px*var(--hs))] lg:left-[calc(548px*var(--hs))] lg:mt-0 lg:w-[690px] xl:w-[min(calc(870px*var(--hs)),60.4167vw)] lg:max-w-none"
+          className="mx-auto mt-12 max-w-[760px] lg:absolute lg:top-[calc(200px*var(--hs))] lg:left-[calc(548px*var(--hs))] lg:mt-0 lg:w-[650px] lg:max-w-none xl:w-[min(calc(780px*var(--hs)),54vw)]"
         >
-          <ScaledStage width={870} height={630}>
-            <CaseFile />
-            <Neha className="top-[70px] left-[500px]" />
-          </ScaledStage>
+          <CaseFile className="w-full" />
         </div>
       </Container>
     </AboutReveal>
