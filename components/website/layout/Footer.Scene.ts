@@ -6,6 +6,8 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { afterIntro } from "@/lib/helpers/afterIntro";
 import { footerContent, type SceneLine } from "@/config/footer";
+import { createWalkerPlayer, strideOf, type WalkerClipName } from "./Footer.Walker";
+import { WALKER } from "./Footer.Walker.data";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -18,7 +20,7 @@ const STORIES = stories.map((s, i) => ({ talk: withIds(s.talk, `s${i}-talk`), ca
 /** Every line of the scene, each with the id of its bubble (`data-bubble`): the footer renders them all. */
 export const SCENE_LINES: Line[] = [...GREETING, ...STORIES.flatMap((s) => [...s.talk, ...s.call])];
 
-/** Set once he has walked in and they've said hello: they don't do it again this session. */
+/** Set once they've said hello: they don't do it again this session (he still waves as he arrives). */
 const ARRIVED_KEY = "ctm-footer-arrived";
 
 /** How long a bubble stays up for its line (s). */
@@ -27,23 +29,25 @@ const lengthOf = (line: string) => Math.max(1.8, line.length * 0.065);
 const GAP = 0.35;
 
 /**
- * The little scene by the footer's board (inside `ref`). Each expression is one
- * of their drawn poses (`data-pose`: hers listening, calling, greeting, talking;
- * his listening, walking, greeting, talking), swapped in with a quick dissolve.
+ * The little scene by the footer's board (inside `ref`). She changes between her
+ * drawn poses (`data-pose`: listening, calling, greeting, talking) with a quick
+ * dissolve; he is played a frame at a time from his GIF's clips (Footer.Walker:
+ * walking in, waving, standing, talking, walking off).
  *
- *  - Once a session, when the footer scrolls into view: he walks in from the
- *    right to his place by the board, and they greet each other.
- *  - Then, round and round, one story per service (footerContent.scene.stories):
- *    they talk it through, whoever's speaking `talking` and the other
- *    `listening`; her phone rings in her pocket and she takes the call
- *    (`calling`; the caller's lines from her phone) while he stands at ease;
- *    after it they go on to the next service.
+ * Round and round, one story per service (footerContent.scene.stories): he walks
+ * in from the right (off the footer's edge) to his place by the board and waves,
+ * she waves back (the first time in a session, they say hello too); they talk
+ * the service through, whoever's speaking `talking` and the other listening; he
+ * turns and walks back off to the right; and while he's away her phone rings in
+ * her pocket and she takes the call (`calling`; the caller's lines from her
+ * phone). Then he comes back with the next one.
  *
  * Also: `data-actor="lead" | "producer"` (each wraps one of them, their floor
- * shadow and their bubbles), her phone's ring (`data-part="phone-ring"`, its
- * `"ripple"`s) and the bubbles (`data-bubble="<id>"`, SCENE_LINES). Waits for the
- * welcome gateway, pauses while off-screen, and doesn't play at all with
- * reduced motion (they just stand there).
+ * shadow and their bubbles), his canvas (`data-part="walker"`), her phone's ring
+ * (`data-part="phone-ring"`, its `"ripple"`s) and the bubbles
+ * (`data-bubble="<id>"`, SCENE_LINES). Waits for the welcome gateway, pauses
+ * while off-screen, and doesn't play at all with reduced motion (they just stand
+ * there).
  */
 export function useFooterScene() {
   const ref = useRef<HTMLDivElement>(null);
@@ -51,11 +55,24 @@ export function useFooterScene() {
   useGSAP(
     (_, contextSafe) => {
       const el = ref.current;
-      if (!el || !contextSafe || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!el || !contextSafe) return;
       const all = <T extends Element = HTMLElement>(sel: string, scope: Element = el) => gsap.utils.toArray<T>(sel, scope);
       const [lead] = all('[data-actor="lead"]');
       const [producer] = all('[data-actor="producer"]');
-      if (!lead || !producer) return;
+      const [canvas] = all<HTMLCanvasElement>('[data-part="walker"]');
+      if (!lead || !producer || !canvas) return;
+      const walker = createWalkerPlayer(canvas);
+      const onResize = () => walker.redraw();
+      window.addEventListener("resize", onResize);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // no scene: he just stands at his spot
+        walker.draw("idle", 0);
+        walker.load("idle");
+        return () => {
+          window.removeEventListener("resize", onResize);
+          walker.close();
+        };
+      }
       gsap.set(all("[data-bubble]"), { autoAlpha: 0, scale: 0.6 });
 
       let arrived = false;
@@ -84,21 +101,7 @@ export function useFooterScene() {
           at + length
         );
       };
-      const actor = (who: Line["who"]) => (who === "producer" ? producer : lead);
-      /** The two of them talking, a line at a time: the speaker in `speaking`, the other listening. Returns when it's over. */
-      const converse = (t: gsap.core.Timeline, lines: Line[], at: number, speaking = "talking") => {
-        lines.forEach(({ id, who, line }) => {
-          const speaker = actor(who);
-          pose(t, speaker, speaking, at);
-          pose(t, speaker === lead ? producer : lead, "listening", at);
-          say(t, id, at + 0.15, lengthOf(line));
-          at += lengthOf(line) + GAP;
-        });
-        pose(t, lead, "listening", at - GAP);
-        pose(t, producer, "listening", at - GAP);
-        return at;
-      };
-      /** Her phone rings in her pocket; she takes the call (he waits, at ease) and puts it away. Returns when it's over. */
+      /** Her phone rings in her pocket; she takes the call (he's gone off) and puts it away. Returns when it's over. */
       const ring = all('[data-part="phone-ring"]', lead);
       const ripples = all('[data-part="ripple"]', lead);
       const takeCall = (t: gsap.core.Timeline, lines: Line[], at: number) => {
@@ -115,121 +118,161 @@ export function useFooterScene() {
         return at + 0.6;
       };
 
-      // the stories, round and round: talk a service through, then her call, then the next
-      const loop = gsap.timeline({ repeat: -1, paused: true });
-      let at = 0.4;
-      STORIES.forEach(({ talk, call }) => {
-        at = converse(loop, talk, at);
-        at = takeCall(loop, call, at + 0.5);
-      });
-
-      // once a session: he walks in from the right (off the footer's edge), his walk cycle playing, and they say hello
-      let intro: gsap.core.Timeline | null = null;
+      // him: played a frame at a time from his GIF's clips (Footer.Walker)
+      let rounds: gsap.core.Timeline | null = null;
       const footer = el.closest("footer") ?? document.body;
-      /** How far right he must be to stand just past the footer's edge (measured from his place, whatever he's shifted by now). */
+      /** How far right he must be to stand clear of the footer's edge (measured from his place, whatever he's shifted by now). */
       const offstage = () => {
-        const left = producer.getBoundingClientRect().left - Number(gsap.getProperty(producer, "x"));
-        return footer.getBoundingClientRect().right - left + 30;
+        const box = producer.getBoundingClientRect();
+        const left = box.left - Number(gsap.getProperty(producer, "x"));
+        return footer.getBoundingClientRect().right - left + box.width * 0.25 + 30;
       };
-      const [cycle] = posesOf(producer).filter((p) => p.dataset.pose === "walking");
-      // his walk: a frame at a time, drawn into the pose's canvas from the sheet (decoded off the page)
-      const canvas = cycle?.querySelector<HTMLCanvasElement>('[data-part="walk-frame"]');
-      const frames = Number(cycle?.dataset.frames) || 1;
-      const cols = Number(cycle?.dataset.cols) || frames;
-      const rows = Math.ceil(frames / cols);
-      let sheet: ImageBitmap | null = null;
-      const drawFrame = (frame: number) => {
-        const ctx = canvas?.getContext("2d");
-        if (!canvas || !ctx || !sheet) return;
-        // the canvas matches its box in device pixels, so the frame is drawn once, crisp, and not resampled again
-        const w = Math.round(canvas.clientWidth * devicePixelRatio);
-        const h = Math.round(canvas.clientHeight * devicePixelRatio);
-        if (canvas.width !== w || canvas.height !== h) Object.assign(canvas, { width: w, height: h });
-        const cw = sheet.width / cols;
-        const ch = sheet.height / rows;
-        ctx.clearRect(0, 0, w, h);
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(sheet, (frame % cols) * cw, Math.floor(frame / cols) * ch, cw, ch, 0, 0, w, h);
+      /** Whole device pixels, so his edges don't shimmer between frames. */
+      const px = (v: number) => Math.round(v * devicePixelRatio) / devicePixelRatio;
+      const pingpong = (i: number, n: number) => {
+        const period = Math.max(1, 2 * n - 2);
+        const j = ((i % period) + period) % period;
+        return j < n ? j : period - j;
       };
-      /** Settles once his walk's sheet is loaded and decoded (or after a while regardless). */
-      let walkReady: Promise<unknown> = Promise.resolve();
-      if (!arrived) {
-        gsap.set(producer, { x: offstage() });
-        gsap.set(posesOf(producer), { opacity: (_: number, p: HTMLElement) => (p.dataset.pose === "walking" ? 1 : 0) });
-        const src = cycle?.dataset.sheet;
-        if (src) {
-          const img = new Image();
-          img.src = src;
-          const loaded = img
-            .decode()
-            .then(() => createImageBitmap(img))
-            .then((bitmap) => {
-              sheet = bitmap;
-              drawFrame(0);
-            })
-            .catch(() => undefined);
-          walkReady = Promise.race([loaded, new Promise((r) => setTimeout(r, 4000))]);
+      /** A clip's frames over [at, at + duration] of `t`: `frameOf` picks the clip and frame for the time into it. */
+      const play = (t: gsap.core.Timeline, at: number, duration: number, frameOf: (s: number) => [WalkerClipName, number]) => {
+        if (duration <= 0) return;
+        const p = { s: 0 };
+        t.fromTo(p, { s: 0 }, { s: duration, duration, ease: "none", immediateRender: false, onUpdate: () => walker.draw(...frameOf(p.s)) }, at);
+      };
+      const { idle: IDLE, wave: WAVE, talk: TALK } = WALKER.clips;
+      /** Standing, hands in his pockets (a slow loop, kept going from one stretch to the next by the timeline's own clock). */
+      const idle = (t: gsap.core.Timeline, at: number, duration: number) =>
+        play(t, at, duration, () => ["idle", pingpong(Math.floor(t.time() * IDLE.fps), IDLE.count)]);
+      /** He settles from his walk and waves hello. Returns when his hand is back in his pocket. */
+      const wave = (t: gsap.core.Timeline, at: number) => {
+        const duration = WAVE.count / WAVE.fps;
+        play(t, at, duration, (s) => ["wave", Math.min(WAVE.count - 1, s * WAVE.fps)]);
+        return at + duration;
+      };
+      /** Talking for `duration`: his hand comes up (cells 0-4), he talks (5-43, to and fro), it goes back (44-48). */
+      const TALK_UP = 5;
+      const TALK_DOWN = 44;
+      const talk = (t: gsap.core.Timeline, at: number, duration: number) => {
+        const edge = TALK_UP / TALK.fps;
+        play(t, at, duration, (s) => {
+          if (s < edge) return ["talk", s * TALK.fps];
+          if (s > duration - edge) return ["talk", Math.min(TALK.count - 1, TALK_DOWN + (s - (duration - edge)) * TALK.fps)];
+          return ["talk", TALK_UP + pingpong(Math.floor((s - edge) * TALK.fps), TALK_DOWN - TALK_UP)];
+        });
+      };
+      /**
+       * A walk from x `from` to `to`, its stride played by the ground covered: his body moves only as
+       * his planted foot slides back (measured off the GIF), so the foot stays put on the floor rather
+       * than skating. At the GIF's own pace. Returns how long it takes.
+       */
+      const walk = (t: gsap.core.Timeline, name: "walk-in" | "walk-out", at: number, from: number, to: number) => {
+        const stride = strideOf(name);
+        const k = walker.boxScale() || 1;
+        const dir = Math.sign(to - from);
+        const ground = Math.abs(to - from) / k; // in the GIF's px
+        const duration = ground / (stride.perFrame * stride.fps);
+        let shown = -1;
+        const p = { d: 0 };
+        t.set(producer, { x: px(from) }, at);
+        t.fromTo(
+          p,
+          { d: 0 },
+          {
+            d: ground,
+            duration,
+            ease: "none",
+            immediateRender: false,
+            onUpdate: () => {
+              const { frame, d } = stride.frameAt(p.d);
+              if (d === shown) return;
+              shown = d;
+              gsap.set(producer, { x: px(from + dir * d * k) });
+              walker.draw(name, frame);
+            },
+            onStart: () => (shown = -1),
+          },
+          at
+        );
+        t.set(producer, { x: px(to) }, at + duration);
+        return duration;
+      };
+      /** He walks in from the right to his spot, waves; she waves back (and the first time, they say hello). Returns when they're done. */
+      const arrive = (t: gsap.core.Timeline, at: number, greet: boolean) => {
+        at += walk(t, "walk-in", at, offstage(), 0);
+        const waved = wave(t, at);
+        pose(t, lead, "greeting", at + 0.7);
+        let end = waved;
+        if (greet) {
+          let line = at + 0.8;
+          GREETING.forEach(({ id, who, line: text }) => {
+            if (who === "lead") pose(t, lead, "greeting", line);
+            say(t, id, line, lengthOf(text));
+            line += lengthOf(text) + GAP;
+          });
+          end = Math.max(end, line);
         }
-      }
-      /** Built as he sets off, so his distance in is measured then. */
-      const buildIntro = () => {
+        idle(t, waved, end + 0.3 - waved);
+        pose(t, lead, "listening", end);
+        return end + 0.3;
+      };
+      /** The two of them talking, a line at a time: whoever speaks talks, the other listens. Returns when it's over. */
+      const converse = (t: gsap.core.Timeline, lines: Line[], at: number) => {
+        lines.forEach(({ id, who, line }) => {
+          const length = lengthOf(line);
+          if (who === "producer") {
+            talk(t, at, length);
+            idle(t, at + length, GAP);
+          } else idle(t, at, length + GAP);
+          pose(t, lead, who === "lead" ? "talking" : "listening", at);
+          say(t, id, at + 0.15, length);
+          at += length + GAP;
+        });
+        pose(t, lead, "listening", at - GAP);
+        return at;
+      };
+      /** He turns and walks back off to the right. Returns when he's gone. */
+      const leave = (t: gsap.core.Timeline, at: number) => at + walk(t, "walk-out", at, 0, offstage());
+
+      /**
+       * One round of the stories: for each, he walks in, they talk the service through, he walks back
+       * out, and while he's away her phone rings and she takes the call. Built as it starts, so his
+       * walks are measured then (the next round is built afresh).
+       */
+      const buildRound = (greet: boolean) => {
         const t = gsap.timeline({
           paused: true,
           onComplete: () => {
-            current = loop;
-            loop.paused(!visible);
+            current = rounds = buildRound(false);
+            current.paused(!visible);
           },
         });
-        t.add(() => {
-          try {
-            sessionStorage.setItem(ARRIVED_KEY, "1");
-          } catch {
-            // nothing to remember it in
-          }
-        }, 0);
-        // an unhurried stroll that eases to a stop. The frames follow the ground covered: one cycle (two
-        // steps) is 0.58 of his height, measured off the drawing (his planted foot slides back ~7px a
-        // frame of a 470px cell over 39 frames), so the planted foot stays put on the floor and doesn't
-        // skate; at his top speed that's the video's own 25 frames a second, slowing as he stops
-        const distance = offstage();
-        const height = producer.offsetHeight;
-        const perCycle = height * 0.58;
-        const walk = gsap.utils.clamp(3, 10, distance / (height * 0.24));
-        // he moves a frame's worth of ground with each frame, not smoothly in between: drawn frames
-        // with a gliding body make the planted foot slide and then snap back each frame (a jitter that
-        // grows as he slows). Stepped, the planted foot stays fixed to the floor, as in the video.
-        // (Whole steps, so the last one lands him exactly on his spot; whole device pixels, so his
-        // edges don't shimmer between frames.)
-        const steps = Math.max(1, Math.round(distance / (perCycle / frames)));
-        const step = distance / steps;
-        const px = (v: number) => Math.round(v * devicePixelRatio) / devicePixelRatio;
-        const walked = { steps: 0 };
-        let shown = -1;
-        gsap.set(producer, { x: px(distance) });
-        t.to(
-          walked,
-          {
-            steps,
-            duration: walk,
-            ease: "sine.out",
-            onUpdate: () => {
-              const n = Math.floor(walked.steps);
-              if (n === shown) return;
-              shown = n;
-              gsap.set(producer, { x: px(distance - n * step) });
-              drawFrame(n % frames);
-            },
-          },
-          0
-        );
-        pose(t, producer, "listening", walk, 0.2);
-        converse(t, GREETING, walk + 0.4, "greeting");
+        let at = 0.3;
+        STORIES.forEach(({ talk: lines, call }, i) => {
+          at = arrive(t, at, greet && i === 0);
+          at = converse(t, lines, at + 0.2);
+          at = leave(t, at + 0.2);
+          at = takeCall(t, call, at + 0.6) + 0.4;
+        });
+        if (greet)
+          t.add(() => {
+            try {
+              sessionStorage.setItem(ARRIVED_KEY, "1");
+            } catch {
+              // nothing to remember it in
+            }
+          }, 1);
         return t;
       };
 
-      // playing: the walk-in first (if it's due), then the loop; paused while off-screen
-      let current: gsap.core.Timeline = loop;
+      // waiting off the footer's right edge, his first steps loaded
+      gsap.set(producer, { x: offstage() });
+      walker.draw("walk-in", 0);
+      const walkReady = Promise.race([walker.load("walk-in", "wave", "idle"), new Promise((r) => setTimeout(r, 4000))]);
+      walkReady.then(() => walker.load("talk", "walk-out"));
+
+      // playing: round after round of stories (the first with their hello, if it's due); paused while off-screen
+      let current: gsap.core.Timeline | null = null;
       let started = false;
       let entered = false;
       let introDone = false;
@@ -241,12 +284,12 @@ export function useFooterScene() {
         started = true;
         const go = contextSafe(() => {
           ready = true;
-          if (!arrived) current = intro = buildIntro();
+          current = rounds = buildRound(!arrived);
           current.paused(!visible);
         });
         // (and once the page has caught its breath: the footer coming into view costs the browser a
         // few hundred ms of work, and his first steps would stutter through it)
-        walkReady.then(() => (arrived ? go() : "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 900 }) : setTimeout(go, 400)));
+        walkReady.then(() => ("requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 900 }) : setTimeout(go, 400)));
       });
       // (the scene's own box has no height on wide screens, its people placed against the footer's
       // wall: so it's them that are watched, her and his spot by the board, not the box)
@@ -266,7 +309,7 @@ export function useFooterScene() {
         entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
         visible = seen.size > 0;
         if (visible) entered = true; // in case the trigger's measure is off: being seen is enough
-        if (ready) current.paused(!visible);
+        if (ready) current?.paused(!visible);
         else start();
       });
       spots.forEach((spot) => observer.observe(spot));
@@ -278,9 +321,9 @@ export function useFooterScene() {
       return () => {
         stopWaiting();
         observer.disconnect();
-        intro?.kill();
-        loop.kill();
-        sheet?.close();
+        window.removeEventListener("resize", onResize);
+        rounds?.kill();
+        walker.close();
       };
     },
     { scope: ref }
