@@ -21,7 +21,7 @@ import HeroReveal from "./Hero.Reveal";
  * scene on its own: no frame, border, backing card, tape or caption, and
  * nothing clipped. The entrance is in Hero.Reveal.
  */
-function HeroSection({ floor, headline, headlineSize = "lg", tagline, intro, actions, scene, caption, live, bare = false }: HeroProps & { live?: ReactNode; bare?: boolean }) {
+function HeroSection({ floor, headline, tagline, intro, actions, scene, caption, live, bare = false }: HeroProps & { live?: ReactNode; bare?: boolean }) {
   const { name } = getFloor(floor);
   const breadcrumb = [
     { label: "Home", href: "/" },
@@ -59,10 +59,7 @@ function HeroSection({ floor, headline, headlineSize = "lg", tagline, intro, act
 
           <h1
             data-hero="heading"
-            className={cn(
-              "capitalize mt-[11px] text-[38px] leading-[44px] font-semibold tracking-[-1px] text-ink sm:text-[48px] sm:leading-[54px]",
-              headlineSize === "lg" ? "lg:text-[58px] lg:leading-[61px]" : "lg:text-[56px] lg:leading-[59px]",
-            )}
+            className="capitalize mt-[11px] text-[38px] leading-[normal] font-semibold tracking-[-1px] text-ink sm:text-[48px] lg:text-[52px]"
           >
             <HeadlineText headline={headline} titleCase />
           </h1>

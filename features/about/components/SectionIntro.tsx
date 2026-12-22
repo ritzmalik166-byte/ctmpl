@@ -37,7 +37,15 @@ export function titleCaseHeadline({ before, highlight, after }: Headline): Headl
   return { before: cap(before), highlight: cap(highlight), after: cap(after) };
 }
 
-/** The highlighted headline's words; `titleCase` capitalises every word (the service pages). */
+/** A plain heading with the first letter of every word in capitals (see titleCaseHeadline). */
+export function titleCase(text: string): string {
+  return titleCaseHeadline({ before: text, highlight: "", after: "" }).before;
+}
+
+/** The section headings' type: 48px on desktop, smaller on phones, at the font's normal line height. */
+export const SECTION_HEADING_TYPE = "text-[34px] leading-[normal] font-bold tracking-[-0.5px] sm:text-[40px] lg:text-[48px]";
+
+/** The highlighted headline's words; `titleCase` capitalises every word (as every section heading does). */
 export function HeadlineText({ headline, titleCase }: { headline: Headline; titleCase?: boolean }) {
   const h = titleCase ? titleCaseHeadline(headline) : headline;
   return (
@@ -49,25 +57,33 @@ export function HeadlineText({ headline, titleCase }: { headline: Headline; titl
   );
 }
 
-/** A section heading: 48/54 bold Instrument Sans on desktop, smaller on phones. */
-export function SectionHeading({ headline, titleCase, className, ...data }: { headline: Headline; titleCase?: boolean; className?: string } & DataAttrs) {
+/** A section heading: 48px bold Instrument Sans on desktop (smaller on phones), normal line height, every word capitalised. */
+export function SectionHeading({
+  headline,
+  className,
+  type = SECTION_HEADING_TYPE,
+  ...data
+}: { headline: Headline; className?: string; /** Replaces the size/weight classes (e.g. the Blog page's fixed 48px). */ type?: string } & DataAttrs) {
   return (
     <h2
       {...data}
       className={cn(
-        "mt-[9px] text-[34px] leading-[40px] font-bold tracking-[-0.5px] text-ink-soft sm:text-[40px] sm:leading-[46px] lg:text-[48px] lg:leading-[54px]",
+        `mt-[9px] ${type} text-ink-soft`,
         className,
       )}
     >
-      <HeadlineText headline={headline} titleCase={titleCase} />
+      <HeadlineText headline={headline} titleCase />
     </h2>
   );
 }
 
-/** Body copy: 18/28.5 Inter in warm grey (16/26 on phones). */
-export function BodyText({ className, children, ...data }: { className?: string; children: ReactNode } & DataAttrs) {
+/** Body copy's default size: 18/28.5 (16/26 on phones). */
+export const BODY_TEXT_TYPE = "text-base leading-[26px] sm:text-lg sm:leading-[28.5px]";
+
+/** Body copy: Inter in warm grey, at BODY_TEXT_TYPE unless `type` gives another size. */
+export function BodyText({ className, children, type = BODY_TEXT_TYPE, ...data }: { className?: string; children: ReactNode; type?: string } & DataAttrs) {
   return (
-    <p {...data} className={cn("font-inter text-base leading-[26px] tracking-[-0.2px] text-stone sm:text-lg sm:leading-[28.5px]", className)}>
+    <p {...data} className={cn(`font-inter ${type} tracking-[-0.2px] text-stone`, className)}>
       {children}
     </p>
   );

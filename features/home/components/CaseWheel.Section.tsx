@@ -7,6 +7,7 @@ import { useScrollReveal } from "@/lib/animations/scrollReveal";
 import { useCaseWheel } from "../animations/CaseWheel";
 import { caseFilters, caseWheelCopy, folderColors, MIN_SLOTS, wheelCases, type CaseFilter, type WheelCase } from "../constants/caseWheel.constants";
 import background from "@/public/images/website/home/case-wheel/background.webp";
+import { titleCase } from "@/features/about/components/SectionIntro";
 
 const GRAIN = "bg-[url(/images/website/menu/paper-45.webp)] bg-cover mix-blend-multiply";
 const DECKLE = "polygon(0% 1.5%,8% 0%,19% 1.2%,31% 0%,44% 1.3%,57% 0%,70% 1.2%,83% 0%,94% 1.4%,100% 0%,99.2% 50%,100% 100%,90% 98.8%,76% 100%,62% 98.7%,48% 100%,34% 98.8%,20% 100%,7% 98.7%,0% 100%,0.8% 50%)";
@@ -139,8 +140,8 @@ function CaseWheelSection() {
             </span>
             <svg aria-hidden="true" width="110" height="40" viewBox="0 0 110 40" fill="none" className="text-ink-soft"><path d="M2 12c20-14 40-8 52 6s34 20 54 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /></svg>
           </div>
-                    <h2 id="case-files-heading" data-sr="words" className="text-[clamp(2.25rem,1.5rem+3vw,3.75rem)] leading-[1.05] lg:text-[clamp(2.75rem,0.9rem+3vw,3.75rem)] font-bold text-ink-soft">
-            {caseWheelCopy.heading}
+                    <h2 id="case-files-heading" data-sr="words" className="text-[clamp(2.25rem,1.5rem+3vw,3.75rem)] leading-[normal] lg:text-[48px] font-bold text-ink-soft">
+            {titleCase(caseWheelCopy.heading)}
           </h2>
           <svg aria-hidden="true" viewBox="0 0 260 16" className="-mt-3 w-[min(260px,70%)] text-[#d6a441]"><path d="M3 12C70 3 160 1 257 6" stroke="currentColor" strokeWidth="4" strokeLinecap="round" fill="none" /></svg>
           <p data-sr="rise" className="font-typewriter text-[19px] leading-snug text-ink-soft md:text-[21px]">{caseWheelCopy.tagline}</p>

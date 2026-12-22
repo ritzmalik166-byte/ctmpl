@@ -2,6 +2,7 @@
  * The site menu (the newspaper-style menu edition, see SiteMenu): pages, services,
  * latest blogs and the quick contact form.
  */
+import type { StaticImageData } from "next/image";
 // the blogs' pictures: the same placeholder photos as "Fresh from our minds" (see pinboard.constants), until the real ones exist
 import blogRealEstate from "@/public/images/website/home/pinboard/blogs/dummy-1.jpg";
 import blogAgency from "@/public/images/website/home/pinboard/blogs/dummy-2.jpg";
@@ -41,7 +42,22 @@ export type NavigationService = (typeof navigationServices)[number];
  * The menu's latest blogs. Desktop: hovering one opens its preview paper (MenuBlogPreview): its picture, topic
  * and date, title and a link to read it, on paper in its pin's colour (`paper`, `pin`).
  */
-export const navigationBlogs = [
+export type MenuBlog = {
+  /** "Topic · 4 Dec 2026" */
+  tag: string;
+  title: string;
+  href: string;
+  image: StaticImageData | string;
+  /** The preview paper's colour, and its pin's. */
+  paper: string;
+  pin: string;
+};
+
+/** The menu prints its blog titles with the first word in capitals ("CREATIVE marketing for real estate"). */
+export const menuBlogTitle = (title: string) => title.trim().replace(/^\S+/, (word) => word.toUpperCase());
+
+/** The menu's five blog slots: shown until (or when) the blog has no live posts; their paper and pin colours colour the live posts too. */
+export const navigationBlogs: MenuBlog[] = [
   { tag: "Real estate · 01 Nov 2026", title: "Creative marketing for real estate", href: "/blog", image: blogRealEstate, paper: "#fbe1d9", pin: "#d9472b" },
   { tag: "Agency · 24 Oct 2026", title: "How to find the right creative digital marketing agency", href: "/blog", image: blogAgency, paper: "#dde8f7", pin: "#1d5bb5" },
   { tag: "Radio · 17 Oct 2026", title: "Why a good jingle still beats a big budget", href: "/blog", image: blogRadio, paper: "#faedc2", pin: "#e2a90f" },

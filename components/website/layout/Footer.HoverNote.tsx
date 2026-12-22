@@ -67,8 +67,8 @@ function Squiggle({ color }: { color: string }) {
  */
 function PhoneSlip({ number }: { number: string }) {
   const n = footerContent.contact.call.note;
-  const label = "font-typewriter text-[9px] leading-none font-bold tracking-[0.12em] text-[#9b3a46] uppercase";
-  const hand = "font-caveat text-[19px] leading-[22px] text-[#24335a]";
+  const label = "font-inter text-[9.5px] leading-none font-semibold tracking-[0.1em] text-[#9b3a46] uppercase";
+  const hand = "font-inter text-[14px] leading-[22px] text-[#24335a]";
   return (
     <div className="relative bg-[#ffdbe0] px-[18px] pt-[16px] pb-[14px] shadow-[0_1px_1px_rgba(60,40,20,0.15),3px_14px_22px_-8px_rgba(60,40,20,0.45)]">
       {/* torn off the pad: a perforated top edge */}
@@ -85,8 +85,8 @@ function PhoneSlip({ number }: { number: string }) {
             <path d="M4 7.5 6 9.5M28 7.5 26 9.5M16 2v2.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
           </svg>
           <div>
-            <p className="font-typewriter text-[12.5px] leading-[14px] font-bold tracking-[0.06em] text-[#9b3a46] uppercase">{n.heading}</p>
-            <p className="mt-[3px] font-typewriter text-[9.5px] leading-none tracking-[0.1em] text-[#a8656d] italic">{n.sub}</p>
+            <p className="font-instrument text-[13px] leading-[15px] font-bold tracking-[0.06em] text-[#9b3a46] uppercase">{n.heading}</p>
+            <p className="mt-[3px] font-inter text-[10px] leading-none tracking-[0.04em] text-[#a8656d]">{n.sub}</p>
           </div>
         </div>
         <div className="mt-[10px] border-t border-dashed border-[#d99aa4]" />
@@ -102,7 +102,7 @@ function PhoneSlip({ number }: { number: string }) {
           <dt className={label}>Phone</dt>
           <dd className="border-b border-[#e8aab4]">
             <div data-title className="relative inline-block">
-              <Written text={number} className="font-caveat text-[23px] leading-[26px] font-bold text-[#24335a]" />
+              <Written text={number} className="font-instrument text-[18px] leading-[26px] font-bold text-[#24335a]" />
               <Squiggle color="#c0392b" />
             </div>
           </dd>
@@ -110,7 +110,7 @@ function PhoneSlip({ number }: { number: string }) {
         {/* the boxes: two of them ticked */}
         <ul className="mt-[11px] grid grid-cols-2 gap-x-[10px] gap-y-[6px]">
           {n.boxes.map((box, i) => (
-            <li key={box} className="flex items-center gap-[6px] font-typewriter text-[9.5px] leading-none tracking-[0.04em] text-[#7d3a43] uppercase">
+            <li key={box} className="flex items-center gap-[6px] font-inter text-[9.5px] leading-none font-medium tracking-[0.04em] text-[#7d3a43] uppercase">
               <span className="relative size-[12px] shrink-0 border-[1.5px] border-[#9b3a46]">
                 {(n.ticked as readonly number[]).includes(i) && (
                   <svg viewBox="0 0 16 16" className="absolute -top-[5px] -left-[2px] size-[18px] overflow-visible">
@@ -124,7 +124,7 @@ function PhoneSlip({ number }: { number: string }) {
         </ul>
         <p className={`mt-[11px] ${label}`}>Message</p>
         <Written text={n.message} className={`mt-[2px] ${hand} bg-[repeating-linear-gradient(180deg,transparent_0_21px,#e8aab4_21px_22px)]`} />
-        <p className="mt-[8px] text-right font-typewriter text-[9px] leading-none tracking-[0.08em] text-[#a8656d] uppercase">{n.takenBy}</p>
+        <p className="mt-[8px] text-right font-inter text-[9px] leading-none tracking-[0.08em] text-[#a8656d] uppercase">{n.takenBy}</p>
         <Pencil />
       </div>
     </div>
@@ -152,14 +152,14 @@ function MailLetter({ email }: { email: string }) {
         <div data-slide className="relative mx-[16px] bg-[#fffdf4] px-[18px] pt-[16px] pb-[86px] shadow-[0_1px_3px_rgba(60,40,20,0.2)]">
           <span className="absolute inset-0 bg-[repeating-linear-gradient(180deg,transparent_0_23px,rgba(110,145,200,0.28)_23px_24px)] bg-position-[0_5px]" />
           <div data-text className="relative">
-            <p className="font-typewriter text-[9.5px] leading-none font-bold tracking-[0.14em] text-[#8a7a68] uppercase">{footerContent.contact.mail.label}</p>
+            <p className="font-inter text-[9.5px] leading-none font-semibold tracking-[0.12em] text-[#8a7a68] uppercase">{footerContent.contact.mail.label}</p>
             <div data-title className="relative mt-[7px] inline-block">
-              <Written text={n.title} className="font-caveat text-[27px] leading-[27px] font-bold" />
+              <Written text={n.title} className="font-instrument text-[21px] leading-[26px] font-bold" />
               <Squiggle color="#c0392b" />
             </div>
-            <Written text={email} className="mt-[9px] font-caveat text-[20px] leading-[24px] font-bold text-[#1f57a5]" />
-            <Written text={n.message} className="font-caveat text-[19px] leading-[24px] text-[#24335a]" />
-            <Written text={`~ ${n.sign}`} className="text-right font-caveat text-[19px] leading-[24px] text-[#24335a]" />
+            <Written text={email} className="mt-[9px] font-inter text-[15px] leading-[24px] font-semibold text-[#1f57a5]" />
+            <Written text={n.message} className="font-inter text-[14px] leading-[24px] text-[#24335a]" />
+            <Written text={`~ ${n.sign}`} className="text-right font-inter text-[14px] leading-[24px] text-[#24335a]" />
             <Pencil />
           </div>
         </div>
@@ -168,7 +168,7 @@ function MailLetter({ email }: { email: string }) {
       <div className="absolute inset-x-0 bottom-0 h-[96px]">
         <div className={`absolute inset-0 ${stripes} [clip-path:polygon(0_0,50%_58%,100%_0,100%_100%,0_100%)]`} />
         <div className="absolute inset-[6px] bg-[#f6ebd2] [clip-path:polygon(0_0,50%_57%,100%_0,100%_100%,0_100%)]" />
-        <p className="absolute bottom-[14px] left-[16px] font-typewriter text-[9.5px] leading-none font-bold tracking-[0.14em] text-[#1f57a5] uppercase">{n.airmail}</p>
+        <p className="absolute bottom-[14px] left-[16px] font-inter text-[9.5px] leading-none font-semibold tracking-[0.12em] text-[#1f57a5] uppercase">{n.airmail}</p>
         <div
           data-stamp
           className="absolute right-[18px] bottom-[14px] grid h-[44px] w-[38px] grid-cols-2 gap-[2px] border-[3px] border-dotted border-[#f6ebd2] bg-white p-[4px] outline outline-1 outline-[#d8c7a2]"
@@ -252,16 +252,18 @@ export function FooterHoverNote({ board }: { board: RefObject<HTMLDivElement | n
       window.clearTimeout(timer);
       const b = el.getBoundingClientRect();
       const r = link.getBoundingClientRect();
+      // the board is zoomed on large screens (wide-zoom): screen px back to the board's own
+      const z = el.offsetWidth ? b.width / el.offsetWidth : 1;
       const key = link.dataset.note!;
       setAnchor((a) =>
         a?.key === key
           ? a
           : {
               key,
-              x: r.left - b.left,
-              y: r.top - b.top,
-              w: r.width,
-              h: r.height,
+              x: (r.left - b.left) / z,
+              y: (r.top - b.top) / z,
+              w: r.width / z,
+              h: r.height / z,
             },
       );
     };
@@ -508,19 +510,19 @@ export function FooterHoverNote({ board }: { board: RefObject<HTMLDivElement | n
           <span className="absolute right-0 bottom-0 size-[18px] bg-[linear-gradient(135deg,#efe6d0_50%,#e2d4b4_50%)] shadow-[-1px_-1px_2px_rgba(60,40,20,0.12)]" />
 
           <div data-text className="relative">
-            <p className="font-typewriter text-[9.5px] leading-none font-bold tracking-[0.14em] text-[#8a7a68] uppercase">{KICKER[column] ?? column}</p>
+            <p className="font-inter text-[9.5px] leading-none font-semibold tracking-[0.12em] text-[#8a7a68] uppercase">{KICKER[column] ?? column}</p>
             <div data-title className="relative mt-[7px] inline-block">
-              <Written text={title} className="font-caveat text-[27px] leading-[27px] font-bold" />
+              <Written text={title} className="font-instrument text-[21px] leading-[26px] font-bold" />
               <Squiggle color={ink} />
             </div>
-            <Written text={line} className="mt-[9px] font-caveat text-[19.5px] leading-[24px] text-[#24335a]" />
+            <Written text={line} className="mt-[9px] font-inter text-[14px] leading-[22px] text-[#24335a]" />
             {map && (
               // the office: a photo of the floor, taped on, and the map (it can be dragged and zoomed)
               <div className="pointer-events-auto mt-[14px] flex items-start gap-[14px]">
                 <figure data-pop className="relative w-[205px] shrink-0 -rotate-2 bg-white p-[7px] pb-[26px] shadow-[0_2px_6px_rgba(60,40,20,0.3)]">
                   <span className="absolute -top-[9px] left-1/2 z-10 h-[18px] w-[64px] -translate-x-1/2 rotate-2 bg-[rgba(232,214,170,0.85)]" />
                   <Image src={officePhoto} alt="" sizes="205px" className="block aspect-[4/3] h-auto w-full object-cover" />
-                  <figcaption className="absolute inset-x-0 bottom-[5px] text-center font-caveat text-[16px] leading-none text-[#4a3c30]">{visit.photoCaption}</figcaption>
+                  <figcaption className="absolute inset-x-0 bottom-[5px] text-center font-inter text-[12px] leading-none font-medium text-[#4a3c30]">{visit.photoCaption}</figcaption>
                 </figure>
                 <div data-pop className="relative h-[178px] flex-1 rotate-1 bg-white p-[5px] shadow-[0_2px_6px_rgba(60,40,20,0.3)]">
                   <span className="absolute inset-[5px] animate-pulse bg-[#ece4d2]" />

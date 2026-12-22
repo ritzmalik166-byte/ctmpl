@@ -14,7 +14,6 @@ export const creativeAgencyMetadata: Metadata = {
 export const creativeAgencyHero: HeroProps = {
   floor: "creative-agency",
   headline: headline("Creative and [branding] agency in Delhi NCR."),
-  headlineSize: "md",
   intro:
     "A strong idea only goes as far as the creative behind it. We help businesses build identities, campaigns and visual stories that hold attention in a crowded market.",
   scene: {

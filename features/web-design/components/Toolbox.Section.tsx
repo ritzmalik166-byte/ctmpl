@@ -58,7 +58,7 @@ function ToolboxSection() {
       <Container className="relative grid grid-cols-[minmax(0,1fr)] gap-12 pt-20 pb-24 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-end lg:gap-14 lg:pt-[94px] lg:pb-[110px]">
         <div className="lg:col-span-2">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <SectionHeading titleCase headline={headline} className="lg:max-w-[820px]" />
+          <SectionHeading headline={headline} className="lg:max-w-[820px]" />
           <BodyText className="mt-5 max-w-[760px]">{lead}</BodyText>
         </div>
 

@@ -5,6 +5,7 @@ import SectionLabel from "@/components/website/shared/SectionLabel";
 import { whoWeAreCopy } from "../constants/whoWeAre.constants";
 import { useWhoWeAreIntro } from "../animations/WhoWeAre.Intro";
 import paperAirplane from "@/public/images/website/home/who-we-are/paper-airplane-clean.png";
+import { titleCase } from "@/features/about/components/SectionIntro";
 
 /** The three notes: paper colour, tilt, and where the tape sits. */
 const NOTE_STYLES = [
@@ -57,8 +58,8 @@ function WhoWeAreHeader() {
           <div data-anim="label">
             <SectionLabel>{whoWeAreCopy.label}</SectionLabel>
           </div>
-          <h2 data-anim="heading" className="relative text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-[normal] font-bold text-ink-soft">
-            {whoWeAreCopy.heading}
+          <h2 data-anim="heading" className="relative text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-[normal] font-bold text-ink-soft lg:text-[48px]">
+            {titleCase(whoWeAreCopy.heading)}
           </h2>
           {/* xl: the notes under the heading, clear of the paper airplane */}
           <WhiteboardNotes className="mt-8 hidden w-[456px] grid-cols-3 gap-6 self-end wide-zoom xl:grid" />

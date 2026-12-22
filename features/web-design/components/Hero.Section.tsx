@@ -44,7 +44,7 @@ function HeroSection() {
 
           <Eyebrow className="mt-[17px]">{floorLabel(FLOOR)}</Eyebrow>
 
-          <h1 className="capitalize mt-[11px] text-[38px] leading-[44px] font-semibold tracking-[-1px] text-ink sm:text-[48px] sm:leading-[54px] xl:text-[56px] xl:leading-[59px]">
+          <h1 className="capitalize mt-[11px] text-[38px] leading-[normal] font-semibold tracking-[-1px] text-ink sm:text-[48px] xl:text-[52px]">
             <HeadlineText headline={headline} titleCase />
           </h1>
 

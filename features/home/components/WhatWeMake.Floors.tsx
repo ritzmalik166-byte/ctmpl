@@ -5,12 +5,10 @@ import type { ReactNode } from "react";
 import { useAiCreativesStudio, useArtistsCarpet, useDigitalGrowth, useFilmStudio, usePrintStudio, useRadioStudio, useReelsStudio, useWebStudio } from "../animations/WhatWeMake.Floors";
 import { floorByNumber, whatWeMakeCopy } from "../constants/whatWeMake.constants";
 import type { FloorSlug } from "@/features/service-floor/constants/floors";
-// the two floors added when the lift took the menu's ten services (2026-12-17): paper-cut scenes generated in Figma
-import contentScene from "@/public/images/website/home/what-we-make/lift/content-marketing/scene.webp";
-import renderingScene from "@/public/images/website/home/what-we-make/lift/3d-rendering/scene.webp";
 import { Layer } from "./Puppet";
 import { AiRoom } from "./WhatWeMake.AiRoom";
 import { ArtistRoom } from "./WhatWeMake.ArtistRoom";
+import { ContentDeskFloor, CREATIVE_FLOOR_ART, CreativeIdeaFloor, RenderingDeskFloor } from "./WhatWeMake.CreativeFloors";
 import { DigitalRoom } from "./WhatWeMake.DigitalRoom";
 import { FilmRoom } from "./WhatWeMake.FilmRoom";
 import { PrintRoom } from "./WhatWeMake.PrintRoom";
@@ -575,7 +573,6 @@ export function ComingSoonFloor({ floor }: { floor: number }) {
  */
 export function FloorArtworkPreloader() {
   const art = [
-    { src: floor1Room, sizes: "324px" }, { src: floor1Cameraman, sizes: "324px" }, { src: floor1EyeLeft, sizes: "324px" }, { src: floor1EyeRight, sizes: "324px" },
     ...[reelsBackground, reelsRing, reelsBody, reelsHead, reelsEyeLeft, reelsEyeRight, reelsArmWave, reelsArmPhone, reelsIconYoutube, reelsIconFacebook, reelsIconFollow, reelsIconClapper].map((src) => ({ src, sizes: "330px" })),
     ...[aiWall, aiNote1, aiNote2, aiNote3, aiNote4, aiNote5, aiNote6, aiStarBig, aiStarMid, aiStarSmall].map((src) => ({ src, sizes: "330px" })),
     ...[printWall, printSignNew, printSignSale, printSignOpen].map((src) => ({ src, sizes: "330px" })),
@@ -583,7 +580,7 @@ export function FloorArtworkPreloader() {
     ...RADIO_PANELS.map(({ src }) => ({ src, sizes: "64px" })),
     ...[artistsBackground].map((src) => ({ src, sizes: "330px" })),
     { src: artistsStar, sizes: "150px" },
-    { src: contentScene, sizes: "330px" }, { src: renderingScene, sizes: "330px" },
+    ...CREATIVE_FLOOR_ART.map((src) => ({ src, sizes: "330px" })),
     ...[digitalWall].map((src) => ({ src, sizes: "330px" })),
     { src: digitalTrend, sizes: "250px" }, { src: digitalHeart, sizes: "48px" }, { src: digitalStar, sizes: "48px" },
     ...[floor3Body, floor3Head, floor3EyeLeft, floor3EyeRight, floor3Forearm, floor3Screen, floor4Body, floor4Head, floor4EyeLeft, floor4EyeRight, floor4Paper, floor5Body, floor5Head, floor5EyeLeft, floor5EyeRight, floor5Arm, floor6Body, floor6Head, floor6EyeLeft, floor6EyeRight, floor7Body, floor7Head, floor7EyeLeft, floor7EyeRight, floor7Forearm, floor8Body, floor8Head, floor8EyeLeft, floor8EyeRight, floor8Forearm].map((src) => ({ src, sizes: "330px" })),
@@ -598,39 +595,20 @@ export function FloorArtworkPreloader() {
 }
 
 /**
- * A floor drawn as one picture (a paper-cut scene generated for it): the wall
- * and its person drift in very slowly once the doors open, like a camera
- * settling, and a soft light sweeps across.
+ * Each service's studio (by its page's slug); the scenes were first drawn for the old floors and moved with their services.
+ * Content marketing, creative agency and 3D rendering are the user's creatives (2026-12-22), layered in WhatWeMake.CreativeFloors
+ * (the film studio that creative agency used is kept, unused).
  */
-function PictureFloor({ src }: { src: StaticImageData }) {
-  return (
-    <div className="absolute inset-0 overflow-hidden">
-      <Image src={src} alt="" fill sizes="330px" className="pointer-events-none animate-[floor-settle_9s_ease-out_both] object-cover motion-reduce:animate-none" />
-    </div>
-  );
-}
-
-/** Content marketing: the content lead with her laptop, the blog, the newsletter, posts and the growth chart pinned behind her. */
-export function ContentMarketingFloor() {
-  return <PictureFloor src={contentScene} />;
-}
-
-/** 3D rendering: the visualiser with a model on his tablet, the wireframe cube, the tower model and a rendered room behind him. */
-export function RenderingFloor() {
-  return <PictureFloor src={renderingScene} />;
-}
-
-/** Each service's studio (by its page's slug); the scenes were first drawn for the old floors and moved with their services. */
 const SCENES: Record<FloorSlug, () => ReactNode> = {
   "newspaper-ad-services": () => <PrintStudioFloor />,
   radio: () => <RadioStudioFloor />,
-  "content-marketing": () => <ContentMarketingFloor />,
+  "content-marketing": () => <ContentDeskFloor />,
   "web-designing-and-development": () => <WebStudioFloor />,
   "celebrity-endorsements": () => <ArtistsCarpetFloor />,
   "digital-marketing": () => <DigitalGrowthFloor />,
-  "creative-agency": () => <FilmStudioFloor />,
+  "creative-agency": () => <CreativeIdeaFloor />,
   "influencer-marketing-agency": () => <ReelsStudioFloor />,
-  "3d-rendering-services": () => <RenderingFloor />,
+  "3d-rendering-services": () => <RenderingDeskFloor />,
   "ai-services": () => <AiCreativesFloor />,
 };
 

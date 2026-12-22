@@ -36,7 +36,7 @@ function HeroSection() {
 
           <Eyebrow className="mt-[17px]">{eyebrow}</Eyebrow>
 
-          <h1 className="mt-[11px] text-[40px] leading-[46px] font-semibold tracking-[-1px] text-ink sm:text-[48px] sm:leading-[54px] lg:text-[54px] lg:leading-[60px]">
+          <h1 className="mt-[11px] text-[40px] leading-[normal] font-semibold tracking-[-1px] text-ink sm:text-[48px] lg:text-[52px]">
             <HeadlineText headline={headline} />
           </h1>
 

@@ -7,14 +7,17 @@ import ctmLogo from "@/public/images/website/brand/ctm-logo.png";
 import whatsappIcon from "@/public/icons/whatsapp-fill.svg";
 import { HeaderShell } from "./HeaderShell";
 import { SiteMenu } from "./SiteMenu";
+import { getMenuBlogs } from "./menu/getMenuBlogs";
 
 /**
  * Site header, fixed to the top of the window (see HeaderShell): transparent
  * over the hero, paper-coloured once the page is scrolled; it slides away
  * while scrolling down and comes back when scrolling up.
- * Desktop: logo · WhatsApp · Start a project · menu.
+ * Desktop: logo · WhatsApp · Start a project · menu. The menu's blog column
+ * shows the five latest live posts (getMenuBlogs).
  */
-function Navbar() {
+async function Navbar() {
+  const blogs = await getMenuBlogs();
   return (
     <HeaderShell>
       <Container className="flex items-center justify-between gap-4">
@@ -69,7 +72,7 @@ function Navbar() {
           </nav>
 
           {/* the menu: a newspaper-style edition on the desk (see SiteMenu) */}
-          <SiteMenu />
+          <SiteMenu blogs={blogs} />
         </div>
       </Container>
     </HeaderShell>

@@ -7,6 +7,15 @@ import { BodyText, Eyebrow, SectionHeading, type Headline } from "@/features/abo
 import { DESKTOP_FIT } from "../constants/service.layout";
 import { meetingRoomContent } from "../constants/service.constants";
 import MeetingRoomReveal from "./MeetingRoom.Reveal";
+// the Creative Playground case file's cover cloth (CreativePlayground.CaseFile), so the card reads as one of the studio's files
+import linenNavy from "@/public/images/website/services/print/file/linen-navy.webp";
+
+/** The case file cover: navy linen under a soft sheen (as CaseFile's cover). */
+const FILE_COVER: CSSProperties = {
+  backgroundColor: "#24303f",
+  backgroundImage: `linear-gradient(to bottom right, rgb(255 255 255 / 0.07), transparent 50%, rgb(255 255 255 / 0.06)), url(${linenNavy.src})`,
+  backgroundSize: "100% 100%, 256px 256px",
+};
 
 /** A chalk line drawn under a link on hover. */
 const CHALK_UNDERLINE =
@@ -29,10 +38,12 @@ type MeetingRoomProps = {
    * printed, typed and stamped WELCOME (see MeetingRoom.Register).
    */
   reveal?: "door" | "register";
+  /** The heading's and paragraphs' size classes, for a page with its own fixed type (the Blog page). */
+  type?: { heading: string; body: string };
 };
 
 /**
- * 05 · Start a conversation: the meeting room is free, with the green call / mail / visit card (Figma 292:532).
+ * 05 · Start a conversation: the meeting room is free, with the call / mail / visit card on the case file's navy linen cover (Figma 292:532).
  * Also closes every service floor page (Figma 314:191), whose label names the floor: pass it as `eyebrow`,
  * and the inner pages ("CTA · Meeting room", Figma 316:594 and its sisters), each with its own copy.
  * The card is the meeting room's door, with a FREE / YOURS sign hanging on it (animated by MeetingRoom.Reveal);
@@ -46,6 +57,7 @@ function MeetingRoomSection({
   action,
   secondaryAction,
   reveal = "door",
+  type,
 }: MeetingRoomProps) {
   const { card } = meetingRoomContent;
   const actions = card.actions.map((item, index) => {
@@ -64,10 +76,10 @@ function MeetingRoomSection({
       <Container className={`${DESKTOP_FIT} relative flex flex-col items-center gap-14 pt-20 pb-24 lg:min-h-[calc(560px*var(--hs))] lg:flex-row lg:items-start lg:justify-between lg:pt-[104px] lg:pb-16`}>
         <div data-meet="copy" className="w-full lg:w-[calc(600px*var(--hs))]">
           <Eyebrow data-meet="label">{eyebrow}</Eyebrow>
-          <SectionHeading titleCase data-meet="heading" headline={headline} />
+          <SectionHeading data-meet="heading" headline={headline} type={type?.heading} />
           <div data-meet="intro" className="mt-6 max-w-[calc(560px*var(--hs))]">
             {(typeof intro === "string" ? [intro] : intro).map((text, index) => (
-              <BodyText key={index} className={index > 0 ? "mt-4" : undefined}>
+              <BodyText key={index} type={type?.body} className={`${type ? "" : "lg:text-[19px] lg:leading-[30px]"} ${index > 0 ? "mt-4" : ""}`}>
                 {text}
               </BodyText>
             ))}
@@ -76,7 +88,9 @@ function MeetingRoomSection({
 
         {/* 518 × 370, from y 90 of the section, tilted -1.2° */}
         <div data-meet="door" className="relative w-full max-w-[518px] wide-zoom lg:-mt-3.5 lg:-mr-[2.8px] lg:w-[518px] lg:shrink-0">
-          <div data-meet="card" className="relative rounded-[14px] bg-board-green px-6 pt-[45px] pb-10 drop-shadow-note sm:px-[41px] lg:min-h-[370px]" style={{ rotate: "-1.2deg" }}>
+          <div data-meet="card" className="relative rounded-[14px] px-6 pt-[45px] pb-10 drop-shadow-note sm:px-[41px] lg:min-h-[370px]" style={{ ...FILE_COVER, rotate: "-1.2deg" }}>
+            {/* the cover's foil stitch, inset round the edge */}
+            <span aria-hidden="true" className="pointer-events-none absolute inset-[7px] rounded-[10px] border border-dashed border-[rgb(201_168_98/0.45)]" />
             <Tape data-meet="tape" width={90} rotate={1} className="-top-px left-[calc(50%-39.5px)]" />
 
             {reveal === "register" ? (
@@ -108,7 +122,7 @@ function MeetingRoomSection({
                 <span data-meet="flip" className="relative block h-[54px] w-full">
                   <span data-meet="front" className="absolute inset-0 flex flex-col items-center justify-center rounded-md bg-[#fbf7ee] shadow-[0_3px_8px_rgb(0_0_0/0.25)]">
                     <span className="font-inter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-terracotta-deep">MEETING ROOM</span>
-                    <span className="text-[22px] leading-[26px] font-bold text-board-green">FREE</span>
+                    <span className="text-[22px] leading-[26px] font-bold text-[#24303f]">FREE</span>
                   </span>
                   <span data-meet="back" className="invisible absolute inset-0 flex flex-col items-center justify-center rounded-md bg-[#c9a472] shadow-[0_3px_8px_rgb(0_0_0/0.25)]">
                     <span className="font-inter text-[8.5px] leading-[10px] font-bold tracking-[1.4px] text-[#3a3128]">THE SIGN SAYS</span>

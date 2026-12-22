@@ -13,7 +13,7 @@ function SectionHeader({ eyebrow, headline, lead }: { eyebrow: string; headline:
     <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
       <div className={lead ? "lg:w-[calc(620px*var(--hs))]" : "lg:max-w-[calc(1000px*var(--hs))]"}>
         <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-        <SectionHeading titleCase data-head="heading" headline={headline} />
+        <SectionHeading data-head="heading" headline={headline} />
       </div>
       {lead && <BodyText data-head="lead" className="lg:mt-11 lg:w-[calc(538px*var(--hs))] lg:shrink-0">{lead}</BodyText>}
     </div>

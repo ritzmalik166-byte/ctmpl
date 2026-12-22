@@ -6,6 +6,7 @@ import { creativePlaygroundCopy } from "../constants/creativePlayground.constant
 import { FilingRoom } from "./CreativePlayground.FilingRoom";
 import { useCreativePlaygroundReveal } from "../animations/CreativePlayground.Reveal";
 import paperWall from "@/public/images/website/home/who-we-are/paper-wall.jpg";
+import { titleCase } from "@/features/about/components/SectionIntro";
 
 /**
  * "Our creative playground": the filing room. Finished campaigns live in the
@@ -36,9 +37,9 @@ function CreativePlaygroundSection() {
           <div data-cp="label">
             <SectionLabel>{creativePlaygroundCopy.label}</SectionLabel>
           </div>
-          <h2 data-cp="heading" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-tight font-bold text-ink-soft xl:leading-[normal]">{creativePlaygroundCopy.heading}</h2>
+          <h2 data-cp="heading" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-[normal] font-bold text-ink-soft lg:text-[48px]">{titleCase(creativePlaygroundCopy.heading)}</h2>
         </div>
-        <p data-cp="intro" className="max-w-[calc(575px*var(--hs))] font-inter text-lg leading-8 tracking-[-0.3px] text-stone md:text-xl md:leading-9 xl:w-[calc(575px*var(--hs))] xl:shrink-0 xl:pt-[100px] xl:text-2xl xl:leading-10">
+        <p data-cp="intro" className="max-w-[calc(575px*var(--hs))] font-inter text-lg leading-8 tracking-[-0.3px] text-stone md:text-xl md:leading-9 lg:text-[19px] lg:leading-[30px] xl:w-[calc(575px*var(--hs))] xl:shrink-0 xl:pt-[100px]">
           {creativePlaygroundCopy.intro}
         </p>
       </div>

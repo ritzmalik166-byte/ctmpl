@@ -24,7 +24,7 @@ function RenderingMarketing({ eyebrow, headline, paragraphs, polaroid, usesHeadi
         <div className="flex flex-col gap-16 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
           <div className="lg:w-[calc(580px*var(--hs))]">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading titleCase data-head="heading" headline={headline} />
+            <SectionHeading data-head="heading" headline={headline} />
             <div className="mt-7 lg:max-w-[calc(560px*var(--hs))]">
               {paragraphs.map((text, index) => (
                 <BodyText key={index} data-svc="para" className={index > 0 ? "mt-4" : undefined}>

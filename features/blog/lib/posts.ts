@@ -36,6 +36,18 @@ const toCard = (doc: any): BlogPost => ({
 });
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
+/** The live posts (active and published), newest first; `limit` caps how many. Throws if the database fails. */
+async function findLivePosts(limit?: number): Promise<BlogPost[]> {
+  await connectDB();
+  const query = Blog.find(PUBLIC_FILTER)
+    .select("slug title image metaDescription content category totalViews createdAt")
+    .sort({ createdAt: -1, _id: -1 })
+    .populate({ path: "category", select: "name" });
+  if (limit) query.limit(limit);
+  const docs = await query.lean();
+  return docs.map(toCard);
+}
+
 /**
  * Every live post (active and published), newest first, shaped for the /blog
  * cards. The HTML body is read only to work out the read time and is not sent
@@ -48,15 +60,28 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
   cacheTag("blogs");
 
   try {
-    await connectDB();
-    const docs = await Blog.find(PUBLIC_FILTER)
-      .select("slug title image metaDescription content category totalViews createdAt")
-      .sort({ createdAt: -1, _id: -1 })
-      .populate({ path: "category", select: "name" })
-      .lean();
-    if (docs.length) return docs.map(toCard);
+    const posts = await findLivePosts();
+    if (posts.length) return posts;
   } catch (error) {
     console.error("[blog:list]", error);
   }
   return [...samplePosts];
+}
+
+/**
+ * The latest `limit` live posts, newest first: real posts only, never the
+ * samples (empty when there are none or the database is unreachable). Used by
+ * the home page's "Fresh from our minds" board. Cached; tagged `blogs`.
+ */
+export async function getLatestPosts(limit = 8): Promise<BlogPost[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("blogs");
+
+  try {
+    return await findLivePosts(limit);
+  } catch (error) {
+    console.error("[blog:latest]", error);
+    return [];
+  }
 }

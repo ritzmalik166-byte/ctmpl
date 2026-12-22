@@ -10,8 +10,8 @@ import { FLIGHT_FROM_TOP_RIGHT, flyLabelPlane } from "@/lib/animations/labelPlan
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-const UNWRITTEN = "inset(-40% 100% -40% -4%)";
-const WRITTEN = "inset(-40% -4% -40% -4%)";
+/** Rows on each page of the register (see VisitorRegister.Section). */
+const ROWS = 14;
 
 /**
  * "A few names from the register." The reception's register, being signed.
@@ -21,15 +21,13 @@ const WRITTEN = "inset(-40% -4% -40% -4%)";
  *     in on a slant, like letters pressed onto the page, "register" last with a bounce;
  *  2. the sector tags are hung on the wall one by one: each drops on its
  *     string and swings to rest on its hole;
- *  3. the register is brought over closed and opened: its cover (the right
- *     page) swings open from the spine (from 640px, where the pages sit side by side);
- *  4. then, with the scroll, the visitors sign in: line by line a fountain-pen
- *     nib runs along the rule, writing each name in ink as its number is
- *     stamped beside it. Scroll back and the ink lifts again, until the
- *     last name is in;
+ *  3. the register is laid on the desk, its names only faint pencil impressions;
+ *  4. a brass loupe is set on it and glides down each page, line by line: under
+ *     the glass the page is magnified, and every name it passes comes into
+ *     focus in full ink, its visit number with it; then the loupe is lifted off;
  *  5. the "…and 200+ more" note is slapped on and its pin is pushed in.
  *
- * Hover (mouse): a tag swings on its hole; a register line is struck through
+ * Hover (mouse): a tag swings on its hole; the loupe follows the pointer over the register; a register line is struck through
  * with a highlighter; the sticky note lifts its corner towards you.
  * (The highlighter and the note's lift are CSS, in the section.)
  *
@@ -51,19 +49,22 @@ export function useVisitorRegisterReveal<T extends HTMLElement = HTMLElement>() 
       const intro = one("intro");
       const tags = all("tag");
       const book = one("book");
-      const cover = one("cover");
       const heads = all("page-head");
       const rows = all("row");
       const note = one("note");
       const pin = one("pin");
-      const nib = one("nib");
+      const leather = one("leather");
+      const paper = one("paper");
+      const loupe = one("loupe");
+      const zoom = one("zoom");
 
       gsap.set([label, heading, intro, ...tags, book, note, pin].filter(Boolean), { autoAlpha: 0 });
       gsap.set(heads, { autoAlpha: 0 });
       const names = rows.map((r) => r.querySelector<HTMLElement>("[data-reg='name']")!);
       const numbers = rows.map((r) => r.querySelector<HTMLElement>("[data-reg='no']")!);
-      gsap.set(names, { clipPath: UNWRITTEN });
+      gsap.set(names, { autoAlpha: 0 });
       gsap.set(numbers, { autoAlpha: 0 });
+      if (book) gsap.set(book, { autoAlpha: 0 });
 
       const cleanups: (() => void)[] = [];
       let stopWaiting = () => {};
@@ -121,87 +122,117 @@ export function useVisitorRegisterReveal<T extends HTMLElement = HTMLElement>() 
           gsap.set(tags, { clearProps: "transform,opacity,visibility,y" });
         });
 
-        /* ---------------- the register opens ---------------- */
-        if (book) {
-          const tl = gsap.timeline({ scrollTrigger: { trigger: book, start: "top 78%", once: true } });
-          tl.fromTo(
+        /* ---------------- the register is laid on the desk ---------------- */
+        const read = gsap.timeline({ scrollTrigger: { trigger: book ?? root, start: "top 72%", once: true } });
+        if (book)
+          read.fromTo(
             book,
-            { autoAlpha: 0, y: 90, rotation: -7, xPercent: 8 },
-            { autoAlpha: 1, y: 0, rotation: 0, xPercent: 0, duration: 1, ease: "power3.out" },
+            { autoAlpha: 0, y: 50, rotation: -3 },
+            { autoAlpha: 1, y: 0, rotation: 0, duration: 0.8, ease: "power3.out", clearProps: "transform" },
             0,
           );
-          if (cover && cover.getClientRects().length && window.matchMedia("(min-width: 640px)").matches) {
-            // the right page is the cover, still shut over the left: it swings open from the spine
-            tl.fromTo(
-              cover,
-              // (its back is hidden: it comes into sight as it rises off the left page, past upright)
-              { rotationY: -120, transformPerspective: 1800, transformOrigin: "0% 50%", backfaceVisibility: "hidden", filter: "brightness(0.6)" },
-              { rotationY: 0, filter: "brightness(1)", duration: 1.25, ease: "power2.inOut" },
-              0.55,
-            ).set(cover, { clearProps: "transform,filter,backfaceVisibility" });
-          }
-          tl.to(heads, { autoAlpha: 1, duration: 0.3, stagger: 0.15 }, 1.5);
-          tl.add(() => gsap.set(book, { clearProps: "transform" }));
-        }
+        read.to(heads, { autoAlpha: 1, duration: 0.4, stagger: 0.15 }, 0.5);
 
-        /* ---------------- the visitors sign in, with the scroll ---------------- */
-        if (rows.length && book) {
-          const sign = gsap.timeline({ paused: true });
-          rows.forEach((row, i) => {
-            const name = names[i];
-            const at = i * 0.5;
-            sign.to(numbers[i], { autoAlpha: 1, duration: 0.08, ease: "none" }, at);
-            sign.fromTo(numbers[i], { scale: 1.6 }, { scale: 1, duration: 0.2, ease: "back.out(3)" }, at);
-            sign.to(name, { clipPath: WRITTEN, duration: 0.45, ease: "none" }, at + 0.05);
-            if (nib) {
-              // the nib runs along the line as the name is written
-              sign.fromTo(
-                nib,
-                { autoAlpha: 1, x: () => offset(name).x - 4, y: () => offset(name).y + name.offsetHeight * 0.15 },
-                {
-                  x: () => offset(name).x + name.offsetWidth,
-                  y: () => offset(name).y + name.offsetHeight * 0.15,
-                  duration: 0.45,
-                  ease: "none",
-                  immediateRender: false,
-                },
-                at + 0.05,
-              );
-            }
+        /* ---------------- the loupe reads the register ---------------- */
+        if (leather && paper && loupe && zoom && rows.length) {
+          // the magnified page: a copy of the paper, every name in full ink
+          const copy = paper.cloneNode(true) as HTMLElement;
+          copy.removeAttribute("data-reg");
+          copy.querySelectorAll<HTMLElement>("[data-reg]").forEach((el) => {
+            el.removeAttribute("data-reg");
+            el.style.cssText = "";
           });
-          if (nib) sign.to(nib, { autoAlpha: 0, duration: 0.2 }, ">");
+          zoom.appendChild(copy);
 
-          /** Where an element sits inside the book (the nib is placed in the book's px). */
-          const offset = (el: HTMLElement) => {
-            const b = book.getBoundingClientRect();
-            const r = el.getBoundingClientRect();
-            const zoom = book.offsetWidth ? b.width / book.offsetWidth : 1;
-            return { x: (r.left - b.left) / zoom, y: (r.top - b.top) / zoom };
+          const R = loupe.offsetWidth / 2;
+          const S = 1.6;
+          const at = { x: 0, y: 0 };
+          /** Where an element sits inside the register's cover, in its own px. */
+          const local = (el: HTMLElement) => {
+            let x = 0;
+            let y = 0;
+            for (let n: HTMLElement | null = el; n && n !== leather; n = n.offsetParent as HTMLElement | null) {
+              x += n.offsetLeft;
+              y += n.offsetTop;
+            }
+            return { x, y };
+          };
+          const place = () => {
+            gsap.set(loupe, { x: at.x - R, y: at.y - R });
+            const p = local(paper);
+            gsap.set(zoom, { x: R - (at.x - p.x) * S, y: R - (at.y - p.y) * S, scale: S });
+          };
+          const sizeCopy = () => gsap.set(copy, { width: paper.offsetWidth, height: paper.offsetHeight, margin: 0 });
+          sizeCopy();
+
+          // the names wait as faint pencil impressions until the glass passes over them
+          gsap.set(names, { autoAlpha: 0.16, filter: "blur(1.6px)" });
+          const target = (i: number) => {
+            const n = local(names[i]);
+            return { x: n.x + Math.min(names[i].offsetWidth, 190) * 0.5, y: n.y + names[i].offsetHeight * 0.55 };
           };
 
-          // scrubbed, until every name is in: from then on the register stays signed
-          let done = false;
-          const st = ScrollTrigger.create({
-            trigger: book,
-            start: "top 62%",
-            end: "bottom 78%",
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-            animation: sign,
-            onUpdate: (self) => {
-              if (!done && self.progress > 0.995) {
-                done = true;
-                gsap.delayedCall(0.8, () => {
-                  st.kill();
-                  sign.progress(1).kill();
-                  gsap.set(names, { clearProps: "clipPath" });
-                  gsap.set(numbers, { clearProps: "opacity,visibility,transform" });
-                  if (nib) gsap.set(nib, { autoAlpha: 0 });
-                });
-              }
-            },
+          const glide = gsap.timeline();
+          read.add(glide, 0.9);
+          glide.call(() => {
+            sizeCopy();
+            Object.assign(at, target(0), { y: target(0).y - 90 });
+            place();
           });
-          cleanups.push(() => st.kill());
+          glide.fromTo(loupe, { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "power2.out" });
+          let page = 0;
+          let t = 0.3;
+          names.forEach((name, i) => {
+            const p = Math.floor(i / ROWS);
+            const hop = p !== page;
+            page = p;
+            const d = hop ? 0.5 : i === 0 ? 0.35 : 0.15;
+            glide.to(at, { x: () => target(i).x, y: () => target(i).y, duration: d, ease: hop ? "power2.inOut" : "sine.inOut", onUpdate: place }, t);
+            // in focus as the glass reaches it, its number with it
+            glide
+              .to(name, { autoAlpha: 1, filter: "blur(0px)", duration: 0.4, ease: "power2.out" }, t + d * 0.5)
+              .fromTo(numbers[i], { autoAlpha: 0, x: -6 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "power2.out" }, t + d * 0.5);
+            t += d;
+          });
+          // the loupe is lifted off the page
+          glide.to(loupe, { autoAlpha: 0, scale: 1.18, y: "-=24", duration: 0.45, ease: "power2.in" }, t + 0.5).add(() => {
+            gsap.set(names, { clearProps: "opacity,visibility,filter" });
+            gsap.set(numbers, { clearProps: "opacity,visibility,transform" });
+            gsap.set(loupe, { scale: 1 });
+            following = true;
+          });
+
+          // from then on (mouse), it follows the pointer over the register
+          let following = false;
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            const move = contextSafe((e: PointerEvent) => {
+              if (!following) return;
+              const r = leather.getBoundingClientRect();
+              const zoomOut = leather.offsetWidth ? r.width / leather.offsetWidth : 1;
+              gsap.to(at, { x: (e.clientX - r.left) / zoomOut, y: (e.clientY - r.top) / zoomOut, duration: 0.3, ease: "power3.out", overwrite: true, onUpdate: place });
+            });
+            const enter = contextSafe((e: PointerEvent) => {
+              if (!following) return;
+              const r = leather.getBoundingClientRect();
+              const zoomOut = leather.offsetWidth ? r.width / leather.offsetWidth : 1;
+              Object.assign(at, { x: (e.clientX - r.left) / zoomOut, y: (e.clientY - r.top) / zoomOut });
+              sizeCopy();
+              place();
+              gsap.to(loupe, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2)", overwrite: "auto" });
+            });
+            const leave = contextSafe(() => following && gsap.to(loupe, { autoAlpha: 0, scale: 0.85, duration: 0.25, ease: "power2.in", overwrite: "auto" }));
+            leather.addEventListener("pointerenter", enter);
+            leather.addEventListener("pointermove", move);
+            leather.addEventListener("pointerleave", leave);
+            cleanups.push(() => {
+              leather.removeEventListener("pointerenter", enter);
+              leather.removeEventListener("pointermove", move);
+              leather.removeEventListener("pointerleave", leave);
+            });
+          }
+          cleanups.push(() => copy.remove());
+        } else {
+          read.to(names, { autoAlpha: 1, duration: 0.4, stagger: 0.04 }, 0.6).to(numbers, { autoAlpha: 1, duration: 0.3, stagger: 0.04 }, 0.6);
         }
 
         /* ---------------- the note is slapped on, then pinned ---------------- */

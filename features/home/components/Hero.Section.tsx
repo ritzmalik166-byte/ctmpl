@@ -18,7 +18,7 @@ function HeroSection() {
 
       <div className="md:-translate-x-[max(0px,calc(9.097vw-131.5px))] min-[87.5rem]:translate-x-0">
           <h1 className="text-ink capitalize md:w-[calc(36.25vw*var(--hs))] md:max-w-[calc(522px*var(--hs))]">
-            <span className="block h-[1.0575em] text-hero-xl leading-[1.382] font-semibold md:text-hero-xl-scene">
+            <span className="mb-[0.25em] block h-[1.0575em] text-hero-xl leading-[1.382] font-semibold md:text-hero-xl-scene">
               {heroHeadline.lead}
             </span>
             <HeroRotatingLine />

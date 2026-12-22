@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Container from "@/components/ui/Container";
 import { Note, PaperWall, Pin } from "@/features/about/components/Paper";
-import { BodyText, Eyebrow, SectionHeading } from "@/features/about/components/SectionIntro";
+import { BodyText, Eyebrow, SectionHeading, titleCase } from "@/features/about/components/SectionIntro";
 import { cn } from "@/lib/utils/cn";
 import { DESKTOP_FIT } from "../constants/service.layout";
 import { reasonsContent, type Reason } from "../constants/service.constants";
@@ -19,9 +19,9 @@ function WhyChooseUsSection() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="lg:max-w-[calc(620px*var(--hs))]">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading titleCase data-head="heading" headline={headline} />
+            <SectionHeading data-head="heading" headline={headline} />
           </div>
-          <BodyText data-head="lead" className="lg:mt-[46px] lg:mr-[18.5px] lg:w-[calc(520px*var(--hs))] lg:shrink-0">{intro}</BodyText>
+          <BodyText data-head="lead" className="lg:text-[19px] lg:leading-[30px] lg:mt-[46px] lg:mr-[18.5px] lg:w-[calc(520px*var(--hs))] lg:shrink-0">{intro}</BodyText>
         </div>
 
         {/* three 396 px notes to a row on desktop, each pinned where Figma has it */}
@@ -51,7 +51,7 @@ function ReasonSticky({ reason }: { reason: Reason }) {
       />
       <Note data-why="note" color={reason.color} rotate={reason.rotate} className="min-h-[200px] overflow-hidden px-6 pt-[27px] pb-8 sm:px-[26px] lg:h-[200px]">
         <h3 data-why="title" className="relative w-fit text-[23px] leading-7 font-semibold tracking-[-0.3px] text-ink-warm">
-          {reason.title}
+          {titleCase(reason.title)}
           {/* a highlighter stroke swept under the title (hover) */}
           <span
             data-why="mark"

@@ -6,6 +6,7 @@ import { startConversationCopy } from "../constants/startConversation.constants"
 import { MeetingRoom } from "./StartConversation.MeetingRoom";
 import { useScrollReveal } from "@/lib/animations/scrollReveal";
 import paperWall from "@/public/images/website/home/who-we-are/paper-wall.jpg";
+import { titleCase } from "@/features/about/components/SectionIntro";
 
 /**
  * "Start a conversation": book the meeting room.
@@ -33,9 +34,9 @@ function StartConversationSection() {
             <div data-sr="label">
               <SectionLabel>{startConversationCopy.label}</SectionLabel>
             </div>
-            <h2 data-sr="words" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-tight font-bold text-ink-soft capitalize xl:leading-[normal]">{startConversationCopy.heading}</h2>
+            <h2 data-sr="words" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-[normal] font-bold text-ink-soft lg:text-[48px]">{titleCase(startConversationCopy.heading)}</h2>
           </div>
-          <p data-sr="words" className="max-w-[calc(575px*var(--hs))] font-inter text-lg leading-8 tracking-[-0.3px] text-stone md:text-xl md:leading-9 xl:w-[calc(575px*var(--hs))] xl:pt-[60px] xl:text-2xl xl:leading-10">
+          <p data-sr="words" className="max-w-[calc(575px*var(--hs))] font-inter text-lg leading-8 tracking-[-0.3px] text-stone md:text-xl md:leading-9 lg:text-[19px] lg:leading-[30px] xl:w-[calc(575px*var(--hs))] xl:pt-[60px]">
             {startConversationCopy.intro}
           </p>
         </div>

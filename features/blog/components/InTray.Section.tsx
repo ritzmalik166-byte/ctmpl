@@ -3,6 +3,7 @@ import { PaperWall } from "@/features/about/components/Paper";
 import { BodyText, Eyebrow, SectionHeading } from "@/features/about/components/SectionIntro";
 import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
 import { inTray } from "../constants/blog.constants";
+import { BLOG_BODY, BLOG_H2 } from "../constants/blog.type";
 import InTrayDesk from "./InTray.Desk";
 import InTrayReveal from "./InTray.Reveal";
 
@@ -20,8 +21,8 @@ function InTraySection() {
           header={
             <>
               <Eyebrow data-head="label">{inTray.eyebrow}</Eyebrow>
-              <SectionHeading data-head="heading" headline={inTray.headline} />
-              <BodyText data-head="lead" className="mt-5 max-w-[calc(520px*var(--hs))]">
+              <SectionHeading data-head="heading" type={BLOG_H2} headline={inTray.headline} />
+              <BodyText data-head="lead" type={BLOG_BODY} className="mt-5 max-w-[calc(520px*var(--hs))]">
                 {inTray.lead}
               </BodyText>
             </>

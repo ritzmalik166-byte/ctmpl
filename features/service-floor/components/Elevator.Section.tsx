@@ -32,7 +32,7 @@ function ElevatorSection({
 
       <Container className={`${DESKTOP_FIT} relative pt-20 pb-24 lg:pt-[90px] lg:pb-[84px]`}>
         <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-        <SectionHeading titleCase data-head="heading" headline={headline} className="lg:max-w-[calc(900px*var(--hs))]" />
+        <SectionHeading data-head="heading" headline={headline} className="lg:max-w-[calc(900px*var(--hs))]" />
 
         <nav data-lift="board" aria-label="Service floors" className="relative mt-[60px] rounded-xl bg-[#3a3128] p-2.5 shadow-[0_12px_26px_rgb(61_41_20/0.22)] lg:mt-14">
           <div className="rounded-lg border-[1.5px] border-[#c9a472]">

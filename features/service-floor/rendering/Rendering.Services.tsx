@@ -86,7 +86,7 @@ function RenderingServices({ eyebrow, headline, lead, items }: RenderingServices
         <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="lg:w-[calc(700px*var(--hs))]">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading titleCase data-head="heading" headline={headline} />
+            <SectionHeading data-head="heading" headline={headline} />
           </div>
           <BodyText data-head="lead" className="lg:mt-12 lg:w-[calc(420px*var(--hs))] lg:shrink-0">{lead}</BodyText>
         </div>

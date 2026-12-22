@@ -9,10 +9,11 @@ import { SplitText } from "gsap/SplitText";
 import Container from "@/components/ui/Container";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { PaperWall, Tape } from "@/features/about/components/Paper";
-import { Eyebrow } from "@/features/about/components/SectionIntro";
+import { Eyebrow, titleCase } from "@/features/about/components/SectionIntro";
 import { afterIntro } from "@/lib/helpers/afterIntro";
 import { FLIGHT_FROM_TOP_RIGHT, flyLabelPlane } from "@/lib/animations/labelPlaneFlight";
 import { topicPaper } from "../constants/blog.constants";
+import { BLOG_BODY, BLOG_H2 } from "../constants/blog.type";
 import type { BlogPost } from "../types";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
@@ -179,14 +180,14 @@ function FeaturedSection({ post }: { post: BlogPost }) {
             {post.topic}
           </p>
           <h2 className="relative mt-4">
-            <span data-ft="title" className="block text-[32px] leading-[38px] font-bold tracking-[-0.5px] text-ink-soft sm:text-[40px] sm:leading-[46px]">
-              {post.title}
+            <span data-ft="title" className={`block ${BLOG_H2} text-ink-soft`}>
+              {titleCase(post.title)}
             </span>
             <svg aria-hidden="true" viewBox="0 0 300 12" preserveAspectRatio="none" className="mt-2 h-3 w-[60%] overflow-visible">
               <path data-ft="underline" d="M2 8 C 60 2, 140 12, 298 5" pathLength={1} strokeDasharray="1" fill="none" stroke="var(--color-brand-red)" strokeWidth="4" strokeLinecap="round" />
             </svg>
           </h2>
-          <p data-ft="excerpt" className="mt-5 max-w-[calc(560px*var(--hs))] font-inter text-base leading-[26px] text-stone sm:text-lg sm:leading-[28.5px]">
+          <p data-ft="excerpt" className={`mt-5 max-w-[calc(560px*var(--hs))] font-inter ${BLOG_BODY} text-stone`}>
             {post.excerpt}
           </p>
           <p data-ft="meta" className="mt-6 font-typewriter text-xs font-bold tracking-[1.2px] text-terracotta-deep uppercase">

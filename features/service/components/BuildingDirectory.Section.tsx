@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { PaperWall, Tape } from "@/features/about/components/Paper";
-import { Eyebrow, SectionHeading } from "@/features/about/components/SectionIntro";
+import { Eyebrow, SectionHeading, titleCase } from "@/features/about/components/SectionIntro";
 import { DESKTOP_FIT } from "../constants/service.layout";
 import { floorHref, floors } from "@/features/service-floor/constants/floors";
 import { directoryContent, type Floor } from "../constants/service.constants";
@@ -19,10 +19,10 @@ function BuildingDirectorySection() {
       <Container className={`${DESKTOP_FIT} relative pt-20 pb-20 lg:pt-[94px] lg:pb-[110px]`}>
         <div className="lg:w-[calc(700px*var(--hs))]">
           <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-          <SectionHeading titleCase data-head="heading" headline={headline} />
+          <SectionHeading data-head="heading" headline={headline} />
         </div>
 
-        {/* 290 px cards: four to a row on desktop (filling the 1237 px column), the last row centred under them */}
+        {/* 290 px cards: four to a row on desktop (filling the 1237 px column), the last row centred under them; tablets (768–1023): two to a row, stretched edge to edge */}
         <ul data-dir="grid" className="mt-14 flex flex-wrap justify-center gap-x-[calc(25.67px*var(--hs))] gap-y-10 lg:mt-[62px]">
           {floors.map((floor) => (
             <FloorCard key={floor.number} floor={floor} />
@@ -51,7 +51,7 @@ function FloorCard({ floor }: { floor: Floor }) {
       id={`floor-${floor.number}`}
       data-dir="slot"
       data-rotate={floor.rotate}
-      className="relative h-[380px] w-[290px] max-w-full shrink-0 wide-zoom lg:[translate:var(--nudge)]"
+      className="relative h-[380px] w-[290px] max-w-full shrink-0 wide-zoom md:max-lg:w-[calc(50%-25.67px*var(--hs)/2)] lg:[translate:var(--nudge)]"
       style={{ rotate: `${floor.rotate}deg`, "--nudge": floor.nudge } as CSSProperties}
     >
       <div data-dir="float" className="relative size-full">
@@ -69,7 +69,7 @@ function FloorCard({ floor }: { floor: Floor }) {
           </header>
 
           <h3 data-dir="title" className="absolute top-[142px] left-6 text-[25px] leading-8 font-semibold tracking-[-0.3px] text-ink-warm">
-            {floor.title}
+            {titleCase(floor.title)}
           </h3>
           <p data-dir="text" className="absolute top-[212px] right-6 left-6 font-inter text-[15.5px] leading-6 text-stone">
             {floor.text}

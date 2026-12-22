@@ -4,7 +4,7 @@ import Container from "@/components/ui/Container";
 import PaperGrain from "@/features/web-design/components/PaperGrain";
 import { cn } from "@/lib/utils/cn";
 import { PaperWall, Pin, Tape } from "../components/Paper";
-import { BodyText, Eyebrow, HeadlineText } from "../components/SectionIntro";
+import { BodyText, Eyebrow, HeadlineText, SECTION_HEADING_TYPE } from "../components/SectionIntro";
 import { foundersContent, type Leader } from "./founders.data";
 import FoundersReveal from "./Founders.Reveal";
 
@@ -34,9 +34,9 @@ function FoundersSection() {
             <h2
               id="founders-title"
               data-fd-title=""
-              className="mt-[9px] text-[34px] leading-[40px] font-bold tracking-[-0.5px] text-ink-soft sm:text-[40px] sm:leading-[46px] lg:text-[48px] lg:leading-[54px]"
+              className={`mt-[9px] ${SECTION_HEADING_TYPE} text-ink-soft`}
             >
-              <HeadlineText headline={headline} />
+              <HeadlineText headline={headline} titleCase />
             </h2>
           </div>
           <BodyText data-fd-head="" className="lg:mb-1.5">

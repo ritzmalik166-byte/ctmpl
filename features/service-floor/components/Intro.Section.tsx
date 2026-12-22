@@ -25,7 +25,7 @@ function IntroSection({ eyebrow, headline, quote, paragraphs, tags, height }: In
       >
         <div data-intro="left">
           <Eyebrow data-intro="label">{eyebrow}</Eyebrow>
-          <SectionHeading titleCase data-intro="heading" headline={headline} />
+          <SectionHeading data-intro="heading" headline={headline} />
 
           {quote && (
             <div className="relative mt-12 lg:mt-[49.8px] lg:-ml-[1.2px]">

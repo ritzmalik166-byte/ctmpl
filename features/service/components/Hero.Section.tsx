@@ -36,7 +36,7 @@ function HeroSection() {
 
           <Eyebrow className="mt-[17px]">{eyebrow}</Eyebrow>
 
-          <h1 className="mt-[11px] text-[40px] leading-[46px] font-semibold tracking-[-1px] text-ink sm:text-[52px] sm:leading-[58px] lg:text-[62px] lg:leading-[66px]">
+          <h1 className="mt-[11px] text-[40px] leading-[normal] font-semibold tracking-[-1px] text-ink sm:text-[52px]">
             <HeadlineText headline={headline} titleCase />
           </h1>
 
@@ -60,7 +60,7 @@ function HeroSection() {
         </div>
 
         {/* the receptionist at her phone: portrait, right-aligned, its call card in the empty space above the phone */}
-        <div className="mx-auto mt-20 w-full max-w-[440px] lg:mx-0 lg:-mt-[calc(18px*var(--hs))] lg:-mr-[calc(12px*var(--hs))] lg:ml-auto lg:w-[calc(565px*var(--hs))] lg:max-w-none lg:shrink-0">
+        <div className="mx-auto mt-28 w-full max-w-[360px] lg:mx-0 lg:mt-0 lg:mr-0 lg:ml-auto lg:w-[calc(470px*var(--hs))] lg:max-w-none lg:shrink-0">
           <HeroScene />
         </div>
       </Container>

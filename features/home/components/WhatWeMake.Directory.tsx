@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
 import { floorByNumber, floors, whatWeMakeCopy, type Floor } from "../constants/whatWeMake.constants";
 import { FloorHoverArt } from "./WhatWeMake.FloorHover";
+import { titleCase } from "@/features/about/components/SectionIntro";
 
 /**
  * Round brass floor button, like the ones in an old lift. The floor the lift is
@@ -48,7 +49,7 @@ function FloorRow({ floor, current, pending, onSelect }: FloorRowProps) {
         type="button"
         onClick={() => onSelect(floor.number)}
         aria-current={current ? "true" : undefined}
-        aria-label={`Ride to floor ${floor.number}: ${floor.name}`}
+        aria-label={`Ride to floor ${floor.number}: ${titleCase(floor.name)}`}
         // its own cursor: the floor's sticker (falls back to the usual hand)
         style={{ cursor: `url(/images/website/home/what-we-make/cursors/${floor.slug}.png) ${CURSOR_TIP}, pointer` }}
         className={cn(
@@ -59,7 +60,7 @@ function FloorRow({ floor, current, pending, onSelect }: FloorRowProps) {
         {/* the lit floor's red bar */}
         <span aria-hidden="true" className={cn("absolute inset-y-0 left-0 w-[3px] rounded-l-[4px] bg-[#b84530] transition-opacity duration-300", current ? "opacity-100" : "opacity-0")} />
         <FloorButton number={floor.number} current={current} pending={pending} />
-        <span className={cn("min-w-0 flex-1 truncate text-lg leading-none font-semibold tracking-[-0.01em] text-[#2d2c28] transition-[margin,translate] duration-300 md:text-[clamp(15px,2.4svh,18px)] xl:text-[20px]", !current && "group-hover:translate-x-1 group-hover:mr-[66px] group-focus-visible:mr-[66px] xl:group-hover:mr-[78px]")}>{floor.name}</span>
+        <span className={cn("min-w-0 flex-1 truncate text-lg leading-none font-semibold tracking-[-0.01em] text-[#2d2c28] transition-[margin,translate] duration-300 md:text-[clamp(15px,2.4svh,18px)] xl:text-[20px]", !current && "group-hover:translate-x-1 group-hover:mr-[66px] group-focus-visible:mr-[66px] xl:group-hover:mr-[78px]")}>{titleCase(floor.name)}</span>
         {/* its studio's prop, come alive on hover (not on the lit floor: it has its tag and arrow there) */}
         {!current && <FloorHoverArt slug={floor.slug} className="pointer-events-none absolute top-1/2 right-[10px] h-[42px] w-[68px] -translate-y-1/2 xl:h-[48px] xl:w-[78px]" />}
         {/* (only on the floor the lift is at) */}
@@ -118,14 +119,14 @@ export function FloorDetails({ floor: floorNumber, onSelect, className }: { floo
         <p className="font-inter text-[11px] leading-none font-semibold tracking-[0.165em] text-[#ba4531] uppercase xl:text-xs">{whatWeMakeCopy.nowShowing(floorNumber)}</p>
         {/* the name, and its AI badge beside it (under it on desktop) */}
         <div className="mt-[clamp(0.5rem,1.6svh,1rem)] flex flex-wrap items-center gap-x-3 gap-y-2 xl:mt-[17px] xl:flex-col xl:items-start xl:gap-[15px]">
-          <h3 className="text-[clamp(26px,4.2svh,34px)] leading-none font-bold tracking-[-0.025em] text-[#2d2c27] lg:text-[clamp(26px,4.4svh,38px)] xl:text-[52px]">{floor.name}</h3>
+          <h3 className="text-[clamp(26px,4.2svh,34px)] leading-none font-bold tracking-[-0.025em] text-[#2d2c27] lg:text-[clamp(26px,4.4svh,35px)] xl:text-[35px]">{titleCase(floor.name)}</h3>
           {floor.aiPowered && (
             <span className="rounded-[3px] bg-[#b84530] px-[9px] py-[5px] font-inter text-[10px] leading-none font-bold tracking-[0.1em] text-white uppercase xl:px-2.5 xl:py-[6px] xl:text-[11px]">
               {whatWeMakeCopy.aiTag}
             </span>
           )}
         </div>
-        {floor.description && <p className="mt-[clamp(0.5rem,1.6svh,1.1rem)] font-inter text-[clamp(14px,2.1svh,16px)] leading-[1.55] text-[#4e4943] xl:mt-[18px] xl:text-xl xl:leading-8">{floor.description}</p>}
+        {floor.description && <p className="mt-[clamp(0.5rem,1.6svh,1.1rem)] font-inter text-[clamp(14px,2.1svh,16px)] leading-[1.55] text-[#4e4943] lg:text-[clamp(14px,2.1svh,17px)] xl:mt-[18px] xl:text-[17px]">{floor.description}</p>}
         {/* the floor's service page */}
         <Link
           href={floor.href}
@@ -144,7 +145,7 @@ export function FloorDetails({ floor: floorNumber, onSelect, className }: { floo
           <svg aria-hidden="true" viewBox="0 0 12 14" className={cn("h-3.5 w-3 transition-transform duration-300", up ? "group-hover:-translate-y-0.5" : "rotate-180 group-hover:translate-y-0.5")}>
             <path d="M6 13V1.5M1.5 6 6 1.5 10.5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          {whatWeMakeCopy.nextFloor}: {nextNumber} · {next.name}
+          {whatWeMakeCopy.nextFloor}: {nextNumber} · {titleCase(next.name)}
         </button>
       </div>
     </div>
@@ -167,7 +168,7 @@ export function FloorSelect({ requested, onSelect, className }: { requested: num
       >
         {floors.map((floor) => (
           <option key={floor.number} value={floor.number}>
-            {`Floor ${floor.number} · ${floor.name}${floor.aiPowered ? ` (${whatWeMakeCopy.aiTag})` : ""}`}
+            {`Floor ${floor.number} · ${titleCase(floor.name)}${floor.aiPowered ? ` (${whatWeMakeCopy.aiTag})` : ""}`}
           </option>
         ))}
       </select>

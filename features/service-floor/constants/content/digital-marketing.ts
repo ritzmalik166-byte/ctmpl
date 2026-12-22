@@ -14,7 +14,6 @@ export const digitalMarketingMetadata: Metadata = {
 export const digitalMarketingHero: HeroProps = {
   floor: "digital-marketing",
   headline: headline("Best [digital marketing] company in Delhi NCR."),
-  headlineSize: "md",
   intro:
     "Our digital team places your ads on the best digital spaces across smartphones, tablets and computers, with modules such as SEO, SMM, SEM and content marketing.",
   scene: {

@@ -97,10 +97,10 @@ export const cabinetTabs = [
   { left: 339, width: 61, color: "#bfe0d6" },
 ] as const;
 
-/** The photo print taped in on the left of the case file (px of the 670 × 413 file): its white border, and the 4:3 photo inside it. */
-export const caseFilePrint = { left: 30, top: 22, width: 272, height: 262, rotate: -2.5 } as const;
+/** The photo print clipped on the left board of the case file (px of the 670 × 413 file): its white border, and the 4:3 photo inside it. */
+export const caseFilePrint = { left: 36, top: 60, width: 272, height: 262, rotate: -2.5 } as const;
 export const caseFilePhoto = { inset: 11, height: 187.5 } as const;
-/** The typed sheet on the right of the case file, with its shadow (px of the file artwork). */
-export const caseFileSheet = { left: 338, top: 14, width: 320, height: 392 } as const;
-/** The APPROVED stamp, on the folder's pocket under the print (px of the file; the sheet on the right stays clear for the writing). */
-export const caseFileStamp = { left: 132, top: 316, width: 158, height: 64.7 } as const;
+/** The docket on the right board of the case file (px of the file artwork). */
+export const caseFileSheet = { left: 357, top: 56, width: 283, height: 332 } as const;
+/** The APPROVED stamp, on the left board's pocket under the print (px of the file; the docket on the right stays clear for the writing). */
+export const caseFileStamp = { left: 150, top: 318, width: 158, height: 64.7 } as const;

@@ -185,17 +185,11 @@ export function FilingRoom() {
           {/* the desk's drawers, sliding along a channel: press one and it slides out, and its file goes on the desk */}
           <DeskChannel active={active} onOpen={open} />
 
-          {/* the case file on the desk, with its tab (it drops onto the desk as the section scrolls in) */}
+          {/* the case file on the desk (it drops onto the desk as the section scrolls in) */}
           <div data-cp="file" className="pointer-events-none absolute inset-0">
             {/* drawn at 92%, shrunk toward the middle of its lower edge (where it rests) */}
             <div className="absolute inset-0 origin-[848px_887px] scale-[0.92] *:pointer-events-auto">
-            <div className="absolute top-[436px] left-[539px] h-[41px] w-[129px]">
-              <span className="absolute top-0 left-0 h-10 w-[129px] rounded-t-lg bg-[#e2be82]" />
-              <p className="absolute top-[12px] left-[18px] w-[93px] text-center font-inter text-xs leading-[normal] font-bold text-[#5b4520] uppercase">
-                {creativePlaygroundCopy.caseFileTab}
-              </p>
-            </div>
-            <CaseFile active={active} />
+            <CaseFile active={active} onSelect={open} />
             </div>
           </div>
 

@@ -250,8 +250,8 @@ export async function BlogPostPage({ slug }: { slug: string }) {
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div>
                 <p className="font-typewriter text-[12px] font-bold tracking-[1.5px] text-terracotta-deep uppercase">From the same desk</p>
-                <h2 id="keep-reading" className="mt-2 text-[32px] leading-[38px] font-semibold tracking-[-0.8px] text-ink sm:text-[40px] sm:leading-[46px]">
-                  Keep <span className="text-brand-red">reading</span>.
+                <h2 id="keep-reading" className="mt-2 text-[32px] leading-[normal] font-semibold tracking-[-0.8px] text-ink sm:text-[40px] lg:text-[48px]">
+                  Keep <span className="text-brand-red">Reading</span>.
                 </h2>
               </div>
               <Link href="/blog" className="group/all inline-flex items-center gap-2 border-b-2 border-terracotta-deep pb-1 font-inter text-[15px] font-bold text-terracotta-deep hover:text-brand-red">

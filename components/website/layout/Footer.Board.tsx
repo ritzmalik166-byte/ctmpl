@@ -8,8 +8,8 @@ import { footerContent } from "@/config/footer";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils/cn";
 import ctmLogo from "@/public/images/website/brand/ctm-logo.png";
-import { FOOTER_PEOPLE, FooterPerson } from "./Footer.People";
 import { FooterWalker } from "./Footer.Walker";
+import { GIRL } from "./Footer.Girl.data";
 import { FooterHoverNote } from "./Footer.HoverNote";
 import { SCENE_LINES, useFooterScene } from "./Footer.Scene";
 import { FooterPlant } from "./Footer.Plant";
@@ -110,7 +110,7 @@ function ContactNote({ className }: { className?: string }) {
   const { call, mail, visit } = footerContent.contact;
   const value = "font-instrument text-[15.5px] leading-[25px] text-[#2a231d] transition-colors hover:text-[#a9472b]";
   return (
-    <Note tilt={1} cream delay={0.15} className={cn("pt-[27px] pr-6 pb-4 pl-[22px]", className)}>
+    <Note tilt={1} cream delay={0.15} className={cn("pt-[27px] pr-6 pb-4 pl-[22px] sm:max-lg:grid sm:max-lg:grid-cols-[auto_auto] sm:max-lg:justify-between sm:max-lg:gap-x-6 sm:max-lg:gap-y-3 sm:max-lg:pb-5 md:max-lg:grid-cols-[auto_auto_auto]", className)}>
       {/* the tape */}
       <span aria-hidden="true" className="absolute -top-[16px] left-1/2 h-[22px] w-[90px] -translate-x-1/2 -rotate-3 bg-[rgba(214,192,152,0.82)] shadow-[0_1px_1px_rgba(90,60,20,0.12)]" />
       <ContactItem>
@@ -118,20 +118,22 @@ function ContactNote({ className }: { className?: string }) {
         <ul className="mt-[2px]">
           {call.numbers.map((n) => (
             <li key={n.href}>
-              <a href={n.href} data-note={`call::${n.text}`} className={value}>
+              <a href={n.href} data-note={`call::${n.text}`} className={cn(value, "whitespace-nowrap")}>
                 {n.text}
               </a>
             </li>
           ))}
         </ul>
       </ContactItem>
-      <ContactItem className="mt-[12px]">
+      <ContactItem className="mt-[12px] sm:max-lg:mt-0 sm:max-lg:min-w-0">
         <ScriptLabel icon={ICONS.mail}>{mail.label}</ScriptLabel>
-        <a href={`mailto:${mail.email}`} data-note={`mail::${mail.email}`} className={cn(value, "mt-[3px] block break-all")}>
-          {mail.email}
+        <a href={`mailto:${mail.email}`} data-note={`mail::${mail.email}`} className={cn(value, "mt-[3px] block [overflow-wrap:anywhere]")}>
+          {/* on a narrow phone the address breaks after the @, not mid-word */}
+          {mail.email.split("@")[0]}@<wbr />
+          {mail.email.split("@").slice(1).join("@")}
         </a>
       </ContactItem>
-      <ContactItem className="mt-[11px]">
+      <ContactItem className="mt-[11px] sm:max-lg:col-span-2 sm:max-lg:mt-0 md:max-lg:col-span-1">
         <ScriptLabel icon={ICONS.pin}>{visit.label}</ScriptLabel>
         <a href={visit.mapUrl} target="_blank" rel="noopener noreferrer" data-note="map::visit" className={cn(value, "mt-[4px] block leading-[22px]")}>
           {visit.lines.map((line) => (
@@ -198,11 +200,11 @@ function SocialNote({ className }: { className?: string }) {
     <Note tilt={0.8} delay={0.1} className={cn("px-4 pt-[18px] pb-5 sm:px-[15px] lg:pt-[19px]", className)}>
       <Pin color={BLUE} className="top-[-6px] left-1/2" />
       <h2 className="px-[11px] font-caveat text-[24px] leading-none font-bold text-[#a9472b]">{footerContent.findUs}</h2>
-      <ul className="mt-[13px] grid grid-cols-3 gap-y-5 min-[440px]:grid-cols-5 sm:mt-[12px] lg:grid-cols-[repeat(5,92px)]">
+      <ul className="mt-[13px] flex flex-wrap justify-center gap-y-5 sm:mt-[12px] lg:grid lg:grid-cols-[repeat(5,92px)]">
         {footerContent.social.map(({ label, href }) => {
           const tile = TILES[label];
           return (
-            <li key={label} className="flex justify-center">
+            <li key={label} className="flex w-1/3 justify-center min-[440px]:w-1/5 lg:w-auto">
               <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${footerContent.followUs}`} data-note={`social::${label}`} className="group flex flex-col items-center text-center">
                 {/* the tile, on its paper shadow */}
                 <span className="relative block size-[38px] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:-rotate-3 lg:size-[42px]">
@@ -227,7 +229,7 @@ function SocialNote({ className }: { className?: string }) {
 /** A note of links (Company, Services, Read and listen): a typed heading by a coloured tag, the links under it. A heading with `href` links to its page (Services → /services). */
 function LinkNote({ heading, href, links, color, tilt, delay, wide, compact, className }: { heading: string; href?: string; links: readonly string[]; color: string; tilt: number; delay: number; wide?: boolean; compact?: boolean; className?: string }) {
   return (
-    <Note tilt={tilt} delay={delay} className={cn("pt-6 pr-2 pb-[18px] pl-3.5 sm:pt-[27px] sm:pr-3 sm:pb-[22px] sm:pl-[19px]", compact && "lg:pr-1.5 lg:pb-3.5 lg:pl-3.5", className)}>
+    <Note tilt={tilt} delay={delay} className={cn("pt-6 pr-2 pb-[18px] pl-3.5 sm:pt-[27px] sm:pr-3 sm:pb-[22px] sm:pl-[19px]", compact && "lg:pr-1.5 lg:pb-2.5 lg:pl-3.5", className)}>
       <Pin color={color} className="top-[-5px] left-1/2" />
       <h2 className="flex items-center gap-[8px] font-typewriter text-[12.5px] leading-[18px] font-bold tracking-[0.11em] text-[#a9472b] uppercase sm:whitespace-nowrap">
         <span aria-hidden="true" className="size-[11px] shrink-0 -rotate-6" style={{ background: color }} />
@@ -239,11 +241,15 @@ function LinkNote({ heading, href, links, color, tilt, delay, wide, compact, cla
           heading
         )}
       </h2>
-      {/* phones: a note across the board lists its links two across */}
-      <ul className={cn("mt-2 sm:mt-[10px]", wide && "max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-3")}>
+      {/* below lg the note across the board (Services) lists its links two across where there's room */}
+      <ul className={cn("mt-2 sm:mt-[10px]", wide && "max-lg:grid max-lg:gap-x-5 min-[480px]:max-lg:grid-cols-2")}>
         {links.map((label) => (
           <li key={label}>
-            <Link href={footerContent.linkHrefs[label] ?? "#"} data-note={`${heading}::${label}`} className={cn("font-instrument text-[13px] leading-[28px] whitespace-nowrap min-[400px]:text-[14px] sm:text-[15.5px] sm:leading-[30px] text-[#2a231d] transition-colors hover:text-[#a9472b]", compact && "lg:text-[13px] lg:leading-[22px]")}>
+            <Link href={footerContent.linkHrefs[label] ?? "#"} data-note={`${heading}::${label}`} className={cn(
+                // phones: a long name wraps onto a second line rather than running off the note
+                "inline-block py-[4px] font-instrument text-[13px] leading-[20px] text-[#2a231d] transition-colors hover:text-[#a9472b] min-[400px]:text-[14px] sm:py-0 sm:text-[15.5px] sm:leading-[30px] sm:whitespace-nowrap",
+                compact && "lg:text-[13px] lg:leading-[22px]"
+              )}>
               {label}
             </Link>
           </li>
@@ -262,7 +268,8 @@ const LINK_NOTES = [
 /**
  * The cork board in its wooden frame, with every note pinned to it.
  *  - lg+: as in the design, each note where it was pinned (the cork is 944 × 524);
- *  - sm–md: the logo and contact notes side by side, "Find us online" across,
+ *  - sm–md: the logo hung alone in the centre, the contact note across under it
+ *    (call, mail, visit side by side), "Find us online" across,
  *    then the three link notes;
  *  - phones: one note under another, the link notes two across (the third
  *    across the board, its links in two columns).
@@ -274,19 +281,19 @@ function Board() {
   return (
     <div
       data-sr="rise"
-      className="relative mx-auto w-full max-w-[979px] rounded-[2px] bg-[#a17749] p-3 shadow-[inset_0_0_0_1px_rgba(90,55,20,0.25),0_10px_14px_-4px_rgba(70,45,20,0.35)] sm:p-[18px] xl:absolute xl:top-[88px] xl:left-[calc(50%-490px)]"
+      className="relative mx-auto w-full max-w-[979px] rounded-[2px] bg-[#a17749] p-3 shadow-[inset_0_0_0_1px_rgba(90,55,20,0.25),0_10px_14px_-4px_rgba(70,45,20,0.35)] sm:p-[18px] xl:absolute xl:top-[88px] xl:left-[calc(50%-490px)] xl:wide-zoom"
     >
       <div ref={cork} className="relative grid grid-cols-2 gap-x-3 gap-y-9 bg-[#c4a476] bg-[url(/images/website/footer/board/cork.webp)] bg-size-[320px] px-3 pt-8 pb-9 shadow-[inset_0_2px_7px_rgba(60,35,10,0.4)] min-[400px]:px-4 sm:grid-cols-6 sm:gap-x-5 sm:px-6 sm:pt-9 lg:block lg:h-[524px] lg:p-0">
         {/* the logo */}
-        <Note tilt={-1.2} className="px-[27px] pt-[23px] pb-[22px] col-span-2 sm:col-span-3 sm:self-start lg:absolute lg:top-[37px] lg:left-[37px] lg:w-[262px]">
+        <Note tilt={-1.2} className="px-[27px] pt-[23px] pb-[22px] col-span-2 sm:col-span-6 sm:w-[262px] sm:justify-self-center lg:absolute lg:top-[37px] lg:left-[37px] lg:w-[262px]">
           <Pin color={RED} className="top-[1px] left-1/2" />
           <Link href="/" aria-label={siteConfig.name} className="block">
             <Image src={ctmLogo} alt={siteConfig.name} sizes="210px" className="mx-auto h-auto w-full max-w-[210px]" />
           </Link>
         </Note>
 
-        <SocialNote className="col-span-2 sm:col-span-6 sm:row-start-2 lg:absolute lg:top-[29px] lg:left-[361px] lg:w-[490px]" />
-        <ContactNote className="col-span-2 sm:col-span-3 sm:col-start-4 sm:row-start-1 lg:absolute lg:top-[212px] lg:left-[33px] lg:w-[306px]" />
+        <SocialNote className="col-span-2 sm:col-span-6 sm:row-start-3 lg:absolute lg:top-[29px] lg:left-[361px] lg:w-[490px]" />
+        <ContactNote className="col-span-2 sm:col-span-6 sm:row-start-2 lg:absolute lg:top-[212px] lg:left-[33px] lg:w-[306px]" />
 
         <nav aria-label="Footer" className="contents">
           {columns.map(({ heading, href, links }, i) => (
@@ -297,14 +304,16 @@ function Board() {
               links={links}
               {...LINK_NOTES[i % LINK_NOTES.length]}
               delay={0.2 + i * 0.08}
-              wide={i === 2}
+              wide={i === 1}
               // ten services: a size down on desktop so the longest names and the whole list stay on the note and the board
               compact={links.length > 8}
               className={cn(
-                "sm:col-span-2 lg:absolute lg:w-[182px]",
+                // below lg: Company and Read and listen side by side, Services across the board under them
+                "sm:col-span-3 lg:absolute lg:w-[182px]",
                 i === 0 && "lg:top-[216px] lg:left-[361px]",
                 i === 1 && "lg:top-[212px] lg:left-[560px]",
-                i === 2 && "max-sm:col-span-2 lg:top-[215px] lg:left-[751px]"
+                i === 1 && "max-lg:order-last max-lg:col-span-2 sm:max-lg:col-span-6",
+                i === 2 && "lg:top-[215px] lg:left-[751px]"
               )}
             />
           ))}
@@ -413,7 +422,7 @@ export function BoardFooter() {
   const { copyright, privacy, scene } = footerContent;
   return (
     <footer ref={ref} className="relative isolate overflow-hidden">
-      <div className="relative bg-[#dcc8a7] bg-[url(/images/website/footer/board/wall.webp)] bg-size-[320px] xl:h-[714px]">
+      <div className="@container relative bg-[#dcc8a7] bg-[url(/images/website/footer/board/wall.webp)] bg-size-[320px] xl:h-[calc(714px*var(--hs))]">
         {/* the torn top edge of the paper wall */}
         <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[46px] bg-size-[720px_46px] bg-repeat-x" style={{ backgroundImage: `url(${ART}/torn-edge.svg)` }} />
         {/* the city, faint, on the floor line; and the floor */}
@@ -421,17 +430,19 @@ export function BoardFooter() {
         {/* the floor they stand on: a warm paper floor, its edge where it meets the city behind */}
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[56px] border-t border-[rgba(110,80,45,0.28)] bg-[linear-gradient(180deg,rgba(160,128,86,0.5),rgba(178,150,108,0.42)_45%,rgba(190,164,124,0.32))] xl:h-[64px]" />
 
-        <div className="relative px-4 pt-[70px] sm:px-8 sm:pt-[80px] xl:static xl:p-0">
+        {/* lg: the board needs its full 979px, so a narrower margin round it */}
+        <div className="relative px-4 pt-[70px] pb-[88px] sm:px-8 sm:pt-[80px] sm:pb-[100px] lg:px-2 xl:static xl:p-0">
           <Board />
         </div>
 
-        {/* the two of them: either side of the board (xl), else on the floor under it */}
+        {/* the two of them, either side of the board: only on 1280px+ screens (below, just the board on the wall); the plant by him from 1440px, where there's room */}
         {/* (the two of them chat: useFooterScene) */}
-        <div ref={sceneRef} className="relative mx-auto h-[250px] max-w-[979px] sm:h-[290px] xl:static xl:h-auto xl:max-w-none">
-          <div data-sr="slide-left" className="absolute bottom-[6px] left-[6%] h-[200px] sm:h-[240px] xl:bottom-[6px] xl:left-[max(8px,calc(50%-649.3px))] xl:h-[470px]">
+        <div ref={sceneRef} className="max-xl:hidden xl:static">
+          <div data-sr="slide-left" className="absolute bottom-[6px] left-[6%] h-[200px] sm:h-[240px] xl:bottom-[6px] xl:left-[max(8px,calc(50%-649.3px*var(--hs)))] xl:h-[clamp(385px,calc(53.125cqw_-_295px),calc(470px*var(--hs)))]">
             <div data-actor="lead" className="relative h-full">
               <FloorShadow className="-bottom-[5px] left-[36%] w-[66%] -translate-x-1/2" />
-              <FooterPerson person={FOOTER_PEOPLE.lead} sizes="(min-width: 1280px) 212px, 90px" />
+              {/* she is played from her GIF (Girl-03_1.gif, cut by scripts/footer/girl.py), as he is from his */}
+              <FooterWalker sprite={GIRL} aspect={451 / 1000} part="girl" />
               {/* her lines, high over her head, and on her calls the caller's, as if from her phone */}
               {SCENE_LINES.filter(({ who }) => who !== "producer").map(({ id, who, line }) =>
                 who === "lead" ? (
@@ -445,10 +456,10 @@ export function BoardFooter() {
                 )
               )}
               {/* her phone, ringing in her pocket (she takes it out to answer) */}
-              <PhoneRing caller={scene.caller} calling={scene.calling} className="top-[42%] left-[33%]" />
+              <PhoneRing caller={scene.caller} calling={scene.calling} className="top-[50%] left-[24%]" />
             </div>
           </div>
-          <div className="absolute right-[12%] bottom-[6px] h-[208px] sm:right-[10%] sm:h-[250px] xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+473px),calc(100%-215px))] xl:h-[490px]">
+          <div className="absolute right-[12%] bottom-[6px] h-[208px] sm:right-[10%] sm:h-[250px] xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+473px*var(--hs)),calc(100%-var(--mh)*0.475+18px))] xl:h-(--mh) xl:[--mh:clamp(402px,calc(55cqw_-_302px),calc(490px*var(--hs)))]">
             <div data-actor="producer" className="relative h-full will-change-transform">
               <FloorShadow className="-bottom-[5px] left-[51%] w-[64%] -translate-x-1/2" />
               <FooterWalker />
@@ -459,10 +470,8 @@ export function BoardFooter() {
                 </SpeechBubble>
               ))}
             </div>
-            {/* below xl the plant stands at his feet, as in the design */}
-            <FooterPlant sizes="40px" className="absolute bottom-0 left-[75.4%] h-[22.6%] xl:hidden" />
           </div>
-          <div data-sr="rise" className="absolute bottom-[6px] max-xl:hidden xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+617px),calc(100%-80px))] xl:h-[103.3px]">
+          <div data-sr="rise" className="absolute bottom-[6px] max-[90rem]:hidden xl:right-auto xl:bottom-[6px] xl:left-[min(calc(50%+617px*var(--hs)),calc(100%-80px))] xl:h-[calc(103.3px*var(--hs))]">
             <FloorShadow className="-bottom-[5px] left-1/2 w-[90%] -translate-x-1/2" />
             <FooterPlant sizes="72px" className="relative h-full" />
           </div>
@@ -471,7 +480,7 @@ export function BoardFooter() {
 
       {/* the small print */}
       <div className="bg-[#2e2420]">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-2 px-5 py-4 text-center font-instrument text-[14px] leading-[19px] text-[#ebe2d8] sm:flex-row sm:justify-between sm:px-8 sm:text-left lg:px-[60px] xl:h-[51px] xl:px-[120px] xl:py-0 xl:text-[13.5px]">
+        <div className="mx-auto flex flex-col items-center gap-2 px-5 py-4 text-center font-instrument text-[14px] leading-[19px] text-[#ebe2d8] sm:flex-row sm:justify-between sm:px-8 sm:text-left lg:site-container lg:px-0 xl:h-[51px] xl:py-0 xl:text-[13.5px]">
           <p>{copyright}</p>
           <Link href="#" className="underline underline-offset-[3px] transition-colors hover:text-white">
             {privacy}

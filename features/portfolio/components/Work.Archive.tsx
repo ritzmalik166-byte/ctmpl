@@ -220,6 +220,8 @@ function WorkArchiveSection() {
   const tabsRef = useRef<HTMLDivElement>(null);
   const inkRef = useRef<HTMLSpanElement>(null);
   const flipState = useRef<Flip.FlipState | null>(null);
+  /** The wall's height before a re-sort, so it can grow or shrink to the new one instead of jumping. */
+  const fromHeight = useRef(0);
   const revealed = useRef(false);
   const reveal = useRef<ScrollTrigger[]>([]);
 
@@ -258,18 +260,67 @@ function WorkArchiveSection() {
       });
       revealed.current = true;
     }
+    fromHeight.current = grid.offsetHeight;
     flipState.current = Flip.getState(grid.querySelectorAll("[data-tile]"));
+  }, []);
+
+  /**
+   * Start loading the pictures a tab (or "Show more") is about to show. They sit
+   * in hidden tiles with lazy loading, so without this they would only start
+   * when the tile appears, and pop in blank. Called on hover, focus and touch,
+   * so by the click they are usually there.
+   */
+  const warm = useCallback((next: Filter, upTo = PAGE) => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const tiles = grid.querySelectorAll<HTMLElement>(
+      next === "all" ? "[data-tile]" : `[data-tile][data-cat="${next}"]`,
+    );
+    tiles.forEach((tile, i) => {
+      if (next === "all" && i >= upTo) return;
+      const img = tile.querySelector("img");
+      if (img && img.loading !== "eager") img.loading = "eager";
+    });
   }, []);
 
   const pick = useCallback(
     (next: Filter) => {
       if (next === filter) return;
+      warm(next);
       capture();
       setFilter(next);
       setLimit(PAGE);
     },
-    [capture, filter],
+    [capture, filter, warm],
   );
+
+  /* once the wall is near, load the rest of its pictures while the browser is idle (not on data saver) */
+  useEffect(() => {
+    const grid = gridRef.current;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!grid || conn?.saveData) return;
+    let idle = 0;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        const imgs = Array.from(grid.querySelectorAll<HTMLImageElement>("[data-tile] img")).filter((img) => img.loading !== "eager");
+        const step = (deadline?: IdleDeadline) => {
+          // a few at a time, so it never competes with scrolling
+          for (let n = 0; n < 6 && imgs.length && (!deadline || deadline.timeRemaining() > 2); n++) imgs.shift()!.loading = "eager";
+          if (imgs.length) idle = window.requestIdleCallback ? window.requestIdleCallback(step, { timeout: 1500 }) : window.setTimeout(step, 200);
+        };
+        step();
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(grid);
+    return () => {
+      io.disconnect();
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+    };
+  }, []);
 
   /* a folder above asked for its drawer: open that tab and come down to it */
   useEffect(() => {
@@ -287,12 +338,23 @@ function WorkArchiveSection() {
     const state = flipState.current;
     if (!state) return;
     flipState.current = null;
+    const grid = gridRef.current;
+    // the wall eases from its old height to its new one (Flip lifts the tiles out of
+    // the flow while they move, so without a set height it would collapse and jump)
+    if (grid) {
+      const to = grid.offsetHeight;
+      gsap.fromTo(
+        grid,
+        { height: fromHeight.current },
+        { height: to, duration: 0.75, ease: "power3.inOut" },
+      );
+    }
     Flip.from(state, {
       duration: 0.75,
       ease: "power3.inOut",
       absolute: true,
-      stagger: 0.012,
-      nested: true,
+      // (a fixed total, so the last of 100+ tiles is not left waiting)
+      stagger: { amount: 0.15 },
       prune: true,
       onEnter: (els) =>
         gsap.fromTo(
@@ -319,7 +381,11 @@ function WorkArchiveSection() {
           duration: 0.35,
           ease: "power2.in",
         }),
-      onComplete: () => ScrollTrigger.refresh(),
+      // (the height is let go only now: the tiles are back in the flow)
+      onComplete: () => {
+        if (grid) gsap.set(grid, { clearProps: "height" });
+        ScrollTrigger.refresh();
+      },
     });
   }, [filter, limit]);
 
@@ -490,6 +556,9 @@ function WorkArchiveSection() {
                 data-archive-tab=""
                 aria-pressed={on}
                 onClick={() => pick(t.id)}
+                onPointerEnter={() => warm(t.id)}
+                onFocus={() => warm(t.id)}
+                onTouchStart={() => warm(t.id)}
                 className={cn(
                   "relative z-10 flex h-11 shrink-0 items-center gap-2 rounded-full border px-5 font-inter text-sm font-bold whitespace-nowrap transition-[color,background-color,border-color,translate] duration-300",
                   on
@@ -524,6 +593,7 @@ function WorkArchiveSection() {
                 key={item.id}
                 data-tile=""
                 data-flip-id={item.id}
+                data-cat={item.category}
                 className={visible ? undefined : "hidden"}
               >
                 <Tile
@@ -540,7 +610,11 @@ function WorkArchiveSection() {
           <div className="mt-14 flex justify-center">
             <button
               type="button"
+              onPointerEnter={() => warm("all", limit + PAGE)}
+              onFocus={() => warm("all", limit + PAGE)}
+              onTouchStart={() => warm("all", limit + PAGE)}
               onClick={() => {
+                warm("all", limit + PAGE);
                 capture();
                 setLimit((n) => n + PAGE);
               }}

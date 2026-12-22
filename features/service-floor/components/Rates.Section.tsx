@@ -37,7 +37,7 @@ function RatesSection({ eyebrow, headline, paragraphs, action, note }: RatesProp
             <circle cx="6" cy="50" r="2.5" fill="rgb(199 95 60 / 0.2)" />
           </svg>
           <Eyebrow data-rates="label">{eyebrow}</Eyebrow>
-          <SectionHeading titleCase data-rates="heading" headline={headline} />
+          <SectionHeading data-rates="heading" headline={headline} />
         </div>
 
         <div className="relative lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-6">

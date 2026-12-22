@@ -270,7 +270,7 @@ function CreativeStory() {
         <Container className="relative grid grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-8 xl:gap-16">
           <div>
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
-            <SectionHeading titleCase data-head="heading" headline={headline} className="xl:text-[44px] xl:leading-[50px]" />
+            <SectionHeading data-head="heading" headline={headline} />
 
             <ol className="relative mt-7 space-y-0.5">
               <span aria-hidden="true" className="absolute top-3.5 bottom-3.5 left-[15px] w-[3px] rounded-full bg-[#e2c9ae]" />
@@ -315,7 +315,7 @@ function CreativeStory() {
         <PaperWall tint="peach" />
         <Container className="relative pt-20 pb-24">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <SectionHeading titleCase headline={headline} />
+          <SectionHeading headline={headline} />
           <BodyText className="mt-5 max-w-[640px]">{lead}</BodyText>
 
           <ol className="mt-14 grid gap-14 md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">

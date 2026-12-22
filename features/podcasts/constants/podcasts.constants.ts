@@ -15,7 +15,6 @@ export const podcastsHero: PageHeroProps = {
   crumb: "Podcasts",
   eyebrow: "CTM podcasts",
   headline: { before: "Branding and advertising, ", highlight: "on air", after: "." },
-  headlineSize: [62, 66],
   intro:
     "A podcast is a digital audio file that subscribers receive automatically on their computer or phone. Ours is a CTM initiative to engage and educate people about branding and advertising, anywhere and anytime.",
   actions: [
