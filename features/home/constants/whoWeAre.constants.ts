@@ -50,7 +50,7 @@ export const boardMagnets = [
 export const boardStats = [
   { value: "2008", caption: "the year our story\nbegan in Noida", color: "text-marker-red", position: { left: "13.681%", top: "31.011%" } },
   { value: "1000+", caption: "events organised", color: "text-marker-blue", position: { left: "39.236%", top: "29.235%" } },
-  { value: "1800+", caption: "projects done", color: "text-marker-green", position: { left: "17.639%", top: "51.639%" } },
+  { value: "1800+", caption: "projects done", color: "text-marker-green", position: { left: "13.681%", top: "51.639%" } },
   { value: "2000+", caption: "happy clients", color: "text-marker-mustard", position: { left: "40.417%", top: "49.863%" } },
 ] as const;
 

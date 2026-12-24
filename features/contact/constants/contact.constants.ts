@@ -1,14 +1,24 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import type { PaperColor, PinColor } from "@/features/about/components/Paper";
 import { footerContent } from "@/config/footer";
 
 /** Contact us (Figma "Contact · Desktop", 316:2046): the front desk, three ways in, the meeting room and the map. */
 
-export const contactMetadata: Metadata = {
-  title: "Contact Us | Creative Thinks Media, Sector 142, Noida",
+export const contactMetadata: Metadata = pageMetadata({
+  path: "/contact-us",
+  title: "Contact Us - Creative Thinks Media | Enquiry Now",
   description:
-    "Visit, call or write to Creative Thinks Media at 7th Floor, Tower A2, Corporate Park, Sector 142, Noida. Book the meeting room and the team will get back within a working day.",
-};
+    "Contact - Creative Thinks Media, If your business needs digital marketing strategies or support, We would be happy to discuss your requirements.",
+  keywords: [
+    "contact Creative Thinks Media",
+    "CTM contact",
+    "advertising agency enquiry",
+    "digital marketing enquiry",
+    "digital marketing strategies",
+    "digital marketing support",
+  ],
+});
 
 const MAP_QUERY = encodeURIComponent("Creative Thinks Media, Tower A2, Corporate Park, Sector 142, Noida");
 export const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;

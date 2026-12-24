@@ -118,7 +118,7 @@ export function FooterSkyline() {
         />
 
         {/* the buildings, the daylight on them, and their windows */}
-        <Image src={skylineBuildings} alt="" fill sizes="(max-width: 682px) 682px, 100vw" className="object-cover" />
+        <Image src={skylineBuildings} alt="Paper-cut city skyline above the Creative Thinks Media footer" title="Paper-cut city skyline above the Creative Thinks Media footer" fill sizes="(max-width: 682px) 682px, 100vw" className="object-cover" />
         {/* the CTM sign lit up: the board glows orange (its letters stay white) */}
         <span
           data-sky="sign-face"

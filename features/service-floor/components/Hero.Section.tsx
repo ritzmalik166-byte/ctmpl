@@ -46,7 +46,7 @@ function HeroSection({ floor, headline, tagline, intro, actions, scene, caption,
             <ol className="flex flex-wrap font-inter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               {breadcrumb.map((crumb) => (
                 <li key={crumb.href}>
-                  <Link href={crumb.href} className="hover:underline">
+                  <Link href={crumb.href} title={crumb.label} className="hover:underline">
                     {crumb.label}
                   </Link>
                   <span aria-hidden="true">{"  /  "}</span>
@@ -75,10 +75,10 @@ function HeroSection({ floor, headline, tagline, intro, actions, scene, caption,
           </div>
 
           <div data-hero="actions" className="mt-[34px] flex flex-col gap-3.5 sm:flex-row">
-            <ButtonLink href={primary.href} variant="gradient" className="max-sm:w-full sm:min-w-[185px]">
+            <ButtonLink href={primary.href} title={primary.label} variant="gradient" className="max-sm:w-full sm:min-w-[185px]">
               {primary.label}
             </ButtonLink>
-            <ButtonLink href={secondary.href} variant="paper" className="max-sm:w-full sm:min-w-[159.2px]">
+            <ButtonLink href={secondary.href} title={secondary.label} variant="paper" className="max-sm:w-full sm:min-w-[159.2px]">
               {secondary.label}
             </ButtonLink>
           </div>
@@ -92,7 +92,7 @@ function HeroSection({ floor, headline, tagline, intro, actions, scene, caption,
               <div className="absolute" style={{ inset: scene.padding ? 10 + scene.padding : 0 }}>
                 <Image
                   src={scene.image}
-                  alt={scene.alt}
+                  alt={scene.alt} title={scene.alt}
                   fill
                   sizes={`(min-width: 1024px) ${scene.width}px, 100vw`}
                   loading="eager"

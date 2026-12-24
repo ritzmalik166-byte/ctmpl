@@ -2,7 +2,6 @@ import type { StaticImageData } from "next/image";
 import { creativePlaygroundCopy, playgroundCases, type PlaygroundCase } from "./creativePlayground.constants";
 // the campaign covers: paper-craft scenes made for the wheel (dummy artwork until the real campaign photos arrive)
 import coverVedvan from "@/public/images/website/home/case-wheel/vedvan.webp";
-import coverSikka from "@/public/images/website/home/case-wheel/sikka.webp";
 import coverEldeco from "@/public/images/website/home/case-wheel/eldeco.webp";
 import coverExotica from "@/public/images/website/home/case-wheel/exotica.webp";
 import coverGhd from "@/public/images/website/home/case-wheel/ghd.webp";
@@ -42,7 +41,6 @@ export type WheelCase = PlaygroundCase & { photo: StaticImageData; tags: CaseFil
 
 const PHOTOS: Record<string, StaticImageData> = {
   VedVan: coverVedvan,
-  Sikka: coverSikka,
   Eldeco: coverEldeco,
   Exotica: coverExotica,
   "GHD Infra": coverGhd,

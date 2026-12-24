@@ -453,7 +453,7 @@ function FindUsMap() {
           {live ? "Back to the paper map" : "Explore the live map"}
         </button>
         <a
-          href={map.action.href}
+          href={map.action.href} title={map.action.label}
           target="_blank"
           rel="noopener noreferrer"
           className="flex h-11 items-center rounded-full bg-linear-to-r from-[#d9483b] to-[#c2603e] px-6 font-inter text-[14px] font-bold text-white shadow-[0_6px_14px_rgb(194_96_62/0.35)] transition-transform duration-300 hover:-translate-y-0.5"

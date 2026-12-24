@@ -13,11 +13,11 @@ import type { CSSProperties, ReactNode } from "react";
 export type Placement = { left: string; top: string; width: string };
 
 /** One full-size layer of a puppet. Pass `part` to make it animatable on its own. */
-export function Layer({ src, sizes, part, hidden }: { src: StaticImageData; sizes: string; part?: string; hidden?: boolean }) {
+export function Layer({ src, alt, sizes, part, hidden }: { src: StaticImageData; alt: string; sizes: string; part?: string; hidden?: boolean }) {
   return (
     <Image
       src={src}
-      alt=""
+      alt={alt} title={alt} aria-hidden="true"
       fill
       sizes={sizes}
       loading="eager"

@@ -24,7 +24,7 @@ function StartConversationSection() {
   return (
     <section ref={ref} id="start-a-conversation" className="relative isolate overflow-hidden pt-12 pb-12 md:pt-16 md:pb-16 xl:p-0">
       {/* paper wall, washed cool grey-blue */}
-      <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_99%]" />
+      <Image src={paperWall} alt="Paper wall behind the start a conversation section" title="Paper wall behind the start a conversation section" aria-hidden="true" fill sizes="100vw" className="-z-10 object-cover object-[50%_99%]" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(217,226,230,0.6)]" />
 
       <div className="xl:relative xl:left-1/2 xl:h-[calc(1110px*var(--hs))] xl:w-[calc(1440px*var(--hs))] xl:-translate-x-1/2">

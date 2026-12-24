@@ -25,7 +25,7 @@ function HeroSection() {
                 <Fragment key={crumb.href}>
                   {index > 0 && <li aria-hidden="true">{"  /  "}</li>}
                   <li>
-                    <Link href={crumb.href} aria-current={index === breadcrumb.length - 1 ? "page" : undefined} className="hover:underline">
+                    <Link href={crumb.href} title={crumb.label} aria-current={index === breadcrumb.length - 1 ? "page" : undefined} className="hover:underline">
                       {crumb.label}
                     </Link>
                   </li>
@@ -48,7 +48,7 @@ function HeroSection() {
             {actions.map((action) => (
               <ButtonLink
                 key={action.label}
-                href={action.href}
+                href={action.href} title={action.label}
                 variant={action.variant}
                 style={{ "--w": `${action.width}px` } as CSSProperties}
                 className="max-sm:w-full sm:w-(--w)"

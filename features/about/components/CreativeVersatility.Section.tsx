@@ -54,7 +54,7 @@ function CreativeVersatilitySection() {
                 className={cn("relative h-[42px] shrink-0 rounded-[6px] drop-shadow-tag lg:absolute", paperColors[tag.color], tag.position)}
                 style={{ width: tag.width, rotate: `${tag.rotate}deg` }}
               >
-                <Image src={tagDot} alt="" width={8} height={8} className="absolute top-[17px] left-3 size-2" />
+                <Image src={tagDot} alt="Punched tag dot, our creative versatility" title="Punched tag dot, our creative versatility" aria-hidden="true" width={8} height={8} className="absolute top-[17px] left-3 size-2" />
                 <span className="absolute top-[11px] left-7 font-inter text-sm leading-[17px] font-semibold whitespace-nowrap text-ink-warm">{tag.label}</span>
               </li>
             ))}

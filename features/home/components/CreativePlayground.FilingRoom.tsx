@@ -117,7 +117,7 @@ export function FilingRoom() {
           <div className="pointer-events-none absolute top-[339px] left-0 h-[844px] w-[1440px] [mask-image:linear-gradient(to_bottom,transparent,black_90px)]">
             <Image
               src={filingRoom}
-              alt=""
+              alt="Filing room of the creative playground" title="Filing room of the creative playground" aria-hidden="true"
               fill
               sizes="100vw"
               className="object-cover"
@@ -128,14 +128,14 @@ export function FilingRoom() {
               drawers and file tabs: drawn at 92%, shrunk toward its foot so it still stands on the floor */}
           <div className="pointer-events-none absolute inset-0 origin-[288px_1095px] scale-[0.92] [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
           <div ref={almirahRef} className="absolute top-[347.09px] left-[78.82px] h-[761.12px] w-[418.36px]">
-            <Image src={almirah} alt="" fill sizes="29.1vw" className="object-fill" />
+            <Image src={almirah} alt="Filing cabinet of client case files" title="Filing cabinet of client case files" aria-hidden="true" fill sizes="29.1vw" className="object-fill" />
           </div>
 
           {/* cabinet: four clients' drawers, top to bottom */}
           <div className="pointer-events-none absolute top-[549px] left-[116px] h-[121px] w-[302px]">
             <Image
               src={drawerTanishq}
-              alt=""
+              alt="Client drawer in the filing cabinet" title="Client drawer in the filing cabinet" aria-hidden="true"
               fill
               sizes="21vw"
               className="object-cover"
@@ -206,7 +206,7 @@ export function FilingRoom() {
 
       {/* all the work (phones and tablets) */}
       <div data-cp="controls" className="site-container mt-8 flex justify-center lg:hidden">
-        <ButtonLink href={creativePlaygroundCopy.projectsHref} variant="folded">
+        <ButtonLink href={creativePlaygroundCopy.projectsHref} title={creativePlaygroundCopy.viewAll} variant="folded">
           {/* the button capitalises words; this label stays in sentence case */}
           <span className="normal-case">{creativePlaygroundCopy.viewAll}</span>
         </ButtonLink>

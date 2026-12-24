@@ -52,10 +52,10 @@ export const CREATIVE_FLOOR_ART: StaticImageData[] = [
 ];
 
 /** A full-car layer that moves on its own: `part` for the animation, turning/bobbing about `origin` (% of the car). */
-function Part({ part, src, origin, style }: { part: string; src: StaticImageData; origin: string; style?: CSSProperties }) {
+function Part({ part, src, alt, origin, style }: { part: string; src: StaticImageData; alt: string; origin: string; style?: CSSProperties }) {
   return (
     <div data-part={part} className="absolute inset-0" style={{ transformOrigin: origin, ...style }}>
-      <Layer src={src} sizes={SIZES} />
+      <Layer alt={alt} src={src} sizes={SIZES} />
     </div>
   );
 }
@@ -95,21 +95,21 @@ function Studio({ id, wall, wallDeep, floor, children }: { id: string; wall: [st
 }
 
 /** The figure (base) with its head (brows lift, lids shut for a blink); `over` is drawn over the head. */
-function Figure({ base, head, brows, lids, feet, neck, over, onBase }: {
-  base: StaticImageData; head: StaticImageData; brows: StaticImageData; lids: StaticImageData; feet: string; neck: string; over?: ReactNode; onBase?: ReactNode;
+function Figure({ alt, base, head, brows, lids, feet, neck, over, onBase }: {
+  alt: string; base: StaticImageData; head: StaticImageData; brows: StaticImageData; lids: StaticImageData; feet: string; neck: string; over?: ReactNode; onBase?: ReactNode;
 }) {
   return (
     <div data-part="figure" className="absolute inset-0" style={{ transformOrigin: feet }}>
-      <Layer src={base} sizes={SIZES} />
+      <Layer alt={alt} src={base} sizes={SIZES} />
       {onBase}
       <div data-part="head" className="absolute inset-0" style={{ transformOrigin: neck }}>
         <div data-part="nod" className="absolute inset-0" style={{ transformOrigin: neck }}>
-          <Layer src={head} sizes={SIZES} />
+          <Layer alt={alt} src={head} sizes={SIZES} />
           <div data-part="brows" className="absolute inset-0">
-            <Layer src={brows} sizes={SIZES} />
+            <Layer alt={alt} src={brows} sizes={SIZES} />
           </div>
           <div data-part="lids" className="absolute inset-0 opacity-0">
-            <Layer src={lids} sizes={SIZES} />
+            <Layer alt={alt} src={lids} sizes={SIZES} />
           </div>
         </div>
       </div>
@@ -137,13 +137,13 @@ export function RenderingDeskFloor() {
           {Array.from({ length: 14 }, (_, i) => <line key={`h${i}`} x1="0" y1={30 + i * 72} x2="880" y2={30 + i * 72} />)}
         </g>
       </Studio>
-      <Part part="prop" src={rWindow} origin="26.01% 34.63%" />
-      <Part part="cube" src={rCube} origin="54.61% 27.99%" />
-      <Part part="prop" src={rRenders} origin="74.38% 37.56%" />
-      <Part part="prop" src={rBadge} origin="82.76% 53.13%" />
-      <Part part="prop" src={rRoom} origin="81.52% 65.43%" />
+      <Part alt="3D visualiser at work in the 3D rendering studio" part="prop" src={rWindow} origin="26.01% 34.63%" />
+      <Part alt="3D visualiser at work in the 3D rendering studio" part="cube" src={rCube} origin="54.61% 27.99%" />
+      <Part alt="3D visualiser at work in the 3D rendering studio" part="prop" src={rRenders} origin="74.38% 37.56%" />
+      <Part alt="3D visualiser at work in the 3D rendering studio" part="prop" src={rBadge} origin="82.76% 53.13%" />
+      <Part alt="3D visualiser at work in the 3D rendering studio" part="prop" src={rRoom} origin="81.52% 65.43%" />
       <Figure
-        base={rBase} head={rHead} brows={rBrows} lids={rLids} feet="46.76% 97.60%" neck="45.97% 53.76%"
+        alt="3D visualiser at work in the 3D rendering studio" base={rBase} head={rHead} brows={rBrows} lids={rLids} feet="46.76% 97.60%" neck="45.97% 53.76%"
         onBase={
           // a render pass sweeping down his monitor's screen
           <div className="pointer-events-none absolute inset-0 overflow-hidden" style={{ clipPath: "polygon(59.00% 55.37%, 76.86% 54.69%, 74.58% 64.60%, 57.69% 64.21%)" }}>
@@ -180,17 +180,17 @@ export function ContentDeskFloor() {
           <circle cx="647" cy="614" r="5" fill="#4f7fae" />
         </g>
       </Studio>
-      <Part part="prop" src={cBlog} origin="27.64% 27.31%" />
-      <Part part="rays" src={cBlogRays} origin="27.64% 27.31%" />
-      <Part part="prop" src={cVideo} origin="22.89% 38.62%" />
-      <Part part="rays" src={cVideoRays} origin="22.89% 38.62%" />
-      <Part part="prop" src={cGrowth} origin="20.97% 48.27%" />
-      <Part part="megaphone" src={cMegaphone} origin="69.45% 23.88%" />
-      <Part part="megaphone-rays" src={cMegaphoneRays} origin="69.45% 23.88%" />
-      <Part part="prop" src={cReactions} origin="77.65% 33.53%" />
-      <Part part="prop" src={cMail} origin="77.80% 40.79%" />
-      <Part part="rays" src={cMailRays} origin="77.80% 40.79%" />
-      <Figure base={cBase} head={cHead} brows={cBrows} lids={cLids} feet="49.69% 97.85%" neck="54.06% 29.76%" />
+      <Part alt="Content lead planning in the content marketing studio" part="prop" src={cBlog} origin="27.64% 27.31%" />
+      <Part alt="Content lead planning in the content marketing studio" part="rays" src={cBlogRays} origin="27.64% 27.31%" />
+      <Part alt="Content lead planning in the content marketing studio" part="prop" src={cVideo} origin="22.89% 38.62%" />
+      <Part alt="Content lead planning in the content marketing studio" part="rays" src={cVideoRays} origin="22.89% 38.62%" />
+      <Part alt="Content lead planning in the content marketing studio" part="prop" src={cGrowth} origin="20.97% 48.27%" />
+      <Part alt="Content lead planning in the content marketing studio" part="megaphone" src={cMegaphone} origin="69.45% 23.88%" />
+      <Part alt="Content lead planning in the content marketing studio" part="megaphone-rays" src={cMegaphoneRays} origin="69.45% 23.88%" />
+      <Part alt="Content lead planning in the content marketing studio" part="prop" src={cReactions} origin="77.65% 33.53%" />
+      <Part alt="Content lead planning in the content marketing studio" part="prop" src={cMail} origin="77.80% 40.79%" />
+      <Part alt="Content lead planning in the content marketing studio" part="rays" src={cMailRays} origin="77.80% 40.79%" />
+      <Figure alt="Content lead planning in the content marketing studio" base={cBase} head={cHead} brows={cBrows} lids={cLids} feet="49.69% 97.85%" neck="54.06% 29.76%" />
     </div>
   );
 }
@@ -221,16 +221,16 @@ export function CreativeIdeaFloor() {
         className="pointer-events-none absolute aspect-square w-[27%] -translate-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,236,150,0.95)_0%,rgba(255,214,90,0.45)_36%,rgba(255,214,90,0)_70%)] opacity-0"
         style={{ left: "34.14%", top: "32.56%" }}
       />
-      <Part part="bulb" src={aBulb} origin="34.14% 33.25%" />
-      <Part part="bulb-rays" src={aBulbRays} origin="34.14% 32.56%" />
-      <Part part="prop" src={aPen} origin="24.16% 48.18%" />
-      <Part part="prop" src={aBrowser} origin="74.54% 44.96%" />
-      <Part part="prop" src={aAi} origin="74.17% 60.35%" />
-      <Part part="prop" src={aPs} origin="81.69% 62.33%" />
-      <Part part="prop" src={aPlay} origin="77.19% 68.48%" />
+      <Part alt="Designer at work in the creative agency studio" part="bulb" src={aBulb} origin="34.14% 33.25%" />
+      <Part alt="Designer at work in the creative agency studio" part="bulb-rays" src={aBulbRays} origin="34.14% 32.56%" />
+      <Part alt="Designer at work in the creative agency studio" part="prop" src={aPen} origin="24.16% 48.18%" />
+      <Part alt="Designer at work in the creative agency studio" part="prop" src={aBrowser} origin="74.54% 44.96%" />
+      <Part alt="Designer at work in the creative agency studio" part="prop" src={aAi} origin="74.17% 60.35%" />
+      <Part alt="Designer at work in the creative agency studio" part="prop" src={aPs} origin="81.69% 62.33%" />
+      <Part alt="Designer at work in the creative agency studio" part="prop" src={aPlay} origin="77.19% 68.48%" />
       <Figure
-        base={aBase} head={aHead} brows={aBrows} lids={aLids} feet="51.26% 98.24%" neck="49.41% 57.82%"
-        over={<Part part="hand" src={aHand} origin="57.11% 59.89%" />}
+        alt="Designer at work in the creative agency studio" base={aBase} head={aHead} brows={aBrows} lids={aLids} feet="51.26% 98.24%" neck="49.41% 57.82%"
+        over={<Part alt="Designer at work in the creative agency studio" part="hand" src={aHand} origin="57.11% 59.89%" />}
       />
     </div>
   );

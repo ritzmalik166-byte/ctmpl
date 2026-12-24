@@ -13,7 +13,7 @@ export type Headline = { before: string; highlight: string; after: string };
 export function Eyebrow({ className, children, ...data }: { className?: string; children: ReactNode } & DataAttrs) {
   return (
     <p {...data} className={cn("flex items-center gap-2.5 text-xs leading-4 font-semibold tracking-[0.6px] text-ink-deep uppercase", className)}>
-      <Image src={paperPlaneAccent} alt="" width={27} height={27} className="size-[27px] shrink-0" />
+      <Image src={paperPlaneAccent} alt="Paper plane beside the section label" title="Paper plane beside the section label" aria-hidden="true" width={27} height={27} className="size-[27px] shrink-0" />
       {children}
     </p>
   );

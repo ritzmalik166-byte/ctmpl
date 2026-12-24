@@ -177,7 +177,7 @@ export function RadioRoom({ panels }: { panels: RadioPanel[] }) {
       {/* the acoustic panels left on the wall, each hanging from the middle of its top edge */}
       {panels.map(({ src, left, top }) => (
         <div key={src.src} data-part="panel" className="absolute h-[11.864%] w-[17.045%]" style={{ left, top, transformOrigin: "50% 0%" }}>
-          <Image src={src} alt="" fill sizes="64px" className="pointer-events-none" />
+          <Image src={src} alt="Acoustic panel in the radio advertising studio" title="Acoustic panel in the radio advertising studio" aria-hidden="true" fill sizes="64px" className="pointer-events-none" />
         </div>
       ))}
 

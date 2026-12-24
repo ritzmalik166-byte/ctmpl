@@ -16,7 +16,7 @@ export function CallCard({ className }: { className?: string }) {
         <p className="font-typewriter text-[10.5px] font-bold tracking-[1.4px] text-white/70 uppercase">Rather talk?</p>
         <p className="mt-1.5 text-[21px] leading-[26px] font-bold tracking-[-0.3px]">Call the front desk</p>
         <a
-          href={telHref}
+          href={telHref} title={siteConfig.contact.phone}
           className="group/call mt-4 flex items-center gap-3 rounded-[8px] bg-white/10 px-3 py-2.5 outline-none transition-colors hover:bg-white/16 focus-visible:ring-2 focus-visible:ring-white"
         >
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-red text-white transition-transform duration-300 group-hover/call:rotate-12">
@@ -28,7 +28,7 @@ export function CallCard({ className }: { className?: string }) {
           </span>
         </a>
         <a
-          href={siteConfig.contact.whatsappUrl}
+          href={siteConfig.contact.whatsappUrl} title="Chat on WhatsApp"
           target="_blank"
           rel="noopener noreferrer"
           className="group/wa mt-2.5 flex items-center justify-between rounded-[8px] px-3 py-2 font-inter text-[14px] font-semibold text-white/90 outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white"
@@ -55,7 +55,7 @@ export function FollowCard({ className }: { className?: string }) {
         {footerContent.social.map((s, i) => (
           <li key={s.label}>
             <a
-              href={s.href}
+              href={s.href} title={`Creative Thinks Media on ${s.label}`}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Creative Thinks Media on ${s.label}`}
@@ -64,7 +64,7 @@ export function FollowCard({ className }: { className?: string }) {
                 i % 2 ? "hover:rotate-6" : "hover:-rotate-6",
               )}
             >
-              <Image src={s.icon} alt="" width={20} height={20} className="size-5" />
+              <Image src={s.icon} alt={`Creative Thinks Media on ${s.label}`} title={`Creative Thinks Media on ${s.label}`} aria-hidden="true" width={20} height={20} className="size-5" />
             </a>
           </li>
         ))}

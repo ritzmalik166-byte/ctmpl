@@ -427,7 +427,7 @@ function RenderingRender({ image, alt, sizes }: { image: StaticImageData; alt: s
         className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[#f4eee3] bg-[linear-gradient(rgb(201_164_114/0.22)_1px,transparent_1px),linear-gradient(90deg,rgb(201_164_114/0.22)_1px,transparent_1px)] bg-size-[22px_22px] opacity-0"
       />
       <div ref={picture} className="absolute inset-0">
-        <Image src={image} alt={alt} fill sizes={sizes} className="object-cover" />
+        <Image src={image} alt={alt} title={alt} fill sizes={sizes} className="object-cover" />
       </div>
       <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0" />
 

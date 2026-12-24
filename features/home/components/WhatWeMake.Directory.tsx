@@ -44,7 +44,7 @@ type FloorRowProps = { floor: Floor; current: boolean; pending: boolean; onSelec
  */
 function FloorRow({ floor, current, pending, onSelect }: FloorRowProps) {
   return (
-    <li data-wwm="floor" className="border-b border-[rgba(70,58,44,0.13)] lg:max-xl:flex lg:max-xl:min-h-0 lg:max-xl:shrink lg:max-xl:basis-[60px]">
+    <li data-wwm="floor" className="border-b border-[rgba(70,58,44,0.13)] lg:max-xl:flex lg:max-xl:min-h-0 lg:max-xl:shrink lg:max-xl:basis-[60px] lg-portrait:grow lg-portrait:basis-0">
       <button
         type="button"
         onClick={() => onSelect(floor.number)}
@@ -115,7 +115,7 @@ export function FloorDetails({ floor: floorNumber, onSelect, className }: { floo
   return (
     <div className={cn("w-full", className)}>
       {/* key: re-mounts on each floor, so the new text fades in */}
-      <div key={floorNumber} className="flex animate-[service-in_0.45s_ease-out] flex-col items-start motion-reduce:animate-none">
+      <div key={floorNumber} className="flex animate-[service-in_0.45s_ease-out] flex-col items-start motion-reduce:animate-none lg-portrait:grid lg-portrait:grid-cols-[minmax(0,1fr)_52%] lg-portrait:grid-rows-[auto_1fr_auto] lg-portrait:justify-items-start lg-portrait:gap-x-11">
         <p className="font-inter text-[11px] leading-none font-semibold tracking-[0.165em] text-[#ba4531] uppercase xl:text-xs">{whatWeMakeCopy.nowShowing(floorNumber)}</p>
         {/* the name, and its AI badge beside it (under it on desktop) */}
         <div className="mt-[clamp(0.5rem,1.6svh,1rem)] flex flex-wrap items-center gap-x-3 gap-y-2 xl:mt-[17px] xl:flex-col xl:items-start xl:gap-[15px]">
@@ -126,11 +126,11 @@ export function FloorDetails({ floor: floorNumber, onSelect, className }: { floo
             </span>
           )}
         </div>
-        {floor.description && <p className="mt-[clamp(0.5rem,1.6svh,1.1rem)] font-inter text-[clamp(14px,2.1svh,16px)] leading-[1.55] text-[#4e4943] lg:text-[clamp(14px,2.1svh,17px)] xl:mt-[18px] xl:text-[17px]">{floor.description}</p>}
+        {floor.description && <p className="mt-[clamp(0.5rem,1.6svh,1.1rem)] font-inter text-[clamp(14px,2.1svh,16px)] leading-[1.55] text-[#4e4943] lg-portrait:col-start-2 lg-portrait:row-span-2 lg-portrait:row-start-1 lg-portrait:mt-0 lg:text-[clamp(14px,2.1svh,17px)] xl:mt-[18px] xl:text-[17px]">{floor.description}</p>}
         {/* the floor's service page */}
         <Link
-          href={floor.href}
-          className="group mt-[clamp(0.75rem,2.4svh,1.6rem)] inline-flex items-center gap-2.5 rounded-full bg-[#b84530] px-5 py-[11px] font-inter text-[13px] leading-none font-semibold text-white shadow-[0_6px_14px_-6px_rgba(184,69,48,0.7)] transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-[#a03a27] md:text-sm xl:mt-[28px] xl:px-6 xl:py-[13px] xl:text-[15px]"
+          href={floor.href} title={whatWeMakeCopy.visit}
+          className="group mt-[clamp(0.75rem,2.4svh,1.6rem)] inline-flex items-center gap-2.5 rounded-full bg-[#b84530] px-5 py-[11px] font-inter text-[13px] leading-none font-semibold text-white shadow-[0_6px_14px_-6px_rgba(184,69,48,0.7)] transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-[#a03a27] md:text-sm lg-portrait:col-start-1 lg-portrait:row-start-3 xl:mt-[28px] xl:px-6 xl:py-[13px] xl:text-[15px]"
         >
           {whatWeMakeCopy.visit}
           <svg aria-hidden="true" viewBox="0 0 16 14" className="h-3 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5">
@@ -140,7 +140,7 @@ export function FloorDetails({ floor: floorNumber, onSelect, className }: { floo
         <button
           type="button"
           onClick={() => onSelect(nextNumber)}
-          className="group mt-[clamp(0.75rem,2.2svh,1.25rem)] inline-flex max-md:hidden cursor-pointer items-center gap-2 border-b-2 border-[#b84530] pb-[5px] font-inter text-[13px] leading-none font-medium text-[#2d2c27] transition-colors hover:text-[#b84530] md:text-sm xl:mt-[24px]"
+          className="group mt-[clamp(0.75rem,2.2svh,1.25rem)] inline-flex max-md:hidden cursor-pointer items-center gap-2 border-b-2 border-[#b84530] pb-[5px] font-inter text-[13px] leading-none font-medium text-[#2d2c27] transition-colors hover:text-[#b84530] md:text-sm lg-portrait:col-start-2 lg-portrait:row-start-3 lg-portrait:self-center xl:mt-[24px]"
         >
           <svg aria-hidden="true" viewBox="0 0 12 14" className={cn("h-3.5 w-3 transition-transform duration-300", up ? "group-hover:-translate-y-0.5" : "rotate-180 group-hover:translate-y-0.5")}>
             <path d="M6 13V1.5M1.5 6 6 1.5 10.5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

@@ -21,7 +21,8 @@ const MAX_TRAVEL = 2.8;
  * Drives the lift: when `target` changes it closes the doors, travels (the
  * indicator counts through each floor it passes and lights its up or down
  * arrow), swaps the scene, "dings" and opens the doors.
- * A new floor picked mid-ride is taken straight after, without reopening.
+ * A new floor picked mid-ride is taken straight after, without reopening; one
+ * picked while the doors are opening is taken as soon as they have opened.
  *
  * Markup contract inside the returned ref:
  *  [data-lift="door-left|door-right|label"] (and optional [data-lift-dot="n"]).
@@ -49,19 +50,28 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
     gsap.set(root.querySelector('[data-lift="door-left"]'), { x: 0, xPercent: -100 });
     gsap.set(root.querySelector('[data-lift="door-right"]'), { x: 0, xPercent: 100 });
     root.dataset.doors = "open";
+    const s = state.current;
     return () => {
       ridesRef.current?.kill();
+      ridesRef.current = null;
+      // the killed ride can't finish: free the lift, or it would stay busy if the effects run again
+      s.busy = false;
+      s.pending = null;
+      s.doorsOpen = true;
+      delete root.dataset.dir;
     };
   }, []);
 
   useEffect(() => {
     const root = ref.current;
     const s = state.current;
-    if (!root || target === s.floor) return;
+    if (!root) return;
+    // busy first: s.floor is still the floor it left, which can be picked again mid-ride
     if (s.busy) {
       s.pending = target; // take it after the current ride
       return;
     }
+    if (target === s.floor) return;
 
     const el = (name: string) => root.querySelector<HTMLElement>(`[data-lift="${name}"]`)!;
     const [doorL, doorR, label] = ["door-left", "door-right", "label"].map(el);
@@ -89,6 +99,16 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
       const car = { floor: from };
       const tl = gsap.timeline();
       ridesRef.current = tl;
+
+      /** Another floor was picked meanwhile: drop what's left of this ride and go there. */
+      const rideOn = () => {
+        const next = s.pending;
+        s.pending = null;
+        if (next === null || next === to) return false;
+        tl.pause().kill();
+        ride(to, next);
+        return true;
+      };
 
       // 1. doors slide shut
       if (s.doorsOpen) {
@@ -123,23 +143,20 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
         })
         // another floor was picked during the ride: go there before opening
         .add(() => {
-          const next = s.pending;
-          s.pending = null;
-          if (next !== null && next !== to) {
-            tl.kill();
-            ride(to, next);
-            return;
-          }
+          if (rideOn()) return;
           // hold at the floor until its studio artwork has loaded (max 2.5 s)
           const pending = [...root.querySelectorAll<HTMLImageElement>('[data-lift="scene"] img')].filter((img) => !img.complete);
           if (pending.length) {
             tl.pause();
             const loaded = Promise.all(pending.map((img) => img.decode().catch(() => undefined)));
-            Promise.race([loaded, new Promise((r) => setTimeout(r, 2500))]).then(() => tl.resume());
+            Promise.race([loaded, new Promise((r) => setTimeout(r, 2500))]).then(() => {
+              if (ridesRef.current === tl) tl.resume();
+            });
           }
         }, "+=0.2")
         // 4. doors open on the new floor (the scene hears it, e.g. to start a confetti shower)
         .add(() => {
+          if (rideOn()) return; // picked while the artwork was loading
           root.dataset.doors = "open";
           root.querySelector('[data-lift="scene"]')?.dispatchEvent(new Event(LIFT_DOORS_OPEN));
           callbacks.current.onDoorsOpen?.(to);
@@ -149,6 +166,7 @@ export function useLiftRide(target: number, initialFloor: number, { onSceneChang
         .add(() => {
           s.doorsOpen = true;
           s.busy = false;
+          rideOn(); // picked while the doors were opening
         });
     };
 

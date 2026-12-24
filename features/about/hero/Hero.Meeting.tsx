@@ -356,7 +356,7 @@ function HeroMeeting({ alt }: { alt: string }) {
 
   return (
     <div ref={ref}>
-      <div role="img" aria-label={alt} className="@container relative w-full touch-manipulation" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
+      <div role="img" aria-label={alt} title={alt} className="@container relative w-full touch-manipulation" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
         {/* the room, the radio's tune and the sign */}
         <svg aria-hidden="true" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} className="pointer-events-none absolute inset-0 size-full overflow-visible">
           <ellipse cx={1050} cy={1665} rx={900} ry={26} fill="rgb(61 41 20 / 0.14)" style={{ filter: "blur(14px)" }} />
@@ -437,7 +437,7 @@ function HeroMeeting({ alt }: { alt: string }) {
           ))}
         </div>
         <a
-          href={current.href}
+          href={current.href} title={`Find us on ${current.label}`}
           target="_blank"
           rel="noopener noreferrer"
           className="group inline-flex items-center gap-1 font-inter text-[13px] font-medium text-terracotta-deep underline-offset-4 hover:underline"

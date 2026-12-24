@@ -1,15 +1,28 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/creative-agency/designer/poster.webp";
 import { headline } from "../paper";
 import type { FaqProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
 /** Floor 07 · Creative agency (Figma "Service · Creative agency · Desktop", 314:2206). */
 
-export const creativeAgencyMetadata: Metadata = {
-  title: "Creative and Branding Agency in Delhi NCR | Creative Thinks Media",
+export const creativeAgencyMetadata: Metadata = pageMetadata({
+  path: "/services/creative-agency",
+  title: "Best Real Estate Creative Agency in Delhi NCR | Creative Thinks Media",
   description:
-    "Brand identity and logo design, graphic design and print creative, packaging, campaign concepts and copywriting from Creative Thinks Media, Noida and Delhi.",
-};
+    "Creative Thinks Media is a real estate creative agency in Delhi NCR offering branding, advertising, digital marketing and creative services in Delhi, Noida & Greater Noida.",
+  keywords: [
+    "real estate creative agency",
+    "best real estate creative agency in Delhi NCR",
+    "creative agency in Delhi NCR",
+    "creative agency in Noida",
+    "creative agency in Greater Noida",
+    "real estate branding",
+    "real estate advertising",
+    "digital marketing",
+    "creative services in Delhi",
+  ],
+});
 
 export const creativeAgencyHero: HeroProps = {
   floor: "creative-agency",

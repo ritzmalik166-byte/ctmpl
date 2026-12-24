@@ -1,18 +1,30 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 
 /** Portfolio: the awards cabinet, then the work filed drawer by drawer (work.constants.ts). */
 
-export const portfolioMetadata: Metadata = {
-  title: "Our Portfolio | Social Media, Hoardings, Print Ads & Branding | Creative Thinks Media",
+export const portfolioMetadata: Metadata = pageMetadata({
+  path: "/portfolio",
+  title: "View Our Work Portfolio For Newspaper, Radio, SEO - CTM",
   description:
-    "Social media creatives, hoardings, newspaper ads, brochures, logos, websites, brand films and walk-through videos Creative Thinks Media has made for brands across India.",
-};
+    "View Our Work Portfolio - We apply equal amounts of technical skill and creative talent to every web design, print or branding project - CTM",
+  keywords: [
+    "advertising work portfolio",
+    "newspaper ad portfolio",
+    "radio ad portfolio",
+    "SEO portfolio",
+    "web design portfolio",
+    "print design portfolio",
+    "branding projects",
+    "Creative Thinks Media portfolio",
+  ],
+});
 
 export const portfolioHero = {
   crumb: "Portfolio",
   eyebrow: "Our portfolio",
   headline: { before: "Our work, filed ", highlight: "drawer by drawer", after: "." },
-  intro: "Social media, hoardings, newspaper ads, brochures, logos, websites and films we have made for brands across India. Pull out a drawer and see the work.",
+  intro: "Social media, hoardings, newspaper ads, radio spots, brochures, logos, websites and films we have made for brands across India. Pull out a drawer and see the work.",
   actions: [
     { label: "Start a project", href: "/contact-us" },
     { label: "See the work", href: "#work" },

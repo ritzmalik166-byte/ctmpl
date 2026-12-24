@@ -75,7 +75,7 @@ function ElevatorSection({
                     </div>
                   ) : (
                     <Link
-                      href={floorHref(floor.slug)}
+                      href={floorHref(floor.slug)} title={floor.name}
                       data-lift="plate"
                       data-floor={floor.number}
                       className={cn(

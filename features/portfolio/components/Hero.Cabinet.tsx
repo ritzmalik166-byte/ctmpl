@@ -378,7 +378,7 @@ function HeroCabinet({ alt }: { alt: string }) {
 
   return (
     <div ref={ref} className="@container relative w-full" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
-      <div role="img" aria-label={alt} className="absolute inset-0">
+      <div role="img" aria-label={alt} title={alt} className="absolute inset-0">
         <svg aria-hidden="true" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} className="absolute inset-0 size-full overflow-visible">
           <defs>
             <radialGradient id="cab-glow">
@@ -497,7 +497,7 @@ function HeroCabinet({ alt }: { alt: string }) {
         {card && (
           <div className="rounded-[1.2cqw] border-2 border-[#ead9bf] bg-[#fffaf1] p-[1.1cqw] shadow-[0_10px_22px_rgb(61_41_20/0.25)]">
             <div className="relative flex h-[13cqw] items-end justify-center rounded-[0.7cqw] bg-[radial-gradient(circle_at_50%_70%,#fff3d6,#f3e2c4)]">
-              <Image src={card.img} alt="" sizes="160px" className="h-[92%] w-auto max-w-[94%] object-contain drop-shadow-[0_4px_4px_rgb(40_26_10/0.3)]" />
+              <Image src={card.img} alt={awards[card.award].title} title={awards[card.award].title} aria-hidden="true" sizes="160px" className="h-[92%] w-auto max-w-[94%] object-contain drop-shadow-[0_4px_4px_rgb(40_26_10/0.3)]" />
             </div>
             <p className="mt-[0.8cqw] font-typewriter text-[clamp(7px,1.25cqw,10px)] leading-tight font-bold tracking-[0.12em] text-terracotta-deep uppercase">
               On our shelf

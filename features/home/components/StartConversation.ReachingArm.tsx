@@ -17,7 +17,7 @@ export function ReachingArm() {
       aria-hidden="true"
       className="pointer-events-none absolute -top-2.5 left-[49.5px] h-[700px] w-[1000px] overflow-hidden [mask-image:linear-gradient(to_right,transparent_150px,black_340px)]"
     >
-      <Image data-anim="arm" src={reachingArm} alt="" width={399} height={265} sizes="399px" className="invisible absolute top-[104px] left-[228.5px] max-w-none opacity-0" />
+      <Image data-anim="arm" src={reachingArm} alt="Arm reaching out of the meeting room door" title="Arm reaching out of the meeting room door" width={399} height={265} sizes="399px" className="invisible absolute top-[104px] left-[228.5px] max-w-none opacity-0" />
     </div>
   );
 }

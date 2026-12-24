@@ -33,8 +33,8 @@ export const creativePlaygroundCopy = {
   /** Phones: under the case file you flip through. */
   swipeHint: "Tap or swipe the file to turn the page",
   viewAll: "View all projects",
-  /** Where "View all projects" (the button and the almirah's bottom drawer) goes: set this once the projects page exists. */
-  projectsHref: "#",
+  /** Where "View all projects" goes: the portfolio page. */
+  projectsHref: "/portfolio",
   previous: "Previous project",
   next: "Next project",
 } as const;
@@ -59,26 +59,31 @@ export type Creative =
 
 const artwork = (src: StaticImageData): Creative => ({ kind: "image", src, label: "Campaign" });
 
-/**
- * The case files, one per main client. The first three (Vedvan, Sikka, Eldeco)
- * are in the cabinet, top drawer first (its bottom drawer is "View all
- * projects"; see CABINET_CASES); the other five are in the drawers sliding
- * along the desk's channel (see DESK_CASES).
- */
-export const playgroundCases: PlaygroundCase[] = [
-  { client: "VedVan", logo: logoVedvan, cover: caseVedvan, creative: artwork(caseVedvan), file: { client: "VedVan", campaign: "Elemental Living", services: "Creative Services, Website Design & Development", brief: "A digital experience inspired by VedVan's vision of elemental living. From creative brand communication to a thoughtfully designed website, every detail brings the brand's identity to life." } },
-  { client: "Sikka", logo: logoSikka, cover: caseSikka, creative: artwork(caseSikka), file: { client: "Sikka", campaign: "A Creative Identity", services: "Creative Services", brief: "A creative approach that gives Sikka a distinctive brand presence. Through thoughtful design and engaging visual communication, we bring consistency and character to every brand touchpoint." } },
+/** Every main client's case file (the clients page's hero shows them all, by their place here; the creative playground leaves out Sikka). */
+export const clientCases: PlaygroundCase[] = [
   { client: "Eldeco", logo: logoEldeco, cover: caseEldeco, creative: artwork(caseEldeco), file: { client: "Eldeco", campaign: "Digital Growth", services: "Digital Marketing", brief: "A digital-first approach designed to strengthen Eldeco's online presence. Through strategic marketing and consistent brand communication, we bring the brand closer to its audience." } },
+  { client: "VedVan", logo: logoVedvan, cover: caseVedvan, creative: artwork(caseVedvan), file: { client: "VedVan", campaign: "Elemental Living", services: "Creative Services, Website Design & Development", brief: "A digital experience inspired by VedVan's vision of elemental living. From creative brand communication to a thoughtfully designed website, every detail brings the brand's identity to life." } },
+  { client: "Splendor", logo: logoOnyx, cover: caseOnyx, creative: artwork(caseOnyx), file: { client: "Splendor", campaign: "Creative Presence", services: "Creative & Digital Marketing", brief: "A creative approach that gives Splendor a distinctive digital presence. From engaging visual communication to strategic digital marketing, every touchpoint is designed to make the brand stand out." } },
   { client: "Sanskar Realty", logo: logoSanskar, cover: caseSanskar, creative: artwork(caseSanskar), file: { client: "Sanskar Realty", campaign: "Building Digital Connections", services: "Creative Services, Website Design & Development", brief: "A cohesive brand experience created for Sanskar Realty. From impactful creative communication to a user-friendly website, we bring the brand's identity together through design and digital experiences." } },
   { client: "Exotica", logo: logoExotica, cover: caseExotica, creative: artwork(caseExotica), file: { client: "Exotica", campaign: "Creating Space for Identity", services: "Creative Services & Digital Marketing", brief: "A distinctive creative direction that brings Exotica's brand personality to life. Through thoughtful design and digital marketing, we create meaningful connections and a memorable brand presence." } },
   { client: "GHD Infra", logo: logoGhdInfra, cover: caseGhdInfra, creative: artwork(caseGhdInfra), file: { client: "GHD Infra", campaign: "Building Brand Presence", services: "Creative Services & Digital Marketing", brief: "A creative and digital approach that builds a stronger brand presence for GHD Infra. From compelling visual communication to strategic digital marketing, every interaction helps shape a consistent brand experience." } },
   { client: "Lumora", logo: logoLumora, cover: caseLumora, creative: artwork(caseLumora), file: { client: "Lumora", campaign: "Digital Experiences", services: "Creative Services, Website Design & Development", brief: "A cohesive brand experience designed to bring Lumora's vision to life. From thoughtful creative communication to a visually engaging, user-friendly website, every detail reflects the brand's identity across digital touchpoints." } },
-  { client: "Splendor", logo: logoOnyx, cover: caseOnyx, creative: artwork(caseOnyx), file: { client: "Splendor", campaign: "Creative Presence", services: "Creative & Digital Marketing", brief: "A creative approach that gives Splendor a distinctive digital presence. From engaging visual communication to strategic digital marketing, every touchpoint is designed to make the brand stand out." } },
+  { client: "Sikka", logo: logoSikka, cover: caseSikka, creative: artwork(caseSikka), file: { client: "Sikka", campaign: "A Creative Identity", services: "Creative Services", brief: "A creative approach that gives Sikka a distinctive brand presence. Through thoughtful design and engaging visual communication, we bring consistency and character to every brand touchpoint." } },
 ];
 
-/** Which files are in the cabinet (its four drawers, top to bottom: VedVan, Sikka, Eldeco, Sanskar Realty) and which slide along the desk (in order). */
+/**
+ * The creative playground's case files. The first four are in the cabinet, top
+ * drawer first (see CABINET_CASES); the rest are in the drawers sliding along
+ * the desk's channel (see DESK_CASES). Phones and tablets have no cabinet, so
+ * their strip of drawers has them all (see STRIP_CASES).
+ */
+export const playgroundCases: PlaygroundCase[] = clientCases.filter((c) => c.client !== "Sikka");
+
+/** Which files are in the cabinet (its four drawers, top to bottom: Eldeco, VedVan, Onyx by Splendor, Sanskar Realty) and which slide along the desk (in order). */
 export const CABINET_CASES = [0, 1, 2, 3] as const;
 export const DESK_CASES = playgroundCases.map((_, i) => i).slice(CABINET_CASES.length);
+/** Phones and tablets: every file, the cabinet's first. */
+export const STRIP_CASES = playgroundCases.map((_, i) => i);
 
 /** Labels typed on every case-file sheet. */
 export const caseFileLabels = { title: "Case file", client: "Client", campaign: "Campaign", services: "Work", brief: "Brief" } as const;

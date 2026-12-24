@@ -80,6 +80,22 @@ export const wallClients: WallClient[] = [
   { name: "Krasa", logo: krasa },
 ];
 
+/** The box a logo may fill on its mat (% of the mat, which is 4:3), and how much of that box's area every logo covers. */
+export const logoBox = { width: 80, height: 74 } as const;
+const LOGO_AREA = 0.5;
+
+/**
+ * A logo's size in its box (%). Every logo covers the same area, whatever its shape, so a square emblem doesn't
+ * tower over a long wordmark; the very wide and very tall ones stop at the box's edges.
+ */
+export function logoSize({ width, height }: StaticImageData) {
+  const shape = width / height / ((logoBox.width * 4) / (logoBox.height * 3));
+  const w = Math.sqrt(LOGO_AREA * shape);
+  const h = Math.sqrt(LOGO_AREA / shape);
+  const fit = Math.min(1, 1 / w, 1 / h);
+  return { width: `${(w * fit * 100).toFixed(2)}%`, height: `${(h * fit * 100).toFixed(2)}%` };
+}
+
 /** The two rows of frames on the wall: who's in each (every other client) and which way it glides. */
 export const wallRows = [0, 1].map((row) => ({
   clients: wallClients.filter((_, i) => i % 2 === row),

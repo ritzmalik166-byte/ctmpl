@@ -25,7 +25,7 @@ export function SocialMenu({ className }: { className?: string }) {
         {footerContent.social.map(({ label, href }) => (
           <li key={label} className="border-b-[1.5px] border-dashed border-[rgba(244,238,221,0.35)] last:border-b-0">
             <a
-              href={href}
+              href={href} title={`${label} ${startConversationCopy.cafe.follow}`}
               className="group flex items-baseline justify-between gap-3 py-[clamp(2px,0.55cqw,9px)] text-[clamp(14px,1.6cqw,24px)] leading-[1.15] transition-colors hover:text-white"
             >
               <b className="font-bold text-[#f2d58a]">{label}</b>
@@ -72,15 +72,15 @@ function Barista() {
   return (
     <div ref={ref} className="absolute bottom-[19.6%] left-[40%] aspect-[900/1250] w-[20%]">
       <div data-part="figure" className="absolute inset-0" style={{ transformOrigin: "50% 100%" }}>
-        <Layer src={baristaBody} sizes={sizes} />
+        <Layer alt="Barista at the Creative Thinks Media café counter" src={baristaBody} sizes={sizes} />
         {/* the cup in both hands: comes forward when she serves it */}
         <div data-part="hands" className="absolute inset-0" style={{ transformOrigin: "50% 79%" }}>
-          <Layer src={baristaHands} sizes={sizes} />
+          <Layer alt="Barista at the Creative Thinks Media café counter" src={baristaHands} sizes={sizes} />
         </div>
         {/* her head: nods from the neck as she talks; the blink is a frame laid over it */}
         <div data-part="head" className="absolute inset-0" style={{ transformOrigin: "50% 41.6%" }}>
-          <Layer src={baristaHead} sizes={sizes} />
-          <Image src={baristaBlink} alt="" fill sizes={sizes} className="pointer-events-none animate-[cafe-blink_5.4s_linear_infinite] opacity-0 [animation-delay:-2s] motion-reduce:animate-none" />
+          <Layer alt="Barista at the Creative Thinks Media café counter" src={baristaHead} sizes={sizes} />
+          <Image src={baristaBlink} alt="Barista at the Creative Thinks Media café counter" title="Barista at the Creative Thinks Media café counter" aria-hidden="true" fill sizes={sizes} className="pointer-events-none animate-[cafe-blink_5.4s_linear_infinite] opacity-0 [animation-delay:-2s] motion-reduce:animate-none" />
           <Overlay part="mouth" className="origin-top rounded-b-full bg-[#6e2a37]" style={{ left: "48.6%", top: "35.1%", width: "2.9%", height: "1.1%" }} />
         </div>
       </div>
@@ -104,7 +104,7 @@ export function Cafe({ className }: { className?: string }) {
   return (
     <div className={className}>
       <div ref={lightsRef} data-sr="rise" className="@container relative aspect-[2560/1300] w-full overflow-hidden">
-        <Image src={counter} alt="" fill sizes="100vw" className="object-cover" />
+        <Image src={counter} alt="Creative Thinks Media café counter" title="Creative Thinks Media café counter" aria-hidden="true" fill sizes="100vw" className="object-cover" />
         {/* tablets up: the awards, framed and hung on the wall (above the chalkboard, and on the right) */}
         <AwardsOnWall className="hidden md:block" />
         {LAMPS.map((x) => (
@@ -112,13 +112,13 @@ export function Cafe({ className }: { className?: string }) {
         ))}
         <Barista />
         {/* the counter's front edge, in front of her */}
-        <Image src={counter} alt="" fill sizes="100vw" className="pointer-events-none object-cover [clip-path:inset(70.6%_0_0_0)]" />
+        <Image src={counter} alt="Creative Thinks Media café counter" title="Creative Thinks Media café counter" aria-hidden="true" fill sizes="100vw" className="pointer-events-none object-cover [clip-path:inset(70.6%_0_0_0)]" />
         {/* the little orange paper plane (the eyebrows' one), flying across the café now and then (see useCafeLights) */}
         <div data-cafe-plane aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-[25] w-[3.2%] opacity-0 will-change-transform">
           {/* rolls about the flight's direction, in 3D */}
           <div data-cafe-roll className="transform-3d">
             {/* the picture's nose points 40° up: turned level here, so the plane lies along its flight */}
-            <Image src={paperPlane} alt="" unoptimized className="h-auto w-full rotate-[40deg] drop-shadow-[0_2px_2px_rgba(60,40,20,0.25)]" />
+            <Image src={paperPlane} alt="Paper plane flying across the café" title="Paper plane flying across the café" unoptimized className="h-auto w-full rotate-[40deg] drop-shadow-[0_2px_2px_rgba(60,40,20,0.25)]" />
           </div>
         </div>
         {/* md up: the social handles, chalked on the board in the picture */}

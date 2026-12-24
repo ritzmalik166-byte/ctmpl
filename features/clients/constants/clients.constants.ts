@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import type { PaperColor, PinColor } from "@/features/about/components/Paper";
 
 /** Clients (Figma "Clients · Desktop", 316:747): reception, the visitor register and kind words. */
 
-export const clientsMetadata: Metadata = {
-  title: "Our Clients | 200+ Brands Since 2008 | Creative Thinks Media",
+export const clientsMetadata: Metadata = pageMetadata({
+  path: "/clients",
+  title: "Our Clients & Work Portfolio - Creative Thinks Media",
   description:
-    "Real estate developers, FMCG makers, manufacturers, banks and government departments: 200+ brands have trusted Creative Thinks Media with their message since 2008.",
-};
+    "Our clients are the life-source of our business. We believe that integrity in client dealings is an undisputable prerequisite for a successful - CTM",
+  keywords: [
+    "Creative Thinks Media clients",
+    "our clients",
+    "client work portfolio",
+    "advertising agency clients",
+    "CTM clients",
+  ],
+});
 
 /** 01 · Hero: the copy on the left; on the right, the property presentation (Hero.Presentation). */
 export const clientsHero = {
@@ -27,16 +36,16 @@ export const clientsHero = {
 
 /**
  * The eight model buildings on the hero's table, each one a premium client: by
- * their place in `playgroundCases` (features/home/constants/creativePlayground.constants.ts).
+ * their place in `clientCases` (features/home/constants/creativePlayground.constants.ts).
  * Buildings are numbered back row left to right (0-3), then front row (4-7).
  */
 export const presentationBuildings: number[] = [
   3, // Sanskar Realty, back left
   6, // Lumora
-  7, // Onyx by Splendor
-  2, // Eldeco, at the back
-  0, // VedVan, front left
-  1, // Sikka
+  2, // Onyx by Splendor
+  0, // Eldeco, at the back
+  1, // VedVan, front left
+  7, // Sikka
   4, // Exotica
   5, // GHD Infra, front right
 ];

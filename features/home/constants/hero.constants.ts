@@ -9,19 +9,12 @@ export const heroActions: ReadonlyArray<{
   { label: "See our work", href: "#creative-playground", variant: "brand" },
 ];
 
-/**
- * The headline: "Come in." stays; the line after it changes every few seconds
- * (written out, see HeroRotatingLine). Each line: a lead-in, the big red word, the rest.
- * Every line is the same length (30 characters), so each one fills the same space.
- */
-export const heroHeadline = {
-  lead: "Come in.",
-  lines: [
-    { before: "The ", word: "ideas", after: " are already at work." },
-    { before: "The ", word: "stories", after: " are already alive." },
-    { before: "The ", word: "magic", after: " is already sparking." },
-  ],
-} as const;
+/** The headline (the page's H1), one entry per line; the accent line is set in brand red. */
+export const heroHeadline: ReadonlyArray<{ text: string; accent?: boolean }> = [
+  { text: "Advertising and" },
+  { text: "Creative Agency", accent: true },
+  { text: "in Delhi NCR" },
+];
 
 /**
  * Positions of the scene layers, as % of the 1440×809 Figma frame.

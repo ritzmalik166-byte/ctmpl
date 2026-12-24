@@ -199,7 +199,7 @@ function Folder({ post, index, compact = false }: { post: BlogPost; index: numbe
           />
           <div className={cn("relative w-full shrink-0", !compact && "lg:w-[460px]")}>
             <div className="relative aspect-[2/1] overflow-hidden rounded-[4px] bg-index-card shadow-[0_3px_8px_rgb(61_41_20/0.2)]">
-              <Image src={post.cover} alt="" fill sizes="(min-width: 1024px) 460px, 90vw" className="object-contain" />
+              <Image src={post.cover} alt={post.title} title={post.title} aria-hidden="true" fill sizes="(min-width: 1024px) 460px, 90vw" className="object-contain" />
             </div>
             <Tape width={70} rotate={-4} className="-top-5 left-[calc(50%-35px)]" />
           </div>
@@ -216,7 +216,7 @@ function Folder({ post, index, compact = false }: { post: BlogPost; index: numbe
               {post.date} · {post.readTime} min read · {formatReads(post.reads)} reads
             </p>
             <Link
-              href={post.href}
+              href={post.href} title="Read the note"
               className="mt-4 inline-block font-instrument text-xl font-bold text-marker-navy underline decoration-marker-red/50 decoration-2 underline-offset-4 transition-colors hover:text-marker-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marker-navy"
             >
               Read the note →

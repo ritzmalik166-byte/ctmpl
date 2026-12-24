@@ -75,7 +75,7 @@ function ContactInfoSection() {
                       {card.lines.map((line) => (
                         <span key={line} className="block">
                           <a
-                            href={lineHref(card.kind, line)}
+                            href={lineHref(card.kind, line)} title={line}
                             {...(card.kind === "visit" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                             className={cn(DRAWN_UNDERLINE, "transition-[background-size,color] lg:pointer-fine:hover:text-terracotta-deep")}
                           >
@@ -86,7 +86,7 @@ function ContactInfoSection() {
                     </address>
                     <a
                       data-ci-link
-                      href={card.link.href}
+                      href={card.link.href} title={label}
                       {...(card.link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className={`${HANDWRITING} mt-auto self-start pt-6 text-2xl leading-[30.2px] font-bold text-terracotta-deep`}
                     >

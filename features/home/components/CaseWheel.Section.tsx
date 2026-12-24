@@ -57,7 +57,7 @@ function WheelCard({ item, n, copy }: { item: WheelCase; n: number; copy: boolea
         <div aria-hidden="true" className="absolute -top-[3%] right-[-3%] bottom-[2%] left-[3%] rotate-[2.5deg] bg-[#f6eedd] shadow-[1px_2px_4px_rgba(60,40,20,0.18)]" />
 
         <a
-          href={caseWheelCopy.projectsHref}
+          href={caseWheelCopy.projectsHref} title={`${item.client}: ${item.file.campaign}`}
           tabIndex={copy ? -1 : undefined}
           data-open={open || undefined}
           onClick={(e) => {
@@ -75,7 +75,7 @@ function WheelCard({ item, n, copy }: { item: WheelCase; n: number; copy: boolea
           <div className="relative">
             {/* the logo */}
             <div className="relative mx-auto h-[calc(var(--card-w)*0.2)] w-[70%]">
-              <Image src={item.logo} alt={copy ? "" : `${item.client} logo`} fill sizes="200px" className="object-contain mix-blend-multiply" />
+              <Image src={item.logo} alt={`${item.client} logo`} title={`${item.client} logo`} aria-hidden={copy || undefined} fill sizes="200px" className="object-contain mix-blend-multiply" />
             </div>
             {/* the picture, and the notes typed under it */}
             <div className="relative mt-[6%] aspect-[4/3.4]">
@@ -87,7 +87,7 @@ function WheelCard({ item, n, copy }: { item: WheelCase; n: number; copy: boolea
               </div>
               <div className="absolute inset-0 transition-[clip-path,translate,rotate] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] [clip-path:inset(0_0_0_0)] group-hover:-translate-y-1 group-hover:-rotate-2 group-hover:[clip-path:inset(0_0_100%_0)] group-focus-visible:[clip-path:inset(0_0_100%_0)] group-data-open:[clip-path:inset(0_0_100%_0)]" style={{ clipPath: undefined }}>
                 <div className="absolute inset-0 shadow-[0_1px_3px_rgba(60,40,20,0.3)]" style={{ clipPath: DECKLE }}>
-                  <Image src={item.photo} alt={copy ? "" : `${item.client}: ${item.file.campaign}`} fill sizes="(min-width: 1280px) 260px, 200px" className="object-cover" draggable={false} />
+                  <Image src={item.photo} alt={`${item.client}: ${item.file.campaign}`} title={`${item.client}: ${item.file.campaign}`} aria-hidden={copy || undefined} fill sizes="(min-width: 1280px) 260px, 200px" className="object-cover" draggable={false} />
                 </div>
               </div>
             </div>
@@ -128,7 +128,7 @@ function CaseWheelSection() {
 
   return (
     <section ref={ref} id="case-files" aria-labelledby="case-files-heading" className="relative isolate overflow-hidden bg-[#efe2c9] py-14 md:py-20 lg:h-svh lg:min-h-[700px] lg:py-0">
-      <Image src={background} alt="" fill sizes="100vw" className="-z-10 object-cover object-bottom max-lg:object-[10%_bottom] max-lg:opacity-60" />
+      <Image src={background} alt="Paper backdrop behind the client case wheel" title="Paper backdrop behind the client case wheel" aria-hidden="true" fill sizes="100vw" className="-z-10 object-cover object-bottom max-lg:object-[10%_bottom] max-lg:opacity-60" />
 
       <div className="site-container relative flex flex-col gap-8 lg:h-full lg:flex-row lg:items-center lg:gap-4">
         {/* the heading */}
@@ -147,7 +147,7 @@ function CaseWheelSection() {
           <p data-sr="rise" className="font-typewriter text-[19px] leading-snug text-ink-soft md:text-[21px]">{caseWheelCopy.tagline}</p>
           <p data-sr="rise" className="max-w-[300px] font-typewriter text-[15px] leading-normal text-stone">{caseWheelCopy.intro}</p>
           <div data-sr="rise" className="mt-2">
-            <ButtonLink href={caseWheelCopy.projectsHref} variant="folded">
+            <ButtonLink href={caseWheelCopy.projectsHref} title={caseWheelCopy.viewAll} variant="folded">
               <span className="normal-case">{caseWheelCopy.viewAll}</span>
             </ButtonLink>
           </div>

@@ -17,7 +17,7 @@ export function SpeechBubble({ testimonial, className, ref }: { testimonial: Tes
       )}
     >
       {/* desktop: the Figma bubble, its tail pointing down-left at Arjun (the svg includes its soft shadow) */}
-      <Image src={speechBubble} alt="" width={580} height={291} unoptimized className="pointer-events-none absolute top-[-8px] left-[-44px] hidden max-w-none xl:block" />
+      <Image src={speechBubble} alt="Speech bubble with a client testimonial" title="Speech bubble with a client testimonial" aria-hidden="true" width={580} height={291} unoptimized className="pointer-events-none absolute top-[-8px] left-[-44px] hidden max-w-none xl:block" />
       {/* smaller screens: the tail, pointing down at Arjun */}
       <span aria-hidden="true" className="absolute -bottom-2.5 left-[18%] size-6 rotate-45 rounded-br-[4px] bg-[#faf7ef] xl:hidden" />
 

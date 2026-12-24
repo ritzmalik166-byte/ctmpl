@@ -20,7 +20,9 @@ import { titleCase } from "@/features/about/components/SectionIntro";
  *    the lift side by side;
  *  - below xl it all fits on one screen (100svh, the panel taking what the
  *    heading leaves): lg the directory, details and lift side by side, scaled
- *    to the screen's height; md the directory and details stacked, the lift
+ *    to the screen's height (upright big tablets, lg-portrait: the directory and
+ *    the lift side by side at one height, the details under them, and the section
+ *    as tall as its content); md the directory and details stacked, the lift
  *    beside them; phones a dropdown of the floors, the lift, its details.
  * The lift scales as one piece (everything in it is placed in % of its artwork).
  * It all makes an entrance as it scrolls into view (see useWhatWeMakeReveal).
@@ -34,9 +36,9 @@ const [headingFirst, headingRest] = (() => {
 function WhatWeMakeSection() {
   const ref = useWhatWeMakeReveal();
   return (
-    <section ref={ref} id="what-we-make" className="relative isolate flex h-svh min-h-[600px] flex-col overflow-hidden max-lg:h-auto py-[clamp(1.5rem,5svh,3.5rem)] md:min-h-[620px] xl:block xl:h-[calc(1135px*var(--hs))] xl:min-h-0 xl:py-0">
+    <section ref={ref} id="what-we-make" className="relative isolate flex h-svh min-h-[600px] flex-col overflow-hidden max-lg:h-auto lg-portrait:h-auto py-[clamp(1.5rem,5svh,3.5rem)] md:min-h-[620px] xl:block xl:h-[calc(1135px*var(--hs))] xl:min-h-0 xl:py-0">
       {/* paper, washed almost white */}
-      <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover" />
+      <Image src={paperWall} alt="Paper wall behind what we make" title="Paper wall behind what we make" aria-hidden="true" fill sizes="100vw" className="-z-10 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(250,247,242,0.84)]" />
 
       <div className="site-container flex min-h-0 flex-1 flex-col xl:absolute xl:top-0 xl:left-1/2 xl:h-full xl:w-[calc((1440px+var(--wide))*var(--hs))] xl:max-w-none xl:[--wide:0px] min-[87.5rem]:[--wide:83px] xl:-translate-x-1/2 xl:px-0">
@@ -60,7 +62,7 @@ function WhatWeMakeSection() {
         {/* the lobby: directory, the floor's details, the lift */}
         <div
           data-wwm="panel"
-          className="mt-[clamp(1rem,3.5svh,2.5rem)] flex min-h-0 flex-1 flex-col gap-[clamp(0.75rem,2.2svh,1.5rem)] md:flex-row md:gap-8 md:max-lg:grid md:max-lg:grid-cols-[minmax(0,1fr)_45%] md:max-lg:content-start md:max-lg:gap-y-7 lg:gap-[clamp(2rem,4vw,3.5rem)] xl:absolute xl:inset-0 xl:mt-0 xl:block"
+          className="mt-[clamp(1rem,3.5svh,2.5rem)] flex min-h-0 flex-1 flex-col gap-[clamp(0.75rem,2.2svh,1.5rem)] md:flex-row md:gap-8 md:max-lg:grid md:max-lg:grid-cols-[minmax(0,1fr)_45%] md:max-lg:content-start md:max-lg:gap-y-7 lg:gap-[clamp(2rem,4vw,3.5rem)] lg-portrait:grid lg-portrait:grid-cols-[minmax(0,1fr)_52%] lg-portrait:gap-x-11 lg-portrait:gap-y-10 xl:absolute xl:inset-0 xl:mt-0 xl:block"
         >
           <WhatWeMakeLobby />
         </div>
@@ -68,7 +70,7 @@ function WhatWeMakeSection() {
         {/* not sure? down to the contact form */}
         <div className="mt-[clamp(0.75rem,2.5svh,2rem)] flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2.5 xl:absolute xl:top-[calc(985px*var(--hs))] xl:left-[calc(101px*var(--hs))] xl:mt-0 xl:gap-x-6">
           <p className="font-inter text-[15px] leading-snug text-[#4e4943] md:text-[clamp(15px,2.2svh,18px)] xl:text-lg">{whatWeMakeCopy.closing}</p>
-          <ButtonLink href={whatWeMakeCopy.cta.href}>{whatWeMakeCopy.cta.label}</ButtonLink>
+          <ButtonLink href={whatWeMakeCopy.cta.href} title={whatWeMakeCopy.cta.label}>{whatWeMakeCopy.cta.label}</ButtonLink>
         </div>
       </div>
     </section>

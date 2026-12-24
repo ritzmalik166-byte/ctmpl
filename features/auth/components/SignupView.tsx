@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { cn } from "@/lib/utils/cn";
+import { checkEmail } from "@/lib/validation/email";
 import { RESEND_SECONDS, signupCopy } from "../constants/auth.constants";
 import { digitsOnly, errorMessage, postAuth } from "../lib/authApi";
 import { useCountdown } from "../hooks/useCountdown";
@@ -16,8 +17,6 @@ type Note = { tone: "info" | "error" | "success"; text: string; key: number } | 
 type Details = { name: string; email: string; number: string; password: string; confirm: string };
 type Errors = Partial<Record<keyof Details, string>>;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
 function normalizeMobile(value: string) {
   let d = digitsOnly(value);
   if (d.length === 12 && d.startsWith("91")) d = d.slice(2);
@@ -28,7 +27,8 @@ function normalizeMobile(value: string) {
 function validate(d: Details): Errors {
   const e: Errors = {};
   if (d.name.trim().length < 2) e.name = "Your name, please (2+ letters).";
-  if (!EMAIL_RE.test(d.email.trim())) e.email = "That email doesn't look right.";
+  const emailError = checkEmail(d.email.trim(), true);
+  if (emailError) e.email = emailError;
   if (!/^[6-9]\d{9}$/.test(normalizeMobile(d.number))) e.number = "A 10-digit Indian mobile number.";
   if (d.password.length < 8) e.password = "At least 8 characters.";
   if (d.confirm !== d.password) e.confirm = "The two passwords don't match.";
@@ -322,7 +322,7 @@ export function SignupView() {
           </form>
           <p className="mt-6 text-center font-inter text-[14px] text-[#67625e]">
             {signupCopy.haveAccount}{" "}
-            <Link href="/login" className="font-bold text-[#d16a42] underline decoration-[1.5px] underline-offset-4 hover:text-[#b95534]">
+            <Link href="/login" title={signupCopy.loginLink} className="font-bold text-[#d16a42] underline decoration-[1.5px] underline-offset-4 hover:text-[#b95534]">
               {signupCopy.loginLink}
             </Link>
           </p>
@@ -347,13 +347,13 @@ export function SignupView() {
           <RubberStamp className="right-1 bottom-24 rotate-[-9deg] px-4 py-1.5 text-[20px] sm:text-[26px]">Submitted</RubberStamp>
           <div className="mt-24 grid gap-3 sm:grid-cols-2">
             <Link
-              href="/"
+              href="/" title="Back to website"
               className="flex h-12 cursor-pointer items-center justify-center rounded-full bg-paper-cream font-inter text-[15px] font-bold text-ink-soft shadow-[inset_0_0_0_1.5px_#d16a42] transition hover:-translate-y-0.5"
             >
               Back to website
             </Link>
             <Link
-              href="/login"
+              href="/login" title="Go to sign in"
               className="flex h-12 items-center justify-center rounded-full bg-[linear-gradient(100deg,#d16a42_50%,#b95534_50.3%)] font-inter text-[15px] font-bold text-white shadow-[0_6px_10px_rgba(64,41,20,0.25)] transition hover:-translate-y-0.5"
             >
               Go to sign in

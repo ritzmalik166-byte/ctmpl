@@ -233,11 +233,11 @@ export function PolicyBlock({ block }: { block: Block }) {
               <li key={c.label} data-pv-def className={cn("group/contact relative", i === 2 && "sm:max-xl:col-span-2")}>
                 <div data-pv-def-card className="h-full">
                   {c.href.startsWith("/") ? (
-                    <Link href={c.href} className={cardClass} style={style}>
+                    <Link href={c.href} title={`${c.label}: ${c.value}`} className={cardClass} style={style}>
                       {inner}
                     </Link>
                   ) : (
-                    <a href={c.href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cardClass} style={style}>
+                    <a href={c.href} title={`${c.label}: ${c.value}`} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={cardClass} style={style}>
                       {inner}
                     </a>
                   )}
@@ -299,7 +299,7 @@ function linkify(text: string) {
     if (i % 2 === 0) return part;
     const path = part.replace("https://creativethinksmedia.com", "") || "/";
     return (
-      <Link key={i} href={path} className={cn(DRAWN_UNDERLINE, "font-semibold text-terracotta-deep [overflow-wrap:anywhere]")}>
+      <Link key={i} href={path} title={part} className={cn(DRAWN_UNDERLINE, "font-semibold text-terracotta-deep [overflow-wrap:anywhere]")}>
         {part}
       </Link>
     );

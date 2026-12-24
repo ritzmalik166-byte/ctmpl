@@ -43,8 +43,8 @@ function BrandSign() {
   return (
     <div className="flex w-full max-w-[290px] flex-col">
       <HangingSign drop={26} sway={7.8} swing={0.6} metal="silver" className={cn("p-2", SILVER)}>
-        <Link href="/" aria-label={siteConfig.name} className="group/logo relative block overflow-hidden rounded-[2px] bg-[#fbf8f1] px-6 pt-5 pb-4 shadow-[inset_0_2px_5px_rgba(40,30,25,0.28),inset_0_0_0_1px_rgba(120,124,130,0.35)]">
-          <Image src={ctmLogo} alt={siteConfig.name} sizes="200px" className="mx-auto h-auto w-full max-w-[190px]" />
+        <Link href="/" title={siteConfig.name} aria-label={siteConfig.name} className="group/logo relative block overflow-hidden rounded-[2px] bg-[#fbf8f1] px-6 pt-5 pb-4 shadow-[inset_0_2px_5px_rgba(40,30,25,0.28),inset_0_0_0_1px_rgba(120,124,130,0.35)]">
+          <Image src={ctmLogo} alt={siteConfig.name} title={siteConfig.name} sizes="200px" className="mx-auto h-auto w-full max-w-[190px]" />
           {/* the glass: a soft sheen, sliding across when hovered */}
           <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-[20deg] bg-linear-to-r from-transparent via-white/60 to-transparent transition-[translate] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/logo:translate-x-[460%]" />
         </Link>
@@ -81,7 +81,7 @@ function LinkSign({ heading, links, look }: { heading: string; links: readonly s
         <ul className="relative flex flex-col">
           {links.map((label) => (
             <li key={label}>
-              <Link href="#" className="group/link inline-flex items-center gap-1 font-typewriter text-[11px] leading-[21px] font-bold whitespace-nowrap min-[400px]:text-[12px] sm:text-[14px] sm:leading-[23px] text-[#2e1a0b] transition-colors hover:text-[#8e2a17]">
+              <Link href="#" title={label} className="group/link inline-flex items-center gap-1 font-typewriter text-[11px] leading-[21px] font-bold whitespace-nowrap min-[400px]:text-[12px] sm:text-[14px] sm:leading-[23px] text-[#2e1a0b] transition-colors hover:text-[#8e2a17]">
                 <span aria-hidden="true" className="opacity-0 transition-opacity duration-300 group-hover/link:opacity-100">
                   ›
                 </span>
@@ -136,7 +136,7 @@ export function FooterCounter() {
       <div className="mt-8 border-t-[3px] border-[#7d5039] bg-[#9c6a52] bg-[url(/images/website/home/who-we-are/paper-wall.jpg)] bg-size-[380px] bg-blend-multiply shadow-[inset_0_2px_0_rgba(255,220,200,0.22),inset_0_-6px_10px_rgba(40,20,10,0.25)]">
         <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-1.5 px-5 py-3 text-center font-inter text-[12.5px] leading-[18px] text-[#f6e4d6] [text-shadow:0_1px_0_rgba(50,22,10,0.55)] sm:flex-row sm:justify-between sm:px-8 sm:text-left xl:px-[88px]">
           <p>{copyright}</p>
-          <Link href="/privacy-policy" className="font-semibold underline underline-offset-2 transition-colors hover:text-white">
+          <Link href="/privacy-policy" title={privacy} className="font-semibold underline underline-offset-2 transition-colors hover:text-white">
             {privacy}
           </Link>
         </div>

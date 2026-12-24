@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import type { PaperColor, PinColor } from "@/features/about/components/Paper";
 
 /** /privacy-policy: the privacy file. The policy text is the company's, as supplied (2026-12-22). */
 
-export const privacyMetadata: Metadata = {
-  title: "Privacy Policy | Creative Thinks Media",
+export const privacyMetadata: Metadata = pageMetadata({
+  path: "/privacy-policy",
+  title: "Privacy Policy - Creative Thinks Media",
   description:
     "How Creative Thinks Media collects, uses, shares and protects your personal data when you use creativethinksmedia.com, the cookies we use, and your rights over your information.",
-};
+  keywords: [
+    "Creative Thinks Media privacy policy",
+    "CTM privacy policy",
+    "personal data protection",
+    "cookies policy",
+    "data rights",
+  ],
+});
 
 /** Shown in the hero and on the file's tab. Update it whenever the policy changes. */
 export const LAST_UPDATED = { label: "22 December 2026", iso: "2026-12-22" } as const;

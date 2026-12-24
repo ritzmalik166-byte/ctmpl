@@ -118,7 +118,7 @@ function ContactNote({ className }: { className?: string }) {
         <ul className="mt-[2px]">
           {call.numbers.map((n) => (
             <li key={n.href}>
-              <a href={n.href} data-note={`call::${n.text}`} className={cn(value, "whitespace-nowrap")}>
+              <a href={n.href} title={n.text} data-note={`call::${n.text}`} className={cn(value, "whitespace-nowrap")}>
                 {n.text}
               </a>
             </li>
@@ -127,7 +127,7 @@ function ContactNote({ className }: { className?: string }) {
       </ContactItem>
       <ContactItem className="mt-[12px] sm:max-lg:mt-0 sm:max-lg:min-w-0">
         <ScriptLabel icon={ICONS.mail}>{mail.label}</ScriptLabel>
-        <a href={`mailto:${mail.email}`} data-note={`mail::${mail.email}`} className={cn(value, "mt-[3px] block [overflow-wrap:anywhere]")}>
+        <a href={`mailto:${mail.email}`} title={mail.email} data-note={`mail::${mail.email}`} className={cn(value, "mt-[3px] block [overflow-wrap:anywhere]")}>
           {/* on a narrow phone the address breaks after the @, not mid-word */}
           {mail.email.split("@")[0]}@<wbr />
           {mail.email.split("@").slice(1).join("@")}
@@ -135,7 +135,7 @@ function ContactNote({ className }: { className?: string }) {
       </ContactItem>
       <ContactItem className="mt-[11px] sm:max-lg:col-span-2 sm:max-lg:mt-0 md:max-lg:col-span-1">
         <ScriptLabel icon={ICONS.pin}>{visit.label}</ScriptLabel>
-        <a href={visit.mapUrl} target="_blank" rel="noopener noreferrer" data-note="map::visit" className={cn(value, "mt-[4px] block leading-[22px]")}>
+        <a href={visit.mapUrl} title={visit.lines.join(" ")} target="_blank" rel="noopener noreferrer" data-note="map::visit" className={cn(value, "mt-[4px] block leading-[22px]")}>
           {visit.lines.map((line) => (
             <span key={line} className="block">
               {line}
@@ -200,12 +200,12 @@ function SocialNote({ className }: { className?: string }) {
     <Note tilt={0.8} delay={0.1} className={cn("px-4 pt-[18px] pb-5 sm:px-[15px] lg:pt-[19px]", className)}>
       <Pin color={BLUE} className="top-[-6px] left-1/2" />
       <h2 className="px-[11px] font-caveat text-[24px] leading-none font-bold text-[#a9472b]">{footerContent.findUs}</h2>
-      <ul className="mt-[13px] flex flex-wrap justify-center gap-y-5 sm:mt-[12px] lg:grid lg:grid-cols-[repeat(5,92px)]">
+      <ul className="mt-[13px] flex flex-wrap justify-center gap-y-6 sm:mt-[12px] sm:gap-y-5 lg:grid lg:grid-cols-[repeat(5,92px)]">
         {footerContent.social.map(({ label, href }) => {
           const tile = TILES[label];
           return (
-            <li key={label} className="flex w-1/3 justify-center min-[440px]:w-1/5 lg:w-auto">
-              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${footerContent.followUs}`} data-note={`social::${label}`} className="group flex flex-col items-center text-center">
+            <li key={label} className="flex w-1/3 justify-center px-1.5 sm:w-1/5 lg:w-auto lg:px-0">
+              <a href={href} title={label} target="_blank" rel="noopener noreferrer" aria-label={`${label}: ${footerContent.followUs}`} data-note={`social::${label}`} className="group flex flex-col items-center text-center">
                 {/* the tile, on its paper shadow */}
                 <span className="relative block size-[38px] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:-rotate-3 lg:size-[42px]">
                   <span aria-hidden="true" className="absolute inset-0 translate-y-[2px] bg-[#d5c6ad]" style={{ clipPath: tile.clip }} />
@@ -234,7 +234,7 @@ function LinkNote({ heading, href, links, color, tilt, delay, wide, compact, cla
       <h2 className="flex items-center gap-[8px] font-typewriter text-[12.5px] leading-[18px] font-bold tracking-[0.11em] text-[#a9472b] uppercase sm:whitespace-nowrap">
         <span aria-hidden="true" className="size-[11px] shrink-0 -rotate-6" style={{ background: color }} />
         {href ? (
-          <Link href={href} className="transition-colors hover:text-[#2a231d]">
+          <Link href={href} title={heading} className="transition-colors hover:text-[#2a231d]">
             {heading}
           </Link>
         ) : (
@@ -243,17 +243,31 @@ function LinkNote({ heading, href, links, color, tilt, delay, wide, compact, cla
       </h2>
       {/* below lg the note across the board (Services) lists its links two across where there's room */}
       <ul className={cn("mt-2 sm:mt-[10px]", wide && "max-lg:grid max-lg:gap-x-5 min-[480px]:max-lg:grid-cols-2")}>
-        {links.map((label) => (
-          <li key={label}>
-            <Link href={footerContent.linkHrefs[label] ?? "#"} data-note={`${heading}::${label}`} className={cn(
-                // phones: a long name wraps onto a second line rather than running off the note
-                "inline-block py-[4px] font-instrument text-[13px] leading-[20px] text-[#2a231d] transition-colors hover:text-[#a9472b] min-[400px]:text-[14px] sm:py-0 sm:text-[15.5px] sm:leading-[30px] sm:whitespace-nowrap",
-                compact && "lg:text-[13px] lg:leading-[22px]"
-              )}>
-              {label}
-            </Link>
-          </li>
-        ))}
+        {links.map((label) => {
+          const to = footerContent.linkHrefs[label];
+          const props = {
+            href: to,
+            "data-note": `${heading}::${label}`,
+            className: cn(
+              // phones: a long name wraps onto a second line rather than running off the note
+              "inline-block py-[4px] font-instrument text-[13px] leading-[20px] text-[#2a231d] transition-colors hover:text-[#a9472b] min-[400px]:text-[14px] sm:py-0 sm:text-[15.5px] sm:leading-[30px] sm:whitespace-nowrap",
+              compact && "lg:text-[13px] lg:leading-[22px]"
+            ),
+          };
+          // the company film (YouTube) and profile (PDF) aren't pages of the site: a new tab, no prefetch
+          const newTab = to.startsWith("http") || to.endsWith(".pdf");
+          return (
+            <li key={label}>
+              {newTab ? (
+                <a title={label} {...props} target="_blank" rel="noopener noreferrer">
+                  {label}
+                </a>
+              ) : (
+                <Link title={label} {...props}>{label}</Link>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </Note>
   );
@@ -287,8 +301,8 @@ function Board() {
         {/* the logo */}
         <Note tilt={-1.2} className="px-[27px] pt-[23px] pb-[22px] col-span-2 sm:col-span-6 sm:w-[262px] sm:justify-self-center lg:absolute lg:top-[37px] lg:left-[37px] lg:w-[262px]">
           <Pin color={RED} className="top-[1px] left-1/2" />
-          <Link href="/" aria-label={siteConfig.name} className="block">
-            <Image src={ctmLogo} alt={siteConfig.name} sizes="210px" className="mx-auto h-auto w-full max-w-[210px]" />
+          <Link href="/" title={siteConfig.name} aria-label={siteConfig.name} className="block">
+            <Image src={ctmLogo} alt={siteConfig.name} title={siteConfig.name} sizes="210px" className="mx-auto h-auto w-full max-w-[210px]" />
           </Link>
         </Note>
 
@@ -482,7 +496,7 @@ export function BoardFooter() {
       <div className="bg-[#2e2420]">
         <div className="mx-auto flex flex-col items-center gap-2 px-5 py-4 text-center font-instrument text-[14px] leading-[19px] text-[#ebe2d8] sm:flex-row sm:justify-between sm:px-8 sm:text-left lg:site-container lg:px-0 xl:h-[51px] xl:py-0 xl:text-[13.5px]">
           <p>{copyright}</p>
-          <Link href="/privacy-policy" className="underline underline-offset-[3px] transition-colors hover:text-white">
+          <Link href="/privacy-policy" title={privacy} className="underline underline-offset-[3px] transition-colors hover:text-white">
             {privacy}
           </Link>
         </div>

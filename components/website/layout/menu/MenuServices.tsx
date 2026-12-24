@@ -113,7 +113,7 @@ export function MenuServiceGrid({ variant, onNavigate }: { variant: keyof typeof
         return (
           <Link
             key={service.href}
-            href={service.href}
+            href={service.href} title={service.title}
             onClick={onNavigate}
             aria-label={`${service.title}: learn more`}
             data-service="card"

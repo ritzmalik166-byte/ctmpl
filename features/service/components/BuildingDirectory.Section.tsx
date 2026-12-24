@@ -76,7 +76,7 @@ function FloorCard({ floor }: { floor: Floor }) {
           </p>
           {/* static, so its ::after spans the whole card and makes it one big link */}
           <Link
-            href={floorPage(floor.number)}
+            href={floorPage(floor.number)} title={`${linkLabel}: ${floor.title}`}
             data-dir="link"
             className="mt-auto mb-[25px] ml-6 inline-flex items-center gap-1 self-start border-b-[1.5px] border-terracotta-deep pb-[3px] font-inter text-sm leading-[17px] font-bold text-terracotta-deep after:absolute after:inset-0 after:z-10 after:rounded-[8px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-terracotta-deep"
           >

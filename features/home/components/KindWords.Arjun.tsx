@@ -42,20 +42,20 @@ export function ArjunPuppet({ speechSignal, speechSeconds, label, onClick }: {
     <button type="button" aria-label={label} onClick={onClick} className="absolute top-[222px] left-[200px] h-[467px] w-[298px] cursor-pointer">
       <div ref={idleRef} className="absolute inset-0">
         <div ref={speechRef} data-part="arjun" className="absolute inset-0" style={{ transformOrigin: "51.5% 99.17%" }}>
-          <Layer src={body} sizes={sizes} />
+          <Layer alt="Arjun waving beside our client kind words" src={body} sizes={sizes} />
           {/* head: nods from the chin */}
           <div data-part="head" className="absolute inset-0" style={{ transformOrigin: "49.1% 15.17%" }}>
-            <Layer src={head} sizes={sizes} />
+            <Layer alt="Arjun waving beside our client kind words" src={head} sizes={sizes} />
             <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "45.61% 8.48%" }}>
-              <Layer src={eyeLeft} sizes={sizes} />
+              <Layer alt="Arjun waving beside our client kind words" src={eyeLeft} sizes={sizes} />
             </div>
             <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "51.6% 8.03%" }}>
-              <Layer src={eyeRight} sizes={sizes} />
+              <Layer alt="Arjun waving beside our client kind words" src={eyeRight} sizes={sizes} />
             </div>
             {/* his mouth shapes: one shows at a time as he talks */}
             {Object.entries(mouths).map(([name, src]) => (
               <div key={name} data-viseme={name} className="absolute inset-0 opacity-0">
-                <Layer src={src} sizes={sizes} />
+                <Layer alt="Arjun waving beside our client kind words" src={src} sizes={sizes} />
               </div>
             ))}
           </div>
@@ -63,7 +63,7 @@ export function ArjunPuppet({ speechSignal, speechSeconds, label, onClick }: {
           <span data-mouth className="absolute top-[11.6%] left-[49.2%] size-0" />
           {/* raised hand: the arm turns at the shoulder */}
           <div data-part="arm" className="absolute inset-0" style={{ transformOrigin: "37.92% 20.71%" }}>
-            <Layer src={arm} sizes={sizes} />
+            <Layer alt="Arjun waving beside our client kind words" src={arm} sizes={sizes} />
           </div>
         </div>
       </div>

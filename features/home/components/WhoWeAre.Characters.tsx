@@ -46,19 +46,19 @@ export function PresentingMeera({ activeStat, className, style, sizes }: PuppetP
         {/* pointing arm, pinned at the shoulder, behind the jacket */}
         <Joint part="arm-aim" pivot="49.28% 18.33%">
           <Joint part="arm" pivot="49.28% 18.33%">
-            <Layer src={meeraArm} sizes={sizes} />
+            <Layer alt="Meera telling our agency story at the whiteboard" src={meeraArm} sizes={sizes} />
           </Joint>
         </Joint>
-        <Layer src={meeraBody} sizes={sizes} />
+        <Layer alt="Meera telling our agency story at the whiteboard" src={meeraBody} sizes={sizes} />
         <Joint part="head" pivot="62.61% 14.4%">
-          <Layer src={meeraHead} sizes={sizes} />
+          <Layer alt="Meera telling our agency story at the whiteboard" src={meeraHead} sizes={sizes} />
           {/* her mouth shapes over her open smile, one at a time as she talks (closed when she isn't) */}
-          <Layer src={mouthClosed} sizes={sizes} part="mouth-closed" />
-          <Layer src={mouthParted} sizes={sizes} part="mouth-parted" hidden />
-          <Layer src={mouthHalf} sizes={sizes} part="mouth-half" hidden />
-          <Layer src={mouthWide} sizes={sizes} part="mouth-wide" hidden />
-          <Layer src={mouthRound} sizes={sizes} part="mouth-round" hidden />
-          <Layer src={meeraEyesOpen} sizes={sizes} part="eyes" />
+          <Layer alt="Meera telling our agency story at the whiteboard" src={mouthClosed} sizes={sizes} part="mouth-closed" />
+          <Layer alt="Meera telling our agency story at the whiteboard" src={mouthParted} sizes={sizes} part="mouth-parted" hidden />
+          <Layer alt="Meera telling our agency story at the whiteboard" src={mouthHalf} sizes={sizes} part="mouth-half" hidden />
+          <Layer alt="Meera telling our agency story at the whiteboard" src={mouthWide} sizes={sizes} part="mouth-wide" hidden />
+          <Layer alt="Meera telling our agency story at the whiteboard" src={mouthRound} sizes={sizes} part="mouth-round" hidden />
+          <Layer alt="Meera telling our agency story at the whiteboard" src={meeraEyesOpen} sizes={sizes} part="eyes" />
         </Joint>
       </Joint>
     </div>
@@ -73,18 +73,18 @@ export function CheeringMan({ className, style, sizes }: PuppetProps) {
       <Joint part="figure" pivot="51.58% 99.5%">
         {/* legs and arms sit behind the jacket, pinned at hips and shoulders */}
         <Joint part="legs" pivot="50% 49.01%">
-          <Layer src={manLegs} sizes={sizes} />
+          <Layer alt="Colleague at the who we are whiteboard" src={manLegs} sizes={sizes} />
         </Joint>
         <Joint part="arm-left" pivot="28.48% 24.17%">
-          <Layer src={manArmLeft} sizes={sizes} />
+          <Layer alt="Colleague at the who we are whiteboard" src={manArmLeft} sizes={sizes} />
         </Joint>
         <Joint part="arm-right" pivot="71.52% 26.66%">
-          <Layer src={manArmRight} sizes={sizes} />
+          <Layer alt="Colleague at the who we are whiteboard" src={manArmRight} sizes={sizes} />
         </Joint>
-        <Layer src={manBody} sizes={sizes} />
+        <Layer alt="Colleague at the who we are whiteboard" src={manBody} sizes={sizes} />
         <Joint part="head" pivot="53.16% 20.03%">
-          <Layer src={manHead} sizes={sizes} />
-          <Layer src={manEyesOpen} sizes={sizes} part="eyes" />
+          <Layer alt="Colleague at the who we are whiteboard" src={manHead} sizes={sizes} />
+          <Layer alt="Colleague at the who we are whiteboard" src={manEyesOpen} sizes={sizes} part="eyes" />
         </Joint>
       </Joint>
     </div>

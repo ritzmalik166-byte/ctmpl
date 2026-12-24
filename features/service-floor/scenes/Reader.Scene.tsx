@@ -578,7 +578,7 @@ function ReaderScene({ alt }: { alt: string }) {
   const shadow = `url(#${id("lift")})`;
 
   return (
-    <div ref={ref} role="img" aria-label={alt} className="absolute inset-0">
+    <div ref={ref} role="img" aria-label={alt} title={alt} className="absolute inset-0">
       <svg aria-hidden="true" viewBox={VIEW} preserveAspectRatio="xMidYMid meet" overflow="visible" className="absolute inset-0 size-full overflow-visible">
         <defs>
           <filter id={id("lift")} x="-10%" y="-20%" width="120%" height="150%">

@@ -26,12 +26,12 @@ export function NehaPuppet({ stampSignal }: { stampSignal: number }) {
       {/* the stamping lean, from her feet */}
       <div ref={pressRef} className="relative aspect-[1024/1536] w-full" style={{ transformOrigin: "46.9% 99.5%" }}>
         <div data-part="neha" className="absolute inset-0" style={{ transformOrigin: "46.9% 99.5%" }}>
-          <Layer src={nehaBody} sizes={sizes} />
+          <Layer alt="Neha at the filing room desk of the creative playground" src={nehaBody} sizes={sizes} />
           <div data-part="head" className="absolute inset-0" style={{ transformOrigin: "51.8% 17.6%" }}>
-            <Layer src={nehaHead} sizes={sizes} />
-            <Layer src={nehaSmile} sizes={sizes} part="smile" hidden />
-            <Layer src={nehaBrows} sizes={sizes} part="brows" hidden />
-            <Layer src={nehaEyesShut} sizes={sizes} part="eyes" hidden />
+            <Layer alt="Neha at the filing room desk of the creative playground" src={nehaHead} sizes={sizes} />
+            <Layer alt="Neha at the filing room desk of the creative playground" src={nehaSmile} sizes={sizes} part="smile" hidden />
+            <Layer alt="Neha at the filing room desk of the creative playground" src={nehaBrows} sizes={sizes} part="brows" hidden />
+            <Layer alt="Neha at the filing room desk of the creative playground" src={nehaEyesShut} sizes={sizes} part="eyes" hidden />
           </div>
         </div>
       </div>

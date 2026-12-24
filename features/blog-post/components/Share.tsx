@@ -71,7 +71,7 @@ export function ShareButtons({ url, title, slug, variant }: { url: string; title
       {NETWORKS.map(({ key, label, icon: Icon, tint, href }) => (
         <li key={key} data-share-item>
           <a
-            href={href(url, title)}
+            href={href(url, title)} title={`Share on ${label}`}
             target={key === "email" ? undefined : "_blank"}
             rel="noopener noreferrer"
             onClick={() => countShare(slug, key)}

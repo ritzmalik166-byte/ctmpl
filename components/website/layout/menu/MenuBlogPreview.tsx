@@ -136,7 +136,7 @@ export function MenuBlogPreview({ onNavigate, blogs, frame }: { onNavigate: () =
             <div data-bp="img" className="absolute inset-0">
               <Image
                 src={blog.image}
-                alt=""
+                alt={menuBlogTitle(blog.title)} title={menuBlogTitle(blog.title)} aria-hidden="true"
                 fill
                 sizes="190px"
                 className="object-contain"
@@ -161,7 +161,7 @@ export function MenuBlogPreview({ onNavigate, blogs, frame }: { onNavigate: () =
         </p>
         <div data-bp="line" className="mt-[10px] flex items-center justify-between border-t border-dashed border-[rgba(90,60,30,0.3)] pt-[8px]">
           <Link
-            href={blog.href}
+            href={blog.href} title={blogPreviewCta}
             onClick={onNavigate}
             tabIndex={active === null ? -1 : undefined}
             className="group/cta inline-flex items-center gap-[5px] font-inter text-[10.5px] font-bold whitespace-nowrap text-[#2b2825] transition-colors hover:text-[#d16a42]"

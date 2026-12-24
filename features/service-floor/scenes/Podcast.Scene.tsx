@@ -699,7 +699,7 @@ function PodcastScene({ alt }: { alt: string }) {
     <div
       ref={ref}
       role="img"
-      aria-label={alt}
+      aria-label={alt} title={alt}
       className="relative w-full touch-manipulation @container"
       style={{ aspectRatio: `${STAGE.w} / ${STAGE.h}` }}
     >

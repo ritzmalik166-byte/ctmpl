@@ -64,7 +64,7 @@ function FindUsSocial() {
         {PLATFORMS.map((p, i) => (
           <li key={p.label}>
             <a
-              href={p.href}
+              href={p.href} title={p.label}
               target="_blank"
               rel="noopener noreferrer"
               onPointerEnter={(e) => e.pointerType === "mouse" && canHover() && setActive(i)}
@@ -132,7 +132,7 @@ function FindUsSocial() {
                         transitionDelay: on ? "0.9s" : "0s",
                       }}
                     >
-                      <Image src={page} alt="" width={SCREEN.w} height={Math.round(height)} unoptimized className="block h-auto w-full" />
+                      <Image src={page} alt={`Creative Thinks Media on ${p.label}`} title={`Creative Thinks Media on ${p.label}`} width={SCREEN.w} height={Math.round(height)} unoptimized className="block h-auto w-full" />
                     </div>
                   </div>
                 );

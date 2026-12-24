@@ -25,7 +25,7 @@ function HeroSection() {
                 <Fragment key={crumb.href}>
                   {index > 0 && <li aria-hidden="true">{"  /  "}</li>}
                   <li>
-                    <Link href={crumb.href} aria-current={index === breadcrumb.length - 1 ? "page" : undefined} className="hover:underline">
+                    <Link href={crumb.href} title={crumb.label} aria-current={index === breadcrumb.length - 1 ? "page" : undefined} className="hover:underline">
                       {crumb.label}
                     </Link>
                   </li>
@@ -48,13 +48,13 @@ function HeroSection() {
               {text}
             </p>
           ))}
-          <p className="mt-4 max-w-[calc(560px*var(--hs))] font-inter text-base leading-[26px] font-medium tracking-[-0.2px] text-ink-warm sm:text-lg sm:leading-[28.5px]">
+          <p className="mt-4 max-w-[calc(560px*var(--hs))] font-inter text-base leading-[26px] tracking-[-0.2px] text-stone sm:text-lg sm:leading-[28.5px]">
             {belief}
           </p>
 
           <div className="mt-[34px] flex flex-col gap-3.5 sm:flex-row">
             {actions.map((action) => (
-              <ButtonLink key={action.label} href={action.href} variant={action.variant} style={{ "--w": `${action.width}px` } as CSSProperties} className="max-sm:w-full sm:w-(--w)">
+              <ButtonLink key={action.label} href={action.href} title={action.label} variant={action.variant} style={{ "--w": `${action.width}px` } as CSSProperties} className="max-sm:w-full sm:w-(--w)">
                 {action.label}
               </ButtonLink>
             ))}

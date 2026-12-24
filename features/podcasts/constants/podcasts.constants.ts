@@ -1,15 +1,25 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import type { PageHeroProps } from "@/components/website/shared/PageHero";
 import type { PaperColor, PinColor } from "@/features/about/components/Paper";
 import heroScene from "@/public/images/website/podcasts/hero-scene.webp";
 
 /** Podcasts (Figma "Podcasts · Desktop", 316:2536): the recording room, the episodes and what the show covers. */
 
-export const podcastsMetadata: Metadata = {
-  title: "CTM Podcasts | Branding and Advertising, On Air | Creative Thinks Media",
+export const podcastsMetadata: Metadata = pageMetadata({
+  path: "/podcasts",
+  title: "Download Free Podcast For Radio Advertising - CTM",
   description:
-    "The CTM podcast: a Creative Thinks Media initiative to engage and educate people about branding and advertising, from newspapers and FM radio to design and digital.",
-};
+    "Download Free Podcast For Radio - Learn everything you need to get started with podcast advertising, including, radio Jingle - CTM",
+  keywords: [
+    "free podcast download",
+    "radio advertising podcast",
+    "podcast for radio",
+    "podcast advertising",
+    "radio jingle",
+    "CTM podcasts",
+  ],
+});
 
 export const podcastsHero: PageHeroProps = {
   crumb: "Podcasts",
@@ -45,7 +55,7 @@ export const aboutPodcast = {
   note: "Podcast = iPod + Broadcast.\nNow you know.",
 } as const;
 
-/** 03 · Episodes. The audio files are not in the design yet: Play / Download point at `audio` once added. */
+/** 03 · Episodes. Play opens the episode on YouTube (`watch`, the old site's links); the audio files aren't here yet: Download points at `audio` once added. */
 export const episodes = {
   eyebrow: "Episodes",
   headline: { before: "Press ", highlight: "play", after: "." },
@@ -59,6 +69,7 @@ export const episodes = {
       summary:
         "People often believe radio advertising is moving towards obsolescence because of digital media and the internet. Reports suggest it is still one of the best forms of advertising, effective in any media plan, and its advantages keep it popular with advertisers.",
       length: "12:40",
+      watch: "https://youtu.be/-cfDmTtNJPk",
       audio: "#",
       rotate: 0.5,
       tape: 2,
@@ -69,6 +80,7 @@ export const episodes = {
       summary:
         "An advertising agency takes over your company’s marketing process and runs it for you. You approve the work they send and they take care of the rest. Here are the main reasons to hand your branding to an agency.",
       length: "09:15",
+      watch: "https://youtu.be/F1t40ODePsw",
       audio: "#",
       rotate: -0.5,
       tape: -2,

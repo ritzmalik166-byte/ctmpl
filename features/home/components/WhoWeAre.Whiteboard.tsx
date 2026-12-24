@@ -47,10 +47,10 @@ function Magnets({ active, onActivate, className, style }: ActiveStat & { classN
                 className="pointer-events-none absolute inset-[-45%] scale-75 rounded-full opacity-0 blur-[0.35em] transition-[opacity,scale] duration-500 group-data-lit:scale-100 group-data-lit:opacity-80 group-data-lit:animate-[magnet-light-on_0.5s_ease-out_forwards] motion-reduce:animate-none motion-reduce:transition-none"
                 style={{ background: `radial-gradient(circle, ${magnet.glow} 0%, transparent 68%)` }}
               />
-              <Image src={magnet.shadow} alt="" unoptimized className="absolute top-[3.509%] left-[-3.571%] h-[107.018%] w-[112.5%] max-w-none transition-[translate,opacity] duration-300 group-data-lit:translate-y-[0.12em] group-data-lit:opacity-80" />
+              <Image src={magnet.shadow} alt={`Shadow of the ${magnet.label} magnet`} title={`Shadow of the ${magnet.label} magnet`} aria-hidden="true" unoptimized className="absolute top-[3.509%] left-[-3.571%] h-[107.018%] w-[112.5%] max-w-none transition-[translate,opacity] duration-300 group-data-lit:translate-y-[0.12em] group-data-lit:opacity-80" />
               {/* face + label lift a little off the board when lit */}
               <span className="absolute inset-0 transition-[translate,filter] duration-300 group-data-lit:-translate-y-[0.14em] group-data-lit:brightness-115 motion-reduce:transition-none">
-                <Image src={magnet.face} alt="" unoptimized className="absolute top-0 left-0 h-[91.228%] w-[98.214%] max-w-none" />
+                <Image src={magnet.face} alt={`${magnet.label[0].toUpperCase()}${magnet.label.slice(1)} magnet on the whiteboard`} title={`${magnet.label[0].toUpperCase()}${magnet.label.slice(1)} magnet on the whiteboard`} aria-hidden="true" unoptimized className="absolute top-0 left-0 h-[91.228%] w-[98.214%] max-w-none" />
                 {/* glossy highlight, like light catching the magnet */}
                 <span
                   aria-hidden="true"
@@ -171,7 +171,7 @@ function BoardStory({ active, className, style }: { active: number; className?: 
 }
 
 /** Zig-zag placement on phones, echoing the two columns of the desktop board. */
-const listStatAlign = ["self-start ml-4", "self-end mr-6", "self-start ml-10", "self-end mr-2"];
+const listStatAlign = ["self-start ml-4", "self-end mr-6", "self-start ml-4", "self-end mr-2"];
 
 /** Which stat is active on a board: shared by its stats (marker circle) and magnets (light). */
 function useActiveStat(): ActiveStat {
@@ -222,7 +222,7 @@ export function WhiteboardScene() {
   return (
     <div ref={reveal} className="relative hidden aspect-[1200/732] w-full md:block lg:aspect-[1440/732]">
       <div className="@container absolute inset-y-0 left-[-8.333%] w-[120%] lg:left-0 lg:w-full">
-        <Image data-reveal="room" src={whiteboardRoom} alt="" fill sizes="(min-width: 1024px) 100vw, 120vw" className="object-cover" />
+        <Image data-reveal="room" src={whiteboardRoom} alt="Office whiteboard with our agency story" title="Office whiteboard with our agency story" aria-hidden="true" fill sizes="(min-width: 1024px) 100vw, 120vw" className="object-cover" />
 
         <Magnets {...activeStat} className="absolute text-[1.181cqw]" style={boardLayout.magnets} />
         <BoardTitle className="absolute text-[2.2cqw]" style={boardLayout.title} />
@@ -264,7 +264,7 @@ export function WhiteboardMobile() {
       className="relative bg-size-[100%_auto] bg-repeat-y md:hidden"
       style={{ backgroundImage: `url(${roomWallTile.src})` }}
     >
-      <Image src={roomFloorCorner} alt="" sizes="100vw" className="absolute bottom-0 left-0 h-auto w-full" />
+      <Image src={roomFloorCorner} alt="Floor of the whiteboard room" title="Floor of the whiteboard room" aria-hidden="true" sizes="100vw" className="absolute bottom-0 left-0 h-auto w-full" />
 
       {/* (no characters on phones: just the board, with a strip of floor under it, % of width like the floor art) */}
       <div className="relative px-(--gutter) pt-10 pb-[24%]">

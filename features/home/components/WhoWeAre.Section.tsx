@@ -11,7 +11,7 @@ import paperWall from "@/public/images/website/home/who-we-are/paper-wall.jpg";
 function WhoWeAreSection() {
   return (
     <section id="who-we-are" className="relative isolate overflow-hidden">
-      <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover object-top" />
+      <Image src={paperWall} alt="Paper wall behind who we are" title="Paper wall behind who we are" aria-hidden="true" fill sizes="100vw" className="-z-10 object-cover object-top" />
 
       <Container className="relative pt-14 pb-14 md:pt-16 md:pb-16 xl:pt-[60px] xl:pb-0">
         <WhoWeAreHeader />

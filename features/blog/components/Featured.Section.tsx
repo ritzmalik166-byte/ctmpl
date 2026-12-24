@@ -152,7 +152,7 @@ function FeaturedSection({ post }: { post: BlogPost }) {
           </span>
           <div className="relative rounded-md bg-index-card p-3 shadow-[0_2px_6px_rgb(61_41_20/0.15)]">
             <div data-ft="photo" className="relative aspect-[2/1] overflow-hidden rounded-sm bg-index-card">
-              <Image data-ft="img" src={post.cover} alt="" fill sizes="(min-width: 1024px) 680px, 90vw" className="object-contain" />
+              <Image data-ft="img" src={post.cover} alt={post.title} title={post.title} aria-hidden="true" fill sizes="(min-width: 1024px) 680px, 90vw" className="object-contain" />
             </div>
             <p className="mt-3 flex items-center justify-between font-typewriter text-[11px] font-bold tracking-[1.2px] text-stone uppercase">
               <span>{post.date}</span>
@@ -194,7 +194,7 @@ function FeaturedSection({ post }: { post: BlogPost }) {
             {post.author}
           </p>
           <div data-ft="action" className="mt-7">
-            <ButtonLink href={post.href} variant="gradient" className="max-sm:w-full sm:w-[200px]">
+            <ButtonLink href={post.href} title="Read the note" variant="gradient" className="max-sm:w-full sm:w-[200px]">
               Read the note →
             </ButtonLink>
           </div>

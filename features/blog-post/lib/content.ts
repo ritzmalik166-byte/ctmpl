@@ -29,6 +29,38 @@ const slugifyHeading = (text: string) =>
     .replace(/^-+|-+$/g, "")
     .slice(0, 60) || "section";
 
+const escapeAttr = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** An attribute's text, decoded ("" when it's missing or empty). */
+const readAttr = (attrs: string, name: string) => {
+  const found = attrs.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i"));
+  return htmlToText(found?.[1] ?? found?.[2] ?? "");
+};
+
+/** The attributes with `name` set to `value` (replacing an empty one). */
+const setAttr = (attrs: string, name: string, value: string) =>
+  ` ${name}="${escapeAttr(value)}"${attrs.replace(new RegExp(`\\s${name}(?:\\s*=\\s*(?:"[^"]*"|'[^']*'))?(?=[\\s/]|$)`, "i"), "")}`;
+
+const ATTRS = `((?:"[^"]*"|'[^']*'|[^'">])*)`;
+
+/**
+ * Gives the story's pictures an alt and a title, and its links a title (their
+ * own words), where the editor left them out. A picture without either is named after the post.
+ */
+export function withTitles(html: string, postTitle: string) {
+  return html
+    .replace(new RegExp(`<img(?=[\\s/>])${ATTRS}>`, "gi"), (_, attrs: string) => {
+      const alt = readAttr(attrs, "alt") || readAttr(attrs, "title") || postTitle;
+      const title = readAttr(attrs, "title") || alt;
+      return `<img${setAttr(setAttr(attrs, "title", title), "alt", alt)}>`;
+    })
+    .replace(new RegExp(`<a(?=[\\s>])${ATTRS}>([\\s\\S]*?)</a>`, "gi"), (match, attrs: string, inner: string) => {
+      if (readAttr(attrs, "title")) return match;
+      const title = htmlToText(inner) || readAttr(inner, "alt");
+      return title ? `<a${setAttr(attrs, "title", title)}>${inner}</a>` : match;
+    });
+}
+
 /**
  * Gives every h2 and h3 in the story an id (keeping one the editor set) and
  * lists them for "On this page". Ids are unique within the story.

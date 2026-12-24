@@ -77,7 +77,7 @@ function CasePage({ index, open = false, sizer = false }: { index: number; open?
         <p className="mt-2 font-inter text-[13.5px] leading-[1.55] break-words text-stone">{file.brief}</p>
         {/* APPROVED, stamped at the foot of the page (clear of the text) */}
         <div data-book={sizer ? undefined : "stamp"} className="pointer-events-none relative mt-4 aspect-[214/88] w-[42%] max-w-[150px] -rotate-6 self-end">
-          {!sizer && <Image src={stampApproved} alt="Approved" fill sizes="150px" className="pointer-events-none" />}
+          {!sizer && <Image src={stampApproved} alt="Approved" title="Approved" fill sizes="150px" className="pointer-events-none" />}
         </div>
         </div>
       </div>

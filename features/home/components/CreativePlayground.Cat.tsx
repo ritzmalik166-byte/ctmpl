@@ -23,13 +23,13 @@ export function PlaygroundCat({ active }: { active: number }) {
       <div data-ball className="absolute top-0 left-0 opacity-0" style={{ width: BALL, height: BALL }}>
         <span className="absolute -bottom-[3px] left-[10%] h-[7px] w-[80%] rounded-[50%] bg-[radial-gradient(closest-side,rgba(60,40,20,0.3),transparent)]" />
         <div data-spin className="absolute inset-0">
-          <Image src={paperBall} alt="" fill sizes="40px" className="select-none" />
+          <Image src={paperBall} alt="Crumpled paper ball in the creative playground" title="Crumpled paper ball in the creative playground" fill sizes="40px" className="select-none" />
         </div>
       </div>
 
       {/* the paper plane it chases (placed by its centre; its nose follows the flight) */}
       <div data-cat-plane className="absolute top-0 left-0 w-[46px] opacity-0">
-        <Image src={paperPlane} alt="" unoptimized className="h-auto w-full rotate-[40deg] drop-shadow-[0_3px_3px_rgba(60,40,20,0.25)]" />
+        <Image src={paperPlane} alt="Paper plane in the creative playground" title="Paper plane in the creative playground" unoptimized className="h-auto w-full rotate-[40deg] drop-shadow-[0_3px_3px_rgba(60,40,20,0.25)]" />
       </div>
     </div>
   );

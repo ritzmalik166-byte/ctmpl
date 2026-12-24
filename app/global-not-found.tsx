@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/website/layout/Navbar";
 import Footer from "@/components/website/layout/Footer";
 import SmoothScroll from "@/components/website/layout/SmoothScroll";
-import { fontVariables } from "@/config/fonts";
+import { websiteFontVariables } from "@/config/fonts";
 import { NotFoundSection } from "@/features/not-found/NotFound.Section";
 import "./(website)/globals.css";
 
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
  */
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${fontVariables} h-full antialiased`}>
+    <html lang="en" className={`${websiteFontVariables} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <SmoothScroll />
         <Navbar />

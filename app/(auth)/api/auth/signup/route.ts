@@ -10,6 +10,7 @@ import { User } from "@/database/schema/User.Schema";
 import { PendingSignup } from "@/database/schema/PendingSignup.Schema";
 import { generateOtp, hashOtp, otpExpiryDate, OTP_RESEND_COOLDOWN_MS } from "@/lib/auth/otp";
 import { maskEmail, normalizeEmail, normalizeNumber, validateName, validatePassword } from "@/lib/auth/validators";
+import { checkEmail } from "@/lib/validation/email";
 import { sendEmailOtp } from "@/lib/services/mailer";
 import { fail, ok, readJson, serverError } from "@/lib/http";
 
@@ -28,6 +29,8 @@ export async function POST(req: Request) {
 
         if (!name) return fail("Please enter a valid name (2–100 characters)");
         if (!email) return fail("Please enter a valid email address");
+        const emailError = checkEmail(email, true);
+        if (emailError) return fail(emailError);
         if (!number) return fail("Please enter a valid 10-digit mobile number");
         if (passwordError) return fail(passwordError);
 

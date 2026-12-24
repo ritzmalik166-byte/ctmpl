@@ -521,7 +521,7 @@ export function FooterHoverNote({ board }: { board: RefObject<HTMLDivElement | n
               <div className="pointer-events-auto mt-[14px] flex items-start gap-[14px]">
                 <figure data-pop className="relative w-[205px] shrink-0 -rotate-2 bg-white p-[7px] pb-[26px] shadow-[0_2px_6px_rgba(60,40,20,0.3)]">
                   <span className="absolute -top-[9px] left-1/2 z-10 h-[18px] w-[64px] -translate-x-1/2 rotate-2 bg-[rgba(232,214,170,0.85)]" />
-                  <Image src={officePhoto} alt="" sizes="205px" className="block aspect-[4/3] h-auto w-full object-cover" />
+                  <Image src={officePhoto} alt="Creative Thinks Media office in Noida" title="Creative Thinks Media office in Noida" sizes="205px" className="block aspect-[4/3] h-auto w-full object-cover" />
                   <figcaption className="absolute inset-x-0 bottom-[5px] text-center font-inter text-[12px] leading-none font-medium text-[#4a3c30]">{visit.photoCaption}</figcaption>
                 </figure>
                 <div data-pop className="relative h-[178px] flex-1 rotate-1 bg-white p-[5px] shadow-[0_2px_6px_rgba(60,40,20,0.3)]">

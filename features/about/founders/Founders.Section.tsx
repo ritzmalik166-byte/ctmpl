@@ -151,7 +151,7 @@ function Story({ founder, side }: { founder: Leader; side: "left" | "right" }) {
           <div className="relative aspect-[4/3] overflow-hidden bg-[#ddd5c6]">
             <Image
               src={founder.photo}
-              alt={founder.alt}
+              alt={founder.alt} title={founder.alt}
               fill
               sizes="(min-width: 1024px) 520px, 90vw"
               placeholder="blur"
@@ -164,7 +164,7 @@ function Story({ founder, side }: { founder: Leader; side: "left" | "right" }) {
             {/* the print developing (animated away on entrance) */}
             <span aria-hidden="true" data-fd-develop="" className="absolute inset-0 bg-[#f8f3e7] opacity-0" />
           </div>
-          <figcaption className="absolute right-2.5 bottom-2.5 left-2.5 truncate font-typewriter text-[10px] font-bold tracking-[0.8px] text-[#4a4239] uppercase sm:bottom-3 sm:text-[11px]">
+          <figcaption className="absolute right-2.5 bottom-2.5 left-2.5 truncate font-typewriter text-[10px] font-bold tracking-[0.2px] sm:tracking-[0.8px] text-[#4a4239] uppercase sm:bottom-3 sm:text-[11px]">
             {founder.caption}
           </figcaption>
         </div>
@@ -230,7 +230,7 @@ function Desk({ leader }: { leader: Leader }) {
             <div className="relative aspect-square overflow-hidden bg-[#ddd5c6]">
               <Image
                 src={leader.photo}
-                alt={leader.alt}
+                alt={leader.alt} title={leader.alt}
                 fill
                 sizes="210px"
                 placeholder="blur"
@@ -309,7 +309,7 @@ function Circled({ text, phrase }: { text: string; phrase: string }): ReactNode 
       {text.slice(0, at)}
       <span className="relative whitespace-nowrap">
         {phrase}
-        <svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute -top-1.5 -left-1 h-[calc(100%+12px)] w-[calc(100%+8px)] overflow-visible">
+        <svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute overflow-visible" style={{ top: -6, left: -6, width: "calc(100% + 12px)", height: "calc(100% + 12px)" }}>
           <path
             data-fd-ring=""
             pathLength={1}

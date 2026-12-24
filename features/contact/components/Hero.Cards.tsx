@@ -66,7 +66,7 @@ function CallCard() {
             Connected · 00:03
           </span>
         </div>
-        <a data-call-number href={`tel:${numbers[0].dial}`} tabIndex={-1} className={cn("mt-1 block h-[30px] text-center text-[23px] leading-[30px] font-bold tracking-[0.5px] tabular-nums", ink)}>
+        <a data-call-number href={`tel:${numbers[0].dial}`} title={numbers[0].label} tabIndex={-1} className={cn("mt-1 block h-[30px] text-center text-[23px] leading-[30px] font-bold tracking-[0.5px] tabular-nums", ink)}>
           {numbers[0].label}
         </a>
         <div className="mt-1.5 grid grid-cols-3 gap-x-2 gap-y-[5px] px-5">
@@ -85,7 +85,7 @@ function CallCard() {
               <PhoneIcon className="size-[18px]" />
             </span>
           </span>
-          <a href={`tel:${numbers[1].dial}`} tabIndex={-1} className="text-right text-[10.5px] leading-[14px] font-semibold text-[#8a7a66]">
+          <a href={`tel:${numbers[1].dial}`} title={`or call ${numbers[1].label}`} tabIndex={-1} className="text-right text-[10.5px] leading-[14px] font-semibold text-[#8a7a66]">
             or call
             <br />
             <span className={cn("text-[12px] font-bold", ink)}>{numbers[1].label}</span>
@@ -137,7 +137,7 @@ function EmailCard() {
           </span>
           <a
             data-mail-send
-            href={href}
+            href={href} title="Send"
             tabIndex={-1}
             className="relative flex h-[32px] items-center gap-1.5 rounded-full bg-linear-to-r from-[#d9483b] to-[#c2603e] px-4 text-[12px] font-bold text-white shadow-[0_4px_10px_rgb(194_96_62/0.35)]"
           >
@@ -218,7 +218,7 @@ function VisitCard() {
           </div>
           <a
             data-directions
-            href={href}
+            href={href} title={eta}
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={-1}
@@ -252,7 +252,7 @@ function FollowCard() {
               <span className="flex-1 text-[12px] font-semibold text-[#4a4036]">{s.label}</span>
               <a
                 data-follow-btn
-                href={s.href}
+                href={s.href} title={`Follow us on ${s.label}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 tabIndex={-1}

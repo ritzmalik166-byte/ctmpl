@@ -1,13 +1,25 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import type { PaperColor } from "@/features/about/components/Paper";
 
 /** Careers (Figma "Careers · Desktop", 316:1732): the welcome, the open desks and the application slip. */
 
-export const careersMetadata: Metadata = {
-  title: "Careers | Join Creative Thinks Media, Noida",
+export const careersMetadata: Metadata = pageMetadata({
+  path: "/careers",
+  title: "Careers at CTM | SEO & Social Media Marketing Jobs in Noida",
   description:
-    "Think big, achieve big: open positions in sales and creative at Creative Thinks Media, Corporate Park, Sector 142, Noida. Apply now or drop your CV at reception.",
-};
+    "Careers at CTM - Work with the Best SEO company in India. Check out our current SEO, marketing, Sales, SMO jobs in India.",
+  keywords: [
+    "careers at CTM",
+    "SEO jobs in Noida",
+    "social media marketing jobs in Noida",
+    "marketing jobs in Noida",
+    "sales jobs",
+    "SMO jobs in India",
+    "SEO company in India",
+    "Creative Thinks Media careers",
+  ],
+});
 
 export const careersHero = {
   crumb: "Careers",

@@ -16,7 +16,7 @@ import { ReadingProgress } from "../components/ReadingProgress";
 import { ShareButtons } from "../components/Share";
 import { CallCard, FollowCard } from "../components/Sidebar.Cards";
 import { Toc } from "../components/Toc";
-import { formatPostDate, readMinutes, siteOrigin, withHeadingIds } from "../lib/content";
+import { formatPostDate, readMinutes, siteOrigin, withHeadingIds, withTitles } from "../lib/content";
 import { getPost, getRelated } from "../lib/posts";
 import type { PostCard } from "../types";
 
@@ -62,7 +62,7 @@ export async function BlogPostPage({ slug }: { slug: string }) {
   if (!post) notFound();
 
   const related = await getRelated(post);
-  const { html, toc } = withHeadingIds(post.content);
+  const { html, toc } = withHeadingIds(withTitles(post.content, post.title));
   const minutes = readMinutes(post.content);
   const url = `${siteOrigin()}/${post.slug}`;
   const crumbs = [
@@ -87,7 +87,7 @@ export async function BlogPostPage({ slug }: { slug: string }) {
                   <Fragment key={c.label}>
                     {i > 0 && <li aria-hidden="true">/</li>}
                     <li>
-                      <Link href={c.href} className="hover:underline">
+                      <Link href={c.href} title={c.label} className="hover:underline">
                         {c.label}
                       </Link>
                     </li>
@@ -139,7 +139,7 @@ export async function BlogPostPage({ slug }: { slug: string }) {
             <div aria-hidden="true" className="absolute inset-0 translate-x-3.5 translate-y-4 rotate-2 rounded-[10px] bg-[#e2cfb2]" />
             <figure data-hero-cover className="relative rotate-[-1.5deg] rounded-[10px] bg-white p-3 pb-12 shadow-[0_18px_40px_rgb(61_41_20/0.22)] sm:p-3.5 sm:pb-14">
               {/* eslint-disable-next-line @next/next/no-img-element -- covers may be uploads or any https URL */}
-              <img src={post.image} alt={post.title} width={1200} height={600} fetchPriority="high" className="aspect-[2/1] w-full rounded-[4px] bg-white object-contain" />
+              <img src={post.image} alt={post.title} title={post.title} width={1200} height={600} fetchPriority="high" className="aspect-[2/1] w-full rounded-[4px] bg-white object-contain" />
               <figcaption className="absolute right-4 bottom-3.5 left-4 flex items-center justify-between font-typewriter text-[11px] font-bold tracking-[1.2px] text-stone uppercase sm:bottom-4.5">
                 <span>Fig. 01 · {post.category?.name ?? "Agency notes"}</span>
                 <span className="font-serif-italic text-[17px] tracking-normal text-terracotta-deep normal-case">CTM</span>
@@ -216,7 +216,7 @@ export async function BlogPostPage({ slug }: { slug: string }) {
                 <p className="mt-0.5 text-[19px] leading-6 font-bold text-ink-warm">Creative Thinks Media, Noida</p>
                 <p className="mt-2 font-inter text-[14.5px] leading-[23px] text-stone">
                   Seven floors of print, radio, production, web, artist management, digital and creative work. We write about what we learn on the job.{" "}
-                  <Link href="/services" className="font-semibold text-terracotta-deep underline decoration-2 underline-offset-4 hover:text-brand-red">
+                  <Link href="/services" title="Visit our floors" className="font-semibold text-terracotta-deep underline decoration-2 underline-offset-4 hover:text-brand-red">
                     Visit our floors
                   </Link>
                 </p>
@@ -256,7 +256,7 @@ export async function BlogPostPage({ slug }: { slug: string }) {
                   Keep <span className="text-brand-red">Reading</span>.
                 </h2>
               </div>
-              <Link href="/blog" className="group/all inline-flex items-center gap-2 border-b-2 border-terracotta-deep pb-1 font-inter text-[15px] font-bold text-terracotta-deep hover:text-brand-red">
+              <Link href="/blog" title="All notes" className="group/all inline-flex items-center gap-2 border-b-2 border-terracotta-deep pb-1 font-inter text-[15px] font-bold text-terracotta-deep hover:text-brand-red">
                 All notes
                 <IconArrow className="size-4 transition-transform duration-300 group-hover/all:translate-x-1" />
               </Link>
@@ -279,12 +279,12 @@ function RelatedCard({ card, index }: { card: PostCard; index: number }) {
   return (
     <li data-related-card className={cn("group/card relative", index === 2 && "sm:max-lg:hidden")}>
       <Link
-        href={card.href}
+        href={card.href} title={card.title}
         className="relative block h-full overflow-hidden rounded-[10px] bg-index-card shadow-[0_12px_28px_rgb(61_41_20/0.14)] outline-none transition-[translate,rotate,box-shadow] duration-400 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-2 hover:rotate-0 hover:shadow-[0_22px_40px_rgb(61_41_20/0.2)] focus-visible:ring-2 focus-visible:ring-brand-red"
       >
         <div className="relative overflow-hidden p-2.5 pb-0">
           {/* eslint-disable-next-line @next/next/no-img-element -- covers may be uploads or any https URL */}
-          <img src={card.image} alt="" loading="lazy" className="aspect-[2/1] w-full rounded-[5px] object-contain" />
+          <img src={card.image} alt={card.title} title={card.title} aria-hidden="true" loading="lazy" className="aspect-[2/1] w-full rounded-[5px] object-contain" />
         </div>
         <div className="px-5 pt-4 pb-6">
           <p className="flex items-center gap-2 font-typewriter text-[11px] font-bold tracking-[1.2px] text-terracotta-deep uppercase">

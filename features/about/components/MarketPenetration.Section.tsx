@@ -72,7 +72,7 @@ function MarketPenetrationSection() {
                       {"   ·   "}
                     </span>
                   )}
-                  <a href={phone.href} className="whitespace-nowrap hover:underline">
+                  <a href={phone.href} title={phone.text} className="whitespace-nowrap hover:underline">
                     {phone.text}
                   </a>
                 </Fragment>
@@ -80,7 +80,7 @@ function MarketPenetrationSection() {
             </p>
             <p className="mt-3 font-typewriter text-[11px] leading-[13px] font-bold tracking-[1.4px] uppercase" style={{ color: FOIL }}>{cta.emailLabel}</p>
             <p className="mt-1.5 font-inter text-[15.5px] leading-[25px] font-medium text-[#e7e1d2]">
-              <a href={cta.email.href} className="hover:underline">
+              <a href={cta.email.href} title={cta.email.text} className="hover:underline">
                 {cta.email.text}
               </a>
             </p>
@@ -89,7 +89,7 @@ function MarketPenetrationSection() {
               {cta.actions.map((action) => (
                 <ButtonLink
                   key={action.label}
-                  href={action.href}
+                  href={action.href} title={action.label}
                   variant={action.variant}
                   {...("external" in action ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   style={{ "--w": `${action.width}px` } as CSSProperties}

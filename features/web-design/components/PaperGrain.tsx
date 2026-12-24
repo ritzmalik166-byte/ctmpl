@@ -9,7 +9,7 @@ import paperWall from "@/public/images/website/about/paper-wall.png";
 function PaperGrain({ className }: { className?: string }) {
   return (
     <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0 opacity-45 mix-blend-multiply", className)}>
-      <Image src={paperWall} alt="" fill sizes="50vw" className="object-cover" />
+      <Image src={paperWall} alt="Paper texture" title="Paper texture" fill sizes="50vw" className="object-cover" />
     </div>
   );
 }

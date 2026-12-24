@@ -38,15 +38,15 @@ export function MobileBar({ heroId, formId }: { heroId: string; formId: string }
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <nav aria-label="Contact us" className="flex overflow-hidden rounded-[14px] bg-index-card shadow-[0_10px_30px_rgb(61_41_20/0.3)] ring-1 ring-[#e3d6c1]">
-        <a href={telHref} className={`${item} text-marker-navy`}>
+        <a href={telHref} title="Call" className={`${item} text-marker-navy`}>
           <IconPhone className="size-5" />
           Call
         </a>
-        <a href={siteConfig.contact.whatsappUrl} target="_blank" rel="noopener noreferrer" className={`${item} border-x border-dashed border-[#e3d6c1] text-[#1e9e52]`}>
+        <a href={siteConfig.contact.whatsappUrl} title="WhatsApp" target="_blank" rel="noopener noreferrer" className={`${item} border-x border-dashed border-[#e3d6c1] text-[#1e9e52]`}>
           <IconWhatsApp className="size-5" />
           WhatsApp
         </a>
-        <a href={`#${formId}`} className={`${item} bg-brand-red text-white`}>
+        <a href={`#${formId}`} title="Enquire" className={`${item} bg-brand-red text-white`}>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M4 20h4l11-11-4-4L4 16v4ZM13.5 6.5l4 4" />
           </svg>

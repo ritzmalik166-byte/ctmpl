@@ -21,7 +21,7 @@ export function StickyNotes() {
         <Image
           key={color}
           src={art[color]}
-          alt=""
+          alt={`${color[0].toUpperCase()}${color.slice(1)} sticky note on the testimonials notice board`} title={`${color[0].toUpperCase()}${color.slice(1)} sticky note on the testimonials notice board`} aria-hidden="true"
           data-part="note"
           sizes={`${Math.ceil(width)}px`}
           className="absolute max-w-none"

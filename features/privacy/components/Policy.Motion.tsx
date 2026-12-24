@@ -41,7 +41,10 @@ function PolicyMotion({ children, ...props }: ComponentPropsWithoutRef<"section"
 
         const all = <T extends Element = HTMLElement>(sel: string, scope: ParentNode = root) => Array.from(scope.querySelectorAll<T>(sel));
         const one = (sel: string, scope: ParentNode = root) => scope.querySelector<HTMLElement>(sel);
-        const once = (trigger: Element, start = "top 86%") => ({ trigger, start, once: true });
+        // Plays once (ScrollTrigger's default toggleActions). Not `once: true`: that makes a trigger delete itself as
+        // soon as it's passed, and on arriving by a link the page is still scrolled down while these are being set up,
+        // so they'd vanish from under ScrollTrigger's own refresh and crash the page.
+        const once = (trigger: Element, start = "top 86%") => ({ trigger, start });
         const splits: SplitText[] = [];
 
         /* the contents card */
@@ -91,11 +94,16 @@ function PolicyMotion({ children, ...props }: ComponentPropsWithoutRef<"section"
         });
 
         /* rows inside lists, terms and the routing slip: in one after another */
+        const shownRows = new Set<Element>();
         ScrollTrigger.batch(all("[data-pv-row]"), {
           start: "top 90%",
-          once: true,
-          onEnter: (rows) =>
-            gsap.fromTo(rows, { autoAlpha: 0, x: -18 }, { autoAlpha: 1, x: 0, duration: 0.55, stagger: 0.08, ease: "power3.out", clearProps: "transform,translate,rotate,scale,opacity,visibility" }),
+          onEnter: (entered) => {
+            // each row only the first time (see `once` above)
+            const rows = entered.filter((row) => !shownRows.has(row));
+            if (!rows.length) return;
+            rows.forEach((row) => shownRows.add(row));
+            gsap.fromTo(rows, { autoAlpha: 0, x: -18 }, { autoAlpha: 1, x: 0, duration: 0.55, stagger: 0.08, ease: "power3.out", clearProps: "transform,translate,rotate,scale,opacity,visibility" });
+          },
         });
         gsap.set(all("[data-pv-row]"), { autoAlpha: 0 });
 
