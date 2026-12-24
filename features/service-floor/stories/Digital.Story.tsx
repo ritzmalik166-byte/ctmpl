@@ -13,30 +13,29 @@ import PaperGrain from "@/features/web-design/components/PaperGrain";
 import { afterIntro } from "@/lib/helpers/afterIntro";
 import { cn } from "@/lib/utils/cn";
 import { headerParts, revealHeader, settleHeader } from "../animations/header";
-import { FLOOR_H2_TYPE, FLOOR_LEAD_TYPE, TABLET_LONE_CARD } from "../constants/type";
+import { FLOOR_H2_TYPE, TABLET_LONE_CARD } from "../constants/type";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 /* ------------------------------------------------------------------ content */
 
 export const digitalStory = {
-  eyebrow: "How a lead finds you",
-  headline: { before: "From a search to a ", highlight: "signed lead", after: "." } satisfies Headline,
-  lead: "Every month runs through the same paper machine: we find what people search for, meet them with the right content and ads, and turn the clicks into leads you can call.",
+  eyebrow: "Our process",
+  headline: { before: "From strategy to ", highlight: "measurable results", after: "." } satisfies Headline,
   steps: [
-    { number: "01", title: "Research & keywords", tag: "Week 1", text: "We listen first: what your buyers type into Google, ask on Instagram and compare before they call. The words that matter go into the sieve." },
-    { number: "02", title: "Content & ads", tag: "Week 1–2", text: "Posts, reels and search ads written for those exact words, and a landing page that answers the question before it's asked." },
-    { number: "03", title: "Launch", tag: "Day 10", text: "Campaigns go live and the machine starts to hum: searches, clicks, likes and shares pour in at the top." },
-    { number: "04", title: "Leads flow in", tag: "Every day", text: "The noise falls away through each layer; what comes out of the spout are real people with real questions, landing in your tray." },
-    { number: "05", title: "Optimise", tag: "Every week", text: "We turn the dials: pause what costs too much, double what converts, test a new headline. The flow gets stronger every week." },
-    { number: "06", title: "The monthly report", tag: "Month end", text: "One clear page: what we spent, what came in, what we're changing next month. Clipped, stamped and sent." },
+    { number: "01", title: "Research & strategy", text: "We understand your business, competitors, target audience and marketing objectives before planning the campaign." },
+    { number: "02", title: "Audience & keyword planning", text: "We identify relevant keywords, audience interests and suitable digital platforms." },
+    { number: "03", title: "Content & campaign creation", text: "Our team develops marketing content, creative assets and advertising campaigns aligned with your brand." },
+    { number: "04", title: "Campaign launch", text: "We implement the planned activities across selected search engines and digital platforms." },
+    { number: "05", title: "Performance monitoring", text: "We track campaign activity, audience engagement, website traffic and enquiries to understand performance." },
+    { number: "06", title: "Analysis & optimisation", text: "We review the results, identify improvement opportunities and refine the strategy as campaigns progress." },
   ],
-  /** Leads at the end of "Leads flow in", and at the end of the month. */
+  /** Leads at the end of "Performance monitoring", and at the end of the month. */
   leads: [96, 148],
   growth: "+62%",
 } as const;
 
-const { eyebrow, headline, lead, steps } = digitalStory;
+const { eyebrow, headline, steps } = digitalStory;
 const STEPS = steps.length;
 /** Scroll per step on desktop, in screen heights. */
 const SCREENS_PER_STEP = 0.85;
@@ -75,13 +74,13 @@ const LEADS = ["Priya · 2BHK enquiry", "Rahul · wants a quote", "Neha · site 
 /* ------------------------------------------------------------------ section */
 
 /**
- * Digital marketing · "How a lead finds you", told by scrolling (desktop):
- * the section holds still while a paper funnel machine runs. Tokens (searches,
- * clicks, likes) wait at the top; a keyword sieve, ad cards and a landing page
- * slide into the funnel one layer at a time; at launch the tokens pour in and
- * fall through; leads drop from the spout into the IN tray while the counter
- * ticks and the growth line draws itself; a dial is turned to optimise and a
- * second wave pours through; finally the month's report slides up, is clipped
+ * Digital marketing · "Our process", told by scrolling (desktop): the
+ * section holds still while a paper funnel machine runs. Tokens (searches,
+ * clicks, likes) gather at the top; a keyword sieve slides into the funnel,
+ * then the ad cards and a landing page; at launch the tokens pour in and fall
+ * through; while we monitor, leads drop from the spout into the IN tray, the
+ * counter ticks and the growth line draws itself; at the last step a dial is
+ * turned, a second wave pours through and the month's report slides up, clipped
  * and stamped "▲ +62%". The steps are listed on the left with the active
  * step's note. Phones, tablets and reduced motion: the steps one under
  * another, each with its own small machine part that plays as it scrolls in.
@@ -116,7 +115,7 @@ function DigitalStory() {
         gsap.set(blurbs.slice(1), { autoAlpha: 0, y: 22 });
         gsap.set(q("[data-token]"), { autoAlpha: 0, y: -40, scale: 0.6 });
         gsap.set(q("[data-token-b]"), { autoAlpha: 0, y: -60 });
-        gsap.set(q("[data-layer]"), { xPercent: 160 });
+        gsap.set(q("[data-layer]"), { xPercent: 160, autoAlpha: 0 });
         gsap.set(q("[data-lead]"), { autoAlpha: 0, y: -70, rotation: -8 });
         gsap.set(q("[data-bar]"), { scaleY: 0.08, transformOrigin: "50% 100%" });
         gsap.set(q("[data-line]"), { strokeDashoffset: 1 });
@@ -154,46 +153,48 @@ function DigitalStory() {
           tl.to(blurbs[i], { autoAlpha: 1, y: 0, duration: 0.2 }, i - 0.05);
         }
 
-        // 01 · research: the tokens appear over the hopper, then the keyword sieve slides in
-        tl.to(q("[data-token]"), { autoAlpha: 1, y: 0, scale: 1, duration: 0.25, stagger: 0.05, ease: "back.out(2)" }, 0.05);
-        tl.to(q("[data-layer='keywords']"), { xPercent: 0, duration: 0.35, ease: "power3.out" }, 0.55);
+        // 01 · research: the tokens gather over the hopper
+        tl.to(q("[data-token]"), { autoAlpha: 1, y: 0, scale: 1, duration: 0.25, stagger: 0.07, ease: "back.out(2)" }, 0.05);
 
-        // 02 · content & ads: the ad cards, then the landing page
-        tl.to(q("[data-layer='ads']"), { xPercent: 0, duration: 0.35, ease: "power3.out" }, 1.15);
-        tl.to(q("[data-layer='landing']"), { xPercent: 0, duration: 0.35, ease: "power3.out" }, 1.55);
+        // 02 · planning: the keyword sieve slides in
+        tl.to(q("[data-layer='keywords']"), { xPercent: 0, autoAlpha: 1, duration: 0.45, ease: "power3.out" }, 1.15);
 
-        // 03 · launch: the light comes on, the tokens pour in and fall through the layers
-        tl.to(q("[data-live]"), { autoAlpha: 1, duration: 0.08 }, 2.05);
-        tl.to(q("[data-machine]"), { x: 2, duration: 0.03, yoyo: true, repeat: 5 }, 2.1);
+        // 03 · creation: the ad cards, then the landing page
+        tl.to(q("[data-layer='ads']"), { xPercent: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out" }, 2.15);
+        tl.to(q("[data-layer='landing']"), { xPercent: 0, autoAlpha: 1, duration: 0.35, ease: "power3.out" }, 2.55);
+
+        // 04 · launch: the light comes on, the tokens pour in and fall through the layers
+        tl.to(q("[data-live]"), { autoAlpha: 1, duration: 0.08 }, 3.05);
+        tl.to(q("[data-machine]"), { x: 2, duration: 0.03, yoyo: true, repeat: 5 }, 3.1);
         q("[data-token]").forEach((token, i) => {
-          const at = 2.2 + i * 0.07;
+          const at = 3.2 + i * 0.07;
           tl.to(token, { x: () => -(token.offsetLeft - token.parentElement!.offsetWidth * 0.43), y: "+=150", rotation: 0, duration: 0.25, ease: "power1.in" }, at)
             .to(token, { y: "+=150", scale: 0.35, duration: 0.2, ease: "power1.in" }, at + 0.25)
             .to(token, { autoAlpha: 0, duration: 0.06 }, at + 0.4);
         });
 
-        // 04 · leads flow in: leads drop into the tray, the counter ticks, the chart grows and the line draws
-        tl.to(q("[data-lead]"), { autoAlpha: 1, y: 0, rotation: (i) => [-3, 2, -1, 3, -2, 1][i % 6], duration: 0.18, stagger: 0.1, ease: "bounce.out" }, 3.05);
-        tl.to(count, { v: digitalStory.leads[0], duration: 0.85, onUpdate: () => counter && (counter.textContent = String(Math.round(count.v))) }, 3.05);
-        tl.to(q("[data-bar]"), { scaleY: (i) => [0.35, 0.5, 0.45, 0.62, 0.7, 0.66][i % 6], duration: 0.6, stagger: 0.05, ease: "power2.out" }, 3.1);
-        tl.to(q("[data-line]"), { strokeDashoffset: 0.45, duration: 0.8 }, 3.1);
+        // 05 · monitoring: leads drop into the tray, the counter ticks, the chart grows and the line draws
+        tl.to(q("[data-lead]"), { autoAlpha: 1, y: 0, rotation: (i) => [-3, 2, -1, 3, -2, 1][i % 6], duration: 0.18, stagger: 0.1, ease: "bounce.out" }, 4.05);
+        tl.to(count, { v: digitalStory.leads[0], duration: 0.85, onUpdate: () => counter && (counter.textContent = String(Math.round(count.v))) }, 4.05);
+        tl.to(q("[data-bar]"), { scaleY: (i) => [0.35, 0.5, 0.45, 0.62, 0.7, 0.66][i % 6], duration: 0.6, stagger: 0.05, ease: "power2.out" }, 4.1);
+        tl.to(q("[data-line]"), { strokeDashoffset: 0.45, duration: 0.8 }, 4.1);
 
-        // 05 · optimise: the dial is turned, a second, stronger wave pours through
-        tl.to(q("[data-dial]"), { rotation: 75, duration: 0.3, ease: "back.out(1.6)" }, 4.05);
-        tl.to(q("[data-token-b]"), { autoAlpha: 1, y: 0, duration: 0.15, stagger: 0.04, ease: "back.out(2)" }, 4.1);
+        // 06 · optimisation: the dial is turned, a second, stronger wave pours through…
+        tl.to(q("[data-dial]"), { rotation: 75, duration: 0.18, ease: "back.out(1.6)" }, 5);
+        tl.to(q("[data-token-b]"), { autoAlpha: 1, y: 0, duration: 0.1, stagger: 0.02, ease: "back.out(2)" }, 5);
         q("[data-token-b]").forEach((token, i) => {
-          const at = 4.35 + i * 0.06;
-          tl.to(token, { x: () => -(token.offsetLeft - token.parentElement!.offsetWidth * 0.43), y: "+=300", scale: 0.35, duration: 0.35, ease: "power1.in" }, at).to(token, { autoAlpha: 0, duration: 0.05 }, at + 0.32);
+          const at = 5.2 + i * 0.03;
+          tl.to(token, { x: () => -(token.offsetLeft - token.parentElement!.offsetWidth * 0.43), y: "+=300", scale: 0.35, duration: 0.2, ease: "power1.in" }, at).to(token, { autoAlpha: 0, duration: 0.03 }, at + 0.18);
         });
-        tl.to(count, { v: digitalStory.leads[1], duration: 0.8, onUpdate: () => counter && (counter.textContent = String(Math.round(count.v))) }, 4.2);
-        tl.to(q("[data-bar]"), { scaleY: (i) => [0.42, 0.58, 0.6, 0.78, 0.9, 1][i % 6], duration: 0.6, stagger: 0.05, ease: "power2.out" }, 4.25);
-        tl.to(q("[data-line]"), { strokeDashoffset: 0, duration: 0.7 }, 4.2);
+        tl.to(count, { v: digitalStory.leads[1], duration: 0.4, onUpdate: () => counter && (counter.textContent = String(Math.round(count.v))) }, 5.1);
+        tl.to(q("[data-bar]"), { scaleY: (i) => [0.42, 0.58, 0.6, 0.78, 0.9, 1][i % 6], duration: 0.3, stagger: 0.02, ease: "power2.out" }, 5.1);
+        tl.to(q("[data-line]"), { strokeDashoffset: 0, duration: 0.4 }, 5.1);
 
-        // 06 · the report slides up, is clipped and stamped
-        tl.to(q("[data-report]"), { yPercent: 0, duration: 0.4, ease: "power3.out" }, 5.05);
-        tl.to(q("[data-report-clip]"), { rotation: 0, duration: 0.1, ease: "power4.in" }, 5.45);
-        tl.to(q("[data-stamp]"), { autoAlpha: 1, scale: 1, rotation: -8, duration: 0.12, ease: "power4.in" }, 5.6);
-        tl.to(q("[data-report]"), { x: 3, y: 2, duration: 0.03, yoyo: true, repeat: 3 }, 5.72);
+        // …then the report slides up, is clipped and stamped
+        tl.to(q("[data-report]"), { yPercent: 0, duration: 0.24, ease: "power3.out" }, 5.52);
+        tl.to(q("[data-report-clip]"), { rotation: 0, duration: 0.06, ease: "power4.in" }, 5.74);
+        tl.to(q("[data-stamp]"), { autoAlpha: 1, scale: 1, rotation: -8, duration: 0.08, ease: "power4.in" }, 5.8);
+        tl.to(q("[data-report]"), { x: 3, y: 2, duration: 0.02, yoyo: true, repeat: 3 }, 5.88);
         tl.set({}, {}, STEPS);
 
         // header entrance
@@ -248,14 +249,14 @@ function DigitalStory() {
   return (
     <section
       ref={ref}
-      id="how-a-lead-finds-you"
+      id="our-process"
       className="relative bg-paper-wall lg:motion-safe:h-(--scroll)"
       style={{ "--scroll": `${STEPS * SCREENS_PER_STEP * 100 + 100}svh` } as CSSProperties}
     >
       {/* desktop: the held machine */}
       <div data-desk className="relative hidden overflow-hidden lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:items-center">
         <PaperWall tint="blue" />
-        <Container className="relative grid grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-8 xl:gap-16">
+        <Container className="relative grid grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-8 xl:grid-cols-[minmax(0,460px)_minmax(0,1fr)] xl:gap-16">
           <div>
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
             <SectionHeading data-head="heading" headline={headline} type={FLOOR_H2_TYPE} />
@@ -269,9 +270,6 @@ function DigitalStory() {
                     {step.number}
                   </span>
                   <span className="text-lg font-bold text-ink-soft/45 transition-colors duration-300 group-data-active:text-ink-warm group-data-done:text-ink-soft/70">{step.title}</span>
-                  <span className="ml-auto font-inter text-[10.5px] font-bold tracking-[1px] text-stone/60 uppercase transition-colors group-data-active:text-marker-green">
-                    {step.tag}
-                  </span>
                 </li>
               ))}
             </ol>
@@ -300,7 +298,6 @@ function DigitalStory() {
         <Container className="relative pt-20 pb-24">
           <Eyebrow>{eyebrow}</Eyebrow>
           <SectionHeading headline={headline} type={FLOOR_H2_TYPE} />
-          <BodyText type={FLOOR_LEAD_TYPE} className="mt-5 max-w-[640px]">{lead}</BodyText>
 
           <ol className="mt-14 grid gap-14 md:grid-cols-2 md:gap-x-10 lg:grid-cols-3">
             {steps.map((step, i) => (
@@ -309,7 +306,6 @@ function DigitalStory() {
                 <div data-m-text className="mt-5 flex items-baseline gap-3">
                   <span className="font-inter text-sm font-bold text-marker-green">{step.number}</span>
                   <h3 className="text-[22px] leading-7 font-bold text-ink-warm">{step.title}</h3>
-                  <span className="ml-auto font-inter text-[10.5px] font-bold tracking-[1px] whitespace-nowrap text-stone uppercase">{step.tag}</span>
                 </div>
                 <BodyText data-m-text className="mt-2">
                   {step.text}
@@ -508,6 +504,20 @@ function MiniPart({ index }: { index: number }) {
     <div aria-hidden="true" className="relative aspect-[16/10] overflow-hidden rounded-[18px] border-[5px] border-white bg-[#e9eef0] shadow-[0_10px_22px_rgb(61_41_20/0.15)] @container">
       <div className="absolute inset-0 bg-[linear-gradient(rgb(43_99_145/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(43_99_145/0.06)_1px,transparent_1px)] bg-size-[18px_18px]" />
       {index === 0 && (
+        <div className="absolute inset-0 grid grid-cols-2 content-center gap-[3cqw] px-[10cqw]">
+          {["Business", "Competitors", "Audience", "Objectives"].map((k, i) => (
+            <span
+              key={k}
+              data-m-pop
+              className="rounded-[4px] px-[2.4cqw] py-[4cqw] text-center font-inter text-[4cqw] font-bold text-ink-warm shadow-[0_2px_4px_rgb(61_41_20/0.2)]"
+              style={{ rotate: `${[-3, 2, 3, -2][i]}deg`, backgroundColor: ["#fbe7a1", "#cfdff0", "#f7cfc0", "#cfe3c6"][i] }}
+            >
+              {k}
+            </span>
+          ))}
+        </div>
+      )}
+      {index === 1 && (
         <div className="absolute inset-0 flex flex-wrap content-center items-center justify-center gap-[2cqw] p-[6cqw]">
           {["⌕ flats in noida", "⌕ seo agency", "⌕ 2bhk price", "⌕ near me", "⌕ best reels"].map((k, i) => (
             <span key={k} data-m-pop className="rounded-[4px] bg-note-blue px-[2.4cqw] py-[1cqw] font-inter text-[3.6cqw] font-bold text-ink-warm shadow-[0_2px_4px_rgb(61_41_20/0.2)]" style={{ rotate: `${[-4, 3, -2, 5, -3][i]}deg` }}>
@@ -516,7 +526,7 @@ function MiniPart({ index }: { index: number }) {
           ))}
         </div>
       )}
-      {index === 1 && (
+      {index === 2 && (
         <div className="absolute inset-0 flex items-center justify-center gap-[3cqw] p-[6cqw]">
           {["Search ad", "Reel", "Landing page"].map((ad, i) => (
             <span key={ad} data-m-slide className="flex aspect-[3/4] flex-1 items-end rounded-md bg-notepaper p-[2cqw] font-inter text-[3.4cqw] font-bold text-ink-warm shadow-[0_3px_6px_rgb(61_41_20/0.2)]" style={{ rotate: `${[-3, 2, -2][i]}deg`, backgroundColor: ["#fbe7a1", "#f7cfc0", "#fffaf0"][i] }}>
@@ -525,7 +535,7 @@ function MiniPart({ index }: { index: number }) {
           ))}
         </div>
       )}
-      {index === 2 && (
+      {index === 3 && (
         <div className="absolute inset-0 flex items-center justify-center">
           <span data-m-pop className="rounded-full bg-brand-red px-[6cqw] py-[3cqw] font-inter text-[6cqw] font-bold tracking-[0.6cqw] text-white shadow-[0_0_24px_6px_rgb(229_57_38/0.45)]">
             LIVE
@@ -535,16 +545,6 @@ function MiniPart({ index }: { index: number }) {
               {t}
             </span>
           ))}
-        </div>
-      )}
-      {index === 3 && (
-        <div className="absolute inset-0 flex flex-col items-center justify-end gap-[1.4cqw] px-[14cqw] pb-[8cqw]">
-          {LEADS.slice(0, 4).map((l) => (
-            <span key={l} data-m-drop className="w-full rounded-[3px] bg-index-card px-[2.4cqw] py-[1.2cqw] font-inter text-[3.4cqw] font-bold text-ink-warm shadow-[0_2px_4px_rgb(0_0_0/0.2)]">
-              <span className="text-marker-green">●</span> {l}
-            </span>
-          ))}
-          <span className="h-[3cqw] w-[110%] rounded-sm bg-[#30435c]" />
         </div>
       )}
       {index === 4 && (

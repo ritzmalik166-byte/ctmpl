@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/influncer-marketing/CTM_Influencer_Marketing_Hero_Taller_Filmmaker 1.png";
 import { headline } from "../paper";
 import { links } from "../floors";
@@ -9,11 +10,20 @@ import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, Reason
  * The hero borrows the growth-room scene.
  */
 
-export const influencerMarketingMetadata: Metadata = {
+export const influencerMarketingMetadata: Metadata = pageMetadata({
+  path: "/services/influencer-marketing-agency",
   title: "Influencer Marketing Agency in India | Creative Thinks Media",
   description:
-    "Influencer marketing agency in India and Delhi NCR: influencer discovery, Instagram and YouTube campaigns, micro influencers and campaign management by Creative Thinks Media.",
-};
+    "Connect with the right creators through Creative Thinks Media. We plan and manage influencer campaigns on Instagram, YouTube and other social media platforms.",
+  keywords: [
+    "influencer marketing agency in India",
+    "influencer marketing services",
+    "Instagram influencer marketing",
+    "YouTube influencer marketing",
+    "micro influencer marketing",
+    "influencer campaign management",
+  ],
+});
 
 export const influencerMarketingHero: HeroProps = {
   floor: "influencer-marketing-agency",
@@ -52,7 +62,7 @@ export const influencerMarketingIntro: IntroProps = {
 
 export const influencerMarketingOffer: OfferProps = {
   eyebrow: "What we offer",
-  headline: headline("Influencer marketing services that bring [brands and creators] together."),
+  headline: headline("Our [influencer marketing] services."),
   lead: "Every brand has a different audience, message and marketing objective. We plan our influencer marketing services around what your business wants to achieve.",
   markers: "numbers",
   items: [
@@ -85,8 +95,8 @@ export const influencerMarketingOffer: OfferProps = {
 };
 
 export const influencerMarketingReasons: ReasonsProps = {
-  eyebrow: "Why choose Creative Thinks Media?",
-  headline: headline("Influencer marketing with a [clear purpose]."),
+  eyebrow: "What sets us apart",
+  headline: headline("Why choose [Creative Thinks Media]?"),
   lead: "Choosing an influencer marketing agency is about finding a team that understands both your brand and your audience. We bring planning, creative thinking and campaign coordination together to make collaborations work smoothly.",
   items: [
     {
@@ -114,7 +124,8 @@ export const influencerMarketingReasons: ReasonsProps = {
 };
 
 export const influencerMarketingFaq: FaqProps = {
-  headline: headline("Questions about [influencer marketing]."),
+  eyebrow: "Influencer marketing FAQs",
+  headline: headline("Frequently asked [questions]."),
   items: [
     {
       question: "What does an influencer marketing agency do?",
@@ -145,7 +156,7 @@ export const influencerMarketingFaq: FaqProps = {
 };
 
 export const influencerMarketingCta: FinalCtaProps = {
-  headline: headline("Have a brief? [Let's make it happen.]"),
+  headline: headline("Let's find the [right influencers] for your brand."),
   intro: [
     "Your next campaign could start with the right conversation.",
     "Looking to introduce your brand to new audiences or build stronger connections with your customers? Let's discuss your goals and find the right creators to bring your campaign to life.",

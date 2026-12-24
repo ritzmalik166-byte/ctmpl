@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/digital-marketing/hero-scene.webp";
+import { links } from "../floors";
 import { headline } from "../paper";
-import type { FaqProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
+import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
 /** Floor 06 · Digital marketing (Figma "Service · Digital marketing · Desktop", 314:1833). */
 
@@ -25,9 +26,13 @@ export const digitalMarketingMetadata: Metadata = pageMetadata({
 
 export const digitalMarketingHero: HeroProps = {
   floor: "digital-marketing",
-  headline: headline("Best [digital marketing] company in Delhi NCR."),
+  headline: headline("[Digital marketing] that moves your business forward."),
   intro:
-    "Our digital team places your ads on the best digital spaces across smartphones, tablets and computers, with modules such as SEO, SMM, SEM and content marketing.",
+    "We help businesses strengthen their online presence through SEO, social media marketing, paid advertising and content strategies. Our focus is on reaching the right audience, building brand visibility and creating meaningful business opportunities.",
+  actions: {
+    primary: { label: "Start a project", href: links.contact },
+    secondary: { label: "Explore our services", href: links.services },
+  },
   scene: {
     image: heroScene,
     alt: "Paper-craft marketer in a green suit at her laptop, working through Google Analytics, Search Console, Google Ads, Meta Ads Manager, Meta Business Suite and WordPress while bubbles pop up for SEO, SEM, Google Ads, Meta Ads, SMM and content marketing.",
@@ -39,103 +44,114 @@ export const digitalMarketingHero: HeroProps = {
 };
 
 export const digitalMarketingIntro: IntroProps = {
-  eyebrow: "Digital marketing company in Noida, Delhi",
-  headline: headline("Tested, proven and [built to convert]."),
+  eyebrow: "Floor 06 · The growth desk",
+  headline: headline("[Digital marketing] company in Noida, Delhi NCR."),
   paragraphs: [
-    "Talking about marketing without talking about digital is not fair at all. Whatever the location or size of a business, digital marketing plays a big part in its growth.",
-    "We create well tested, analytically proven, cost effective and conversion oriented strategies for brand outreach, lead generation and awareness. As a branding and marketing agency, we understand digital media management and bring brand consultancy to every plan.",
+    "Your customers are online, searching, comparing and making decisions every day. A strong digital presence helps your business stay visible and communicate with the right people.",
+    "At Creative Thinks Media, we develop digital marketing strategies that combine creativity, audience understanding and performance analysis. From improving search visibility to managing advertising campaigns, we help businesses make better use of digital platforms.",
   ],
   tags: [
-    { label: "SEO", width: 64 },
-    { label: "SMM", width: 64 },
-    { label: "SEM", width: 64 },
-    { label: "Content marketing", width: 178 },
-    { label: "Email marketing", width: 162 },
-    { label: "Influencer marketing", width: 202 },
+    { label: "SEO" },
+    { label: "Social media marketing" },
+    { label: "SEM" },
+    { label: "Content marketing" },
+    { label: "Email marketing" },
+    { label: "Influencer marketing" },
   ],
   height: 603,
 };
 
 export const digitalMarketingOffer: OfferProps = {
-  headline: headline("Six channels, [one plan]."),
+  headline: headline("Six channels. [One digital strategy.]"),
   markers: "numbers",
   items: [
     {
-      title: "Content",
-      text: "Content communicates and shares information. We create fresh, relevant content people want to read and share.",
+      title: "SEO & organic search",
+      text: "Improve your website's visibility on search engines through keyword research, relevant content and search optimisation.",
     },
     {
-      title: "Display",
-      text: "Banner ads and other paid online placements designed to engage your audience where they browse.",
+      title: "Social media marketing",
+      text: "Build your brand presence through engaging content, consistent communication and social media campaign management.",
+    },
+    {
+      title: "Google Ads & paid search",
+      text: "Reach potential customers through targeted search campaigns designed around your business goals and audience.",
+    },
+    {
+      title: "Content marketing",
+      text: "Create useful blogs, website content and marketing communication that helps your audience understand your brand.",
+    },
+    {
+      title: "Display & remarketing",
+      text: "Reconnect with relevant audiences through display advertising and remarketing campaigns across digital platforms.",
     },
     {
       title: "Email marketing",
-      text: "Not a new name, but still one of the most dependable ways to stay in touch with customers.",
-    },
-    {
-      title: "Social media",
-      text: "Nearly a third of the world is busy posting on Facebook, X and Instagram. We put your brand in those conversations.",
-    },
-    {
-      title: "Search",
-      text: "Most decisions now start with a search. We help your brand show up when people look for it.",
-    },
-    {
-      title: "Influencer and affiliate",
-      text: "With half the world talking online, voices people already trust can carry your brand further.",
+      text: "Stay connected with your audience through planned email communication, promotional campaigns and customer updates.",
     },
   ],
   height: 782,
 };
 
 export const digitalMarketingReasons: ReasonsProps = {
-  eyebrow: "Perks of choosing us",
-  headline: headline("What you get when you [choose us]."),
+  eyebrow: "Benefits of digital marketing",
+  headline: headline("What digital marketing can do for [your business]."),
   columns: 4,
   items: [
     {
-      title: "Improved engagement",
-      text: "Reports say 65% of people are turned off when a website gives them nothing to engage with. We fix that.",
+      title: "Better online visibility",
+      text: "Help potential customers find your business through search engines and digital platforms.",
     },
     {
-      title: "Budget",
-      text: "8 out of 10 people misjudge what a digital agency costs. The reality is far more affordable.",
+      title: "Relevant audience reach",
+      text: "Connect with audiences based on their interests, locations and search behaviour.",
     },
-    { title: "Exposure", text: "Reach a mass audience across different locations from a single campaign." },
-    { title: "Better results", text: "Digital lets you see the stats of every ad, so you always know what is working." },
+    {
+      title: "Measurable campaign performance",
+      text: "Understand campaign activity through meaningful performance indicators and reporting.",
+    },
+    {
+      title: "Smarter marketing decisions",
+      text: "Use campaign insights to identify opportunities and improve future marketing activities.",
+    },
   ],
   height: 551,
 };
 
 /** FAQ. */
 export const digitalMarketingFaq: FaqProps = {
-  headline: headline("Questions about [growing online]."),
-  intro: "Not sure where to start? Book a short call and the growth room will suggest a first step for your budget.",
+  eyebrow: "Digital marketing FAQs",
+  headline: headline("Frequently asked [questions]."),
   items: [
     {
       question: "What does a digital marketing agency do?",
       answer:
-        "It helps people find and choose your brand online through search, social media, ads, content and email, and measures what each rupee brings back.",
+        "A digital marketing agency helps businesses promote their products and services online through SEO, social media, paid advertising, content marketing and other digital channels.",
     },
     {
-      question: "Which services do you offer?",
+      question: "Which digital marketing services do you offer?",
       answer:
-        "SEO, Google and Meta ads, social media management, content and video, email and WhatsApp campaigns, and reporting that shows leads and sales, not just likes.",
+        "We offer SEO, social media marketing, Google Ads, paid campaigns, content marketing, email marketing and influencer marketing services.",
     },
     {
-      question: "How soon will I see results?",
+      question: "How long does digital marketing take to show results?",
       answer:
-        "Paid ads can bring enquiries within days of launch; SEO and social media build steadily over months. We set expectations for each channel before we start.",
+        "The timeline depends on the marketing channel, competition and campaign objectives. Paid advertising may generate enquiries sooner, while SEO generally requires consistent effort over several months.",
     },
     {
-      question: "How do you report on results?",
+      question: "How do you measure digital marketing performance?",
       answer:
-        "You get a regular report with the numbers that matter to you, such as leads, cost per lead and sales, with what we learned and what we will change next.",
+        "We monitor relevant metrics such as website traffic, search visibility, audience engagement, enquiries, conversions and campaign costs, depending on the objectives.",
     },
     {
-      question: "What budget do I need?",
+      question: "What is the budget required for digital marketing?",
       answer:
-        "It depends on your goals, market and channels. We can start small, prove what works and then scale the budget where it pays back.",
+        "The budget depends on your business goals, competition, target audience and selected marketing channels. We discuss your requirements before recommending a suitable approach.",
     },
   ],
+};
+
+export const digitalMarketingCta: FinalCtaProps = {
+  headline: headline("Have a [digital marketing goal] in mind?"),
+  intro: "Let's understand your business requirements and find the right digital marketing approach to help you move forward.",
 };

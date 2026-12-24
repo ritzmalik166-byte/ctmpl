@@ -10,6 +10,7 @@ import ElevatorSection from "@/features/service-floor/components/Elevator.Sectio
 import MeetingRoomSection from "@/features/service/components/MeetingRoom.Section";
 import { floorLabel } from "@/features/service-floor/constants/floors";
 import {
+  digitalMarketingCta,
   digitalMarketingFaq,
   digitalMarketingHero,
   digitalMarketingIntro,
@@ -32,7 +33,7 @@ export default function DigitalMarketingPage() {
       <ReasonsSection {...digitalMarketingReasons} />
       <FaqSection {...digitalMarketingFaq} />
       <ElevatorSection current="digital-marketing" />
-      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("digital-marketing")} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("digital-marketing")} {...digitalMarketingCta} />
     </>
   );
 }

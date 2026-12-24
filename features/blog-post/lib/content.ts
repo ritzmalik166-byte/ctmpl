@@ -91,7 +91,7 @@ export const formatPostDate = (iso: string) => dateFmt.format(new Date(iso));
 
 /** The public site address, for canonical links, share links and structured data. */
 export function siteOrigin() {
-  return process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://www.creativethinksmedia.com";
+  return process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://creativethinksmedia.com";
 }
 
 /** Absolute URL for a path or an already absolute URL. */

@@ -2,7 +2,7 @@
 export const kindWordsCopy = {
   label: "Kind words",
   heading: "Overheard at the water cooler.",
-  intro: "Arjun has the stories. Even our cardboard colleague from accounts stops to listen.",
+  intro: "Every project has a story. From the first conversation to the final delivery, it's the people, ideas and partnerships that make the journey worthwhile. We value every collaboration, every challenge and every opportunity to create something meaningful. Here's what our clients have to say about working with us.",
   previous: "Previous testimonial",
   next: "Next testimonial",
   askArjun: "Ask Arjun for the next story",

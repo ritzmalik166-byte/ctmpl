@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/celebrity-endorsement/Celebrity endorsement.png";
 import { headline } from "../paper";
 import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
@@ -8,11 +9,21 @@ import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, Reason
  * The hero is the star on set (scenes/Celebrity.Scene): the user's creative, layered and animated.
  */
 
-export const celebrityEndorsementsMetadata: Metadata = {
+export const celebrityEndorsementsMetadata: Metadata = pageMetadata({
+  path: "/services/celebrity-endorsements",
   title: "Celebrity Endorsement Agency in India | Creative Thinks Media",
   description:
-    "Creative Thinks Media is a celebrity endorsement agency in India, helping brands connect with the right celebrities for advertising, promotions and campaigns.",
-};
+    "Find the right celebrity for your brand with Creative Thinks Media. We manage celebrity endorsements, brand partnerships, advertising shoots and promotions.",
+  keywords: [
+    "celebrity endorsement agency in India",
+    "celebrity endorsement services",
+    "celebrity selection",
+    "celebrity negotiation",
+    "brand ambassador management",
+    "celebrity advertising campaigns",
+    "celebrity shoot management",
+  ],
+});
 
 export const celebrityEndorsementsHero: HeroProps = {
   floor: "celebrity-endorsements",
@@ -50,7 +61,7 @@ export const celebrityEndorsementsIntro: IntroProps = {
 
 export const celebrityEndorsementsOffer: OfferProps = {
   eyebrow: "What we offer",
-  headline: headline("From finding the right celebrity to [bringing your campaign to life]."),
+  headline: headline("Our [celebrity endorsement] services."),
   lead: "Every brand has a different story to tell. We help you find the right celebrity and build an endorsement campaign that communicates your message in a way people can relate to.",
   markers: "numbers",
   items: [
@@ -83,8 +94,8 @@ export const celebrityEndorsementsOffer: OfferProps = {
 };
 
 export const celebrityEndorsementsReasons: ReasonsProps = {
-  eyebrow: "Why choose Creative Thinks Media",
-  headline: headline("Good celebrity partnerships start with [the right planning]."),
+  eyebrow: "What sets us apart",
+  headline: headline("Why choose [Creative Thinks Media]?"),
   lead: "Choosing a celebrity is an important brand decision. The personality should connect with your audience, suit your brand image and fit the purpose of your campaign. We focus on getting these details right.",
   columns: 4,
   items: [
@@ -109,7 +120,8 @@ export const celebrityEndorsementsReasons: ReasonsProps = {
 };
 
 export const celebrityEndorsementsFaq: FaqProps = {
-  headline: headline("Questions about [celebrity endorsements]."),
+  eyebrow: "Celebrity endorsement FAQs",
+  headline: headline("Frequently asked [questions]."),
   intro: "Planning a celebrity campaign for your brand? Here are answers to some common questions that can help you get started.",
   items: [
     {
@@ -141,7 +153,7 @@ export const celebrityEndorsementsFaq: FaqProps = {
 };
 
 export const celebrityEndorsementsCta: FinalCtaProps = {
-  headline: headline("Have a brand in mind? Let's find its [perfect face]."),
+  headline: headline("Find the [right celebrity] for your brand."),
   intro: [
     "Whether you are planning a celebrity advertisement, looking for a brand ambassador or exploring a celebrity promotion campaign, let's discuss your requirements.",
     "Tell us about your brand, audience and budget. Our team will help you explore the right possibilities.",

@@ -10,6 +10,7 @@ import ElevatorSection from "@/features/service-floor/components/Elevator.Sectio
 import MeetingRoomSection from "@/features/service/components/MeetingRoom.Section";
 import { floorLabel } from "@/features/service-floor/constants/floors";
 import {
+  printCta,
   printFaq,
   printHero,
   printIntro,
@@ -32,7 +33,7 @@ export default function NewspaperAdServicesPage() {
       <RatesSection {...printRates} flushBottom />
       <FaqSection {...printFaq} />
       <ElevatorSection current="newspaper-ad-services" />
-      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("newspaper-ad-services")} />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("newspaper-ad-services")} {...printCta} />
     </>
   );
 }

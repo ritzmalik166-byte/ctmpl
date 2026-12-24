@@ -20,7 +20,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export const printStory = {
   eyebrow: "From brief to breakfast table",
-  headline: { before: "How your ad gets ", highlight: "printed", after: "." } satisfies Headline,
+  headline: { before: "How newspaper advertising ", highlight: "works", after: "." } satisfies Headline,
   lead: "This is the night your ad goes to press. Scroll through our production file and follow it from the signed proof to the morning paper.",
   steps: [
     {
