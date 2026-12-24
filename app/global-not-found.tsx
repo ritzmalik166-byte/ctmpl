@@ -4,9 +4,11 @@ import Footer from "@/components/website/layout/Footer";
 import SmoothScroll from "@/components/website/layout/SmoothScroll";
 import { websiteFontVariables } from "@/config/fonts";
 import { NotFoundSection } from "@/features/not-found/NotFound.Section";
+import { siteMetadata } from "@/lib/seo/pageMetadata";
 import "./(website)/globals.css";
 
 export const metadata: Metadata = {
+  ...siteMetadata,
   title: "Page not found | Creative Thinks Media",
   description: "The page you are looking for does not exist.",
   robots: { index: false },

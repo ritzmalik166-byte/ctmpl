@@ -4,7 +4,8 @@ import { BlogPostPage } from "@/features/blog-post/page/BlogPostPage";
 import { PostSkeleton } from "@/features/blog-post/components/PostSkeleton";
 import { getPost } from "@/features/blog-post/lib/posts";
 import { DUMMY_SLUG } from "@/features/blog-post/lib/samples";
-import { absolute, siteOrigin } from "@/features/blog-post/lib/content";
+import { siteOrigin } from "@/features/blog-post/lib/content";
+import { SHARE_IMAGE } from "@/lib/seo/pageMetadata";
 
 /** A single blog post at /<slug>. Other top-level pages (/about-us, /services…) are matched first. */
 export async function generateStaticParams() {
@@ -17,7 +18,6 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   if (!post) return { title: "Post not found | Creative Thinks Media", robots: { index: false } };
 
   const url = `${siteOrigin()}/${post.slug}`;
-  const image = absolute(post.image);
   return {
     title: post.metaTitle,
     description: post.metaDescription,
@@ -30,13 +30,14 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
       title: post.metaTitle,
       description: post.metaDescription,
       siteName: "Creative Thinks Media",
-      images: [{ url: image, alt: post.title }],
+      images: [SHARE_IMAGE],
+      authors: ["Creative Thinks Media"],
       publishedTime: post.createdAt,
       modifiedTime: post.updatedAt,
       section: post.category?.name,
       tags: post.tags,
     },
-    twitter: { card: "summary_large_image", title: post.metaTitle, description: post.metaDescription, images: [image] },
+    twitter: { card: "summary_large_image", title: post.metaTitle, description: post.metaDescription, images: [{ url: SHARE_IMAGE.url, alt: SHARE_IMAGE.alt }] },
   };
 }
 
