@@ -51,7 +51,7 @@ export function ProjectControls({ clients, active, onSelect, labels = creativePl
     <div className="flex w-full flex-col items-center gap-5 md:w-[640px] md:gap-6 lg:w-[760px] xl:w-[1000px] xl:flex-row xl:gap-5">
       <div className="flex w-full min-w-0 items-center gap-2 sm:gap-2.5 lg:gap-3 xl:flex-1">
         <CrumpleButton type="button" aria-label={labels.previous} onClick={() => step(-1)} crumple={crumple} chunkColors={CHUNKS} className={cn(arrowClass, "[&>span:last-child]:size-full")}>
-          <Image src={arrowPrevious} alt="" width={65} height={65} className="size-full" />
+          <Image src={arrowPrevious} alt="Previous project" title="Previous project" aria-hidden="true" width={65} height={65} className="size-full" />
         </CrumpleButton>
 
         {/* phones (and any screen with too many names for a row): the endless slider */}
@@ -87,13 +87,13 @@ export function ProjectControls({ clients, active, onSelect, labels = creativePl
         </div>
 
         <CrumpleButton type="button" aria-label={labels.next} onClick={() => step(1)} crumple={crumple} chunkColors={CHUNKS} className={cn(arrowClass, "[&>span:last-child]:size-full")}>
-          <Image src={arrowNext} alt="" width={65} height={65} className="size-full" />
+          <Image src={arrowNext} alt="Next project" title="Next project" aria-hidden="true" width={65} height={65} className="size-full" />
         </CrumpleButton>
       </div>
 
       {/* paper crumple on hover, like the hero buttons */}
       <ButtonLink
-        href="#"
+        href={creativePlaygroundCopy.projectsHref} title={labels.viewAll}
         variant="folded"
         className="shrink-0"
       >

@@ -3,7 +3,7 @@ import Navbar from "@/components/website/layout/Navbar";
 import Footer from "@/components/website/layout/Footer";
 import SmoothScroll from "@/components/website/layout/SmoothScroll";
 import { GatewaySessionScript } from "@/features/gateway/components/GatewaySessionScript";
-import { fontVariables } from "@/config/fonts";
+import { websiteFontVariables } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function WebsiteLayout({ children }: LayoutProps<"/">) {
   return (
     // suppressHydrationWarning: GatewaySessionScript may mark <html> before React hydrates
-    <html lang="en" className={`${fontVariables} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${websiteFontVariables} h-full antialiased`} suppressHydrationWarning>
       <head>
         <GatewaySessionScript />
       </head>

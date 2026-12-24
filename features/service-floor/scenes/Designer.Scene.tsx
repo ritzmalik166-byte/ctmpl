@@ -407,7 +407,7 @@ function DesignerScene({ alt }: { alt: string }) {
   );
 
   return (
-    <div ref={ref} role="img" aria-label={alt} className="relative w-full @container" style={{ aspectRatio: `${STAGE.w} / ${STAGE.h}` }}>
+    <div ref={ref} role="img" aria-label={alt} title={alt} className="relative w-full @container" style={{ aspectRatio: `${STAGE.w} / ${STAGE.h}` }}>
       <div aria-hidden="true" className="absolute top-0 left-0 origin-top-left" style={{ width: STAGE.w, height: STAGE.h, transform: `scale(tan(atan2(100cqw, ${STAGE.w}px)))` }}>
         <svg width={STAGE.w} height={STAGE.h} viewBox={`0 0 ${STAGE.w} ${STAGE.h}`} overflow="visible" className="absolute inset-0 overflow-visible">
           <defs>
@@ -452,7 +452,7 @@ function DesignerScene({ alt }: { alt: string }) {
         </div>
         {/* the plant leaf that crosses the bezel stays in front of the screen */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.leaf.src} alt="" style={{ position: "absolute", left: IMG.leaf.x, top: IMG.leaf.y, width: IMG.leaf.w, height: IMG.leaf.h }} />
+        <img src={IMG.leaf.src} alt="Plant leaf on the designer's desk" title="Plant leaf on the designer's desk" style={{ position: "absolute", left: IMG.leaf.x, top: IMG.leaf.y, width: IMG.leaf.w, height: IMG.leaf.h }} />
         <Thought />
         {BUBBLES.map((b) => (
           <Bubble key={b.key} b={b} />

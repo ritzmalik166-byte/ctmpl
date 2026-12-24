@@ -39,10 +39,10 @@ function EpisodesSection() {
               <div className="lg:pt-1">
                 <AudioPlayer title={player} length={item.length} bars={39} className="bg-[#f6f1e7]" />
                 <div className="mt-[30px] flex flex-wrap gap-3">
-                  <ButtonLink href={item.audio} variant="gradient" className="w-[120px] px-0">
+                  <ButtonLink href={item.watch} title={play} target="_blank" rel="noopener noreferrer" variant="gradient" className="w-[120px] px-0">
                     {play}
                   </ButtonLink>
-                  <ButtonLink href={item.audio} variant="paper" download className="w-[140px] px-0">
+                  <ButtonLink href={item.audio} title={download} variant="paper" download className="w-[140px] px-0">
                     {download}
                   </ButtonLink>
                 </div>

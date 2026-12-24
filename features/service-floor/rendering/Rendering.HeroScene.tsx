@@ -143,7 +143,7 @@ function RenderingHeroScene({ alt }: { alt: string }) {
     <div ref={root} className="absolute inset-0 -scale-x-100">
       <Image
         src={body}
-        alt={alt}
+        alt={alt} title={alt}
         fill
         sizes="(min-width: 1024px) 560px, 100vw"
         loading="eager"

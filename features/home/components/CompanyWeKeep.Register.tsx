@@ -198,7 +198,7 @@ function CompanyWeKeepRegister() {
   return (
     <section ref={ref} id="company-we-keep" className="relative isolate -mt-[3px] overflow-hidden pt-14 pb-36 md:pt-20 md:pb-44 xl:px-0 xl:pt-0 xl:pb-[120px]">
       {/* paper, washed nearly white */}
-      <Image src={paperWall} alt="" fill sizes="100vw" className="-z-20 object-cover" />
+      <Image src={paperWall} alt="Paper wall behind the client visitor register" title="Paper wall behind the client visitor register" aria-hidden="true" fill sizes="100vw" className="-z-20 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[rgba(247,244,239,0.82)]" />
 
       {/* paper folds: the top left corner, and the bottom corners */}
@@ -220,11 +220,11 @@ function CompanyWeKeepRegister() {
       <div aria-hidden="true" className="pointer-events-none absolute top-0 right-[6%] -z-10 hidden w-[112px] origin-top animate-[lamp-sway_7s_ease-in-out_infinite] motion-reduce:animate-none md:block xl:right-auto xl:left-[calc(50%+486.3px)]">
         <span className="absolute top-[150px] left-1/2 size-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(255,241,205,0.75),rgba(255,241,205,0))]" />
         <span className="absolute top-0 left-[55.7px] h-[105px] w-px bg-[#8a7a66]" />
-        <Image src={lamp} alt="" sizes="112px" className="relative mt-[104.3px] h-auto w-full" />
+        <Image src={lamp} alt="Paper lamp over the client visitor register" title="Paper lamp over the client visitor register" sizes="112px" className="relative mt-[104.3px] h-auto w-full" />
       </div>
 
       {/* the plant in the corner */}
-      <Image src={plant} alt="" sizes="155px" className="pointer-events-none absolute right-0 bottom-0 -z-10 h-auto w-[64px] sm:w-[76px] xl:bottom-[40px] xl:w-[154.7px]" />
+      <Image src={plant} alt="Potted plant beside the client visitor register" title="Potted plant beside the client visitor register" aria-hidden="true" sizes="155px" className="pointer-events-none absolute right-0 bottom-0 -z-10 h-auto w-[64px] sm:w-[76px] xl:bottom-[40px] xl:w-[154.7px]" />
 
       <div className="site-container relative xl:ml-[calc(50%-620px)] xl:w-[1200px] xl:max-w-none">
         {/* heading, and the line about it */}

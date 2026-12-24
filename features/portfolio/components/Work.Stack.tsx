@@ -63,7 +63,7 @@ function Folder({ category, index, onView }: { category: WorkCategory; index: nu
             {String(index + 1).padStart(2, "0")}
           </span>
           <span className={`${HANDWRITING} text-xl leading-6 font-bold text-marker-red sm:text-2xl`}>
-            {countOf(category.id)} {film ? "films" : "pieces"}
+            {countOf(category.id)} {category.unit ?? (film ? "films" : "pieces")}
           </span>
         </p>
         <h3 className="mt-1 text-[30px] leading-[34px] font-bold tracking-[-0.5px] text-ink-soft sm:text-[40px] sm:leading-[44px] lg:mt-4 lg:text-[50px] lg:leading-[54px]">
@@ -112,7 +112,7 @@ function Folder({ category, index, onView }: { category: WorkCategory; index: nu
               >
                 {k === 1 ? <Tape width={64} rotate={-3} className="-top-2.5 left-1/2 -translate-x-1/2" /> : <Pin color={f.pin} className="-top-1.5 left-1/2 -translate-x-1/2" />}
                 <span className="relative block size-full overflow-hidden rounded-[3px] bg-[#e9dfcf]">
-                  <Image src={item.src} alt={`${category.label}: ${item.title}`} fill sizes="(min-width: 1024px) 300px, 40vw" className="object-cover" />
+                  <Image src={item.src} alt={`${category.label}: ${item.title}`} title={`${category.label}: ${item.title}`} fill sizes="(min-width: 1024px) 300px, 40vw" className="object-cover" />
                   {film && <FilmBadge />}
                 </span>
               </button>
@@ -254,8 +254,8 @@ function WorkStackSection() {
               className={cn(
                 "sticky [--step:10px] lg:[--step:14px]",
                 i < workCategories.length - 1 && "mb-[14vh]",
-                // fits the screen even when it is the last of the pile (8 steps down)
-                "h-[min(560px,calc(100svh-var(--stack-top)-80px-20px))] lg:h-[min(520px,calc(100svh-var(--stack-top)-112px-24px))]",
+                // fits the screen even when it is the last of the pile (9 steps down)
+                "h-[min(560px,calc(100svh-var(--stack-top)-90px-20px))] lg:h-[min(520px,calc(100svh-var(--stack-top)-126px-24px))]",
               )}
               style={{ top: `calc(var(--stack-top) + ${i} * var(--step))` }}
             >

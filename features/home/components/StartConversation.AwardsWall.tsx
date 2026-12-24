@@ -127,7 +127,7 @@ function FrameArt({ award, index, active, size }: { award: Award; index: number;
               className={cn("relative block aspect-(--ar)", wall ? "h-(--h) w-[calc(var(--h)*var(--r))]" : "w-full")}
               style={wall ? ({ "--h": desk ? DESK_H : PHOTO_H } as CSSProperties) : undefined}
             >
-              <Image src={image} alt={title} fill sizes={wall ? "(min-width: 768px) 12vw, 1px" : "45vw"} className="object-cover brightness-[1.08] contrast-[0.9] saturate-[0.92]" />
+              <Image src={image} alt={title} title={title} fill sizes={wall ? "(min-width: 768px) 12vw, 1px" : "45vw"} className="object-cover brightness-[1.08] contrast-[0.9] saturate-[0.92]" />
               <span aria-hidden="true" className="absolute inset-0 bg-[rgba(250,244,232,0.12)]" />
             </span>
           </span>

@@ -141,14 +141,14 @@ function MeetingRoomSection({
               {card.phones.map((phone, index) => (
                 <Fragment key={phone.href}>
                   {index > 0 && <br />}
-                  <a data-meet="write" href={phone.href} className={`inline-block whitespace-nowrap ${CHALK_UNDERLINE}`}>
+                  <a data-meet="write" href={phone.href} title={phone.text} className={`inline-block whitespace-nowrap ${CHALK_UNDERLINE}`}>
                     {phone.text}
                   </a>
                 </Fragment>
               ))}
             </p>
             <p data-meet="write" className="mt-2 font-inter text-base leading-[25px] font-medium break-all text-[#e7e1d2] sm:text-[17px] sm:break-normal">
-              <a href={card.email.href} className={CHALK_UNDERLINE}>
+              <a href={card.email.href} title={card.email.text} className={CHALK_UNDERLINE}>
                 {card.email.text}
               </a>
             </p>
@@ -158,7 +158,7 @@ function MeetingRoomSection({
                 <ButtonLink
                   key={action.label}
                   data-meet="action"
-                  href={action.href}
+                  href={action.href} title={action.label}
                   variant={action.variant}
                   {...("external" in action ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   style={{ "--w": `${action.width}px` } as CSSProperties}

@@ -71,7 +71,7 @@ function Card({ hit, i, s, shown }: { hit: HeroSearch["hits"][number]; i: number
   const { box, thumb, text } = CARDS[i];
   return (
     <a
-      href={hit.href}
+      href={hit.href} title={hit.title}
       tabIndex={-1}
       data-hit={s}
       data-card={i}
@@ -87,7 +87,7 @@ function Card({ hit, i, s, shown }: { hit: HeroSearch["hits"][number]; i: number
         <span data-thumb className="absolute block overflow-hidden" style={{ ...thumb, borderRadius: 24, boxShadow: "inset 0 0 0 3px rgb(255 255 255 / 0.35), 0 4px 8px rgb(90 60 30 / 0.22)" }}>
           <Image
             src={hit.cover}
-            alt=""
+            alt={hit.title} title={hit.title} aria-hidden="true"
             fill
             loading="eager"
             sizes="(min-width: 1024px) 140px, 30vw"
@@ -302,7 +302,7 @@ function HeroThinker({ searches, alt }: { searches: HeroSearch[]; alt: string })
         {/* the search panel, floating over his head */}
         <div data-float className="absolute inset-0">
           <div data-bar className="absolute inset-0">
-            <Image src={searchImg} alt="" priority sizes="(min-width: 1024px) 420px, 90vw" className="absolute max-w-none" style={LAYER.search} />
+            <Image src={searchImg} alt="Search panel looking up marketing questions on our blog" title="Search panel looking up marketing questions on our blog" priority sizes="(min-width: 1024px) 420px, 90vw" className="absolute max-w-none" style={LAYER.search} />
             <div className="absolute flex items-center overflow-hidden whitespace-nowrap" style={{ ...QUERY, fontFamily: INK, fontWeight: 700, fontSize: 60, letterSpacing: -1, color: NAVY }}>
               <span data-query>{searches[0]?.query}</span>
               <span data-caret className="ml-1.5 inline-block" style={{ width: 5, height: 62, borderRadius: 3, background: NAVY, opacity: 0 }} />
@@ -328,11 +328,11 @@ function HeroThinker({ searches, alt }: { searches: HeroSearch[]; alt: string })
         </div>
 
         {/* the thinker, his hair over the panel's foot */}
-        <Image src={characterImg} alt="" priority sizes="(min-width: 1024px) 420px, 90vw" className="absolute max-w-none" style={LAYER.character} />
+        <Image src={characterImg} alt="Marketer thinking up the next blog question" title="Marketer thinking up the next blog question" priority sizes="(min-width: 1024px) 420px, 90vw" className="absolute max-w-none" style={LAYER.character} />
         {EYES.map((e, i) => (
           <span key={i}>
-            <Image data-lid="half" src={e.half} alt="" unoptimized className="absolute max-w-none" style={{ left: e.left, top: e.top, width: e.width, height: e.height, opacity: 0 }} />
-            <Image data-lid="closed" src={e.closed} alt="" unoptimized className="absolute max-w-none" style={{ left: e.left, top: e.top, width: e.width, height: e.height, opacity: 0 }} />
+            <Image data-lid="half" src={e.half} alt="Marketer thinking up the next blog question" title="Marketer thinking up the next blog question" unoptimized className="absolute max-w-none" style={{ left: e.left, top: e.top, width: e.width, height: e.height, opacity: 0 }} />
+            <Image data-lid="closed" src={e.closed} alt="Marketer thinking up the next blog question" title="Marketer thinking up the next blog question" unoptimized className="absolute max-w-none" style={{ left: e.left, top: e.top, width: e.width, height: e.height, opacity: 0 }} />
           </span>
         ))}
 

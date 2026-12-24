@@ -127,7 +127,7 @@ function Tile({
           <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] bg-[#e9dfcf]">
             <Image
               src={item.src}
-              alt={`${category.label}: ${item.title}`}
+              alt={`${category.label}: ${item.title}`} title={`${category.label}: ${item.title}`}
               fill
               sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 640px) 31vw, 46vw"
               className={cn(
@@ -140,7 +140,7 @@ function Tile({
             <span aria-hidden="true" className="absolute inset-0 hidden bg-white opacity-0 transition-opacity duration-500 lg:pointer-fine:block lg:pointer-fine:group-hover/tile:opacity-100">
               <Image
                 src={item.page.src}
-                alt=""
+                alt={`${category.label}: ${item.title}, the whole page`} title={`${category.label}: ${item.title}, the whole page`}
                 width={item.page.width}
                 height={item.page.height}
                 sizes="290px"
@@ -172,7 +172,7 @@ function Tile({
                 {item.full
                   ? "Visit the page"
                   : item.kind === "film"
-                    ? "Watch"
+                    ? item.category === "radio" ? "Listen" : "Watch"
                     : "Look closer"}
               </span>
               <span className="grid size-7 place-items-center rounded-full bg-white text-ink">

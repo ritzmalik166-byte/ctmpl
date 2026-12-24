@@ -21,7 +21,7 @@ export function PassBoard() {
   return (
     <div ref={ref} className="relative mx-auto mt-8 w-full md:mt-10 xl:mt-[177px] xl:w-[1440px]">
       {/* a paper airplane, landed under the heading (desktop; y 278 of the section) */}
-      <Image data-cwk="plane" src={paperAirplane} alt="" width={154} height={90} className="pointer-events-none absolute top-[-156px] left-[58px] hidden xl:block" />
+      <Image data-cwk="plane" src={paperAirplane} alt="Paper plane beside the company we keep heading" title="Paper plane beside the company we keep heading" aria-hidden="true" width={154} height={90} className="pointer-events-none absolute top-[-156px] left-[58px] hidden xl:block" />
 
       {lanyardRails.map(({ left }, i) => (
         <div key={left} data-cwk="rail" className={cn("relative", i ? "mt-2 xl:mt-[35px]" : undefined)}>

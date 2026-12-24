@@ -111,8 +111,8 @@ export function MenuPaper({ onClose, onNavigate, closeRef }: { onClose: () => vo
               </span>
             </button>
           </div>
-          <Link href="/" onClick={onNavigate} aria-label="The CTM Times: home" className="w-[82%] max-w-[560px] lg:-mt-6 lg:w-[34%] lg:max-w-[440px]">
-            <Image src={mastheadTitle} alt="The CTM Times" sizes="560px" className="h-auto w-full" />
+          <Link href="/" title="The CTM Times" onClick={onNavigate} aria-label="The CTM Times: home" className="w-[82%] max-w-[560px] lg:-mt-6 lg:w-[34%] lg:max-w-[440px]">
+            <Image src={mastheadTitle} alt="The CTM Times" title="The CTM Times" sizes="560px" className="h-auto w-full" />
           </Link>
           <p suppressHydrationWarning className="w-full border-y border-[#2b2622] py-1 text-center font-inter text-[10px] tracking-[1.5px] text-[#44403c] uppercase sm:text-[11px]">
             {today()}
@@ -126,7 +126,7 @@ export function MenuPaper({ onClose, onNavigate, closeRef }: { onClose: () => vo
             <ol className="grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3 lg:grid-cols-1 lg:gap-y-0">
               {navigationLinks.map(({ label, href }, i) => (
                 <li key={label}>
-                  <Link href={href} onClick={onNavigate} className="group flex items-baseline gap-2.5 border-b border-dotted border-[#cfc6b5] py-2 font-inter text-[#1c1917] lg:py-[7px]">
+                  <Link href={href} title={label} onClick={onNavigate} className="group flex items-baseline gap-2.5 border-b border-dotted border-[#cfc6b5] py-2 font-inter text-[#1c1917] lg:py-[7px]">
                     <span className="font-inter text-[11px] font-bold text-[#e05a47] tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                     <span className="text-lg leading-tight font-bold tracking-[-0.3px] transition-colors group-hover:text-[#e05a47] sm:text-xl lg:text-lg">{label}</span>
                   </Link>
@@ -144,7 +144,7 @@ export function MenuPaper({ onClose, onNavigate, closeRef }: { onClose: () => vo
                   <h3 className="font-inter text-xl leading-tight font-extrabold tracking-[-0.4px] text-[#1c1917] lg:text-lg">{title}</h3>
                   <p className="font-inter text-sm leading-6 text-[#57534e] lg:text-[13px] lg:leading-5">{text}</p>
                   <Link
-                    href={href}
+                    href={href} title={navigationCopy.learnMore}
                     onClick={onNavigate}
                     className="mt-0.5 border-b border-[#1c1917] pb-0.5 font-inter text-sm font-semibold text-[#1c1917] transition-colors hover:border-[#e05a47] hover:text-[#e05a47] lg:text-[13px]"
                   >
@@ -162,7 +162,7 @@ export function MenuPaper({ onClose, onNavigate, closeRef }: { onClose: () => vo
               <ul className="flex flex-col">
                 {navigationBlogs.map(({ tag, title, href }) => (
                   <li key={title} className="border-b border-[#d8cfbf] py-3 first:pt-0">
-                    <Link href={href} onClick={onNavigate} className="group flex flex-col gap-1">
+                    <Link href={href} title={title} onClick={onNavigate} className="group flex flex-col gap-1">
                       <span className="font-inter text-xs font-semibold text-[#e05a47]">{tag}</span>
                       <span className="font-inter text-base leading-snug font-bold text-[#1c1917] capitalize transition-colors group-hover:text-[#e05a47]">{title}</span>
                     </Link>
@@ -189,7 +189,7 @@ export function MenuPaper({ onClose, onNavigate, closeRef }: { onClose: () => vo
                   {links.map(({ text, href, ...link }) => (
                     <a
                       key={text}
-                      href={href}
+                      href={href} title={text}
                       {...("external" in link && link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="font-inter text-sm font-bold text-[#1c1917] transition-colors hover:text-[#e05a47]"
                     >
@@ -201,7 +201,7 @@ export function MenuPaper({ onClose, onNavigate, closeRef }: { onClose: () => vo
             ))}
           </ul>
           <p className="border-t border-[#2b2622] pt-3 text-center font-inter text-[11px] tracking-[1.5px] text-[#57534e] uppercase lg:pt-2">
-            <Link href="/" onClick={onNavigate} className="hover:text-[#e05a47]">
+            <Link href="/" title={navigationCopy.imprint} onClick={onNavigate} className="hover:text-[#e05a47]">
               {navigationCopy.imprint}
             </Link>
           </p>

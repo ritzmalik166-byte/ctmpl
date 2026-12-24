@@ -15,7 +15,7 @@ function CompanyWeKeepSection() {
     // -mt-[3px]: in Figma this section starts 3px into the filing room's paper wall
     <section ref={ref} id="company-we-keep" className="relative isolate -mt-[3px] overflow-hidden pt-12 pb-10 md:pt-16 md:pb-14 xl:h-[1298px] xl:pt-[37px] xl:pb-0">
       {/* plain paper wall */}
-      <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_85%]" />
+      <Image src={paperWall} alt="Paper wall behind the company we keep" title="Paper wall behind the company we keep" aria-hidden="true" fill sizes="100vw" className="-z-10 object-cover object-[50%_85%]" />
 
       {/* heading + intro (side by side on desktop, as in Figma) */}
       <div className="site-container flex flex-col gap-5 xl:h-[220px] xl:flex-row xl:items-center xl:gap-[calc(49px*var(--hs))]">
@@ -29,7 +29,7 @@ function CompanyWeKeepSection() {
           {companyWeKeepCopy.intro}
         </p>
         {/* the paper airplane (on desktop it sits under the heading, beside the board) */}
-        <Image data-cwk="plane" src={paperAirplane} alt="" width={154} height={90} className="pointer-events-none -my-1 w-[110px] sm:w-[130px] xl:hidden" />
+        <Image data-cwk="plane" src={paperAirplane} alt="Paper plane beside the company we keep heading" title="Paper plane beside the company we keep heading" aria-hidden="true" width={154} height={90} className="pointer-events-none -my-1 w-[110px] sm:w-[130px] xl:hidden" />
       </div>
 
       {/* the two rails of visitor passes */}

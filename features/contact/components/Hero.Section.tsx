@@ -29,7 +29,7 @@ function HeroSection() {
           <nav data-hero="crumbs" aria-label="Breadcrumb">
             <ol className="flex flex-wrap font-inter text-xs leading-[13.5px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               <li>
-                <Link href="/" className="hover:underline">
+                <Link href="/" title="Home" className="hover:underline">
                   Home
                 </Link>
                 <span aria-hidden="true">{"  /  "}</span>
@@ -54,10 +54,10 @@ function HeroSection() {
           </BodyText>
 
           <div data-hero="actions" className="mt-[34px] flex flex-col gap-3.5 sm:flex-row">
-            <ButtonLink href={primary.href} variant="gradient" className="max-sm:w-full sm:w-[236.6px]">
+            <ButtonLink href={primary.href} title={primary.label} variant="gradient" className="max-sm:w-full sm:w-[236.6px]">
               {primary.label}
             </ButtonLink>
-            <ButtonLink href={secondary.href} variant="paper" className="max-sm:w-full sm:w-[150px]">
+            <ButtonLink href={secondary.href} title={secondary.label} variant="paper" className="max-sm:w-full sm:w-[150px]">
               {secondary.label}
             </ButtonLink>
           </div>
@@ -66,7 +66,7 @@ function HeroSection() {
           <Image
             data-hero="plane"
             src={paperAirplane}
-            alt=""
+            alt="Paper plane drawn beside the contact page heading" title="Paper plane drawn beside the contact page heading" aria-hidden="true"
             width={154}
             height={90}
             className="pointer-events-none absolute -top-14 right-[-30px] hidden h-[90px] w-[154px] -rotate-2 opacity-90 wide-zoom xl:block"

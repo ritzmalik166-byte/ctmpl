@@ -5,7 +5,7 @@
 
 import Link from "next/link";
 import { MenuServiceGrid } from "./MenuServices";
-import { Fragment, type Ref } from "react";
+import { Fragment, useState, type Ref, type UIEvent } from "react";
 import { menuBlogTitle, type MenuBlog } from "@/config/navigation";
 import { LetterPad, PadField, PadSubmit } from "./MenuLetterPad";
 import { MenuTab } from "./MenuTab";
@@ -22,10 +22,18 @@ const BLOG_SLOTS = [
 ];
 
 export function MenuMobile({ onClose, onNavigate, closeRef, dateline, blogs }: { onClose: () => void; onNavigate: () => void; closeRef: Ref<HTMLButtonElement>; dateline: string; blogs: MenuBlog[] }) {
+  const cards = blogs.slice(0, BLOG_SLOTS.length);
+  // the dot of the card swiped to: by how far along the strip is, so the last one lights at its end (the last card never reaches the left edge)
+  const [activeBlog, setActiveBlog] = useState(0);
+  const onBlogScroll = ({ currentTarget: strip }: UIEvent<HTMLDivElement>) => {
+    const room = strip.scrollWidth - strip.clientWidth;
+    const along = room > 0 ? Math.min(1, Math.max(0, strip.scrollLeft / room)) : 0;
+    setActiveBlog(Math.round(along * (cards.length - 1)));
+  };
   return (
     <div className="relative" style={{ width: 390, height: 3072 }}>
       <div data-menu="masthead" className="absolute" style={{ left: 0, top: 0, width: 390, height: 124, backgroundImage: "url(/images/website/menu/paper-55.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", boxShadow: "0px 6px 14px 0px rgba(64,41,20,0.2)" }}>
-        <Link href="/" onClick={onNavigate} aria-label="Creative Thinks Media: home" className="absolute" style={{ left: 16, top: 26, width: 100, height: 35, backgroundImage: "url(/images/website/menu/ctm-logo.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
+        <Link href="/" title="Creative Thinks Media" onClick={onNavigate} aria-label="Creative Thinks Media: home" className="absolute" style={{ left: 16, top: 26, width: 100, height: 35, backgroundImage: "url(/images/website/menu/ctm-logo.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" }} />
         <div className="absolute" style={{ left: 16, top: 79, width: 358, height: 1.5, backgroundColor: "#2b2825" }} />
         <p className="absolute" style={{ left: 57, top: 90, width: 276, height: 11, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 9.5, lineHeight: "10.67px", color: "#4a433d", whiteSpace: "pre", letterSpacing: 1.4 }}>{dateline}</p>
       </div>
@@ -68,7 +76,7 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline, blogs }: {
         <div className="absolute" style={{ left: 4, top: 8, width: 358, height: 1094, backgroundImage: "url(/images/website/menu/paper-50.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", boxShadow: "0px 8px 16px 0px rgba(64,41,20,0.22)" }}>
           <div className="absolute" style={{ left: 20, top: 24, width: 318, height: 52 }}>
             <p className="absolute" style={{ left: 0, top: 6, width: 85, height: 15, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 13, lineHeight: "14.6px", color: "#2b2825", whiteSpace: "pre", letterSpacing: 3.2 }}>SERVICES</p>
-            <p className="absolute" style={{ left: 186, top: 0, width: 132, height: 25, fontFamily: "var(--font-serif-roman)", fontWeight: 400, fontSize: 19, lineHeight: "24.7px", color: "#b95534", whiteSpace: "pre", fontStyle: "italic" }}>Ten desks, one roof.</p>
+            <p className="absolute" style={{ left: 186, top: 0, width: 132, height: 25, fontFamily: "var(--font-serif-roman)", fontWeight: 400, fontSize: 17, lineHeight: "24.7px", color: "#b95534", whiteSpace: "pre", textAlign: "right" }}>Ten desks, one roof.</p>
             <div className="absolute" style={{ left: 0, top: 34, width: 318, height: 2, backgroundColor: "#2b2825" }} />
             <div className="absolute" style={{ left: 0, top: 39, width: 318, height: 0.75, backgroundColor: "#2b2825" }} />
           </div>
@@ -76,7 +84,7 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline, blogs }: {
           <div className="absolute" style={{ left: 20, top: 823, width: 10, height: 14 }} />
           <div className="absolute" style={{ left: 20, top: 837, width: 318, height: 235 }}>
             <div className="absolute" style={{ left: 4, top: 6, width: 314, height: 225, transformOrigin: "0 0", transform: "matrix(0.99978, 0.02094, -0.02094, 0.99978, 0, 0)", backgroundColor: "#b95534", borderRadius: 6 }} />
-            <Link href="/services/creative-agency" onClick={onNavigate} aria-label="Creative Agency: learn more" data-service="feature" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 0, top: 0, width: 318, height: 225, backgroundImage: "url(/images/website/menu/paper-22.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#d16a42", borderRadius: 6, boxShadow: "0px 6px 12px 0px rgba(64,41,20,0.25)" }}>
+            <Link href="/services/creative-agency" title="Creative Agency" onClick={onNavigate} aria-label="Creative Agency: learn more" data-service="feature" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 0, top: 0, width: 318, height: 225, backgroundImage: "url(/images/website/menu/paper-22.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#d16a42", borderRadius: 6, boxShadow: "0px 6px 12px 0px rgba(64,41,20,0.25)" }}>
               <div className="absolute" style={{ left: 20, top: 20, width: 48, height: 48, backgroundColor: "#fbf3e6", borderRadius: 10 }}>
                 <div className="absolute" style={{ left: 10, top: 10, width: 28, height: 28, overflow: "hidden" }}>
                   <svg aria-hidden="true" className="absolute" viewBox="0 0 7 3.5" style={{ left: 10.5, top: 21, width: 7, height: 3.5, overflow: "visible" }}><path d="M0 -1.05C-0.579899 -1.05 -1.05 -0.579899 -1.05 0C-1.05 0.579899 -0.579899 1.05 0 1.05L0 0L0 -1.05ZM7 1.05C7.5799 1.05 8.05 0.579899 8.05 0C8.05 -0.579899 7.5799 -1.05 7 -1.05L7 0L7 1.05ZM1.16667 2.45C0.586768 2.45 0.116667 2.9201 0.116667 3.5C0.116667 4.0799 0.586768 4.55 1.16667 4.55L1.16667 3.5L1.16667 2.45ZM5.83333 4.55C6.41323 4.55 6.88333 4.0799 6.88333 3.5C6.88333 2.9201 6.41323 2.45 5.83333 2.45L5.83333 3.5L5.83333 4.55ZM0 0L0 1.05L7 1.05L7 0L7 -1.05L0 -1.05L0 0ZM1.16667 3.5L1.16667 4.55L5.83333 4.55L5.83333 3.5L5.83333 2.45L1.16667 2.45L1.16667 3.5Z" fill="#d16a42" /></svg>
@@ -98,12 +106,12 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline, blogs }: {
         <div className="absolute" style={{ left: 18, top: 6, width: 236, height: 34, transformOrigin: "0 0", transform: "matrix(0.99966, 0.02618, -0.02618, 0.99966, 0, 0)", backgroundColor: "#2b2825", boxShadow: "0px 3px 6px 0px rgba(64,41,20,0.25)" }}>
           <p className="absolute" style={{ left: 16, top: 9, width: 206, height: 15, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 13, lineHeight: "14.6px", color: "#fbf3e6", whiteSpace: "pre", letterSpacing: 2.6 }}>LATEST FROM THE BLOG</p>
         </div>
-        <div data-lenis-prevent className="absolute overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ left: 0, top: 46, width: 390, height: 205 }}>
-          <div className="relative" style={{ width: 1336, height: 205 }}>
+        <div data-lenis-prevent data-blog-strip onScroll={onBlogScroll} className="absolute overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ left: 0, top: 46, width: 390, height: 205 }}>
+          <div className="relative" style={{ width: cards.length * 252 + 76, height: 205 }}>
             <div className="absolute" style={{ left: 18, top: 16, width: 1300, height: 173 }}>
-            {blogs.slice(0, BLOG_SLOTS.length).map((blog, i) => (
+            {cards.map((blog, i) => (
               <Fragment key={blog.href + i}>
-                <Link href={blog.href} onClick={onNavigate} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: i * 252, top: 8, width: 236, height: 149, transformOrigin: "0 0", transform: BLOG_SLOTS[i], backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: i === 0 ? "#fffdf7" : "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
+                <Link href={blog.href} title={menuBlogTitle(blog.title)} onClick={onNavigate} className="absolute transition-[translate,box-shadow] duration-300 hover:-translate-y-1" style={{ left: i * 252, top: 8, width: 236, height: 149, transformOrigin: "0 0", transform: BLOG_SLOTS[i], backgroundImage: "url(/images/website/menu/paper-45.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#f8f0df", boxShadow: "0px 4px 8px 0px rgba(64,41,20,0.2)" }}>
                   <p className="absolute overflow-hidden text-ellipsis" style={{ left: 16, top: 22, width: 204, height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11, lineHeight: "12.35px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 1.2, textTransform: "uppercase" }}>{blog.tag}</p>
                   <p className="absolute line-clamp-3" style={{ left: 16, top: 42, width: 204, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 17, lineHeight: "22px", color: "#2b2825" }}>{menuBlogTitle(blog.title)}</p>
                   <p className="absolute" style={{ left: 16, top: 118, height: 15, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 12.5, lineHeight: "15.13px", color: "#2b2825", whiteSpace: "pre" }}>Read →</p>
@@ -117,12 +125,10 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline, blogs }: {
             </div>
           </div>
         </div>
-        <div className="absolute" style={{ left: 20, top: 249, width: 80, height: 8 }}>
-          <div className="absolute" style={{ left: 0, top: 0, width: 8, height: 8, backgroundColor: "#2b2825", borderRadius: "50%" }} />
-          <div className="absolute" style={{ left: 16, top: 0, width: 8, height: 8, backgroundColor: "rgba(138,106,67,0.4)", borderRadius: "50%" }} />
-          <div className="absolute" style={{ left: 32, top: 0, width: 8, height: 8, backgroundColor: "rgba(138,106,67,0.4)", borderRadius: "50%" }} />
-          <div className="absolute" style={{ left: 48, top: 0, width: 8, height: 8, backgroundColor: "rgba(138,106,67,0.4)", borderRadius: "50%" }} />
-          <div className="absolute" style={{ left: 64, top: 0, width: 8, height: 8, backgroundColor: "rgba(138,106,67,0.4)", borderRadius: "50%" }} />
+        <div aria-hidden="true" className="absolute" style={{ left: 20, top: 249, width: 80, height: 8 }}>
+          {cards.map((blog, i) => (
+            <div key={blog.href + i} data-blog-dot data-active={i === activeBlog} className="absolute transition-colors duration-200" style={{ left: i * 16, top: 0, width: 8, height: 8, backgroundColor: i === activeBlog ? "#2b2825" : "rgba(138,106,67,0.4)", borderRadius: "50%" }} />
+          ))}
         </div>
         <p className="absolute" style={{ left: 254, top: 239, width: 123, height: 25, fontFamily: "var(--font-inter)", fontWeight: 600, fontSize: 13, lineHeight: "25.2px", color: "#3d3026", whiteSpace: "pre" }}>swipe for more →</p>
       </div>
@@ -276,10 +282,10 @@ export function MenuMobile({ onClose, onNavigate, closeRef, dateline, blogs }: {
         <div className="absolute" style={{ left: -11, top: 55, width: 22, height: 22, backgroundColor: "#d5b68a", borderRadius: "50%" }} />
         <div className="absolute" style={{ left: 347, top: 55, width: 22, height: 22, backgroundColor: "#d5b68a", borderRadius: "50%" }} />
         <p className="absolute" style={{ left: 24, top: 20, width: 35, height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11.5, lineHeight: "12.92px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 2.4 }}>CALL</p>
-        <a href="tel:+917290002168" className="absolute transition-colors hover:text-[#d16a42]" style={{ left: 24, top: 38, width: 136, height: 21, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 17, lineHeight: "20.74px", color: "#2b2825", whiteSpace: "pre" }}>+91 72900 02168</a>
+        <a href="tel:+917290002168" title="+91 72900 02168" className="absolute transition-colors hover:text-[#d16a42]" style={{ left: 24, top: 38, width: 136, height: 21, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 17, lineHeight: "20.74px", color: "#2b2825", whiteSpace: "pre" }}>+91 72900 02168</a>
         <span aria-hidden="true" className="absolute" style={{ left: 189.25, top: 16, width: 1.5, height: 50, backgroundImage: "repeating-linear-gradient(180deg, #b38f5c 0 2px, transparent 2px 6px)" }} />
         <p className="absolute" style={{ left: 212, top: 20, width: 35, height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11.5, lineHeight: "12.92px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 2.4 }}>CHAT</p>
-        <a href="https://wa.me/917290002168" target="_blank" rel="noopener noreferrer" className="absolute transition-colors hover:text-[#d16a42]" style={{ left: 212, top: 38, width: 110, height: 21, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 17, lineHeight: "20.74px", color: "#2b2825", whiteSpace: "pre" }}>WhatsApp us</a>
+        <a href="https://wa.me/917290002168" title="WhatsApp us" target="_blank" rel="noopener noreferrer" className="absolute transition-colors hover:text-[#d16a42]" style={{ left: 212, top: 38, width: 110, height: 21, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 17, lineHeight: "20.74px", color: "#2b2825", whiteSpace: "pre" }}>WhatsApp us</a>
         <span aria-hidden="true" className="absolute" style={{ left: 16, top: 81.25, width: 326, height: 1.5, backgroundImage: "repeating-linear-gradient(90deg, #b38f5c 0 2px, transparent 2px 6px)" }} />
         <p className="absolute" style={{ left: 69, top: 92, width: 221, height: 30, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 10, lineHeight: "15px", color: "#4a433d", whiteSpace: "pre", letterSpacing: 1.4, textAlign: "center" }}>{"CREATIVE THINKS MEDIA\nSECTOR 142, NOIDA · SINCE 2008"}</p>
       </div>

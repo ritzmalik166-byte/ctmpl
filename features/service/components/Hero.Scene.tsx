@@ -365,7 +365,7 @@ function HeroScene() {
       <div className="absolute left-(--l) w-(--w) @max-sm:left-[46%] @max-sm:w-[53.5%]" style={{ "--l": `${CARD.left}%`, "--w": `${CARD.width}%`, bottom: `${CARD.bottom}%` } as CSSProperties}>
         <div ref={card}>
           <Link
-            href={floorHref(floor.slug)}
+            href={floorHref(floor.slug)} title={floor.name}
             aria-live="polite"
             className="group relative flex items-center gap-[3.2cqw] rounded-[2.4cqw] border-2 border-[#e8cf9f] bg-notepaper px-[3.2cqw] py-[2.6cqw] shadow-[0_10px_24px_rgb(61_41_20/0.16)] outline-offset-4 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_16px_30px_rgb(61_41_20/0.22)] focus-visible:outline-3 focus-visible:outline-royal-blue"
           >

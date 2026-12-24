@@ -96,5 +96,76 @@ export const tiroDevanagariHindi = localFont({
   variable: "--font-tiro-devanagari-face",
 });
 
-/** Class string that registers every font variable on <html>. */
+/** Class string that registers every font variable on <html> (staff pages: dashboard, login, signup). */
 export const fontVariables = `${instrumentSans.variable} ${inter.variable} ${caveat.variable} ${courierPrime.variable} ${plusJakartaSans.variable} ${rye.variable} ${instrumentSerif.variable} ${instrumentSerifRoman.variable} ${unifrakturCook.variable} ${tiroDevanagariHindi.variable}`;
+
+/*
+ * The public website uses two families throughout: Instrument Sans (headings)
+ * and Inter (text). The other faces' variables are pointed at those two here,
+ * so `font-typewriter`, `font-caveat`, `font-serif-*`… stay in the markup but
+ * no longer bring in a font of their own. `size-adjust` keeps each about as wide
+ * as the face it stands in for, so nothing outgrows its paper.
+ * To bring a face back, use its own variable in `websiteFontVariables`.
+ */
+const typedText = localFont({
+  src: "../public/fonts/inter/Inter-Variable.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  preload: false, // the same file as above, already preloaded
+  declarations: [{ prop: "size-adjust", value: "92%" }],
+  variable: "--font-courier-prime-face",
+});
+
+const noteText = localFont({
+  src: "../public/fonts/inter/Inter-Variable.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  preload: false, // the same file as above, already preloaded
+  declarations: [{ prop: "size-adjust", value: "78%" }],
+  variable: "--font-caveat-face",
+});
+
+const displayText = localFont({
+  src: "../public/fonts/instrument-sans/InstrumentSans-Variable.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  preload: false, // the same file as above, already preloaded
+  declarations: [{ prop: "size-adjust", value: "84%" }],
+  variable: "--font-instrument-serif-face",
+});
+
+const displayTextRoman = localFont({
+  src: "../public/fonts/instrument-sans/InstrumentSans-Variable.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  preload: false, // the same file as above, already preloaded
+  declarations: [{ prop: "size-adjust", value: "84%" }],
+  variable: "--font-instrument-serif-roman-face",
+});
+
+const signText = localFont({
+  src: "../public/fonts/instrument-sans/InstrumentSans-Variable.woff2",
+  weight: "400 700",
+  style: "normal",
+  display: "swap",
+  preload: false, // the same file as above, already preloaded
+  declarations: [{ prop: "size-adjust", value: "90%" }],
+  variable: "--font-rye-face",
+});
+
+const labelText = localFont({
+  src: "../public/fonts/inter/Inter-Variable.woff2",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+  preload: false, // the same file as above, already preloaded
+  declarations: [{ prop: "size-adjust", value: "100%" }],
+  variable: "--font-plus-jakarta-sans-face",
+});
+
+/** The website's font variables on <html>: the two families, and Tiro Devanagari for the Hindi quotes (neither has Hindi letters). */
+export const websiteFontVariables = `${instrumentSans.variable} ${inter.variable} ${typedText.variable} ${noteText.variable} ${displayText.variable} ${displayTextRoman.variable} ${signText.variable} ${labelText.variable} ${tiroDevanagariHindi.variable}`;

@@ -19,7 +19,7 @@ function SectionLabel({ children, tone = "dark", className }: SectionLabelProps)
         className
       )}
     >
-      <Image src={paperPlaneAccent} alt="" width={27} height={27} unoptimized className="shrink-0" data-plane-dock />
+      <Image src={paperPlaneAccent} alt="Paper plane beside the section label" title="Paper plane beside the section label" aria-hidden="true" width={27} height={27} unoptimized className="shrink-0" data-plane-dock />
       {children}
     </p>
   );

@@ -70,7 +70,7 @@ function IntroSection({ eyebrow, headline, quote, paragraphs, tags, height }: In
                       { "--r": `${look.rotate}deg`, "--x": `${look.x}px`, "--y": `${look.y}px` } as CSSProperties
                     }
                   >
-                    <Image src={tagDot} alt="" width={8} height={8} className="absolute top-[17px] left-3 size-2" />
+                    <Image src={tagDot} alt="Punched tag dot on the service introduction" title="Punched tag dot on the service introduction" aria-hidden="true" width={8} height={8} className="absolute top-[17px] left-3 size-2" />
                     <span className="font-inter text-sm leading-[17px] font-semibold whitespace-nowrap text-ink-warm">
                       {tag.label}
                     </span>

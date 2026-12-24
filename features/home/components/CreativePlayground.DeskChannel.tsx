@@ -4,15 +4,15 @@ import { useEffect, useRef, type PointerEvent, type Ref } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { cn } from "@/lib/utils/cn";
-import { cabinetTabs, creativePlaygroundCopy, DESK_CASES, playgroundCases } from "../constants/creativePlayground.constants";
+import { cabinetTabs, creativePlaygroundCopy, DESK_CASES, INITIAL_CASE, playgroundCases, STRIP_CASES } from "../constants/creativePlayground.constants";
 
 /** How often the drawers move along by one on their own (ms), and how long a move takes (s). */
 const AUTOPLAY = 5000;
 const GLIDE = 0.8;
 /** A press that moves less than this (px on screen) is a click, not a drag. */
 const CLICK = 6;
-/** The drawers are laid out three times over, so the channel can run on forever either way. */
-const COPIES = 3;
+/** The drawers are laid out four times over, so the channel can run on forever either way (a tablet shows a whole copy at once). */
+const COPIES = 4;
 /** Until a drawer's been opened: how long after each move along the middle drawer peeks out at a tapping hand (ms). */
 const NUDGE_AFTER = 2400;
 
@@ -35,7 +35,7 @@ type DeskChannelProps = {
 
 /** One drawer front: the desk's tan paper, a cream label holder with the client's logo, and a pull. */
 function DrawerFront({ index, open }: { index: number; open: boolean }) {
-  const { logo } = playgroundCases[index];
+  const { client, logo } = playgroundCases[index];
   return (
     <span className={cn("absolute inset-0 block origin-bottom transition-[translate,scale] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", open ? "translate-y-[8%] scale-[1.07]" : "group-hover:translate-y-[2%] group-hover:scale-[1.015]")}>
       {/* inside the drawer: its dark box and the coloured file tabs, seen above the front once it's out */}
@@ -66,7 +66,7 @@ function DrawerFront({ index, open }: { index: number; open: boolean }) {
         <span className="absolute top-[13%] left-1/2 block h-[36%] w-[68%] -translate-x-1/2 border border-[#cdb58c] bg-[#f6efdc] shadow-[0_1px_2px_rgba(98,74,40,0.18)]">
           <span className="absolute inset-[9%_8%] block">
             {/* (loaded straight away: the channel's copies come into view in a jump, as it wraps round) */}
-            <Image src={logo} alt="" fill sizes="(min-width: 768px) 10vw, 90px" loading="eager" draggable={false} className="pointer-events-none object-contain select-none" />
+            <Image src={logo} alt={`${client} logo`} title={`${client} logo`} aria-hidden="true" fill sizes="(min-width: 768px) 10vw, 90px" loading="eager" draggable={false} className="pointer-events-none object-contain select-none" />
           </span>
         </span>
         {/* the pull */}
@@ -121,14 +121,15 @@ function DrawerHint({ variant, shown, ref }: { variant: keyof typeof LAYOUT; sho
 }
 
 /**
- * The desk's drawers on a channel: every client after the cabinet's three has
+ * The desk's drawers on a channel: every client after the cabinet's four has
  * a drawer (its logo on the label), and they slide along a channel in the
  * desk front, three in view. Every 5 s they move along one to the left on
  * their own (not while one of them is open); grab them with the cursor (or a finger) and slide them either
  * way, and they settle on the nearest drawer (a flick carries on a little).
  * The channel runs on forever both ways. Press a drawer and it glides to the
  * middle (clear of the faded ends) and slides out towards us, its coloured file tabs showing, and that client's file goes on
- * the desk. On phones (`strip`) it sits under the case file.
+ * the desk. On phones and tablets (`strip`) it sits under the case file and has
+ * every client's drawer, the cabinet's too; it follows the case file as its pages are turned.
  *
  * Until one of them has been opened (so newcomers can tell they open): a note
  * on the desk says so (DrawerHint), and a little after each move along the
@@ -137,7 +138,9 @@ function DrawerHint({ variant, shown, ref }: { variant: keyof typeof LAYOUT; sho
 export function DeskChannel({ active, onOpen, variant = "desk" }: DeskChannelProps) {
   const { drawer, height, gap, frame } = LAYOUT[variant];
   const step = drawer + gap;
-  const n = DESK_CASES.length;
+  const strip = variant === "strip";
+  const cases: readonly number[] = strip ? STRIP_CASES : DESK_CASES;
+  const n = cases.length;
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   /** Where the channel is, in drawers (the first of the middle copy is at `n`). */
@@ -147,7 +150,9 @@ export function DeskChannel({ active, onOpen, variant = "desk" }: DeskChannelPro
   const dragged = useRef(false);
   const lastMove = useRef(0);
   /** A desk drawer is open: the drawers stay put (no sliding on their own) until another file is picked. */
-  const deskOpen = useRef(DESK_CASES.includes(active));
+  const deskOpen = useRef(!strip && cases.includes(active));
+  /** The case was picked by pressing its drawer here (which is already gliding to the middle). */
+  const pressed = useRef(false);
   /** One of these drawers has been opened (or the drawers slid by hand): no more hints (the note is told straight off). */
   const triedRef = useRef(false);
   const hint = useRef<HTMLDivElement>(null);
@@ -156,10 +161,6 @@ export function DeskChannel({ active, onOpen, variant = "desk" }: DeskChannelPro
     triedRef.current = true;
     hint.current?.setAttribute("data-gone", "");
   };
-  useEffect(() => {
-    deskOpen.current = DESK_CASES.includes(active);
-  }, [active]);
-
   /** Back into the middle copy without a visible jump (the copies are identical). */
   const wrap = () => {
     const el = track.current;
@@ -188,6 +189,24 @@ export function DeskChannel({ active, onOpen, variant = "desk" }: DeskChannelPro
     });
   };
 
+  useEffect(() => {
+    if (!strip) {
+      deskOpen.current = cases.includes(active);
+      return;
+    }
+    // the strip has every drawer, so one is always open: it only stays put once a file has been picked
+    if (active !== INITIAL_CASE) deskOpen.current = true;
+    if (!deskOpen.current) return;
+    // picked by turning the case file's page: bring its drawer to the middle, the shorter way round
+    if (!pressed.current) {
+      const middle = ((viewport.current?.offsetWidth ?? drawer) - drawer) / 2 / step;
+      const at = cases.indexOf(active);
+      glideTo(at + n * Math.round((pos.current + middle - at) / n) - middle);
+    }
+    pressed.current = false;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when another file is picked; glideTo only reads refs
+  }, [active]);
+
   /** The drawer in the middle of the view peeks out a little as a hand taps it (see NUDGE_AFTER). */
   const peek = () => {
     const vp = viewport.current;
@@ -195,8 +214,10 @@ export function DeskChannel({ active, onOpen, variant = "desk" }: DeskChannelPro
     const finger = hand.current;
     if (!vp || !el || !finger || triedRef.current || deskOpen.current || drag.current) return;
     const p = Math.round(pos.current + (vp.offsetWidth - drawer) / 2 / step);
-    const front = el.children[p]?.firstElementChild;
-    if (!front) return;
+    const button = el.children[p];
+    const front = button?.firstElementChild;
+    // (not the one that's already open)
+    if (!front || button.getAttribute("aria-pressed") === "true") return;
     const x = (p - pos.current) * step + drawer * 0.56;
     gsap
       .timeline()
@@ -280,7 +301,7 @@ export function DeskChannel({ active, onOpen, variant = "desk" }: DeskChannelPro
     glideTo(Math.round(pos.current + gsap.utils.clamp(-3, 3, d.v * 0.18)), 0.6);
   };
 
-  const drawers = Array.from({ length: n * COPIES }, (_, p) => ({ p, index: DESK_CASES[p % n], copy: p < n || p >= 2 * n }));
+  const drawers = Array.from({ length: n * COPIES }, (_, p) => ({ p, index: cases[p % n], copy: p < n || p >= 2 * n }));
 
   return (
     <div
@@ -297,7 +318,7 @@ export function DeskChannel({ active, onOpen, variant = "desk" }: DeskChannelPro
 
       {/* the drawers (room above and below for a pulled-out drawer and its tabs; faded out at the ends) */}
       {/* until a drawer's been opened: the note that says they open */}
-      <DrawerHint ref={hint} variant={variant} shown={!DESK_CASES.includes(active)} />
+      <DrawerHint ref={hint} variant={variant} shown={strip ? active === INITIAL_CASE : !cases.includes(active)} />
 
       <div
         ref={viewport}
@@ -324,6 +345,8 @@ export function DeskChannel({ active, onOpen, variant = "desk" }: DeskChannelPro
                 onClick={() => {
                   if (dragged.current) return void (dragged.current = false);
                   markTried();
+                  deskOpen.current = true;
+                  pressed.current = index !== active;
                   // brought to the middle, clear of the faded ends, as it slides out
                   lastMove.current = Date.now();
                   const width = viewport.current?.offsetWidth ?? 3 * step;

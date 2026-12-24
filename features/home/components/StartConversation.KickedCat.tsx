@@ -19,7 +19,7 @@ export function KickedCat() {
       <Image
         data-kick-leg
         src={kickLeg}
-        alt=""
+        alt="Leg at the meeting room door" title="Leg at the meeting room door"
         sizes="97px"
         className="invisible absolute top-[384px] left-[312px] h-[290px] w-auto max-w-none opacity-0 brightness-75"
       />

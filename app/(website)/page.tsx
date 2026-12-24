@@ -1,12 +1,26 @@
 import HomePage from "@/features/home/page/HomePage"
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo/pageMetadata"
 import Gateway from "@/features/gateway/components/Gateway"
 
-export const metadata: Metadata = {
-  title: "Creative Thinks Media | Advertising Agency in Noida, Delhi NCR",
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: "Best Advertising Company in Delhi NCR | Creative Ad Agency | CTM Noida",
   description:
-    "Full-service advertising and creative agency in Noida, Delhi NCR since 2008. Print, radio, events, artists, digital, reels and AI film under one roof.",
-}
+    "Best Advertising Agency - CTM is the Most Trusted Advertising Agency in Delhi NCR. Provides Advertising, SEO, Radio & Print Ads services Noida",
+  keywords: [
+    "best advertising company in Delhi NCR",
+    "best advertising agency",
+    "creative ad agency",
+    "advertising agency in Noida",
+    "advertising agency in Delhi NCR",
+    "SEO services Noida",
+    "radio ads",
+    "print ads",
+    "Creative Thinks Media",
+    "CTM Noida",
+  ],
+})
 
 export default function Home() {
   return (

@@ -110,7 +110,7 @@ export function PaperPlaneCursor() {
     >
       <span className="block size-full" style={{ transformOrigin: `${NOSE.x * 100}% ${NOSE.y * 100}%` }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={paperPlane.src} alt="" width={30} height={30} className="block size-full drop-shadow-[0_2px_2px_rgba(60,35,15,0.3)]" />
+        <img src={paperPlane.src} alt="Paper plane cursor" title="Paper plane cursor" width={30} height={30} className="block size-full drop-shadow-[0_2px_2px_rgba(60,35,15,0.3)]" />
       </span>
     </div>
   );

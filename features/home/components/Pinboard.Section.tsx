@@ -51,7 +51,7 @@ function Note({ tag, title, href, paper, tilt, pin, image }: PinboardNote) {
   const { category, date } = splitTag(tag);
   return (
     <a
-      href={href}
+      href={href} title={title}
       data-note-link
       className="group relative block h-(--note-h) text-ink-soft [--note-h:calc(280px*var(--hs))] no-underline outline-none [transition:z-index_0s_linear_720ms] before:absolute before:-inset-x-4 before:-top-3 before:-bottom-8 before:content-[''] hover:z-10 hover:[transition-delay:0s] focus-visible:z-10 focus-visible:[transition-delay:0s]"
       style={{ "--paper": paper, "--tilt": `${tilt}deg` } as CSSProperties}
@@ -64,8 +64,8 @@ function Note({ tag, title, href, paper, tilt, pin, image }: PinboardNote) {
           <span className="absolute inset-0 flex flex-col overflow-hidden rounded-[3px] bg-[#fbf6ea] bg-[url(/images/website/home/who-we-are/paper-wall.jpg)] bg-size-[360px] px-3 pt-[30px] pb-3 bg-blend-multiply">
             {/* the post's banner, whole (16:9); where the frame is wider, a blurred copy of it fills the sides */}
             <span className="relative block aspect-video max-h-[calc(160px*var(--hs))] w-full shrink-0 overflow-hidden rounded-[2px] bg-[#efe6d6]">
-              <Image src={image} alt="" fill aria-hidden="true" sizes="64px" className="scale-110 object-cover opacity-70 blur-md" />
-              <Image src={image} alt="" fill sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw" className="object-contain" />
+              <Image src={image} alt={title} title={title} fill aria-hidden="true" sizes="64px" className="scale-110 object-cover opacity-70 blur-md" />
+              <Image src={image} alt={title} title={title} aria-hidden="true" fill sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw" className="object-contain" />
               <span aria-hidden="true" className="absolute inset-0 rounded-[2px] shadow-[inset_0_0_0_1px_rgba(58,42,48,0.08)]" />
             </span>
             <span className="mt-2.5 flex items-center gap-1.5 font-inter text-[10.5px] leading-none font-bold tracking-[0.12em] uppercase">
@@ -151,7 +151,7 @@ function PinboardSection({
   return (
     <section ref={ref} id={id} className="relative isolate overflow-hidden py-16 md:py-24 xl:py-[120px]">
       {/* paper wall, washed a soft warm blush */}
-      <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover" />
+      <Image src={paperWall} alt="Paper wall behind the blog pinboard" title="Paper wall behind the blog pinboard" aria-hidden="true" fill sizes="100vw" className="-z-10 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(233,220,210,0.62)]" />
 
       <div className="site-container">
@@ -165,7 +165,7 @@ function PinboardSection({
             </h2>
           </div>
           <div data-sr="rise">
-            <ButtonLink href={action.href} variant="folded">
+            <ButtonLink href={action.href} title={action.label} variant="folded">
               {action.label}
             </ButtonLink>
           </div>

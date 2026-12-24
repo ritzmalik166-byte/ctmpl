@@ -7,7 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { afterIntro } from "@/lib/helpers/afterIntro";
 import { cn } from "@/lib/utils/cn";
-import { playgroundCases } from "@/features/home/constants/creativePlayground.constants";
+import { clientCases } from "@/features/home/constants/creativePlayground.constants";
 import baseImg from "@/public/images/website/clients/presentation/base.webp";
 import empHeadImg from "@/public/images/website/clients/presentation/emp-head.webp";
 import empBrowsImg from "@/public/images/website/clients/presentation/emp-brows.webp";
@@ -121,8 +121,8 @@ const BUILDINGS = [
 /** The rooftop signboards: size and the posts they stand on (creative px). */
 const BOARD = { w: 120, h: 56, post: 13 };
 const boardTop = (b: number) => BUILDINGS[b].roof + 4 - BOARD.post - BOARD.h;
-/** Where each building's case is in `playgroundCases`. */
-const CASES = presentationBuildings.map((i) => playgroundCases[i]);
+/** Where each building's case is in `clientCases`. */
+const CASES = presentationBuildings.map((i) => clientCases[i]);
 const ALL = BUILDINGS.map((_, i) => i);
 
 /** How far her open palm turns down to offer each building (deg): the nearer and lower, the further. */
@@ -436,7 +436,7 @@ function HeroPresentation({ alt }: { alt: string }) {
   return (
     <div ref={ref} className="@container relative w-full">
       <div className="relative w-full" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
-        <div role="img" aria-label={alt} className="absolute inset-0">
+        <div role="img" aria-label={alt} title={alt} className="absolute inset-0">
           <svg aria-hidden="true" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} className="absolute inset-0 size-full overflow-visible">
             <defs>
               <radialGradient id="pres-glow">
@@ -664,12 +664,12 @@ function CaseCard({ c, compact = false }: { c: (typeof CASES)[number]; compact?:
       )}
     >
       <div className="relative aspect-4/3 w-[42%] shrink-0 overflow-hidden rounded-[0.6em] bg-[#f3e2c4]">
-        <Image src={c.cover} alt="" fill sizes="(min-width: 1024px) 180px, 40vw" className="object-cover" />
+        <Image src={c.cover} alt={`${c.file.campaign} campaign`} title={`${c.file.campaign} campaign`} aria-hidden="true" fill sizes="(min-width: 1024px) 180px, 40vw" className="object-cover" />
       </div>
       <div className="flex min-w-0 flex-col justify-center">
         <p className="font-inter text-[0.72em] leading-tight font-bold tracking-[0.12em] text-terracotta-deep uppercase">{clientsHero.cardLabel}</p>
         <div className="relative mt-[0.4em] h-[2.1em] w-full">
-          <Image src={c.logo} alt="" fill sizes="140px" className="object-contain object-left" />
+          <Image src={c.logo} alt={`${c.file.campaign} client logo`} title={`${c.file.campaign} client logo`} aria-hidden="true" fill sizes="140px" className="object-contain object-left" />
         </div>
         <p className="mt-[0.45em] font-instrument text-[1.05em] leading-[1.15] font-bold text-[#1b2150]">{c.file.campaign}</p>
         <p className="mt-[0.2em] text-[0.8em] leading-[1.25] text-ink-warm">{c.file.services}</p>

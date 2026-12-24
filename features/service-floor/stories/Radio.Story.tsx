@@ -545,7 +545,7 @@ function Print({
         <div data-photo className="absolute inset-0">
           <Image
             src={scene.img}
-            alt={scene.alt}
+            alt={scene.alt} title={scene.alt}
             fill
             sizes="(min-width: 1024px) 620px, (min-width: 768px) 46vw, 92vw"
             placeholder="blur"

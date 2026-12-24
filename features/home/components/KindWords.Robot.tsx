@@ -36,25 +36,25 @@ export function RobotPuppet({ signal, listen, talk }: { signal: number; listen: 
       <div ref={reactionRef} className="absolute inset-0">
         <div ref={idleRef} className="absolute inset-0">
           <div data-part="robot" className="absolute inset-0" style={{ transformOrigin: "58.7% 89.5%" }}>
-            <Layer src={body} sizes={sizes} />
+            <Layer alt="Robot beside our client kind words" src={body} sizes={sizes} />
             {/* the hand cupped behind its ear, the forearm turning at the elbow (behind the head) (it comes away to explain when it talks) */}
             <div data-part="arm" className="absolute inset-0" style={{ transformOrigin: "10.22% 64.19%" }}>
-              <Layer src={arm} sizes={sizes} />
+              <Layer alt="Robot beside our client kind words" src={arm} sizes={sizes} />
             </div>
             {/* the head turns at the top of the neck */}
             <div data-part="head" className="absolute inset-0" style={{ transformOrigin: "59.33% 40.32%" }}>
-              <Layer src={head} sizes={sizes} />
+              <Layer alt="Robot beside our client kind words" src={head} sizes={sizes} />
               {/* its eyes: on Arjun as drawn; looking straight ahead (the forward pair) while it talks */}
               <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "41.11% 23.55%" }}>
-                <Layer src={eyeLeft} sizes={sizes} />
+                <Layer alt="Robot beside our client kind words" src={eyeLeft} sizes={sizes} />
                 <div data-part="eye-forward" className="absolute inset-0 opacity-0">
-                  <Layer src={eyeLeftForward} sizes={sizes} />
+                  <Layer alt="Robot beside our client kind words" src={eyeLeftForward} sizes={sizes} />
                 </div>
               </div>
               <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "61.89% 19.6%" }}>
-                <Layer src={eyeRight} sizes={sizes} />
+                <Layer alt="Robot beside our client kind words" src={eyeRight} sizes={sizes} />
                 <div data-part="eye-forward" className="absolute inset-0 opacity-0">
-                  <Layer src={eyeRightForward} sizes={sizes} />
+                  <Layer alt="Robot beside our client kind words" src={eyeRightForward} sizes={sizes} />
                 </div>
               </div>
               {/* its mouth, on the slot drawn in its art (from 475,408 to 577,372 of the 900 × 1240 artwork,
@@ -79,16 +79,18 @@ export function RobotPuppet({ signal, listen, talk }: { signal: number; listen: 
 /**
  * The robot's reply, in a little bubble beside its head (drawn above the
  * notice board): "Noted:" and the points it takes from the story, ticked off as
- * it says them, in its accounts-department typewriter. Desktop only (in the
- * scaled-down room on smaller screens it would be too small to read).
+ * it says them, in its accounts-department typewriter. On tablets and small
+ * laptops it undoes the room's scale (`--room-s`), so it stays readable; up to
+ * 1023 px it hangs from the right of the cropped room, above the robot's head.
+ * Phones don't show it: the robot itself is outside their part of the room.
  */
 export function RobotReply({ points, signal, listen, talk }: { points: string[]; signal: number; listen: number; talk: number }) {
   const ref = useRobotReply(signal, listen, talk);
   return (
-    <div ref={ref} aria-live="polite" className="absolute top-[238px] left-[1058px] z-10 w-[232px] opacity-0 max-xl:hidden">
-      <div className="relative rounded-[14px] bg-[#fbf7ef] px-4 pt-3 pb-3.5 shadow-[0_10px_20px_rgba(64,54,38,0.16)]">
-        {/* the tail, pointing down-left at the robot's mouth */}
-        <span aria-hidden="true" className="absolute -bottom-2 left-5 size-5 rotate-45 rounded-br-[4px] bg-[#fbf7ef]" />
+    <div className="absolute top-[238px] left-[1058px] z-10 w-[232px] max-xl:w-[250px] max-xl:top-auto max-xl:bottom-[385px] max-xl:origin-bottom-left max-xl:[scale:calc(1/var(--room-s))] max-lg:right-[215px] max-lg:bottom-[405px] max-lg:left-auto max-lg:origin-bottom-right max-sm:hidden">
+      <div ref={ref} aria-live="polite" className="relative rounded-[14px] bg-[#fbf7ef] px-4 pt-3 pb-3.5 shadow-[0_10px_20px_rgba(64,54,38,0.16)] opacity-0">
+        {/* the tail, pointing down-left at the robot's mouth (up to 1023 px: straight down at its head) */}
+        <span aria-hidden="true" className="absolute -bottom-2 left-5 size-5 rotate-45 rounded-br-[4px] bg-[#fbf7ef] max-lg:right-[calc(175px*var(--room-s))] max-lg:left-auto" />
         <p className="font-typewriter text-[11px] leading-none font-bold tracking-[1.6px] text-[#a17351] uppercase">{kindWordsCopy.robotNoted}</p>
         <ul className="mt-2 flex flex-col gap-1.5">
           {points.map((point) => (

@@ -1,15 +1,27 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/digital-marketing/hero-scene.webp";
 import { headline } from "../paper";
 import type { FaqProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
 /** Floor 06 · Digital marketing (Figma "Service · Digital marketing · Desktop", 314:1833). */
 
-export const digitalMarketingMetadata: Metadata = {
-  title: "Best Digital Marketing Company in Delhi NCR | Creative Thinks Media",
+export const digitalMarketingMetadata: Metadata = pageMetadata({
+  path: "/services/digital-marketing",
+  title: "Best Digital Marketing Company in Noida, Delhi, SEO Services - CTM",
   description:
-    "SEO, SMM, SEM, content, email and influencer marketing: tested, analytically proven and conversion oriented digital strategies from Creative Thinks Media, Noida.",
-};
+    "CTM, Delhi NCR's #1 Digital Marketing Company/services in Noida, Delhi NCR Offers complete Branding solutions like SEO, PPC, SMO, web design services Noida",
+  keywords: [
+    "best digital marketing company in Noida",
+    "digital marketing company in Delhi",
+    "digital marketing services in Delhi NCR",
+    "SEO services",
+    "PPC services",
+    "SMO services",
+    "web design services Noida",
+    "branding solutions",
+  ],
+});
 
 export const digitalMarketingHero: HeroProps = {
   floor: "digital-marketing",

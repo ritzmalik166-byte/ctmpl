@@ -259,7 +259,7 @@ function ApplyResume({ alt }: { alt: string }) {
   );
 
   return (
-    <div ref={ref} role="img" aria-label={alt} className="relative w-full touch-manipulation" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
+    <div ref={ref} role="img" aria-label={alt} title={alt} className="relative w-full touch-manipulation" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
       <svg aria-hidden="true" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} className="absolute inset-0 size-full overflow-visible">
         <defs>
           <clipPath id={id("title")}>

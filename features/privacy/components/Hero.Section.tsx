@@ -30,7 +30,7 @@ function HeroSection() {
           <nav data-pv-in aria-label="Breadcrumb">
             <ol className="flex flex-wrap font-inter text-xs leading-[13.5px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               <li>
-                <Link href="/" className="hover:underline">
+                <Link href="/" title="Home" className="hover:underline">
                   Home
                 </Link>
                 <span aria-hidden="true">{"  /  "}</span>
@@ -70,7 +70,7 @@ function HeroSection() {
             {quick.map((s, i) => (
               <li key={s.id} data-pv-tag style={{ "--t": `${TAG_TILT[i]}deg` } as CSSProperties}>
                 <a
-                  href={`#${s.id}`}
+                  href={`#${s.id}`} title={s.short}
                   className="group/tag relative inline-flex items-center gap-2 rounded-[3px] bg-notepaper py-2 pr-3.5 pl-5 font-inter text-[13px] font-semibold text-ink-warm shadow-[0_4px_8px_rgb(61_41_20/0.12)] transition-[translate,rotate,box-shadow,background-color] duration-300 ease-[cubic-bezier(.3,1.7,.45,1)] [rotate:var(--t)] hover:-translate-y-1 hover:[rotate:0deg] hover:bg-note-yellow hover:shadow-[0_10px_18px_rgb(61_41_20/0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-blue"
                 >
                   {/* the tag's punched hole */}
@@ -86,7 +86,7 @@ function HeroSection() {
 
           <div data-pv-in className="mt-9 flex flex-col gap-3.5 sm:flex-row">
             {actions.map((action, index) => (
-              <ButtonLink key={action.label} href={action.href} variant={index === 0 ? "gradient" : "paper"} className="max-sm:w-full sm:w-[205px]">
+              <ButtonLink key={action.label} href={action.href} title={action.label} variant={index === 0 ? "gradient" : "paper"} className="max-sm:w-full sm:w-[205px]">
                 {action.label}
               </ButtonLink>
             ))}

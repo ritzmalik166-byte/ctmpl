@@ -101,7 +101,7 @@ function TickerSection({ posts }: { posts: readonly BlogPost[] }) {
                     <span className="size-2.5 shrink-0 rounded-full shadow-[inset_0_0_0_1.5px_rgb(42_35_29/0.25)]" style={{ backgroundColor: topicPaper(post.topic) }} />
                     <span className="font-typewriter text-[11px] font-bold tracking-[1.2px] text-terracotta-deep uppercase">{post.topic}</span>
                     <Link
-                      href={post.href}
+                      href={post.href} title={post.title}
                       tabIndex={copy === 1 ? -1 : undefined}
                       className="font-instrument text-lg leading-6 font-bold whitespace-nowrap text-ink-warm decoration-brand-red decoration-2 underline-offset-4 hover:underline"
                     >

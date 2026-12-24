@@ -71,7 +71,7 @@ function VisitNote({ size }: { size: Size }) {
       </p>
       <address className={cn("font-inter leading-snug font-semibold not-italic", text[size].body)}>{visit.address}</address>
       <a
-        href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+        href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} title={visit.openMap}
         target="_blank"
         rel="noopener noreferrer"
         className={cn("font-inter font-medium text-[#b96245] underline-offset-2 hover:underline", text[size].body)}
@@ -112,14 +112,14 @@ export function CounterNotes({ size, className }: { size: Size; className?: stri
       <PinnedNote paper="#f3d6c9" tilt={-2.2} pin="#d9533f" size={size}>
         <p className={cn("font-caveat leading-none font-bold text-[#b96245]", text[size].label)}>{call.label}</p>
         {call.numbers.map(({ text: number, href }) => (
-          <a key={href} href={href} className={cn("font-inter font-bold tracking-[0.02em] whitespace-nowrap hover:text-[#b96245]", text[size].body)}>
+          <a key={href} href={href} title={number} className={cn("font-inter font-bold tracking-[0.02em] whitespace-nowrap hover:text-[#b96245]", text[size].body)}>
             {number}
           </a>
         ))}
       </PinnedNote>
       <PinnedNote paper="#f6e6c2" tilt={1.2} pin="#4f6d82" size={size}>
         <p className={cn("font-caveat leading-none font-bold text-[#b96245]", text[size].label)}>{mail.label}</p>
-        <a href={`mailto:${mail.email}`} className={cn("font-inter font-bold break-all hover:text-[#b96245]", text[size].body)}>
+        <a href={`mailto:${mail.email}`} title={mail.email} className={cn("font-inter font-bold break-all hover:text-[#b96245]", text[size].body)}>
           {mail.email}
         </a>
       </PinnedNote>

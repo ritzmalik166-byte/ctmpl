@@ -24,12 +24,9 @@ function BestOrNothingSection() {
               {text}
             </BodyText>
           ))}
-          <p
-            data-ab="body"
-            className="mt-4 font-inter text-base leading-[26px] font-medium tracking-[-0.2px] text-ink-warm sm:text-lg sm:leading-[28.5px] lg:mt-[16.5px]"
-          >
+          <BodyText data-ab="body" className="mt-4">
             {closing}
-          </p>
+          </BodyText>
         </div>
 
         {/*

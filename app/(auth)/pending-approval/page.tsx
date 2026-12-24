@@ -45,13 +45,13 @@ export default function PendingApprovalPage() {
                                 Awaiting approval
                             </RubberStamp>
                             <Link
-                                href="/"
+                                href="/" title={pendingCopy.back}
                                 className="flex h-12 cursor-pointer items-center justify-center rounded-full bg-paper-cream font-inter text-[15px] font-bold text-ink-soft shadow-[inset_0_0_0_1.5px_#d16a42] transition hover:-translate-y-0.5"
                             >
                                 {pendingCopy.back}
                             </Link>
                             <Link
-                                href="/login"
+                                href="/login" title={pendingCopy.login}
                                 className="flex h-12 items-center justify-center rounded-full bg-[linear-gradient(100deg,#d16a42_50%,#b95534_50.3%)] font-inter text-[15px] font-bold text-white shadow-[0_6px_10px_rgba(64,41,20,0.25)] transition hover:-translate-y-0.5"
                             >
                                 {pendingCopy.login}

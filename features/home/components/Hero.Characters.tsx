@@ -52,31 +52,31 @@ export function HeroReception({ style }: { style: Placement }) {
     <div ref={ref} className="@container absolute aspect-[612/408]" style={style}>
       {/* behind the desk, on the phone; her head moves on its own */}
       <Figure part="desk" style={{ left: "28.55%", top: "32.02%", width: "45.07%", aspectRatio: "1290/1181" }} origin="50% 66%">
-        <Layer src={desk} sizes={SIZES.desk} />
+        <Layer alt="Receptionist on the phone at the Creative Thinks Media front desk" src={desk} sizes={SIZES.desk} />
         <div data-part="clerk" className="absolute inset-0 origin-[51.2%_21.3%]">
-          <Layer src={clerkHead} sizes={SIZES.desk} />
+          <Layer alt="Receptionist on the phone at the Creative Thinks Media front desk" src={clerkHead} sizes={SIZES.desk} />
           {/* her mouth shapes as she talks (her own, a closed smile, is the one at rest) */}
-          <Layer src={mouthSmall} sizes={SIZES.desk} part="mouth-small" hidden />
-          <Layer src={mouthMid} sizes={SIZES.desk} part="mouth-mid" hidden />
-          <Layer src={mouthWide} sizes={SIZES.desk} part="mouth-wide" hidden />
-          <Layer src={mouthRound} sizes={SIZES.desk} part="mouth-round" hidden />
-          <Layer src={clerkShut} sizes={SIZES.desk} part="clerk-eyes" hidden />
+          <Layer alt="Receptionist on the phone at the Creative Thinks Media front desk" src={mouthSmall} sizes={SIZES.desk} part="mouth-small" hidden />
+          <Layer alt="Receptionist on the phone at the Creative Thinks Media front desk" src={mouthMid} sizes={SIZES.desk} part="mouth-mid" hidden />
+          <Layer alt="Receptionist on the phone at the Creative Thinks Media front desk" src={mouthWide} sizes={SIZES.desk} part="mouth-wide" hidden />
+          <Layer alt="Receptionist on the phone at the Creative Thinks Media front desk" src={mouthRound} sizes={SIZES.desk} part="mouth-round" hidden />
+          <Layer alt="Receptionist on the phone at the Creative Thinks Media front desk" src={clerkShut} sizes={SIZES.desk} part="clerk-eyes" hidden />
         </div>
       </Figure>
       {/* in front of the desk's left end, reading */}
       <Figure part="woman" style={{ left: "12.73%", top: "10.44%", width: "23.71%", aspectRatio: "759/1898" }} origin="50% 99.5%">
-        <Layer src={woman} sizes={SIZES.woman} />
+        <Layer alt="Colleague welcoming you to the Creative Thinks Media office" src={woman} sizes={SIZES.woman} />
         {/* her mouth shapes as she talks (her own, a closed smile, is the one at rest) */}
-        <Layer src={womanSmall} sizes={SIZES.woman} part="woman-mouth-small" hidden />
-        <Layer src={womanMid} sizes={SIZES.woman} part="woman-mouth-mid" hidden />
-        <Layer src={womanWide} sizes={SIZES.woman} part="woman-mouth-wide" hidden />
-        <Layer src={womanRound} sizes={SIZES.woman} part="woman-mouth-round" hidden />
-        <Layer src={womanShut} sizes={SIZES.woman} part="woman-eyes" hidden />
+        <Layer alt="Colleague welcoming you to the Creative Thinks Media office" src={womanSmall} sizes={SIZES.woman} part="woman-mouth-small" hidden />
+        <Layer alt="Colleague welcoming you to the Creative Thinks Media office" src={womanMid} sizes={SIZES.woman} part="woman-mouth-mid" hidden />
+        <Layer alt="Colleague welcoming you to the Creative Thinks Media office" src={womanWide} sizes={SIZES.woman} part="woman-mouth-wide" hidden />
+        <Layer alt="Colleague welcoming you to the Creative Thinks Media office" src={womanRound} sizes={SIZES.woman} part="woman-mouth-round" hidden />
+        <Layer alt="Colleague welcoming you to the Creative Thinks Media office" src={womanShut} sizes={SIZES.woman} part="woman-eyes" hidden />
       </Figure>
       {/* in front of the desk's right end, hand on his hip */}
       <Figure part="man" style={{ left: "64.37%", top: "1.72%", width: "24.68%", aspectRatio: "640/1680" }} origin="50% 99.3%">
-        <Layer src={man} sizes={SIZES.man} />
-        <Layer src={manShut} sizes={SIZES.man} part="man-eyes" hidden />
+        <Layer alt="Team member at the Creative Thinks Media reception" src={man} sizes={SIZES.man} />
+        <Layer alt="Team member at the Creative Thinks Media reception" src={manShut} sizes={SIZES.man} part="man-eyes" hidden />
       </Figure>
     </div>
   );

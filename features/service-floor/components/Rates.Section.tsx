@@ -65,7 +65,7 @@ function RatesSection({ eyebrow, headline, paragraphs, action, note, flushBottom
         </div>
 
         <div className="lg:mt-9">
-          <ButtonLink data-rates="action" href={action.href} variant="gradient" className="max-sm:w-full sm:w-[219.4px]">
+          <ButtonLink data-rates="action" href={action.href} title={action.label} variant="gradient" className="max-sm:w-full sm:w-[219.4px]">
             {action.label}
           </ButtonLink>
 

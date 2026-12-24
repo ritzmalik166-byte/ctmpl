@@ -56,7 +56,7 @@ export function HangingPass({
       >
         <Image
           src={lanyard.src}
-          alt=""
+          alt={`${brand} visitor pass lanyard`} title={`${brand} visitor pass lanyard`} aria-hidden="true"
           width={70}
           height={lanyard.height}
           className="absolute top-0"

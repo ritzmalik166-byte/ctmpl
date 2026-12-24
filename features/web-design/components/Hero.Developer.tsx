@@ -793,10 +793,10 @@ function HeroDeveloper({ alt }: { alt: string }) {
   const shadow = `url(#${id("lift")})`;
 
   return (
-    <div ref={ref} role="img" aria-label={alt} className="relative w-full @container" style={{ aspectRatio: `${STAGE.w} / ${STAGE.h}` }}>
+    <div ref={ref} role="img" aria-label={alt} title={alt} className="relative w-full @container" style={{ aspectRatio: `${STAGE.w} / ${STAGE.h}` }}>
       <div aria-hidden="true" className="absolute top-0 left-0 origin-top-left" style={{ width: STAGE.w, height: STAGE.h, transform: `scale(tan(atan2(100cqw, ${STAGE.w}px)))` }}>
         {/* the desk, with the head lifted off and the screens wiped */}
-        <Image src={base} alt="" width={STAGE.w} height={STAGE.h} sizes="(min-width: 1024px) 680px, 100vw" loading="eager" fetchPriority="high" className="absolute inset-0 size-full max-w-none" />
+        <Image src={base} alt="Web developer at the desk" title="Web developer at the desk" width={STAGE.w} height={STAGE.h} sizes="(min-width: 1024px) 680px, 100vw" loading="eager" fetchPriority="high" className="absolute inset-0 size-full max-w-none" />
 
         <svg width={STAGE.w} height={STAGE.h} viewBox={`0 0 ${STAGE.w} ${STAGE.h}`} overflow="visible" className="absolute inset-0 overflow-visible">
           <defs>

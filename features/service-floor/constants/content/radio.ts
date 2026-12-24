@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/radio/podcast-hosts.webp"; // 17_Podcast_Hosts.png (2026-12-17)
 import { headline } from "../paper";
 import { links } from "../floors";
@@ -6,11 +7,22 @@ import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, RatesP
 
 /** Floor 02 · Radio (Figma "Service · Radio · Desktop", 314:346). */
 
-export const radioMetadata: Metadata = {
-  title: "Radio Advertising Agency in India | Creative Thinks Media",
+export const radioMetadata: Metadata = pageMetadata({
+  path: "/services/radio",
+  title: "Radio Advertising Agency in India | Costs of FM Radio Ad Noida Gurgaon",
   description:
-    "Looking for a radio advertising agency in India? Creative Thinks Media offers FM radio ad production, media planning and booking across Delhi NCR and India.",
-};
+    "CTM - Best Radio advertising agency in India. We offer FM Radio Ad Jingle advertisement services at low price, Cost in Delhi NCR, Noida, Gurgaon.",
+  keywords: [
+    "radio advertising agency in India",
+    "best radio advertising agency",
+    "FM radio ad cost",
+    "FM radio advertising",
+    "radio jingle advertisement",
+    "radio ads in Delhi NCR",
+    "radio ads in Noida",
+    "radio ads in Gurgaon",
+  ],
+});
 
 export const radioHero: HeroProps = {
   floor: "radio",

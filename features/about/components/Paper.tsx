@@ -32,7 +32,7 @@ export const tints = {
 export function PaperWall({ tint, className }: { tint: keyof typeof tints; className?: string }) {
   return (
     <div aria-hidden="true" className={cn("pointer-events-none absolute inset-0", className)}>
-      <Image src={paperWall} alt="" fill sizes="100vw" className="object-cover" />
+      <Image src={paperWall} alt="Textured paper wall in the Creative Thinks Media studio" title="Textured paper wall in the Creative Thinks Media studio" fill sizes="100vw" className="object-cover" />
       {tint !== "none" && <div className={cn("absolute inset-0", tints[tint])} />}
     </div>
   );
@@ -63,8 +63,8 @@ export type PinColor = keyof typeof pins;
 export function Pin({ color, className, style, ...data }: { color: PinColor; className?: string; style?: CSSProperties } & DataAttrs) {
   return (
     <span {...data} aria-hidden="true" className={cn("absolute z-10 size-3.5", className)} style={style}>
-      <Image src={pins[color]} alt="" width={20} height={20} className="absolute -top-px -left-[3px] size-5 max-w-none" />
-      <Image src={pinHighlight} alt="" width={5} height={5} className="absolute top-0.5 left-1 size-[5px] max-w-none" />
+      <Image src={pins[color]} alt={`${color[0].toUpperCase()}${color.slice(1)} push pin`} title={`${color[0].toUpperCase()}${color.slice(1)} push pin`} width={20} height={20} className="absolute -top-px -left-[3px] size-5 max-w-none" />
+      <Image src={pinHighlight} alt="Shine on the push pin" title="Shine on the push pin" width={5} height={5} className="absolute top-0.5 left-1 size-[5px] max-w-none" />
     </span>
   );
 }

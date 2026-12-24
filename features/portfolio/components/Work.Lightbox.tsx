@@ -34,8 +34,9 @@ function NavButton({ dir, onClick, className }: { dir: -1 | 1; onClick: () => vo
  * A piece seen up close: the print laid on a dimmed desk, its name and place
  * in the drawer below. Arrows (or ←/→, or a swipe) go through the drawer; Esc,
  * the close button or a click on the desk put it back. A website's whole page
- * scrolls inside the print; a film shows its still with a play button (when it
- * has a file or a YouTube id, see FILMS) and plays on the click, in its own shape. Rendered only in the browser (once a piece is clicked).
+ * scrolls inside the print; a film (when it has a file or a YouTube id, see
+ * FILMS) plays as its card is clicked, in its own shape, and one reached with
+ * the arrows shows its still with a play button. Rendered only in the browser (once a piece is clicked).
  */
 function WorkLightbox({ items, index, onIndex, onClose }: { items: readonly WorkItem[]; index: number; onIndex: (i: number) => void; onClose: () => void }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -46,8 +47,8 @@ function WorkLightbox({ items, index, onIndex, onClose }: { items: readonly Work
   const item = items[index];
   const category = categoryById[item.category];
   const playable = Boolean(item.video || item.youtube);
-  /* a film plays only once its play button is clicked; another piece starts on its still again */
-  const [playing, setPlaying] = useState(false);
+  /* the film whose card was clicked plays straight away; one reached with the arrows waits on its still for its play button */
+  const [playing, setPlaying] = useState(playable);
   const [shown, setShown] = useState(index);
   if (shown !== index) {
     setShown(index);
@@ -168,7 +169,7 @@ function WorkLightbox({ items, index, onIndex, onClose }: { items: readonly Work
             >
               {item.full ? (
                 <div data-lenis-prevent="" tabIndex={0} aria-label={`${item.title}: the whole page, scroll to read`} className="absolute inset-0 overflow-y-auto overscroll-contain [scrollbar-width:thin]">
-                  <Image src={item.full} alt={`${category.label}: ${item.title}, the whole page`} width={650} height={1699} sizes="600px" className="block h-auto w-full" />
+                  <Image src={item.full} alt={`${category.label}: ${item.title}, the whole page`} title={`${category.label}: ${item.title}, the whole page`} width={650} height={1699} sizes="600px" className="block h-auto w-full" />
                 </div>
               ) : playing && item.youtube ? (
                 <iframe
@@ -183,7 +184,7 @@ function WorkLightbox({ items, index, onIndex, onClose }: { items: readonly Work
                 <video key={item.video} src={item.video} poster={item.src} controls autoPlay playsInline className="absolute inset-0 size-full bg-black object-contain" />
               ) : (
                 <>
-                  <Image key={item.src} src={item.src} alt={`${category.label}: ${item.title}`} fill sizes="(min-width: 640px) 720px, 92vw" className="object-contain" priority />
+                  <Image key={item.src} src={item.src} alt={`${category.label}: ${item.title}`} title={`${category.label}: ${item.title}`} fill sizes="(min-width: 640px) 720px, 92vw" className="object-contain" priority />
                   {playable && (
                     <button
                       type="button"

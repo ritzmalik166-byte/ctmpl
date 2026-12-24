@@ -48,12 +48,12 @@ export function CabinetDrawer({ index, top, client, logo, initiallyOpen, open, o
       <span className="absolute top-[68px] left-[100px] h-0.5 w-[102px] bg-[#dedcca] opacity-60" />
       <span className="absolute top-[79px] left-[100px] h-0.5 w-[102px] bg-[#b9bca7]" />
       {/* folded lower edge and paper side */}
-      <Image src={drawerFoldedEdge} alt="" width={302} height={7} className="absolute top-[114px] left-0" />
+      <Image src={drawerFoldedEdge} alt="Folded edge of the case file drawer" title="Folded edge of the case file drawer" aria-hidden="true" width={302} height={7} className="absolute top-[114px] left-0" />
       <span className="absolute top-0 left-[300px] h-[121px] w-0.5 bg-[#bbc2aa] opacity-80" />
       <span className="absolute top-[113px] left-1.5 h-px w-[289px] bg-[#b4bea4] opacity-50" />
       {/* the client's logo, fitted inside the label */}
       <span className="absolute top-[27px] left-[95px] h-[28px] w-[111px]">
-        <Image src={logo} alt="" fill sizes="110px" className="pointer-events-none object-contain" />
+        <Image src={logo} alt={`${client} logo`} title={`${client} logo`} aria-hidden="true" fill sizes="110px" className="pointer-events-none object-contain" />
       </span>
     </button>
   );
@@ -67,7 +67,7 @@ export function CabinetDrawer({ index, top, client, logo, initiallyOpen, open, o
 export function ViewAllDrawer({ top, href, label }: { top: number; href: string; label: string }) {
   return (
     <Link
-      href={href}
+      href={href} title={label}
       // hovered, it slides out towards you like the others do when opened (larger, a little lower, a shadow under it)
       className="group absolute left-[115px] z-[1] h-[121px] w-[300px] cursor-pointer overflow-clip bg-[#a4af95] shadow-[0_0_0_rgba(60,52,36,0)] transition-[scale,translate,box-shadow,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] outline-none hover:z-[2] hover:translate-y-[4px] hover:scale-[1.06] hover:shadow-[0_16px_24px_rgba(60,52,36,0.4)] hover:brightness-105 focus-visible:z-[2] focus-visible:translate-y-[4px] focus-visible:scale-[1.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2c2826] active:scale-[1.03]"
       style={{ top }}
@@ -89,7 +89,7 @@ export function ViewAllDrawer({ top, href, label }: { top: number; href: string;
       <span className="absolute top-[68px] left-[100px] h-0.5 w-[102px] bg-[#dedcca] opacity-60" />
       <span className="absolute top-[79px] left-[100px] h-0.5 w-[102px] bg-[#b9bca7]" />
       {/* folded lower edge and paper side */}
-      <Image src={drawerFoldedEdge} alt="" width={302} height={7} className="absolute top-[114px] left-0" />
+      <Image src={drawerFoldedEdge} alt="Folded edge of the case file drawer" title="Folded edge of the case file drawer" aria-hidden="true" width={302} height={7} className="absolute top-[114px] left-0" />
       <span className="absolute top-0 left-[300px] h-[121px] w-0.5 bg-[#bbc2aa] opacity-80" />
       <span className="absolute top-[113px] left-1.5 h-px w-[289px] bg-[#b4bea4] opacity-50" />
       {/* a sheen sweeping across the paper as it slides out */}

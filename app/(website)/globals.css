@@ -9,6 +9,9 @@
 /* Dark mode is switched by a `dark` class on <html> (used by the admin dashboard's theme toggle). */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Big tablets held upright (iPad Pro 13"): as wide as lg, but far taller than a laptop. */
+@custom-variant lg-portrait (@media (min-width: 64rem) and (max-width: 79.99rem) and (orientation: portrait));
+
 /* Admin dashboard: the sidebar's short (icons-only) mode, desktop only (data-sidebar on <html>). */
 @custom-variant collapsed {
   @media (width >= 64rem) {
@@ -512,18 +515,6 @@ html {
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   display: none;
-}
-
-/* Hero headline: the writing caret blinks */
-@keyframes caret-blink {
-  0%,
-  45% {
-    opacity: 1;
-  }
-  55%,
-  100% {
-    opacity: 0;
-  }
 }
 
 /* Who we are: the board's line about the hovered stat wipes in like fresh marker */

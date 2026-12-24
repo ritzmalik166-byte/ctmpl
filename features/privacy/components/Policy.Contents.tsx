@@ -88,7 +88,7 @@ function PolicyContents({ items }: { items: readonly Item[] }) {
         return (
           <li key={item.id}>
             <a
-              href={`#${item.id}`}
+              href={`#${item.id}`} title={item.short}
               onClick={(e) => jump(e, item.id)}
               aria-current={on ? "location" : undefined}
               className={cn(

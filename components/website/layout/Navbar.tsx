@@ -21,10 +21,10 @@ async function Navbar() {
   return (
     <HeaderShell>
       <Container className="flex items-center justify-between gap-4">
-        <Link href="/" aria-label={`${siteConfig.name} home`} className="shrink-0">
+        <Link href="/" title={siteConfig.name} aria-label={`${siteConfig.name} home`} className="shrink-0">
           <Image
             src={ctmLogo}
-            alt={siteConfig.name}
+            alt={siteConfig.name} title={siteConfig.name}
             sizes="154px"
             loading="eager"
             className="h-10 w-auto sm:h-[54px]"
@@ -42,7 +42,7 @@ async function Navbar() {
               contents are clipped to the button's rounded shape, so the word never shows outside it.
             */}
             <ButtonLink
-              href={siteConfig.contact.whatsappUrl}
+              href={siteConfig.contact.whatsappUrl} title="Chat with us on WhatsApp"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Chat with us on WhatsApp"
@@ -54,7 +54,7 @@ async function Navbar() {
                 {/* bigger at rest (always, scrolled or not); back to its usual size in the open pill, on hover */}
                 <Image
                   src={whatsappIcon}
-                  alt=""
+                  alt="WhatsApp" title="WhatsApp" aria-hidden="true"
                   width={24}
                   height={24}
                   unoptimized
@@ -65,7 +65,7 @@ async function Navbar() {
             </ButtonLink>
 
             <div className="hidden sm:block">
-              <ButtonLink href="/contact-us" variant="primary">
+              <ButtonLink href="/contact-us" title="Start a project" variant="primary">
                 Start a project
               </ButtonLink>
             </div>

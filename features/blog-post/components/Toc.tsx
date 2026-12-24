@@ -42,7 +42,7 @@ export function Toc({ items }: { items: TocItem[] }) {
         {items.map((item, i) => (
           <li key={item.id} className={item.level === 3 ? "pl-5" : ""}>
             <a
-              href={`#${item.id}`}
+              href={`#${item.id}`} title={item.text}
               onClick={() => setOpen(false)}
               className={cn(
                 "group/toc flex gap-2.5 font-inter text-[14.5px] leading-[21px] text-stone transition-colors hover:text-ink-warm",

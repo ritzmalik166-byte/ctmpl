@@ -27,7 +27,7 @@ function HowWeGrewSection() {
             </BodyText>
           ))}
           <div data-ab="cta" className="mt-8">
-            <ButtonLink href={action.href} variant="gradient" style={{ "--w": `${action.width}px` } as CSSProperties} className="max-sm:w-full sm:w-(--w)">
+            <ButtonLink href={action.href} title={action.label} variant="gradient" style={{ "--w": `${action.width}px` } as CSSProperties} className="max-sm:w-full sm:w-(--w)">
               {action.label}
             </ButtonLink>
           </div>

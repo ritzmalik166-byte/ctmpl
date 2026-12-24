@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import agency from "@/public/images/website/home/pinboard/blogs/blog-agency.webp";
 import artists from "@/public/images/website/home/pinboard/blogs/blog-artists.webp";
 import events from "@/public/images/website/home/pinboard/blogs/blog-events.webp";
@@ -19,11 +20,22 @@ export const DUMMY_POST_HREF = `/${DUMMY_POST_SLUG}`;
  * the sample notes below show only while it has no live posts.
  */
 
-export const blogMetadata: Metadata = {
-  title: "Blog | Notes from the CTM Desk | Creative Thinks Media",
+export const blogMetadata: Metadata = pageMetadata({
+  path: "/blog",
+  title: "Latest Trending Blog & Article - Creative Thinks Media",
   description:
-    "Ideas, how-tos and honest answers on marketing, advertising and brand building, written by the people at Creative Thinks Media who do the work every day.",
-};
+    "Find out the most relevant blogging statistics - Creative Thinks Media Latest Blogs, News, techniques on Seo, Business, Tech & Digital Media.",
+  keywords: [
+    "latest trending blog",
+    "trending articles",
+    "Creative Thinks Media blog",
+    "blogging statistics",
+    "SEO techniques",
+    "business blog",
+    "tech news",
+    "digital media blog",
+  ],
+});
 
 /** 01 · Hero: copy beside the thinker under the search bar. */
 export const blogHero = {

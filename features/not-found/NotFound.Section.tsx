@@ -136,10 +136,10 @@ export function NotFoundSection() {
             The page you were looking for has moved, was never built, or took the lift to another floor. Let&rsquo;s get you back to somewhere useful.
           </p>
           <div data-nf-copy className="mt-9 flex flex-col gap-3.5 sm:flex-row">
-            <ButtonLink href="/" variant="gradient" className="max-sm:w-full sm:w-[170px]">
+            <ButtonLink href="/" title="Back to home" variant="gradient" className="max-sm:w-full sm:w-[170px]">
               Back to home
             </ButtonLink>
-            <ButtonLink href="/contact-us" variant="paper" className="max-sm:w-full sm:w-[170px]">
+            <ButtonLink href="/contact-us" title="Contact us" variant="paper" className="max-sm:w-full sm:w-[170px]">
               Contact us
             </ButtonLink>
           </div>
@@ -214,14 +214,14 @@ function Corridor() {
           <g clipPath="url(#nf-digits)">
             {["4", "0", "4"].map((d, i) => (
               <g key={i} data-nf-digit>
-                <text x={204 + i * 36} y="122" textAnchor="middle" fontFamily="'Courier New', monospace" fontSize="38" fontWeight="700" fill="#ffb347">
+                <text x={204 + i * 36} y="122" textAnchor="middle" fontFamily="var(--font-inter), sans-serif" fontSize="38" fontWeight="700" fill="#ffb347">
                   {d}
                 </text>
               </g>
             ))}
           </g>
           <path data-nf-arrow d="M300 100 l8 10 h-16 Z" fill="#ffb347" />
-          <text x="240" y="66" textAnchor="middle" fontFamily="'Courier New', monospace" fontSize="11" fontWeight="700" fill="#67625e" letterSpacing="2">
+          <text x="240" y="66" textAnchor="middle" fontFamily="var(--font-inter), sans-serif" fontSize="11" fontWeight="700" fill="#67625e" letterSpacing="2">
             FLOOR
           </text>
         </g>
@@ -236,7 +236,7 @@ function Corridor() {
           <rect x="482" y="286" width="156" height="114" rx="3" fill="#a97f52" />
           <circle cx="632" cy="300" r="8" fill="#e8b64a" />
           <rect x="520" y="102" width="80" height="24" rx="3" fill="#fbf6ec" />
-          <text x="560" y="119" textAnchor="middle" fontFamily="'Courier New', monospace" fontSize="13" fontWeight="700" fill="#2b2f38" letterSpacing="1.5">
+          <text x="560" y="119" textAnchor="middle" fontFamily="var(--font-inter), sans-serif" fontSize="13" fontWeight="700" fill="#2b2f38" letterSpacing="1.5">
             ROOM 404
           </text>
         </g>
@@ -246,10 +246,10 @@ function Corridor() {
           <g filter="url(#nf-lift)">
             <rect x="500" y="174" width="120" height="64" rx="4" fill="#fbf6ec" />
             <rect x="506" y="180" width="108" height="52" rx="2" fill="none" stroke="#d9483b" strokeWidth="2" strokeDasharray="5 4" />
-            <text x="560" y="203" textAnchor="middle" fontFamily="'Courier New', monospace" fontSize="14" fontWeight="700" fill="#d9483b" letterSpacing="1.2">
+            <text x="560" y="203" textAnchor="middle" fontFamily="var(--font-inter), sans-serif" fontSize="14" fontWeight="700" fill="#d9483b" letterSpacing="1.2">
               OUT OF
             </text>
-            <text x="560" y="222" textAnchor="middle" fontFamily="'Courier New', monospace" fontSize="14" fontWeight="700" fill="#d9483b" letterSpacing="1.2">
+            <text x="560" y="222" textAnchor="middle" fontFamily="var(--font-inter), sans-serif" fontSize="14" fontWeight="700" fill="#d9483b" letterSpacing="1.2">
               OFFICE
             </text>
           </g>

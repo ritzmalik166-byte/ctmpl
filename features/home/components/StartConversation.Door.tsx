@@ -126,10 +126,10 @@ export function MeetingRoomDoor({ children, booked = false }: { children?: React
       <div className="pointer-events-none absolute perspective-[3000px] perspective-origin-left" style={{ left: LEAF.left, top: LEAF.top, width: LEAF.width, height: LEAF.height }}>
         <div data-anim="leaf" className="relative size-full origin-left transform-3d">
           {/* the door itself: the painted door from the picture (the hanger and lever are drawn over it so they can move) */}
-          <Image src={doorLeaf} alt="" fill sizes="371px" className="object-cover" />
+          <Image src={doorLeaf} alt="Meeting room door, start a conversation" title="Meeting room door, start a conversation" aria-hidden="true" fill sizes="371px" className="object-cover" />
           <DoorHanger booked={booked} />
           {/* the brass lever, in front of the hanger (it runs through its hole) */}
-          <Image src={doorLever} alt="" width={LEVER.width} height={LEVER.height} className="absolute max-w-none drop-shadow-[0_2px_2px_rgba(0,0,0,0.3)]" style={{ left: LEVER.left, top: LEVER.top, width: LEVER.width, height: LEVER.height }} />
+          <Image src={doorLever} alt="Meeting room door handle" title="Meeting room door handle" aria-hidden="true" width={LEVER.width} height={LEVER.height} className="absolute max-w-none drop-shadow-[0_2px_2px_rgba(0,0,0,0.3)]" style={{ left: LEVER.left, top: LEVER.top, width: LEVER.width, height: LEVER.height }} />
 
           {/* turning away from the light, the door darkens a little */}
           <span data-anim="leaf-shade" className="absolute inset-0 bg-black opacity-0" />
@@ -141,7 +141,7 @@ export function MeetingRoomDoor({ children, booked = false }: { children?: React
       {/* the potted plant from the door picture, standing on the floor in front of the frame's left side */}
       <div aria-hidden="true" className="pointer-events-none absolute" style={{ left: -67.75, top: 403.5, width: 121.1, height: 291.3 }}>
         <span className="absolute bottom-[-4px] left-[22px] h-[10px] w-[78px] rounded-[50%] bg-[radial-gradient(closest-side,rgba(40,32,24,0.35),rgba(40,32,24,0))]" />
-        <Image src={doorPlant} alt="" fill sizes="122px" className="object-contain" />
+        <Image src={doorPlant} alt="Plant beside the meeting room door" title="Plant beside the meeting room door" fill sizes="122px" className="object-contain" />
       </div>
     </div>
   );

@@ -12,7 +12,7 @@ import blogReels from "@/public/images/website/home/pinboard/blogs/dummy-5.jpg";
 
 export const navigationLinks = [
   { label: "Services", href: "/services" },
-  { label: "Our work", href: "/portfolio" },
+  { label: "Portfolio", href: "/portfolio" },
   { label: "Clients", href: "/clients" },
   { label: "Blog", href: "/blog" },
   { label: "About", href: "/about-us" },

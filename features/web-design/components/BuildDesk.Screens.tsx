@@ -223,7 +223,7 @@ function LaunchScreen() {
 
       {/* the testing robot peeks in */}
       <div data-robot className="absolute right-[1cqw] -bottom-[14cqw] w-[10cqw]">
-        <Image src={robot} alt="" sizes="80px" className="h-auto w-full" />
+        <Image src={robot} alt="Testing robot checking the website build" title="Testing robot checking the website build" aria-hidden="true" sizes="80px" className="h-auto w-full" />
       </div>
     </div>
   );

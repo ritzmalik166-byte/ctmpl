@@ -45,10 +45,10 @@ export function FooterPlant({ className, sizes }: { className?: string; sizes: s
   );
   return (
     <div ref={ref} aria-hidden="true" className={cn("pointer-events-none aspect-[217/310]", className)}>
-      <Image src={pot} alt="" fill sizes={sizes} />
+      <Image src={pot} alt="Potted paper plant in the Creative Thinks Media footer" title="Potted paper plant in the Creative Thinks Media footer" fill sizes={sizes} />
       {LEAVES.map(({ src }) => (
         <div key={src.src} data-part="leaf" className="absolute inset-0" style={{ transformOrigin: BASE }}>
-          <Image src={src} alt="" fill sizes={sizes} />
+          <Image src={src} alt="Potted paper plant in the Creative Thinks Media footer" title="Potted paper plant in the Creative Thinks Media footer" fill sizes={sizes} />
         </div>
       ))}
     </div>

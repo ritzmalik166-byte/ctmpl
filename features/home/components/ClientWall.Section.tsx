@@ -6,7 +6,7 @@ import SectionLabel from "@/components/website/shared/SectionLabel";
 import { useScrollReveal } from "@/lib/animations/scrollReveal";
 import { useClientWall } from "../animations/ClientWall";
 import { ClientWallSign } from "./ClientWall.Sign";
-import { clientWallCopy, frameStyles, wallLights, wallRows, type WallClient } from "../constants/clientWall.constants";
+import { clientWallCopy, frameStyles, logoBox, logoSize, wallLights, wallRows, type WallClient } from "../constants/clientWall.constants";
 import paperWall from "@/public/images/website/home/who-we-are/paper-wall.jpg";
 import { titleCase } from "@/features/about/components/SectionIntro";
 
@@ -26,7 +26,7 @@ const TORN = "polygon(3% 0%,97% 4%,100% 50%,96% 100%,4% 96%,0% 48%)";
 function Frame({ client, n, copy }: { client: WallClient; n: number; copy: boolean }) {
   const style = frameStyles[n % frameStyles.length];
   return (
-    <li data-frame aria-hidden={copy || undefined} className="group relative shrink-0 list-none pt-[14px] xl:wide-zoom" style={{ "--tilt": `${style.tilt}deg` } as CSSProperties}>
+    <li data-frame aria-hidden={copy || undefined} className="group relative w-[130px] shrink-0 list-none pt-[14px] md:w-[162px] xl:w-[180px] xl:wide-zoom" style={{ "--tilt": `${style.tilt}deg` } as CSSProperties}>
       <div className="relative rotate-(--tilt) transition-[rotate,translate,scale] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-2 group-hover:scale-[1.05] group-hover:rotate-0">
         {/* the card frame: coloured paper, its grain, and the shadow it casts on the wall */}
         <div
@@ -35,10 +35,10 @@ function Frame({ client, n, copy }: { client: WallClient; n: number; copy: boole
         >
           <span aria-hidden="true" className={`absolute inset-0 opacity-70 ${GRAIN}`} />
           {/* the cream mat, its edges torn by hand, and the logo printed on it */}
-          <div className="relative flex aspect-[4/3] w-[112px] items-center justify-center bg-[#fbf7ee] p-[13%] md:w-[140px] xl:w-[158px]" style={{ clipPath: DECKLE }}>
+          <div className="relative flex aspect-[4/3] w-full items-center justify-center bg-[#fbf7ee]" style={{ clipPath: DECKLE }}>
             <span aria-hidden="true" className={`absolute inset-0 opacity-40 ${GRAIN}`} />
-            <span className="relative block size-full">
-              <Image src={client.logo} alt={copy ? "" : client.name || "Client logo"} fill sizes="(min-width: 1280px) 125px, (min-width: 768px) 110px, 90px" className="object-contain mix-blend-multiply" />
+            <span className="relative flex items-center justify-center" style={{ width: `${logoBox.width}%`, height: `${logoBox.height}%` }}>
+              <Image src={client.logo} alt={client.name || "Client logo"} title={client.name || "Client logo"} aria-hidden={copy || undefined} sizes="(min-width: 1280px) 127px, (min-width: 768px) 112px, 90px" className="max-w-none object-contain mix-blend-multiply" style={logoSize(client.logo)} />
             </span>
           </div>
         </div>
@@ -50,10 +50,10 @@ function Frame({ client, n, copy }: { client: WallClient; n: number; copy: boole
         />
       </div>
 
-      {/* the label: torn kraft paper, the name typed on it */}
+      {/* the label: torn kraft paper, the name typed on it (a long name hangs over both sides, the frame keeps its width) */}
       {client.name && (
         <p
-          className="relative mx-auto mt-[12px] w-fit max-w-full rotate-1 bg-[#d8b98a] px-[10px] py-[4px] text-center font-typewriter text-[9px] leading-[11px] font-bold tracking-[0.1em] whitespace-nowrap text-[#4a3520] uppercase transition-[rotate,translate] duration-500 group-hover:translate-y-[2px] group-hover:-rotate-2 md:text-[10px]"
+          className="relative left-1/2 mt-[12px] w-max -translate-x-1/2 rotate-1 bg-[#d8b98a] px-[10px] py-[4px] text-center font-typewriter text-[9px] leading-[11px] font-bold tracking-[0.1em] whitespace-nowrap text-[#4a3520] uppercase transition-[rotate,translate] duration-500 group-hover:translate-y-[2px] group-hover:-rotate-2 md:text-[10px]"
           style={{ clipPath: TORN }}
         >
           <span aria-hidden="true" className={`absolute inset-0 opacity-60 ${GRAIN}`} />
@@ -98,7 +98,7 @@ function ClientWallSection() {
   return (
     <section ref={ref} id="our-clients" className="relative isolate overflow-hidden pt-16 md:pt-24 xl:pt-[110px]">
       {/* the reception's wall: paper, washed a warm cream */}
-      <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover" />
+      <Image src={paperWall} alt="Paper wall behind our client logos" title="Paper wall behind our client logos" aria-hidden="true" fill sizes="100vw" className="-z-10 object-cover" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(236,224,203,0.72)]" />
 
       <div className="site-container flex flex-wrap items-end justify-between gap-x-10 gap-y-8">

@@ -72,23 +72,23 @@ function TestimonialsArjun() {
       >
         <div ref={idleRef} className="absolute inset-0">
           <div ref={speechRef} data-part="arjun" className="absolute inset-0" style={{ transformOrigin: "51.5% 99.17%" }}>
-            <Layer src={body} sizes={sizes} />
+            <Layer alt="Arjun waving beside our client testimonials" src={body} sizes={sizes} />
             <div data-part="head" className="absolute inset-0" style={{ transformOrigin: "49.1% 15.17%" }}>
-              <Layer src={head} sizes={sizes} />
+              <Layer alt="Arjun waving beside our client testimonials" src={head} sizes={sizes} />
               <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "45.61% 8.48%" }}>
-                <Layer src={eyeLeft} sizes={sizes} />
+                <Layer alt="Arjun waving beside our client testimonials" src={eyeLeft} sizes={sizes} />
               </div>
               <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "51.6% 8.03%" }}>
-                <Layer src={eyeRight} sizes={sizes} />
+                <Layer alt="Arjun waving beside our client testimonials" src={eyeRight} sizes={sizes} />
               </div>
               {Object.entries(mouths).map(([name, src]) => (
                 <div key={name} data-viseme={name} className="absolute inset-0 opacity-0">
-                  <Layer src={src} sizes={sizes} />
+                  <Layer alt="Arjun waving beside our client testimonials" src={src} sizes={sizes} />
                 </div>
               ))}
             </div>
             <div data-part="arm" className="absolute inset-0" style={{ transformOrigin: "37.92% 20.71%" }}>
-              <Layer src={arm} sizes={sizes} />
+              <Layer alt="Arjun waving beside our client testimonials" src={arm} sizes={sizes} />
             </div>
           </div>
         </div>

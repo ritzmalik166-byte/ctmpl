@@ -344,7 +344,7 @@ function BoardSection({ posts }: { posts: readonly BlogPost[] }) {
           className="relative touch-pan-y overflow-clip rounded-b-2xl rounded-tr-2xl border-[10px] border-[#a7774d] bg-[#c79b67] shadow-[0_18px_36px_rgb(61_41_20/0.22)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-royal-blue lg:rounded-tl-none"
         >
           <div aria-hidden="true" className="absolute inset-0 overflow-hidden rounded-lg">
-            <Image src={corkBoard} alt="" fill sizes="100vw" className="object-cover opacity-90" />
+            <Image src={corkBoard} alt="Cork notice board of blog articles" title="Cork notice board of blog articles" fill sizes="100vw" className="object-cover opacity-90" />
           </div>
 
           <p aria-live="polite" className="relative px-5 pt-5 font-typewriter text-xs font-bold tracking-[1.2px] text-ink-warm uppercase sm:px-8">
@@ -472,13 +472,13 @@ function NoteCard({ post, index }: { post: BlogPost; index: number }) {
         className="-top-2 left-[calc(50%-7px)] z-20 transition-[rotate] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover/note:-rotate-[24deg]"
       />
       <Link
-        href={post.href}
+        href={post.href} title={post.title}
         className="flex h-full flex-col rounded-[3px] bg-index-card p-3 pb-5 shadow-[0_8px_16px_rgb(61_41_20/0.22)] transition-shadow duration-500 group-hover/note:shadow-[0_20px_32px_rgb(61_41_20/0.3)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-blue"
       >
         <div className="relative aspect-[2/1] overflow-hidden rounded-[2px] bg-index-card">
           <Image
             src={post.cover}
-            alt=""
+            alt={post.title} title={post.title} aria-hidden="true"
             fill
             sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
             className="object-contain"

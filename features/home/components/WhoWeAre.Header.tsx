@@ -79,7 +79,7 @@ function WhoWeAreHeader() {
       <Image
         data-anim="plane"
         src={paperAirplane}
-        alt=""
+        alt="Paper plane beside the who we are heading" title="Paper plane beside the who we are heading" aria-hidden="true"
         className="mt-5 block w-[90px] md:w-[110px] xl:absolute xl:top-[278px] xl:-left-[43px] xl:mt-0 xl:w-[154px] xl:wide-zoom"
       />
     </div>

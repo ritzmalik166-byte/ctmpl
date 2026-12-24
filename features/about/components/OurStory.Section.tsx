@@ -58,7 +58,7 @@ function FoundingDesk() {
       <ScaledStage width={453} height={299}>
         <Tilted x={118.59} y={119.36} rotate={-8}>
           <div data-ab="stamp" className="relative size-[210px] rounded-full border-4 border-terracotta-deep text-center text-terracotta-deep opacity-88">
-            <Image src={stampRing} alt="" width={182} height={182} className="absolute top-2.5 left-2.5 size-[182px] max-w-none" />
+            <Image src={stampRing} alt="Ink stamp ring, our story" title="Ink stamp ring, our story" aria-hidden="true" width={182} height={182} className="absolute top-2.5 left-2.5 size-[182px] max-w-none" />
             <p className="absolute top-[42px] left-[101px] w-[210px] -translate-x-1/2 font-typewriter text-sm leading-normal font-bold tracking-[3px]">
               {stamp.top}
             </p>

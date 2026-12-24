@@ -26,6 +26,8 @@ function cropFor(width: number) {
  * `backdrop` (the room's wall and floor) is laid out the same way but stays
  * put while `children` make their entrance (`sr`); it may reach up above the
  * room (only the sides are clipped), so the wall can run on behind the heading.
+ * `--room-s` is the room's scale below xl, for anything that has to keep its own
+ * size inside it (the robot's reply).
  */
 /** The 1440 room, scaled (and cropped) to the stage below xl. */
 const roomClass = "absolute top-0 left-0 h-[731px] w-[1440px] origin-top-left transform-(--room-t) xl:transform-none";
@@ -47,6 +49,7 @@ export function RoomStage({ children, sr, backdrop }: { children: ReactNode; sr?
   const crop = cropFor(width);
   const scale = width / crop.width;
   const vars = {
+    "--room-s": scale,
     "--room-h": `${ROOM.height * scale}px`,
     "--room-t": `scale(${scale}) translateX(${-crop.x}px)`,
   } as CSSProperties;

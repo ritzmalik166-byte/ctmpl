@@ -23,7 +23,7 @@ export function MenuTab({ index, color, mobile, onNavigate, style }: { index: nu
   const labelPulled = mobile ? "group-active:text-white" : "group-hover:text-white";
   return (
     <Link
-      href={href}
+      href={href} title={label}
       onClick={onNavigate}
       style={{ ...style, "--stamp": color } as CSSProperties}
       className={`group absolute rounded-[3px] bg-[#fbf3e6] bg-[url(/images/website/menu/paper-50.webp)] bg-cover bg-center bg-blend-multiply shadow-[0_3px_5px_rgba(64,41,20,0.16)] outline-none transition-[translate,background-color,box-shadow,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-[#d16a42] ${

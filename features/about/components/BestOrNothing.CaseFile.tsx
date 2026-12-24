@@ -120,7 +120,7 @@ function CaseFile({ className }: { className?: string }) {
               </svg>
               <p className="absolute bottom-3 left-5 font-inter text-[8px] leading-none font-bold tracking-[1.5px] text-[#a2927a] @[480px]/file:left-6">CREATIVE THINKS MEDIA · CASE FILE</p>
               <div data-ab="approved" className="absolute top-[30px] right-4 h-[52px] w-[128px]" style={{ rotate: "-7deg" }}>
-                <Image src={stampApproved} alt="Approved" fill sizes="128px" className="pointer-events-none object-contain" />
+                <Image src={stampApproved} alt="Approved" title="Approved" fill sizes="128px" className="pointer-events-none object-contain" />
               </div>
             </div>
           </Board>

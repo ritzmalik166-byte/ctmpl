@@ -79,7 +79,7 @@ function JobCard({ job, apply }: { job: Job; apply: string }) {
             ))}
           </dl>
           <div data-op="stamp" className="w-[150px] shrink-0 lg:mt-0.5">
-            <ButtonLink href="#apply" variant="gradient" className="w-full">
+            <ButtonLink href="#apply" title={apply} variant="gradient" className="w-full">
               {apply}
             </ButtonLink>
           </div>
@@ -118,7 +118,7 @@ function OpenPositionsSection() {
           {roles.map((role) => (
             <li key={role.title} data-op="role" className="relative wide-zoom lg:w-[396px]">
               <Link
-                href={role.href}
+                href={role.href} title={role.title}
                 data-op="paper"
                 className={cn("block h-[120px] rounded-[4px] px-6 pt-5 shadow-[0_10px_24px_rgb(61_41_20/0.13)] transition-[translate] hover:-translate-y-0.5", paperColors[role.color])}
                 style={{ rotate: `${role.rotate}deg` }}

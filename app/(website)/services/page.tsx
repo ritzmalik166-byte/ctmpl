@@ -1,11 +1,22 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import ServicePage from "@/features/service/page/ServicePage";
 
-export const metadata: Metadata = {
-  title: "Services | Creative Thinks Media, Advertising Agency in Noida",
+export const metadata: Metadata = pageMetadata({
+  path: "/services",
+  title: "What Does An Ad Agency Do - Our Services - CTM",
   description:
-    "Print, radio, production, web design and development, artist management, digital marketing and creative work: seven floors of conventional and digital marketing under one roof at Creative Thinks Media, Noida.",
-};
+    "We have developed the perfect roster of integrated marketing and commercial advertisement services ranging from a set of conventional marketing.",
+  keywords: [
+    "what does an ad agency do",
+    "ad agency services",
+    "advertising services",
+    "integrated marketing services",
+    "commercial advertisement services",
+    "conventional marketing",
+    "Creative Thinks Media services",
+  ],
+});
 
 export default function Service() {
   return <ServicePage />;

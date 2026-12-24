@@ -43,15 +43,15 @@ export function WaterCooler() {
           <>
             {/* the room's wall runs on up behind the heading (the same striped paper, 1350 px more of it, then its plain colour), so heading and room are one wall */}
             <div aria-hidden="true" className="absolute bottom-full left-0 h-[4000px] w-full bg-[#dddccc]">
-              <Image src={roomWall} alt="" sizes="(min-width: 1280px) 1440px, 100vw" className="absolute bottom-0 left-0 h-[1350px] w-full [mask-image:linear-gradient(to_bottom,transparent,black_240px)]" />
+              <Image src={roomWall} alt="Wall of the office water cooler room" title="Wall of the office water cooler room" sizes="(min-width: 1280px) 1440px, 100vw" className="absolute bottom-0 left-0 h-[1350px] w-full [mask-image:linear-gradient(to_bottom,transparent,black_240px)]" />
             </div>
-            <Image src={waterCoolerRoom} alt="" fill sizes="(min-width: 1280px) 1440px, 100vw" className="object-cover" />
+            <Image src={waterCoolerRoom} alt="Office water cooler where clients share kind words" title="Office water cooler where clients share kind words" aria-hidden="true" fill sizes="(min-width: 1280px) 1440px, 100vw" className="object-cover" />
           </>
         }
       >
         {/* the cardboard robot (Figma 175:1062), behind the notice board: it listens to Arjun's story, then talks it over */}
         <RobotPuppet signal={told} listen={TESTIMONIAL_SECONDS} talk={ROBOT_REPLY_SECONDS} />
-        <Image src={noticeBoard} alt="" fill sizes="(min-width: 1280px) 1440px, 100vw" className="pointer-events-none object-cover" />
+        <Image src={noticeBoard} alt="Notice board of client kind words" title="Notice board of client kind words" aria-hidden="true" fill sizes="(min-width: 1280px) 1440px, 100vw" className="pointer-events-none object-cover" />
         {/* what the robot says back: its points from the story, in a bubble beside its head */}
         <RobotReply points={testimonials[shown].points} signal={told} listen={TESTIMONIAL_SECONDS} talk={ROBOT_REPLY_SECONDS} />
         <WaterBubbles />

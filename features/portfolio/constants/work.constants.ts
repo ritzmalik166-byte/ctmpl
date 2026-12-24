@@ -1,14 +1,14 @@
 /**
  * The portfolio's work: every creative in public/portfolio, filed by what its
  * file name says it is (social-*, ooh-*, print-*, brochure-*, stationery-*,
- * logo-*, site-*, film-*, walk-*). To add a piece, drop the file in its folder
+ * logo-*, site-*, film-*, walk-*, radio-*). To add a piece, drop the file in its folder
  * and add its number below; to name a piece, add it to `TITLES`.
  *
  * (public/portfolio/print is a copy of the print-* files in creatives/, so only
  * those are used.)
  */
 
-export type CategoryId = "social" | "ooh" | "print" | "brochure" | "stationery" | "logo" | "site" | "film" | "walk";
+export type CategoryId = "social" | "ooh" | "print" | "radio" | "brochure" | "stationery" | "logo" | "site" | "film" | "walk";
 
 /** What a piece is: a still, a website (with its full page to scroll) or a film (a still from it, or the film itself). */
 export type WorkKind = "image" | "site" | "film";
@@ -20,6 +20,8 @@ export type WorkCategory = {
   /** One piece's name ("Hoarding 07"). */
   singular: string;
   kind: WorkKind;
+  /** What its pieces are counted in ("7 spots"); "films" or "pieces" when not given. */
+  unit?: string;
   /** The folder's paper colour, and its tab's. */
   paper: string;
   tab: string;
@@ -80,6 +82,17 @@ export const workCategories: readonly WorkCategory[] = [
     tab: "#e2d4b6",
     blurb: "Front pages, jackets and full-page launches in The Times of India, Hindustan Times and more.",
     cover: [12, 6, 9],
+  },
+  {
+    id: "radio",
+    label: "Radio",
+    singular: "Radio spot",
+    kind: "film",
+    unit: "spots",
+    paper: "#dcdff0",
+    tab: "#c6cbe5",
+    blurb: "Radio commercials for real-estate brands, scripted, voiced and mixed for FM. Press play and listen.",
+    cover: [1, 2, 3],
   },
   {
     id: "brochure",
@@ -148,6 +161,7 @@ const NUMBERS: Record<CategoryId, readonly number[]> = {
   social: range(21),
   ooh: [...range(12), 15, 16, 17, 18, 19],
   print: range(12),
+  radio: range(7),
   brochure: range(6),
   stationery: range(14),
   logo: range(12),
@@ -161,6 +175,7 @@ const FILES: Record<CategoryId, { dir: string; stem: string }> = {
   social: { dir: "creatives", stem: "social" },
   ooh: { dir: "creatives", stem: "ooh" },
   print: { dir: "creatives", stem: "print" },
+  radio: { dir: "radio", stem: "radio" },
   brochure: { dir: "creatives", stem: "brochure" },
   stationery: { dir: "creatives", stem: "stationery" },
   logo: { dir: "brand-identity", stem: "logo" },
@@ -183,10 +198,34 @@ const TITLES: Partial<Record<string, string>> = {
   "logo-10": "GXP · Goa Expressway",
   "logo-11": "Pincode Infra",
   "logo-12": "Highway Greens",
+  "radio-1": "Bhumika",
+  "radio-2": "Trident Parktown",
+  "radio-3": "ACE",
+  "radio-4": "Fairfox EON 01",
+  "radio-5": "Fairfox EON 02",
+  "radio-6": "Fairfox EON 03",
+  "radio-7": "Fairfox EON 04",
+  "film-1": "The Power of AI Storytelling",
+  "film-2": "Not Just Content. Impact.",
+  "film-3": "Client vs Creativity",
+  "film-4": "Built Different",
+  "film-5": "One Vision, Many Solutions",
+  "film-6": "Black or White, Reimagined with AI",
+  "walk-1": "RMW Estate",
+  "walk-2": "Edelstein",
+  "walk-3": "Trevoc Royal Residences",
+  "walk-4": "Vedvan Elemental Living",
+  "walk-5": "Forbes Global Properties",
+  "walk-6": "Laadli Govindvan",
+  "walk-7": "Maza Nahin Aaya?",
+  "walk-8": "Gulshan",
+  "walk-9": "Northwind Estates",
+  "walk-10": "Vedvan",
+  "walk-11": "GHD",
 };
 
 /**
- * The brand films and walk-throughs that can play. Either drop the file next to
+ * The radio spots, brand films and walk-throughs that can play. Either drop the file next to
  * its still (public/portfolio/brand-films/film-1.mp4) and give its path, or give
  * its YouTube id. A film not listed here shows its still only.
  *
@@ -194,7 +233,33 @@ const TITLES: Partial<Record<string, string>> = {
  *   "walk-3": { youtube: "dQw4w9WgXcQ" },
  *   "film-4": { youtube: "abc123", aspect: 9 / 16 },   // a vertical reel
  */
-const FILMS: Partial<Record<string, Pick<WorkItem, "video" | "youtube" | "aspect">>> = {};
+const FILMS: Partial<Record<string, Pick<WorkItem, "video" | "youtube" | "aspect">>> = {
+  // covers: scripts/portfolio/radio.py (DPQItAErW8E is left out: the same video as 0FEuXXKMwJw)
+  "radio-1": { youtube: "F1t40ODePsw" },
+  "radio-2": { youtube: "-cfDmTtNJPk" },
+  "radio-3": { youtube: "47oa4MSWBwM" },
+  "radio-4": { youtube: "0FEuXXKMwJw" },
+  "radio-5": { youtube: "h12kFDvzZQA" },
+  "radio-6": { youtube: "btUTjBv-FvM" },
+  "radio-7": { youtube: "qD6-iVQxZrA" },
+  "film-1": { youtube: "iiEgYU72mWg" },
+  "film-2": { youtube: "X-i-iN7urcM" },
+  "film-3": { youtube: "OT4Dc214r3Q" },
+  "film-4": { youtube: "-ih5T6UnZBw" },
+  "film-5": { youtube: "Lp3i_u7O79o" },
+  "film-6": { youtube: "a1Q9U0ezsyQ" },
+  "walk-1": { youtube: "LMz36aAXPus" },
+  "walk-2": { youtube: "M6Dm4SiqSsc" },
+  "walk-3": { youtube: "XRYVFJ5u_2g" },
+  "walk-4": { youtube: "pbXiujM1QjM" },
+  "walk-5": { youtube: "T8GtiRWPvKM" },
+  "walk-6": { youtube: "ukRR5iNZv4I" },
+  "walk-7": { youtube: "xrhEXyUfBVM" },
+  "walk-8": { youtube: "hnG-LjQYP5k" },
+  "walk-9": { youtube: "TjveWflbrkM" },
+  "walk-10": { youtube: "ub6D5lHq6DU" },
+  "walk-11": { youtube: "4Z4ZOWnVJ4Y" },
+};
 
 /** The cropped pages' sizes (scripts/portfolio/pages.py prints them). */
 const PAGES: Record<number, [number, number]> = { 1: [244, 1699], 2: [332, 1699], 3: [494, 1684], 4: [486, 1699], 5: [404, 1684], 6: [482, 1699] };
@@ -240,7 +305,7 @@ export const coverItems = (c: WorkCategory) => c.cover.map((n) => workItems.find
 /** The two sections' copy. */
 export const workStackCopy = {
   eyebrow: "Our work, by medium",
-  headline: { before: "Nine drawers, ", highlight: "one studio", after: "." },
+  headline: { before: "Ten drawers, ", highlight: "one studio", after: "." },
   intro: "Every brief we take lands in one of these drawers. Scroll through them, or open one to see everything inside.",
   open: "Open the drawer",
 } as const;

@@ -52,7 +52,7 @@ function Door({ side }: { side: "left" | "right" }) {
     <div data-lift={`door-${side}`} className={`absolute inset-y-0 w-1/2 overflow-hidden ${left ? "left-0" : "right-0"}`}>
       <Image
         src={landing}
-        alt=""
+        alt="Office lift landing to our service floors" title="Office lift landing to our service floors" aria-hidden="true"
         sizes="(min-width: 1280px) 440px, 60vw"
         className="pointer-events-none absolute max-w-none select-none"
         style={{
@@ -155,7 +155,7 @@ export function Lift({ target, initialFloor, sceneFloor, onSceneChange, onArrive
     >
       <div data-lift="cabin" className="absolute inset-0">
         {/* the landing: wall, frame, display, call plate, plants and floor */}
-        <Image src={landing} alt="" fill sizes="(min-width: 1280px) 440px, 60vw" className="pointer-events-none select-none" draggable={false} priority={false} />
+        <Image src={landing} alt="Office lift landing to our service floors" title="Office lift landing to our service floors" aria-hidden="true" fill sizes="(min-width: 1280px) 440px, 60vw" className="pointer-events-none select-none" draggable={false} priority={false} />
 
         {/* the opening: the car (its ceiling, the floor's studio) behind the doors */}
         <div

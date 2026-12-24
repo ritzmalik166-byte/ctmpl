@@ -19,6 +19,8 @@ import { scrollToElement, scrollToRange } from "@/lib/scroll/smoothScroll";
  *  - xl: the Figma desktop frame, to its coordinates (1440 wide): the directory
  *    on the left, the floor's details in the middle, the lift on the right;
  *  - lg: the same three side by side, scaled to the screen's height;
+ *  - lg-portrait (iPad Pro 13" upright): the directory and the lift side by side,
+ *    the directory's rows stretched to the lift's height, the details under both;
  *  - md (tablets): a grid: the directory (rows of a fixed height) down the
  *    left, the lift on the right at its own shape, and the floor's details
  *    under the lift;
@@ -81,9 +83,9 @@ export function WhatWeMakeLobby() {
           current={current}
           requested={requested}
           onSelect={select}
-          className="max-md:hidden md:min-h-0 md:shrink md:max-lg:col-start-1 md:max-lg:row-span-2 md:max-lg:row-start-1 md:max-lg:self-start lg:w-[clamp(290px,36%,400px)] lg:flex-none lg:shrink-0 xl:absolute xl:top-[calc(402px*var(--hs))] xl:left-[calc(101px*var(--hs))] xl:w-[calc(440px*var(--hs))]"
+          className="max-md:hidden md:min-h-0 md:shrink md:max-lg:col-start-1 md:max-lg:row-span-2 md:max-lg:row-start-1 md:max-lg:self-start lg:w-[clamp(290px,36%,400px)] lg:flex-none lg:shrink-0 lg-portrait:w-full xl:absolute xl:top-[calc(402px*var(--hs))] xl:left-[calc(101px*var(--hs))] xl:w-[calc(440px*var(--hs))]"
         />
-        <div ref={cardRef} data-wwm="card" className="md:max-lg:col-start-2 md:max-lg:row-start-2 md:max-lg:min-w-0 lg:min-w-0 lg:flex-1 lg:self-center xl:absolute xl:top-[calc(472px*var(--hs))] xl:left-[calc((601px+var(--wide,0px)/2)*var(--hs))] xl:w-[calc(325px*var(--hs))]">
+        <div ref={cardRef} data-wwm="card" className="md:max-lg:col-start-2 md:max-lg:row-start-2 md:max-lg:min-w-0 lg:min-w-0 lg:flex-1 lg:self-center lg-portrait:order-last lg-portrait:col-span-2 lg-portrait:self-start xl:absolute xl:top-[calc(472px*var(--hs))] xl:left-[calc((601px+var(--wide,0px)/2)*var(--hs))] xl:w-[calc(325px*var(--hs))]">
           <FloorDetails floor={current} onSelect={select} />
         </div>
       </div>
@@ -92,7 +94,7 @@ export function WhatWeMakeLobby() {
       <div
         ref={liftRef}
         data-wwm="lift"
-        className="flex w-full items-start justify-center max-md:order-2 max-md:h-[min(128vw,560px)] max-md:flex-none max-xl:[container-type:size] md:w-[45%] md:shrink-0 md:items-center md:justify-end md:max-lg:col-start-2 md:max-lg:row-start-1 md:max-lg:w-full md:max-lg:aspect-[1008/1182] md:max-lg:self-start lg:h-full lg:w-[32%] xl:absolute xl:top-[calc(390px*var(--hs))] xl:left-[calc((945px+var(--wide,0px))*var(--hs))] xl:block xl:h-auto xl:w-[calc(440px*var(--hs))]"
+        className="flex w-full items-start justify-center max-md:order-2 max-md:h-[min(128vw,560px)] max-md:flex-none max-xl:[container-type:size] md:w-[45%] md:shrink-0 md:items-center md:justify-end md:max-lg:col-start-2 md:max-lg:row-start-1 md:max-lg:w-full md:max-lg:aspect-[1008/1182] md:max-lg:self-start lg:h-full lg:w-[32%] lg-portrait:aspect-[1008/1182] lg-portrait:h-auto lg-portrait:w-full xl:absolute xl:top-[calc(390px*var(--hs))] xl:left-[calc((945px+var(--wide,0px))*var(--hs))] xl:block xl:h-auto xl:w-[calc(440px*var(--hs))]"
       >
         <Lift
           target={requested} initialFloor={INITIAL_FLOOR} sceneFloor={scene} onSceneChange={setScene} onArrive={setCurrent} onDoorsOpen={doorsOpening}

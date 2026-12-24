@@ -5,6 +5,7 @@
  */
 import { floors } from "@/features/service-floor/constants/floors";
 import { applySlip } from "@/features/careers/constants/careers.constants";
+import { checkEmail, EMAIL_SHAPE_ERROR } from "@/lib/validation/email";
 
 /* ---------------------------------------------------------------- the forms */
 
@@ -41,7 +42,6 @@ export const POSITIONS: readonly string[] = applySlip.fields.position.options;
 
 export const LIMITS = {
     name: { min: 2, max: 80 },
-    email: { max: 254 },
     message: { min: 5, max: 2000 },
     note: { max: 1500 },
     page: { max: 200 },
@@ -56,7 +56,6 @@ export const RESUME_MAX_LABEL = "5 MB";
 export type FieldErrors = Record<string, string>;
 
 const NAME_RE = /^[\p{L}][\p{L}\p{M} .'-]*$/u;
-const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
 
 const text = (value: unknown) => (typeof value === "string" ? value : "").replace(/\s+/g, " ").trim();
 /** Keeps line breaks (messages), drops other control characters. */
@@ -74,22 +73,6 @@ export function checkName(value: string): string | null {
     if (!NAME_RE.test(value)) return "Use letters only in your name.";
     if (value.replace(/[^\p{L}]/gu, "").length < 2) return "Your name is too short.";
     if (/(.)\1{3,}/u.test(value.replace(/\s/g, ""))) return "Please write your real name.";
-    return null;
-}
-
-/** Common slips in the big mail domains → what was meant. */
-const DOMAIN_TYPOS: Record<string, string> = {
-    "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com", "gnail.com": "gmail.com", "gmail.co": "gmail.com", "gmail.con": "gmail.com", "gmail.cm": "gmail.com", "gmail.om": "gmail.com",
-    "yaho.com": "yahoo.com", "yahooo.com": "yahoo.com", "yahoo.co": "yahoo.com", "hotmial.com": "hotmail.com", "hotmai.com": "hotmail.com", "hotmail.co": "hotmail.com",
-    "outlok.com": "outlook.com", "outlook.co": "outlook.com", "iclod.com": "icloud.com", "icloud.co": "icloud.com", "rediffmial.com": "rediffmail.com",
-};
-
-export function checkEmail(value: string, required: boolean): string | null {
-    if (!value) return required ? "Please write your email." : null;
-    const [local = "", domain = ""] = value.split("@");
-    if (value.length > LIMITS.email.max || local.length > 64 || value.includes("..") || local.startsWith(".") || local.endsWith(".") || !EMAIL_RE.test(value)) return "That email doesn't look right.";
-    const fix = DOMAIN_TYPOS[domain.toLowerCase()];
-    if (fix) return `Did you mean ${local}@${fix}?`;
     return null;
 }
 
@@ -223,7 +206,7 @@ export function validateNewsletter(email: string): FieldErrors {
     if (!email) return { email: "Your email first, please!" };
     const error = checkEmail(email, true);
     if (!error) return {};
-    return { email: error.startsWith("Did you mean") ? error : "Hmm, that doesn't look like an email yet." };
+    return { email: error === EMAIL_SHAPE_ERROR ? "Hmm, that doesn't look like an email yet." : error };
 }
 
 /* ---------------------------------------------------------------- careers */

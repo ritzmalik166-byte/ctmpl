@@ -26,7 +26,7 @@ export function CreativeShot({ client, creative, open, sizes }: { client: string
   const ratio = pic.width / pic.height;
 
   if (creative.kind === "image" && ratio < WIDE) {
-    return <Image src={creative.src} alt={`${client}: ${creative.label}`} fill sizes={sizes} className="object-cover" />;
+    return <Image src={creative.src} alt={`${client}: ${creative.label}`} title={`${client}: ${creative.label}`} fill sizes={sizes} className="object-cover" />;
   }
 
   return (
@@ -41,7 +41,7 @@ export function CreativeShot({ client, creative, open, sizes }: { client: string
         </div>
         <div className="relative grow bg-[#1f1c19]">
           {creative.kind === "image" ? (
-            <Image src={creative.src} alt={`${client}: ${creative.label}`} fill sizes={sizes} className="object-cover object-top" />
+            <Image src={creative.src} alt={`${client}: ${creative.label}`} title={`${client}: ${creative.label}`} fill sizes={sizes} className="object-cover object-top" />
           ) : (
             <>
               <video

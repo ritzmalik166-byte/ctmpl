@@ -156,7 +156,7 @@ export function LoginView() {
           </form>
           <p className="mt-6 text-center font-inter text-[14px] text-[#67625e]">
             {loginCopy.noAccount}{" "}
-            <Link href="/signup" className="font-bold text-[#d16a42] underline decoration-[1.5px] underline-offset-4 hover:text-[#b95534]">
+            <Link href="/signup" title={loginCopy.signupLink} className="font-bold text-[#d16a42] underline decoration-[1.5px] underline-offset-4 hover:text-[#b95534]">
               {loginCopy.signupLink}
             </Link>
           </p>

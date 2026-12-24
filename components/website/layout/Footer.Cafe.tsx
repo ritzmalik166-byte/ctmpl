@@ -23,7 +23,7 @@ export function CafeFooter() {
     // overflow-hidden: while things come in they sit a little off; never let that hang below the page
     <footer ref={ref} className="relative isolate overflow-hidden">
       {/* the café's paper wall (seen above the scene on phones), washed cool grey-blue */}
-      <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover object-top" />
+      <Image src={paperWall} alt="Paper wall behind the Creative Thinks Media footer café" title="Paper wall behind the Creative Thinks Media footer café" aria-hidden="true" fill sizes="100vw" className="-z-10 object-cover object-top" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(217,226,230,0.6)]" />
 
       {/* phones: the awards, hung two across above the scene */}

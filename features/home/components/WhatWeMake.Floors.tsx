@@ -108,7 +108,7 @@ export function FilmStudioFloor() {
   const ref = useFilmStudio();
   return (
     <div ref={ref} className="absolute inset-0">
-      <Image src={floor1Room} alt="" fill sizes="324px" className="pointer-events-none" />
+      <Image src={floor1Room} alt="Cameraman filming in the brand film studio" title="Cameraman filming in the brand film studio" aria-hidden="true" fill sizes="324px" className="pointer-events-none" />
       {/* the brand-film studio round him: wall TV, award, storyboard, clapper on a hook, director's chair, film cans */}
       <FilmRoom />
       {/* the take board on the wall (its number goes up with every shot) */}
@@ -121,13 +121,13 @@ export function FilmStudioFloor() {
       </span>
       {/* the cameraman, leaning from his feet */}
       <div data-part="cameraman" className="absolute inset-0" style={{ transformOrigin: "50% 97.07%" }}>
-        <Image src={floor1Cameraman} alt="" fill sizes="324px" className="pointer-events-none" />
+        <Image src={floor1Cameraman} alt="Cameraman filming in the brand film studio" title="Cameraman filming in the brand film studio" aria-hidden="true" fill sizes="324px" className="pointer-events-none" />
         {/* his eyes, each squashed shut for a blink */}
         <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "45.88% 30.04%" }}>
-          <Image src={floor1EyeLeft} alt="" fill sizes="324px" className="pointer-events-none" />
+          <Image src={floor1EyeLeft} alt="Cameraman filming in the brand film studio" title="Cameraman filming in the brand film studio" aria-hidden="true" fill sizes="324px" className="pointer-events-none" />
         </div>
         <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "49.70% 29.33%" }}>
-          <Image src={floor1EyeRight} alt="" fill sizes="324px" className="pointer-events-none" />
+          <Image src={floor1EyeRight} alt="Cameraman filming in the brand film studio" title="Cameraman filming in the brand film studio" aria-hidden="true" fill sizes="324px" className="pointer-events-none" />
         </div>
         <span data-part="rec" className="absolute size-[1.05cqw] -translate-1/2 rounded-[0.1cqw] bg-[#ff3b30]" style={{ left: "61.58%", top: "32.67%" }} />
         <span
@@ -169,12 +169,12 @@ export function ReelsStudioFloor() {
   const sizes = "330px";
   return (
     <div ref={ref} className="absolute inset-0">
-      <Image src={reelsBackground} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
+      <Image src={reelsBackground} alt="Creator filming a reel in the influencer marketing studio" title="Creator filming a reel in the influencer marketing studio" aria-hidden="true" fill sizes={sizes} className="pointer-events-none object-cover" />
 
       {/* the creator, her ring light and its stand, breathing from her feet */}
       <div data-part="creator" className="absolute inset-0" style={{ transformOrigin: "54.23% 96.15%" }}>
         {/* behind her: the ring light, its stand and the icons stuck on it */}
-        <Layer src={reelsRing} sizes={sizes} />
+        <Layer alt="Creator filming a reel in the influencer marketing studio" src={reelsRing} sizes={sizes} />
         {/* the ring light, switched on (between the ring and her, so it shines from behind her): each bulb glows, plus a soft halo round the ring */}
         <div
           data-part="ring-halo"
@@ -189,28 +189,28 @@ export function ReelsStudioFloor() {
             style={pos}
           />
         ))}
-        <Layer src={reelsBody} sizes={sizes} />
+        <Layer alt="Creator filming a reel in the influencer marketing studio" src={reelsBody} sizes={sizes} />
         {REELS_ICONS.map(({ src, origin }) => (
           <div key={src.src} data-part="icon" className="absolute inset-0" style={{ transformOrigin: origin }}>
-            <Layer src={src} sizes={sizes} />
+            <Layer alt="Creator filming a reel in the influencer marketing studio" src={src} sizes={sizes} />
           </div>
         ))}
         {/* the peace sign: her forearm and hand, cut exactly round them, turning where her forearm leaves the sleeve */}
         <div data-part="arm-wave" className="absolute inset-0" style={{ transformOrigin: "37.83% 36.82%" }}>
-          <Layer src={reelsArmWave} sizes={sizes} />
+          <Layer alt="Creator filming a reel in the influencer marketing studio" src={reelsArmWave} sizes={sizes} />
         </div>
         {/* the phone: forearm, hand and phone, from the elbow */}
         <div data-part="arm-phone" className="absolute inset-0" style={{ transformOrigin: "68.14% 35.38%" }}>
-          <Layer src={reelsArmPhone} sizes={sizes} />
+          <Layer alt="Creator filming a reel in the influencer marketing studio" src={reelsArmPhone} sizes={sizes} />
         </div>
         <div data-part="head" className="absolute inset-0" style={{ transformOrigin: "52.16% 26.81%" }}>
-          <Layer src={reelsHead} sizes={sizes} />
+          <Layer alt="Creator filming a reel in the influencer marketing studio" src={reelsHead} sizes={sizes} />
           {/* her eyes, each squashed shut for a blink */}
           <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "49.89% 20.64%" }}>
-            <Layer src={reelsEyeLeft} sizes={sizes} />
+            <Layer alt="Creator filming a reel in the influencer marketing studio" src={reelsEyeLeft} sizes={sizes} />
           </div>
           <div data-part="eye" className="absolute inset-0" style={{ transformOrigin: "54.98% 19.41%" }}>
-            <Layer src={reelsEyeRight} sizes={sizes} />
+            <Layer alt="Creator filming a reel in the influencer marketing studio" src={reelsEyeRight} sizes={sizes} />
           </div>
         </div>
       </div>
@@ -229,27 +229,27 @@ type CutPart = { name: string; src: StaticImageData; origin: string };
  * motion (it breathes and sways from its feet). `onBody` is drawn on the body,
  * under the head and the moving parts (a tablet's screen, say).
  */
-function CutCharacter({ part, feet, body, head, headOrigin, eyes, parts, children, onBody }: {
-  part: string; feet: string; body: StaticImageData; head: StaticImageData; headOrigin: string;
+function CutCharacter({ alt, part, feet, body, head, headOrigin, eyes, parts, children, onBody }: {
+  alt: string; part: string; feet: string; body: StaticImageData; head: StaticImageData; headOrigin: string;
   eyes: { src: StaticImageData; origin: string }[]; parts: CutPart[]; children?: ReactNode; onBody?: ReactNode;
 }) {
   const sizes = "330px";
   return (
     <div data-part={part} className="absolute inset-0" style={{ transformOrigin: feet }}>
-      <Layer src={body} sizes={sizes} />
+      <Layer alt={alt} src={body} sizes={sizes} />
       {onBody}
       <div data-part="head" className="absolute inset-0" style={{ transformOrigin: headOrigin }}>
-        <Layer src={head} sizes={sizes} />
+        <Layer alt={alt} src={head} sizes={sizes} />
         {eyes.map(({ src, origin }) => (
           <div key={src.src} data-part="eye" className="absolute inset-0" style={{ transformOrigin: origin }}>
-            <Layer src={src} sizes={sizes} />
+            <Layer alt={alt} src={src} sizes={sizes} />
           </div>
         ))}
         {children}
       </div>
       {parts.map(({ name, src, origin }) => (
         <div key={src.src} data-part={name} className="absolute inset-0" style={{ transformOrigin: origin }}>
-          <Layer src={src} sizes={sizes} />
+          <Layer alt={alt} src={src} sizes={sizes} />
         </div>
       ))}
     </div>
@@ -263,7 +263,7 @@ const NOTES = [
 ];
 
 /** A paper star that shines: it swells and turns round its centre, with a soft glow behind it. */
-function ShiningStar({ src, sizes, left, top, glow }: { src: StaticImageData; sizes: string; left: string; top: string; glow: string }) {
+function ShiningStar({ src, alt, sizes, left, top, glow }: { src: StaticImageData; alt: string; sizes: string; left: string; top: string; glow: string }) {
   return (
     <>
       <span
@@ -272,7 +272,7 @@ function ShiningStar({ src, sizes, left, top, glow }: { src: StaticImageData; si
         style={{ left, top, width: glow }}
       />
       <div data-part="star" className="absolute inset-0" style={{ transformOrigin: `${left} ${top}` }}>
-        <Image src={src} alt="" fill sizes={sizes} className="pointer-events-none" />
+        <Image src={src} alt={alt} title={alt} aria-hidden="true" fill sizes={sizes} className="pointer-events-none" />
       </div>
     </>
   );
@@ -282,7 +282,7 @@ function ShiningStar({ src, sizes, left, top, glow }: { src: StaticImageData; si
 function TabletScreen() {
   return (
     <>
-      <Layer src={floor3Screen} sizes="330px" />
+      <Layer alt="AI creative on a tablet screen" src={floor3Screen} sizes="330px" />
       <span className="pointer-events-none absolute aspect-square w-[3.6%] -translate-1/2 animate-pulse rounded-full bg-[radial-gradient(circle,rgba(255,246,220,0.9)_0%,rgba(255,226,150,0.45)_40%,rgba(255,226,150,0)_70%)]" style={{ left: "57.57%", top: "41.12%" }} />
       <span className="pointer-events-none absolute aspect-square w-[2%] -translate-1/2 animate-pulse rounded-full bg-[radial-gradient(circle,rgba(255,236,160,0.95)_0%,rgba(255,214,90,0)_70%)] [animation-delay:0.9s]" style={{ left: "51.11%", top: "45.94%" }} />
     </>
@@ -301,22 +301,22 @@ export function AiCreativesFloor() {
   const sizes = "330px";
   return (
     <div ref={ref} className="absolute inset-0">
-      <Image src={aiWall} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
+      <Image src={aiWall} alt="Wall of AI creatives in the AI services studio" title="Wall of AI creatives in the AI services studio" aria-hidden="true" fill sizes={sizes} className="pointer-events-none object-cover" />
 
       {NOTES.map(({ src, pivot }, i) => (
         <div key={src.src} data-part="note" className="absolute inset-0" style={{ transformOrigin: pivot }}>
-          <Image src={src} alt="" fill sizes={sizes} className="pointer-events-none" />
+          <Image src={src} alt="Wall of AI creatives in the AI services studio" title="Wall of AI creatives in the AI services studio" aria-hidden="true" fill sizes={sizes} className="pointer-events-none" />
           {/* the small star is stuck on the third note, so it flutters with it */}
-          {i === 2 && <ShiningStar src={aiStarSmall} sizes={sizes} left="79.49%" top="10.13%" glow="11%" />}
+          {i === 2 && <ShiningStar alt="Paper star in the AI services studio" src={aiStarSmall} sizes={sizes} left="79.49%" top="10.13%" glow="11%" />}
         </div>
       ))}
-      <ShiningStar src={aiStarBig} sizes={sizes} left="14.72%" top="54.19%" glow="21%" />
-      <ShiningStar src={aiStarMid} sizes={sizes} left="86.31%" top="50.85%" glow="16%" />
+      <ShiningStar alt="Paper star in the AI services studio" src={aiStarBig} sizes={sizes} left="14.72%" top="54.19%" glow="21%" />
+      <ShiningStar alt="Paper star in the AI services studio" src={aiStarMid} sizes={sizes} left="86.31%" top="50.85%" glow="16%" />
       {/* AI at work under them: an image generator on a wall display, an AI agent painting a creative */}
       <AiRoom />
 
       {/* the designer, refining his AI concepts on a tablet, standing in front of the wall */}
-      <CutCharacter part="strategist" feet="50.00% 96.86%" body={floor3Body} head={floor3Head} headOrigin="49.05% 33.39%" eyes={[{ src: floor3EyeLeft, origin: "48.01% 28.91%" }, { src: floor3EyeRight, origin: "51.44% 28.32%" }]} parts={[{ name: "forearm", src: floor3Forearm, origin: "38.02% 47.10%" }]}
+      <CutCharacter alt="Strategist presenting AI creatives" part="strategist" feet="50.00% 96.86%" body={floor3Body} head={floor3Head} headOrigin="49.05% 33.39%" eyes={[{ src: floor3EyeLeft, origin: "48.01% 28.91%" }, { src: floor3EyeRight, origin: "51.44% 28.32%" }]} parts={[{ name: "forearm", src: floor3Forearm, origin: "38.02% 47.10%" }]}
         onBody={<TabletScreen />}
       />
     </div>
@@ -347,7 +347,7 @@ export function PrintStudioFloor() {
   const sizes = "330px";
   return (
     <div ref={ref} className="absolute inset-0">
-      <Image src={printWall} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
+      <Image src={printWall} alt="Newspaper advertising studio wall" title="Newspaper advertising studio wall" aria-hidden="true" fill sizes={sizes} className="pointer-events-none object-cover" />
 
       {/* the print agency's wall: prints drying on a line, a magazine cover, a newspaper ad, cards and a swatch fan */}
       <PrintRoom />
@@ -360,7 +360,7 @@ export function PrintStudioFloor() {
             className="pointer-events-none absolute aspect-square w-[40%] -translate-1/2 rounded-full opacity-0"
             style={{ left, top: "11.86%", backgroundImage: `radial-gradient(circle, rgba(${rgb},0.75) 0%, rgba(${rgb},0.35) 35%, rgba(${rgb},0) 68%)` }}
           />
-          <Image src={src} alt="" fill sizes={sizes} className="pointer-events-none" />
+          <Image src={src} alt="Hanging sign in the newspaper advertising studio" title="Hanging sign in the newspaper advertising studio" aria-hidden="true" fill sizes={sizes} className="pointer-events-none" />
           {/* the panel itself lights up */}
           <span
             data-part="sign-light"
@@ -371,7 +371,7 @@ export function PrintStudioFloor() {
       ))}
 
       {/* the reader with the morning paper, standing between the paper stacks */}
-      <CutCharacter part="reader" feet="50.00% 96.61%" body={floor4Body} head={floor4Head} headOrigin="52.48% 34.43%" eyes={[{ src: floor4EyeLeft, origin: "50.17% 29.00%" }, { src: floor4EyeRight, origin: "54.34% 28.60%" }]} parts={[{ name: "paper", src: floor4Paper, origin: "51.82% 47.37%" }]} />
+      <CutCharacter alt="Man reading the newspaper in the print advertising studio" part="reader" feet="50.00% 96.61%" body={floor4Body} head={floor4Head} headOrigin="52.48% 34.43%" eyes={[{ src: floor4EyeLeft, origin: "50.17% 29.00%" }, { src: floor4EyeRight, origin: "54.34% 28.60%" }]} parts={[{ name: "paper", src: floor4Paper, origin: "51.82% 47.37%" }]} />
     </div>
   );
 }
@@ -397,7 +397,7 @@ export function RadioStudioFloor() {
   const sizes = "330px";
   return (
     <div ref={ref} className="absolute inset-0">
-      <Image src={radioWall} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
+      <Image src={radioWall} alt="Radio advertising studio wall" title="Radio advertising studio wall" aria-hidden="true" fill sizes={sizes} className="pointer-events-none object-cover" />
 
       {/* ON AIR: red light round the frame, and the panel itself lighting up */}
       <span
@@ -415,7 +415,7 @@ export function RadioStudioFloor() {
       <RadioRoom panels={RADIO_PANELS} />
 
       {/* the host: headphones on, talking into her mic */}
-      <CutCharacter part="host" feet="50.00% 96.86%" body={floor5Body} head={floor5Head} headOrigin="51.02% 36.36%" eyes={[{ src: floor5EyeLeft, origin: "50.96% 30.36%" }, { src: floor5EyeRight, origin: "55.49% 29.69%" }]} parts={[{ name: "arm", src: floor5Arm, origin: "65.19% 50.92%" }]} />
+      <CutCharacter alt="Radio host on air in the radio advertising studio" part="host" feet="50.00% 96.86%" body={floor5Body} head={floor5Head} headOrigin="51.02% 36.36%" eyes={[{ src: floor5EyeLeft, origin: "50.96% 30.36%" }, { src: floor5EyeRight, origin: "55.49% 29.69%" }]} parts={[{ name: "arm", src: floor5Arm, origin: "65.19% 50.92%" }]} />
     </div>
   );
 }
@@ -433,7 +433,7 @@ export function WebStudioFloor() {
     <div ref={ref} className="absolute inset-0 overflow-hidden">
       <WebRoom />
       {/* the developer, laptop in one arm, a thumbs-up with the other */}
-      <CutCharacter part="developer" feet="51.99% 97.03%" body={floor6Body} head={floor6Head} headOrigin="49.15% 32.99%" eyes={[{ src: floor6EyeLeft, origin: "46.94% 28.1%" }, { src: floor6EyeRight, origin: "51.29% 27.76%" }]} parts={[]} />
+      <CutCharacter alt="Web developer with a laptop in the web design studio" part="developer" feet="51.99% 97.03%" body={floor6Body} head={floor6Head} headOrigin="49.15% 32.99%" eyes={[{ src: floor6EyeLeft, origin: "46.94% 28.1%" }, { src: floor6EyeRight, origin: "51.29% 27.76%" }]} parts={[]} />
     </div>
   );
 }
@@ -454,7 +454,7 @@ export function ArtistsCarpetFloor() {
   const sizes = "330px";
   return (
     <div ref={ref} className="absolute inset-0">
-      <Image src={artistsBackground} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
+      <Image src={artistsBackground} alt="Red carpet of the celebrity endorsements floor" title="Red carpet of the celebrity endorsements floor" aria-hidden="true" fill sizes={sizes} className="pointer-events-none object-cover" />
       {/* the artist-management wall: a talent roster, a tour poster, a backstage pass, the press's flashes */}
       <ArtistRoom />
 
@@ -465,7 +465,7 @@ export function ArtistsCarpetFloor() {
         style={{ left: "49.97%", top: "27.96%" }}
       />
       <div data-part="star" className="absolute" style={{ ...ARTIST_STAR, transformOrigin: "49.78% 54.97%" }}>
-        <Image src={artistsStar} alt="" fill sizes="150px" className="pointer-events-none" />
+        <Image src={artistsStar} alt="Gold star on the celebrity endorsements floor" title="Gold star on the celebrity endorsements floor" aria-hidden="true" fill sizes="150px" className="pointer-events-none" />
         <div
           className="pointer-events-none absolute inset-0 overflow-hidden"
           style={{ maskImage: `url(${artistsStar.src})`, WebkitMaskImage: `url(${artistsStar.src})`, maskSize: "100% 100%", WebkitMaskSize: "100% 100%" }}
@@ -475,7 +475,7 @@ export function ArtistsCarpetFloor() {
       </div>
 
       {/* the artist on the carpet, waving */}
-      <CutCharacter part="artist" feet="50.00% 96.95%" body={floor7Body} head={floor7Head} headOrigin="50.52% 34.46%" eyes={[{ src: floor7EyeLeft, origin: "48.84% 28.87%" }, { src: floor7EyeRight, origin: "52.77% 28.25%" }]} parts={[{ name: "forearm", src: floor7Forearm, origin: "66.84% 37.20%" }]} />
+      <CutCharacter alt="Celebrity waving on the red carpet" part="artist" feet="50.00% 96.95%" body={floor7Body} head={floor7Head} headOrigin="50.52% 34.46%" eyes={[{ src: floor7EyeLeft, origin: "48.84% 28.87%" }, { src: floor7EyeRight, origin: "52.77% 28.25%" }]} parts={[{ name: "forearm", src: floor7Forearm, origin: "66.84% 37.20%" }]} />
     </div>
   );
 }
@@ -505,16 +505,16 @@ export function DigitalGrowthFloor() {
   const sizes = "330px";
   return (
     <div ref={ref} className="absolute inset-0">
-      <Image src={digitalWall} alt="" fill sizes={sizes} className="pointer-events-none object-cover" />
+      <Image src={digitalWall} alt="Digital marketing studio wall" title="Digital marketing studio wall" aria-hidden="true" fill sizes={sizes} className="pointer-events-none object-cover" />
       {/* the digital-marketing wall: a #1 search, a campaign card, a social ad with reactions and leads */}
       <DigitalRoom />
 
       {/* the chart: trend line under the bars (they are 90% opaque, as in the artwork) */}
       <div className="absolute" style={DIGITAL_BOARD}>
         <div data-part="trend" className="absolute inset-0" style={{ clipPath: "inset(0% 0% 0% 0%)" }}>
-          <Image src={digitalTrend} alt="" fill sizes="250px" className="pointer-events-none" />
+          <Image src={digitalTrend} alt="Rising growth chart on the digital marketing floor" title="Rising growth chart on the digital marketing floor" aria-hidden="true" fill sizes="250px" className="pointer-events-none" />
           <div data-part="trend-glow" className="absolute inset-0 opacity-0" style={{ filter: "drop-shadow(0 0 3px rgba(150,245,180,0.95)) drop-shadow(0 0 8px rgba(150,245,180,0.6))" }}>
-            <Image src={digitalTrend} alt="" fill sizes="250px" className="pointer-events-none" />
+            <Image src={digitalTrend} alt="Rising growth chart on the digital marketing floor" title="Rising growth chart on the digital marketing floor" aria-hidden="true" fill sizes="250px" className="pointer-events-none" />
           </div>
         </div>
         {DIGITAL_BARS.map(([left, top, width, height]) => (
@@ -536,14 +536,14 @@ export function DigitalGrowthFloor() {
             style={{ backgroundImage: `radial-gradient(circle, rgba(${rgb},0.8) 0%, rgba(${rgb},0.35) 38%, rgba(${rgb},0) 68%)` }}
           />
           <div data-part="badge" className="absolute inset-0 overflow-hidden rounded-full">
-            <Image src={src} alt="" fill sizes="48px" className="pointer-events-none" />
+            <Image src={src} alt="Glowing badge on the digital marketing floor" title="Glowing badge on the digital marketing floor" aria-hidden="true" fill sizes="48px" className="pointer-events-none" />
             <span data-part="badge-gleam" className="absolute -inset-y-1/4 w-[40%] rotate-[20deg] bg-linear-to-r from-transparent via-white/80 to-transparent opacity-0" style={{ left: "-50%" }} />
           </div>
         </div>
       ))}
 
       {/* the digital strategist, presenting her growth chart on a tablet */}
-      <CutCharacter part="strategist" feet="50.00% 97.20%" body={floor8Body} head={floor8Head} headOrigin="55.52% 34.84%" eyes={[{ src: floor8EyeLeft, origin: "53.00% 29.25%" }, { src: floor8EyeRight, origin: "57.36% 28.34%" }]} parts={[{ name: "forearm", src: floor8Forearm, origin: "55.52% 47.45%" }]}
+      <CutCharacter alt="Strategist presenting digital marketing growth" part="strategist" feet="50.00% 97.20%" body={floor8Body} head={floor8Head} headOrigin="55.52% 34.84%" eyes={[{ src: floor8EyeLeft, origin: "53.00% 29.25%" }, { src: floor8EyeRight, origin: "57.36% 28.34%" }]} parts={[{ name: "forearm", src: floor8Forearm, origin: "55.52% 47.45%" }]}
         onBody={<TabletVideo />}
       />
     </div>
@@ -588,7 +588,7 @@ export function FloorArtworkPreloader() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute size-px overflow-hidden opacity-0">
       {art.map(({ src, sizes }) => (
-        <Image key={src.src} src={src} alt="" sizes={sizes} loading="eager" fetchPriority="low" />
+        <Image key={src.src} src={src} alt="Creative Thinks Media service studio artwork" title="Creative Thinks Media service studio artwork" sizes={sizes} loading="eager" fetchPriority="low" />
       ))}
     </div>
   );

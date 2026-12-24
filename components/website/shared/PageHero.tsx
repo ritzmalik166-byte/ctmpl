@@ -63,7 +63,7 @@ function PageHero({ crumb, eyebrow, headline, intro, actions, tint, scene, capti
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap font-inter text-xs leading-[13.5px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               <li>
-                <Link href="/" className="hover:underline">
+                <Link href="/" title="Home" className="hover:underline">
                   Home
                 </Link>
                 <span aria-hidden="true">{"  /  "}</span>
@@ -84,7 +84,7 @@ function PageHero({ crumb, eyebrow, headline, intro, actions, tint, scene, capti
             {actions.map((action, index) => (
               <ButtonLink
                 key={action.label}
-                href={action.href}
+                href={action.href} title={action.label}
                 variant={index === 0 ? "gradient" : "paper"}
                 className="max-sm:w-full sm:w-(--w)"
                 style={{ "--w": `${action.width}px` } as CSSProperties}
@@ -98,7 +98,7 @@ function PageHero({ crumb, eyebrow, headline, intro, actions, tint, scene, capti
         {/* the paper airplane gliding between the copy and the panel (desktop only) */}
         <Image
           src={paperAirplane}
-          alt=""
+          alt="Paper plane drawn beside the page heading" title="Paper plane drawn beside the page heading" aria-hidden="true"
           width={154}
           height={90}
           className="pointer-events-none absolute top-[92px] left-[458.5px] z-20 hidden h-[90px] w-[154px] origin-top-left wide-zoom -rotate-2 opacity-90 lg:block"
@@ -110,7 +110,7 @@ function PageHero({ crumb, eyebrow, headline, intro, actions, tint, scene, capti
           <div className="relative size-full overflow-hidden rounded-[28px] bg-[#efe6d6] shadow-[0_14px_30px_rgb(61_41_20/0.18)]">
             <Image
               src={scene.image}
-              alt={scene.alt}
+              alt={scene.alt} title={scene.alt}
               fill
               sizes={`(min-width: 1024px) ${Math.round(scene.width * 1.2)}px, 100vw`}
               loading="eager"

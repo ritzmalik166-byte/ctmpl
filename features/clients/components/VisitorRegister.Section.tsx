@@ -84,7 +84,7 @@ function VisitorRegisterSection() {
                 )}
                 style={{ rotate: `${sector.rotate}deg` }}
               >
-                <Image src={tagDot} alt="" width={8} height={8} className="size-2 shrink-0 transition-transform duration-300 pointer-fine:group-hover:scale-150" />
+                <Image src={tagDot} alt="Punched tag dot on the client visitor register" title="Punched tag dot on the client visitor register" aria-hidden="true" width={8} height={8} className="size-2 shrink-0 transition-transform duration-300 pointer-fine:group-hover:scale-150" />
                 <span className="font-inter text-sm leading-[17px] font-semibold whitespace-nowrap text-ink-warm">{sector.label}</span>
               </li>
             ))}

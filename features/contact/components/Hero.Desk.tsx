@@ -459,7 +459,7 @@ function HeroDesk({ alt }: { alt: string }) {
 
   return (
     <div ref={ref}>
-      <div role="img" aria-label={alt} className="@container relative w-full" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
+      <div role="img" aria-label={alt} title={alt} className="@container relative w-full" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
         <svg aria-hidden="true" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} className="pointer-events-none absolute inset-0 size-full overflow-visible">
           {/* the floor under the armchair */}
           <ellipse cx={600} cy={1372} rx={500} ry={24} fill="rgb(61 41 20 / 0.16)" style={{ filter: "blur(14px)" }} />
@@ -529,7 +529,7 @@ function HeroDesk({ alt }: { alt: string }) {
           ))}
         </div>
         <a
-          href={link.href}
+          href={link.href} title={link.label}
           {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className="group inline-flex items-center gap-1 font-inter text-[13px] font-medium text-terracotta-deep underline-offset-4 hover:underline"
         >

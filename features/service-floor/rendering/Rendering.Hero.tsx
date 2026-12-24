@@ -32,7 +32,7 @@ function RenderingHero({ floor, headline, intro, actions }: RenderingHeroProps) 
             <ol className="flex flex-wrap font-inter text-xs leading-[13px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
               {breadcrumb.map((crumb) => (
                 <li key={crumb.href}>
-                  <Link href={crumb.href} className="hover:underline">
+                  <Link href={crumb.href} title={crumb.label} className="hover:underline">
                     {crumb.label}
                   </Link>
                   <span aria-hidden="true">{"  /  "}</span>
@@ -51,10 +51,10 @@ function RenderingHero({ floor, headline, intro, actions }: RenderingHeroProps) 
           <BodyText type={FLOOR_LEAD_TYPE} className="mt-[22px] max-w-[calc(560px*var(--hs))]">{intro}</BodyText>
 
           <div className="mt-8 flex flex-col gap-3.5 sm:flex-row">
-            <ButtonLink href={actions.primary.href} variant="gradient" className="max-sm:w-full sm:min-w-[185px]">
+            <ButtonLink href={actions.primary.href} title={actions.primary.label} variant="gradient" className="max-sm:w-full sm:min-w-[185px]">
               {actions.primary.label}
             </ButtonLink>
-            <ButtonLink href={actions.secondary.href} variant="paper" className="max-sm:w-full sm:min-w-[203px]">
+            <ButtonLink href={actions.secondary.href} title={actions.secondary.label} variant="paper" className="max-sm:w-full sm:min-w-[203px]">
               {actions.secondary.label}
             </ButtonLink>
           </div>

@@ -187,7 +187,7 @@ export function CaseFile({ active, onSelect }: { active: number; onSelect: (inde
 
       {/* APPROVED, stamped on the pocket of each new file */}
       <div data-file="stamp" className="absolute" style={box(caseFileStamp)}>
-        <Image src={stampApproved} alt="Approved" fill sizes="14vw" className="pointer-events-none" />
+        <Image src={stampApproved} alt="Approved" title="Approved" fill sizes="14vw" className="pointer-events-none" />
       </div>
     </div>
   );

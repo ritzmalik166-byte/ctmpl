@@ -15,7 +15,7 @@ type FooterScene = {
   stories: { service: string; talk: SceneLine[]; call: SceneLine[] }[];
 };
 
-/** Footer content (Figma 75:1251). Column links without a page yet point to "#" (see `linkHrefs`). */
+/** Footer content (Figma 75:1251). Where the column links go: see `linkHrefs`. */
 export const footerContent = {
   about: "A full-service creative and advertising agency in Noida, working across Delhi NCR since 2008. The lights on the seventh floor are usually ours.",
   social: [
@@ -28,7 +28,7 @@ export const footerContent = {
   columns: [
     {
       heading: "Company",
-      links: ["About us", "Clients", "Portfolio", "Blog", "Careers", "Contact us"],
+      links: ["About us", "Clients", "Portfolio", "Careers", "Contact us"],
     },
     {
       heading: "Services",
@@ -48,10 +48,10 @@ export const footerContent = {
     },
     {
       heading: "Read and listen",
-      links: ["Blog", "E-books", "Podcasts", "Company video", "Company profile"],
+      links: ["Blog", "Podcasts", "Company video", "Company profile"],
     },
   ],
-  /** Where a column link goes, by its label; labels not listed stay "#" until their pages exist. */
+  /** Where a column link goes, by its label (every label needs one). Films and PDFs open in a new tab. */
   linkHrefs: {
     "About us": "/about-us",
     Clients: "/clients",
@@ -60,6 +60,8 @@ export const footerContent = {
     Careers: "/careers",
     "Contact us": "/contact-us",
     Podcasts: "/podcasts",
+    "Company video": "https://www.youtube.com/watch?v=bX7xPCsXm20",
+    "Company profile": "/documents/ctm-corporate-profile.pdf",
     "Newspaper advertising": "/services/newspaper-ad-services",
     "Radio advertising": "/services/radio",
     "Content marketing": "/services/content-marketing",
@@ -87,7 +89,6 @@ export const footerContent = {
       "About us": "A creative agency in Noida, shaping brands through thoughtful ideas and impactful campaigns across Delhi NCR since 2008.",
       Clients: "Meet the brands that have trusted us with their stories, campaigns and creative journeys over the years.",
       Portfolio: "Explore the campaigns, films and brand experiences we've created to help businesses stand out and connect.",
-      Blog: "Ideas, insights and inspiration from the world of advertising, branding and marketing. Straight from our creative studio.",
       Careers: "Big ideas, creative minds and room to grow. Join our team and help create work that makes brands stand out.",
       "Contact us": "Have a project in mind or an idea taking shape? Let's talk, explore possibilities and create something memorable together.",
     },
@@ -108,7 +109,6 @@ export const footerContent = {
     },
     "Read and listen": {
       Blog: "Ideas, insights and fresh perspectives on advertising, marketing and brand building, shared by our creative team.",
-      "E-books": "Practical ideas, fresh perspectives and expert insights to help you build stronger brands and smarter marketing campaigns. Read, learn and put great ideas into action.",
       Podcasts: "Ideas worth hearing, stories worth sharing. Tune in to conversations on creativity, marketing and the people shaping brands.",
       "Company video": "Meet the minds behind the magic. A glimpse into our people, creative process and the work that makes us who we are.",
       "Company profile": "Curious about what makes us tick? Discover our story, creative capabilities and the thinking behind the brands we help build. Take a look inside.",

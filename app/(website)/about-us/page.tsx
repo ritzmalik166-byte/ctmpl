@@ -1,11 +1,22 @@
 import type { Metadata } from "next"
+import { pageMetadata } from "@/lib/seo/pageMetadata"
 import AboutPage from "@/features/about/page/AboutPage"
 
-export const metadata: Metadata = {
-  title: "About Us | Creative Thinks Media, Advertising Agency in Noida",
+export const metadata: Metadata = pageMetadata({
+  path: "/about-us",
+  title: "About - CTM Ad Production House, Company Profile",
   description:
-    "Founded over a cup of coffee in Noida on 16 August 2008, Creative Thinks Media is an integrated creative and media agency: 18+ years, 2000+ happy clients and 1000+ events.",
-}
+    "We take pride in stating that Creative Thinks Media, as one of the top Ad production houses, We specialize in online promotion & Branding.",
+  keywords: [
+    "about Creative Thinks Media",
+    "CTM company profile",
+    "ad production house",
+    "top ad production houses",
+    "online promotion",
+    "branding company",
+    "Creative Thinks Media",
+  ],
+})
 
 export default function AboutUs() {
   return <AboutPage />

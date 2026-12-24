@@ -48,7 +48,7 @@ function KindWordsSection() {
       className="relative isolate overflow-hidden pt-12 [--kw-s:1] md:pt-16 xl:h-[calc(316px_+_792px*var(--kw-s))] xl:p-0"
     >
       {/* paper wall, washed cool grey-blue (under the floor; above it the room's own wall runs up behind the heading, see WaterCooler) */}
-      <Image src={paperWall} alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_92%]" />
+      <Image src={paperWall} alt="Paper wall behind our client testimonials" title="Paper wall behind our client testimonials" aria-hidden="true" fill sizes="100vw" className="-z-10 object-cover object-[50%_92%]" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(217,226,230,0.6)]" />
 
       <div className="xl:absolute xl:top-0 xl:left-1/2 xl:h-full xl:w-[1440px] xl:-translate-x-1/2">
