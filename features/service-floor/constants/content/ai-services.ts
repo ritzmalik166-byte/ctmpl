@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/ai-service/Woman and robot with a clean forehead 1.png";
 import { headline } from "../paper";
 import { links } from "../floors";
@@ -9,11 +10,22 @@ import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, Reason
  * The hero is the user's strategist + robot creative, layered and animated in scenes/Ai.Scene.
  */
 
-export const aiServicesMetadata: Metadata = {
-  title: "AI Services for Businesses in Noida & Delhi NCR",
+export const aiServicesMetadata: Metadata = pageMetadata({
+  path: "/services/ai-services",
+  title: "AI Services in Noida | Creative Thinks Media",
   description:
-    "Explore AI services for businesses, including AI automation, AI marketing, content creation, AI creatives and video production by Creative Thinks Media.",
-};
+    "Make your business work smarter with AI services for creative content, video production, marketing and automation, backed by a team that understands your goals.",
+  keywords: [
+    "AI services in Noida",
+    "AI services for businesses in Delhi NCR",
+    "AI creative services",
+    "AI video production",
+    "AI content creation",
+    "AI chatbots",
+    "AI automation",
+    "AI-powered marketing",
+  ],
+});
 
 export const aiServicesHero: HeroProps = {
   floor: "ai-services",
@@ -37,7 +49,7 @@ export const aiServicesHero: HeroProps = {
 
 export const aiServicesIntro: IntroProps = {
   eyebrow: "Floor 10 · The AI lab",
-  headline: headline("AI marketing agency in Delhi NCR. [Smarter technology. Stronger creative thinking.]"),
+  headline: headline("AI marketing solutions for [growing businesses]."),
   paragraphs: [
     "AI is changing how businesses create, communicate and grow. At Creative Thinks Media, we bring together artificial intelligence, marketing strategy and creative expertise to help brands make the most of these opportunities.",
     "Our team uses AI tools to develop creative concepts, produce marketing content, create videos and simplify repetitive tasks. Whether you want to improve campaign production or explore business process automation, we help turn new technology into practical business applications.",
@@ -55,7 +67,7 @@ export const aiServicesIntro: IntroProps = {
 
 export const aiServicesOffer: OfferProps = {
   eyebrow: "What we offer",
-  headline: headline("AI solutions for businesses that want to [move forward]."),
+  headline: headline("Our [AI services]."),
   lead: "We provide AI services that help businesses improve operational efficiency, strengthen marketing activities and create engaging brand communication.",
   markers: "numbers",
   items: [
@@ -64,11 +76,11 @@ export const aiServicesOffer: OfferProps = {
       text: "Create distinctive brand visuals with generative AI creative services. We develop AI-powered advertising creatives, product visuals, social media graphics and campaign concepts, refined by our creative team to match your brand identity.",
     },
     {
-      title: "AI video production services",
+      title: "AI video production",
       text: "Bring brand stories to life with AI-powered video production. From promotional videos and product presentations to AI avatar videos, voice-overs and social media reels, we combine AI tools with creative direction to produce engaging video content.",
     },
     {
-      title: "AI content creation services",
+      title: "AI content creation",
       text: "Develop consistent marketing communication with AI-assisted content creation. We create website copy, blogs, advertising content, product descriptions and social media content, with human editing to maintain originality, clarity and brand tone.",
     },
     {
@@ -76,11 +88,11 @@ export const aiServicesOffer: OfferProps = {
       text: "Make customer communication more efficient with AI-powered chatbots and business assistants. We help businesses explore AI implementation services for website and WhatsApp enquiries, automated responses and lead management workflows.",
     },
     {
-      title: "AI automation & business process automation",
+      title: "AI automation",
       text: "Reduce repetitive work and simplify everyday operations with AI automation services. From enquiry management and automated follow-ups to reporting and workflow integration, we help businesses identify processes that can be made more efficient.",
     },
     {
-      title: "AI-powered marketing solutions",
+      title: "AI-powered marketing",
       text: "Make marketing workflows smarter with AI-powered marketing solutions. We combine AI-assisted research, campaign planning, advertising copy, creative development and marketing insights to support more effective brand communication.",
     },
   ],
@@ -88,8 +100,8 @@ export const aiServicesOffer: OfferProps = {
 };
 
 export const aiServicesReasons: ReasonsProps = {
-  eyebrow: "Why choose us",
-  headline: headline("AI with a [creative team] behind it."),
+  eyebrow: "What sets us apart",
+  headline: headline("Why choose [Creative Thinks Media]?"),
   lead: "Technology can generate possibilities, but experience and creative thinking make them meaningful. We combine AI capabilities with our understanding of advertising, branding and marketing to deliver solutions that serve real business requirements.",
   columns: 4,
   items: [
@@ -114,7 +126,8 @@ export const aiServicesReasons: ReasonsProps = {
 };
 
 export const aiServicesFaq: FaqProps = {
-  headline: headline("Questions about [AI services]."),
+  eyebrow: "AI services FAQs",
+  headline: headline("Frequently asked [questions]."),
   intro: "Explore how AI can support your marketing, creative production and business operations. Here are answers to some common questions about our AI services.",
   items: [
     {
@@ -146,7 +159,7 @@ export const aiServicesFaq: FaqProps = {
 };
 
 export const aiServicesCta: FinalCtaProps = {
-  headline: headline("Have an AI project in mind? [Let's make it happen.]"),
+  headline: headline("Let's build something [smarter with AI]."),
   intro: [
     "Looking to create AI-powered marketing content, automate business workflows or explore new creative possibilities? Let's discuss your requirements and find the right AI solutions for your business.",
     "Our team is ready to help you turn your ideas into practical creative and technology-driven solutions.",

@@ -1,19 +1,29 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/print/newspaper-reader.webp"; // 15_Newspaper_Reader.png (2026-12-17)
 import { headline } from "../paper";
-import type { FaqProps, HeroProps, IntroProps, OfferProps, RatesProps } from "../../types";
+import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, RatesProps } from "../../types";
 
 /** Floor 01 · Newspaper ads, /services/newspaper-ad-services (Figma "Service · Print · Desktop", 314:5). */
 
-export const printMetadata: Metadata = {
-  title: "Newspaper Advertising Agency in Noida, Delhi | Creative Thinks Media",
+export const printMetadata: Metadata = pageMetadata({
+  path: "/services/newspaper-ad-services",
+  title: "Newspaper Advertising Agency in Noida | Creative Thinks Media",
   description:
-    "Classified, display and insert ads in The Times of India, Hindustan Times and more: alluring copy and creative art, planned, written, designed and booked by Creative Thinks Media.",
-};
+    "Plan your newspaper advertising with Creative Thinks Media. We help businesses create, design and book classified, display and insert ads in leading newspapers.",
+  keywords: [
+    "newspaper advertising agency in Noida",
+    "newspaper advertising agency in Delhi NCR",
+    "classified newspaper ads",
+    "display newspaper ads",
+    "newspaper insert ads",
+    "newspaper advertising rates in Delhi",
+  ],
+});
 
 export const printHero: HeroProps = {
   floor: "newspaper-ad-services",
-  headline: headline("[Newspaper] advertising agency in Noida, Delhi."),
+  headline: headline("[Newspaper] advertising agency in Noida, Delhi NCR."),
   intro:
     "Every newspaper ad we make is written by a team of brilliant content curators, then placed with our acclaimed newspaper partners such as The Times of India and Hindustan Times.",
   scene: {
@@ -29,7 +39,7 @@ export const printHero: HeroProps = {
 
 export const printIntro: IntroProps = {
   eyebrow: "Newspaper advertising",
-  headline: headline("Alluring copy and creative art that [tell your story]."),
+  headline: headline("Creative newspaper ads that [get your brand noticed]."),
   quote: { author: "Benjamin Franklin", text: "Either write something worth reading or do something worth writing." },
   paragraphs: [
     "Each of our print advertisements pairs an alluring ad copy with enchantingly creative illustration, so your brand, products and services are told in the best possible way.",
@@ -46,19 +56,19 @@ export const printIntro: IntroProps = {
 };
 
 export const printOffer: OfferProps = {
-  headline: headline("Three ways into the [morning paper]."),
+  headline: headline("Our [newspaper advertising] services."),
   lead: "From a two line classified to a full page display, we plan the format, write the copy, design the art and book the space.",
   items: [
     {
-      title: "Classified ads",
+      title: "Classified newspaper ads",
       text: "The most basic form of newspaper advertising, with short and crisp copy placed in dedicated sections of the paper. Easy on the budget and charged by the number of letters, words or lines, they suit budding and established businesses alike.",
     },
     {
-      title: "Display ads",
+      title: "Display newspaper ads",
       text: "Not confined to a dedicated space, display ads appear alongside regular editorials. A beautifully designed graphic with engaging text, sold by the sq. cm or column cm, from a few columns to a full page.",
     },
     {
-      title: "Insert ads",
+      title: "Newspaper insert ads",
       text: "Creative inserts in dailies, weeklies and magazines. They put your brand in front of audiences sorted by pin code and market survey data, and with a little more budget they reach the same readers again and again.",
     },
   ],
@@ -76,9 +86,15 @@ export const printRates: RatesProps = {
   note: "Our employees bleed printing ink, not merely blood.",
 };
 
+/** Final CTA: its own heading; the copy stays the meeting room's default. */
+export const printCta: Pick<FinalCtaProps, "headline"> = {
+  headline: headline("Let's plan your [newspaper advertising] campaign."),
+};
+
 /** FAQ. */
 export const printFaq: FaqProps = {
-  headline: headline("Questions about the [morning paper]."),
+  eyebrow: "Newspaper advertising FAQs",
+  headline: headline("Frequently asked [questions]."),
   intro: "Planning a print campaign? Ask us anything and the print desk will answer within a working day.",
   items: [
     {

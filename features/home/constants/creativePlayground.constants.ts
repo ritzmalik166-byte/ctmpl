@@ -21,7 +21,7 @@ import caseOnyx from "@/public/images/website/home/creative-playground/creatives
 export const creativePlaygroundCopy = {
   label: "Our creative playground",
   heading: "Every campaign gets its own case file.",
-  intro: "The filing room is where finished work lives. Pull out a drawer and Neha will open the file and stamp it for you.",
+  intro: "Every campaign has a story worth sharing. From the first idea and creative planning to execution and final results, each project reflects the thinking, effort and collaboration behind the work. Take a look at the stories behind some of our favourite projects.",
   /** The note shown over the almirah as it scrolls into view, until a drawer has been opened. */
   almirahHint: "Click a drawer to open its case file",
   /** The desk's sliding drawers. */

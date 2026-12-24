@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import { links } from "@/features/service-floor/constants/floors";
 import { headline } from "@/features/service-floor/constants/paper";
 import type { FaqProps, FinalCtaProps, IntroProps, OfferProps, ReasonsProps } from "@/features/service-floor/types";
@@ -9,11 +10,22 @@ import type { FaqProps, FinalCtaProps, IntroProps, OfferProps, ReasonsProps } fr
  * copy from here; the shared service-floor sections take the props below.
  */
 
-export const webDesignMetadata: Metadata = {
-  title: "Website Design & Development Company in India | CTM",
+export const webDesignMetadata: Metadata = pageMetadata({
+  path: "/services/web-designing-and-development",
+  title: "Website Design Company in India | Creative Thinks Media",
   description:
-    "Looking for a website design and development company in India? We build responsive, SEO-friendly business websites, e-commerce stores and custom web solutions.",
-};
+    "Need a website for your business? Creative Thinks Media designs and develops responsive, user-friendly websites that help brands connect with more customers.",
+  keywords: [
+    "website design company in India",
+    "website design and development company",
+    "corporate website development",
+    "e-commerce website development",
+    "landing page design",
+    "custom website development",
+    "real estate website development",
+    "website redesign and maintenance",
+  ],
+});
 
 /** 01 · Hero: the copy beside the developer at his desk. */
 export const webDesignHero = {
@@ -128,8 +140,8 @@ export type BuildScreen = (typeof buildDesk.steps)[number]["screen"];
 
 /** 04 · What we build. */
 export const webDesignOffer: OfferProps = {
-  eyebrow: "Our website design and development services",
-  headline: headline("Website solutions built around [your business needs]."),
+  eyebrow: "What we offer",
+  headline: headline("Our website [design and development] services."),
   lead: "Every business has different requirements. Some need a professional online presence, while others need a complete online store or a website with custom functionality. We offer website design and development services for different business needs.",
   markers: "numbers",
   columns: 4,
@@ -143,7 +155,7 @@ export const webDesignOffer: OfferProps = {
       text: "Take your products online with an e-commerce website designed to make shopping simple. We develop online stores with product catalogues, shopping carts, secure payment integrations and easy order management.",
     },
     {
-      title: "Landing page design services",
+      title: "Landing page design",
       text: "Have a campaign, product or special offer to promote? We create focused landing pages with clear messaging, engaging layouts and visible enquiry or action buttons to help turn visitors into potential customers.",
     },
     {
@@ -184,7 +196,7 @@ export const devicesContent = {
 /** 06 · The toolbox: the tools on our desk, on two rows of paper tags. */
 export const toolbox = {
   eyebrow: "Technology stack",
-  headline: headline("The right technology for [the right website]."),
+  headline: headline("The right technology for [your website]."),
   lead: "Every website has different technical requirements. We choose technologies based on your website's purpose, expected functionality, scalability and ease of management, using modern tools and platforms to create websites that are reliable, flexible and ready to grow with your business.",
   rows: [
     ["React", "Next.js", "HTML5", "CSS3", "JavaScript", "Node.js", "PHP", "Laravel", "WordPress"],
@@ -195,8 +207,8 @@ export const toolbox = {
 
 /** 07 · Why us. */
 export const webDesignReasons: ReasonsProps = {
-  eyebrow: "Why choose us",
-  headline: headline("A website development partner who [understands your business]."),
+  eyebrow: "What sets us apart",
+  headline: headline("Why choose [Creative Thinks Media]?"),
   lead: "Choosing a website development company is about more than finding someone who can write code. You need a team that understands your business, listens to your ideas and turns them into a website that serves a clear purpose. At Creative Thinks Media, our approach brings creative thinking and technical development together.",
   items: [
     {
@@ -228,7 +240,8 @@ export const webDesignReasons: ReasonsProps = {
 
 /** 08 · FAQ. */
 export const webDesignFaq: FaqProps = {
-  headline: headline("Things to know before starting your [website project]."),
+  eyebrow: "Website design FAQs",
+  headline: headline("Frequently asked [questions]."),
   items: [
     {
       question: "What does a website design and development company do?",
@@ -260,7 +273,7 @@ export const webDesignFaq: FaqProps = {
 
 /** 09 · Final CTA (the meeting room). */
 export const webDesignCta: FinalCtaProps = {
-  headline: headline("Have a website idea? [Let's make it happen.]"),
+  headline: headline("Let's build [a website] for your business."),
   intro: [
     "Whether you are starting a new business, upgrading an existing website or planning an online store, the right website can make it easier for people to discover your brand and connect with your business.",
     "Tell us what you have in mind. Our team will understand your requirements and help you plan the next step.",

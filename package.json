@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run sitemap && next build",
+    "sitemap": "node scripts/seo/generate-sitemaps.mjs",
     "start": "next start",
     "lint": "eslint"
   },

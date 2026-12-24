@@ -60,7 +60,7 @@ function KindWordsSection() {
             </div>
             <h2 data-sr="words" className="text-[clamp(2rem,1.45rem+2.35vw,3rem)] leading-[normal] font-bold text-ink-soft lg:text-[48px]">{titleCase(kindWordsCopy.heading)}</h2>
           </div>
-          <p data-sr="words" className="max-w-[calc(575px*var(--hs))] font-inter text-lg leading-8 tracking-[-0.3px] text-stone md:text-xl md:leading-9 lg:text-[19px] lg:leading-[30px] xl:w-[calc(575px*var(--hs))] xl:pt-[60px]">
+          <p data-sr="words" className="max-w-[calc(575px*var(--hs))] font-inter text-lg leading-8 tracking-[-0.3px] text-stone md:text-xl md:leading-9 lg:text-[19px] lg:leading-[30px] xl:w-[calc(575px*var(--hs))]">
             {kindWordsCopy.intro}
           </p>
         </div>

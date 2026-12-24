@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import architectureArt from "@/public/images/website/services/3d-rendering/updates/3d-architechure.png";
 import exteriorArt from "@/public/images/website/services/3d-rendering/updates/3d-exterior.png";
 import interiorArt from "@/public/images/website/services/3d-rendering/updates/3d-interior.png";
@@ -16,11 +17,20 @@ import type { RenderingHeroProps, RenderingMarketingProps, RenderingServicesProp
  * Hero and introduction follow the CTM Radio Figma file (frame 3:2).
  */
 
-export const renderingMetadata: Metadata = {
-  title: "3D Rendering Services in Noida, Delhi NCR | Creative Thinks Media",
+export const renderingMetadata: Metadata = pageMetadata({
+  path: "/services/3d-rendering-services",
+  title: "3D Rendering Services in Noida | Creative Thinks Media",
   description:
-    "Photorealistic 3D rendering services in Noida, Delhi NCR: architectural visualisation, exterior and interior renders, 3D floor plans, landscape and township rendering for real estate.",
-};
+    "Bring your ideas to life with 3D rendering services in Noida. We create clear interior, exterior and architectural visuals for property projects across India.",
+  keywords: [
+    "3D rendering services in Noida",
+    "3D rendering services in Delhi NCR",
+    "3D exterior rendering",
+    "3D interior rendering",
+    "3D architectural rendering",
+    "3D floor plan rendering",
+  ],
+});
 
 export const renderingHero: RenderingHeroProps = {
   floor: "3d-rendering-services",
@@ -53,13 +63,13 @@ export const renderingIntro: IntroProps = {
 
 /** Our services (Figma 3:51). Card copy is fitted to the Figma text boxes; creatives from 3d-rendering/updates. */
 export const renderingServices: RenderingServicesProps = {
-  eyebrow: "Our services",
-  headline: headline("Every angle. Every detail. [Every possibility.]"),
+  eyebrow: "What we offer",
+  headline: headline("Our [3D rendering services]."),
   lead: "Six ways to show a project before it is built, each prepared for the brochure, the website and the launch campaign.",
   items: [
     {
       label: "01 · Architecture",
-      title: "3D architectural visualisation",
+      title: "3D architectural rendering",
       text: "Turn architectural drawings and concepts into detailed three-dimensional visuals. We help architects, builders and developers present building designs, structural details, materials and surroundings before construction begins, so every stakeholder sees the same finished project from the very first meeting.",
       idealFor: ["Residential buildings", "Luxury villas", "Commercial developments", "Design approvals"],
       illustration: { image: architectureArt, alt: "Paper-craft model of a modern two-storey villa with a pool, standing on its architectural drawings beside a pencil and set square." },
@@ -103,8 +113,8 @@ export const renderingServices: RenderingServicesProps = {
 };
 
 export const renderingReasons: ReasonsProps = {
-  eyebrow: "Why choose us",
-  headline: headline("Photorealistic 3D rendering that [brings designs to life]."),
+  eyebrow: "What sets us apart",
+  headline: headline("Why choose [Creative Thinks Media]?"),
   items: [
     {
       title: "Realistic visual quality",
@@ -155,7 +165,8 @@ export const renderingMarketing: RenderingMarketingProps = {
 };
 
 export const renderingFaq: FaqProps = {
-  headline: headline("Frequently asked questions about [3D rendering services]."),
+  eyebrow: "3D rendering FAQs",
+  headline: headline("Frequently asked [questions]."),
   items: [
     {
       question: "What are 3D rendering services?",
@@ -186,7 +197,7 @@ export const renderingFaq: FaqProps = {
 };
 
 export const renderingCta: FinalCtaProps = {
-  headline: headline("Bring your architectural vision to life with [3D rendering]."),
+  headline: headline("Let's bring [your project] to life."),
   intro: [
     "Make your next project easier to visualise, present and promote with professional 3D rendering services from Creative Thinks Media. Whether you need architectural visualisation, photorealistic exterior and interior renders, floor plans, landscape designs or township rendering, our team is ready to discuss your requirements.",
     "Looking for a reliable 3D rendering company in India? Let's bring your ideas to life.",

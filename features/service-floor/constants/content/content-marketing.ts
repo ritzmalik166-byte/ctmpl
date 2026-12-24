@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/content-marketing/Paper-cut writer builds lasting brands_blog.png";
 import { headline } from "../paper";
 import { links } from "../floors";
@@ -8,11 +9,20 @@ import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, Reason
  * Floor 03 · Content marketing (/services/content-marketing).
  */
 
-export const contentMarketingMetadata: Metadata = {
+export const contentMarketingMetadata: Metadata = pageMetadata({
+  path: "/services/content-marketing",
   title: "Content Marketing Agency in India | Creative Thinks Media",
   description:
-    "Looking for a content marketing agency in India? Creative Thinks Media creates SEO content, blogs, website copy and social media content.",
-};
+    "Create meaningful connections with your audience through website content, blogs, social media and SEO. We help your brand share the right message with people.",
+  keywords: [
+    "content marketing agency in India",
+    "content marketing services",
+    "SEO content writing",
+    "blog writing services",
+    "website content",
+    "social media content",
+  ],
+});
 
 export const contentMarketingHero: HeroProps = {
   floor: "content-marketing",
