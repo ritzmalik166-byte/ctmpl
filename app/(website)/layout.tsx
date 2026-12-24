@@ -5,9 +5,11 @@ import SmoothScroll from "@/components/website/layout/SmoothScroll";
 import { GatewaySessionScript } from "@/features/gateway/components/GatewaySessionScript";
 import { websiteFontVariables } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
+import { siteMetadata } from "@/lib/seo/pageMetadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  ...siteMetadata,
   title: siteConfig.name,
   description: siteConfig.description,
 };

@@ -11,7 +11,7 @@ export function PostSchema({ post, url }: { post: PublicPost; url: string }) {
     "@type": "Organization",
     name: siteConfig.name,
     url: origin,
-    logo: { "@type": "ImageObject", url: `${origin}/icon.png` },
+    logo: { "@type": "ImageObject", url: `${origin}/images/website/brand/ctm-logo.png`, width: 2090, height: 733 },
     sameAs: footerContent.social.map((s) => s.href),
     contactPoint: { "@type": "ContactPoint", telephone: siteConfig.contact.phone, contactType: "customer service", areaServed: "IN" },
   };
