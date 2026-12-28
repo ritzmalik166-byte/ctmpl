@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/seo/pageMetadata"
+import { AboutPageSchema } from "@/components/website/seo/OrganizationSchema"
 import AboutPage from "@/features/about/page/AboutPage"
 
 export const metadata: Metadata = pageMetadata({
@@ -19,5 +20,10 @@ export const metadata: Metadata = pageMetadata({
 })
 
 export default function AboutUs() {
-  return <AboutPage />
+  return (
+    <>
+      <AboutPageSchema />
+      <AboutPage />
+    </>
+  )
 }

@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { footerContent } from "@/config/footer";
+import { ORGANIZATION_ID } from "@/components/website/seo/OrganizationSchema";
 import type { PublicPost } from "../types";
 import { absolute, htmlToText, siteOrigin } from "../lib/content";
 
@@ -9,6 +10,7 @@ export function PostSchema({ post, url }: { post: PublicPost; url: string }) {
   const words = htmlToText(post.content).split(/\s+/).filter(Boolean).length;
   const org = {
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     name: siteConfig.name,
     url: origin,
     logo: { "@type": "ImageObject", url: `${origin}/images/website/brand/ctm-logo.png`, width: 2090, height: 733 },
@@ -27,7 +29,7 @@ export function PostSchema({ post, url }: { post: PublicPost; url: string }) {
         image: [absolute(post.image)],
         datePublished: post.createdAt,
         dateModified: post.updatedAt,
-        author: { "@type": "Organization", name: siteConfig.name, url: origin },
+        author: { "@type": "Organization", "@id": ORGANIZATION_ID, name: siteConfig.name, url: origin },
         publisher: org,
         keywords: post.metaKeywords.join(", "),
         articleSection: post.category?.name,
