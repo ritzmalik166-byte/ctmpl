@@ -16,12 +16,12 @@ import {
   creativeAgencyMetadata,
   creativeAgencyOffer,
   creativeAgencyReasons,
-} from "@/features/service-floor/constants/content/creative-agency";
+} from "@/features/service-floor/constants/content/creative-services";
 import { FLOOR_MEETING_TYPE } from "@/features/service-floor/constants/type";
 
 export const metadata: Metadata = creativeAgencyMetadata;
 
-/** /services/creative-agency: the sections this floor uses, in Figma order (navbar and footer come from the site layout). */
+/** /services/creative-services: the sections this floor uses, in Figma order (navbar and footer come from the site layout). */
 export default function CreativeAgencyPage() {
   return (
     <>
@@ -31,8 +31,8 @@ export default function CreativeAgencyPage() {
       <CreativeStory />
       <ReasonsSection {...creativeAgencyReasons} />
       <FaqSection {...creativeAgencyFaq} />
-      <ElevatorSection current="creative-agency" />
-      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("creative-agency")} />
+      <ElevatorSection current="creative-services" />
+      <MeetingRoomSection type={FLOOR_MEETING_TYPE} fullCard eyebrow={floorLabel("creative-services")} />
     </>
   );
 }

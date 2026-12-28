@@ -522,10 +522,17 @@ function hoverCards(els: El[], stops: (() => void)[]) {
     });
     el.appendChild(light);
     const z = el.style.zIndex;
+    /* the pin or tape holding it, stuck on beside the card: it stays on top of the lifted card */
+    const holders = Array.from(el.parentElement?.children ?? []).filter((c): c is El => c instanceof HTMLElement && c.matches("[data-ab='pin'], [data-ab='tape']"));
+    const drop = () => {
+      el.style.zIndex = z;
+      holders.forEach((h) => (h.style.zIndex = ""));
+    };
 
     const enter = () => {
       if (gsap.isTweening(el)) return;
       el.style.zIndex = "20";
+      holders.forEach((h) => (h.style.zIndex = "21"));
       gsap.to(el, {
         y: -8,
         scale: 1.025,
@@ -563,7 +570,7 @@ function hoverCards(els: El[], stops: (() => void)[]) {
         force3D: false,
         overwrite: "auto",
         onComplete: () => {
-          el.style.zIndex = z;
+          drop();
           gsap.set(el, { clearProps: "transform" });
           restoreTilt([el]);
         },
@@ -578,7 +585,7 @@ function hoverCards(els: El[], stops: (() => void)[]) {
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);
       light.remove();
-      el.style.zIndex = z;
+      drop();
     });
   });
 }

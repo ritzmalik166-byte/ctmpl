@@ -7,7 +7,7 @@ import { OtpPanel } from "@/components/website/forms/OtpPanel";
 import { PaperLoader } from "@/components/ui/PaperLoader";
 import { Tape } from "@/features/about/components/Paper";
 import { currentPage, postForm, useVerification, type FormResult } from "@/lib/enquiry/client";
-import { DEFAULT_COUNTRY, RESUME_MAX_LABEL, checkResumeMeta, cleanApplication, validateApplication } from "@/lib/enquiry/rules";
+import { APPLICANT_NAME_ERROR, DEFAULT_COUNTRY, LIMITS, RESUME_MAX_LABEL, checkApplicantName, checkResumeMeta, cleanApplication, lettersOnly, validateApplication } from "@/lib/enquiry/rules";
 import { cn } from "@/lib/utils/cn";
 import { applySlip } from "../constants/careers.constants";
 
@@ -71,6 +71,19 @@ export default function ApplyForm() {
     setValues((all) => ({ ...all, [field]: value }));
     if (errors[field as FieldName]) setErrors((all) => ({ ...all, [field]: undefined }));
     setFormError("");
+  };
+
+  /** Digits and special characters never land in the name; the field says why. */
+  const typeName = (value: string) => {
+    const letters = lettersOnly(value);
+    set("name")(letters);
+    if (letters !== value) setErrors((all) => ({ ...all, name: APPLICANT_NAME_ERROR }));
+  };
+
+  /** Leaving a filled-in name checks it in full (length, real name). */
+  const leaveName = () => {
+    const { name } = cleanApplication(values);
+    if (name) setErrors((all) => ({ ...all, name: checkApplicantName(name) ?? undefined }));
   };
 
   const showErrors = (found: Record<string, string>) => {
@@ -189,7 +202,7 @@ export default function ApplyForm() {
         <form ref={formRef} onSubmit={requestCode} noValidate aria-label={title}>
           <fieldset disabled={busy} className="mt-[23px] grid gap-x-5 gap-y-5 sm:grid-cols-[250px_268px]">
             <Field label={fields.name.label} htmlFor={id("name")} error={errors.name} errorId={`${id("name")}-err`}>
-              <input {...a11y("name")} name="name" autoComplete="name" maxLength={80} value={values.name} onChange={(e) => set("name")(e.target.value)} placeholder={fields.name.placeholder} className={cn(FIELD, INK)} />
+              <input {...a11y("name")} name="name" autoComplete="name" maxLength={LIMITS.name.max} value={values.name} onChange={(e) => typeName(e.target.value)} onBlur={leaveName} placeholder={fields.name.placeholder} className={cn(FIELD, INK)} />
             </Field>
             <Field label={fields.phone.label} htmlFor={id("phone")} error={errors.phone} errorId={`${id("phone")}-err`}>
               <CountryPhone

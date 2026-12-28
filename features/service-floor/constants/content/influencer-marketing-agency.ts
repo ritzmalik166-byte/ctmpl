@@ -30,7 +30,6 @@ export const influencerMarketingHero: HeroProps = {
   headline: headline("[Influencer marketing] agency in India."),
   intro:
     "We connect brands with influencers their audience already trusts. From finding the right creators to managing influencer marketing campaigns across Instagram, YouTube and other social platforms, we handle it all.",
-  actions: { primary: { label: "Let's plan your campaign", href: links.contact } },
   scene: {
     image: heroScene,
     alt: "Paper-craft influencer in a rose suit, seated at a table of beauty products, talks to camera and presents a pump bottle that glints as she turns it to the lens, while a camerawoman films her on a phone gimbal; the phone shows the live feed and hearts and comments float off it.",

@@ -22,8 +22,6 @@ export type HeroProps = {
   tagline?: string;
   /** One paragraph, or several. */
   intro: string | readonly string[];
-  /** The two buttons (default: "Start a project" → contact, "All services" → services). */
-  actions?: { primary?: Action; secondary?: Action };
   scene: {
     image: StaticImageData;
     alt: string;

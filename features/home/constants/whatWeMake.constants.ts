@@ -42,7 +42,7 @@ const descriptions: Record<FloorSlug, string> = {
     "Websites, e-commerce stores, landing pages and web apps, designed to look like your brand and built to load fast on every screen. Sketched, designed and coded by our in-house web team.",
   "celebrity-endorsements": "The right famous face for your brand: we shortlist, negotiate and manage celebrities, from the contract to the shoot and the launch.",
   "digital-marketing": "Data-led marketing that brings the right people to your brand and turns visits into leads. We plan it, build it and run it, then report on what moved.",
-  "creative-agency": "Brand identities, campaign ideas, design and brand films, all made in-house in Noida to help your brand stand out.",
+  "creative-services": "Brand identities, campaign ideas, design and brand films, all made in-house in Noida to help your brand stand out.",
   "influencer-marketing-agency": "Creators your audience already follows, matched to your brand, briefed with care and measured post by post on Instagram and YouTube.",
   "3d-rendering-services": "Photoreal renders, walkthroughs and product visuals that let your buyers see a project before it is built.",
   "ai-services":

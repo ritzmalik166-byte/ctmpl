@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/digital-marketing/hero-scene.webp";
-import { links } from "../floors";
 import { headline } from "../paper";
 import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
@@ -29,10 +28,6 @@ export const digitalMarketingHero: HeroProps = {
   headline: headline("[Digital marketing] that moves your business forward."),
   intro:
     "We help businesses strengthen their online presence through SEO, social media marketing, paid advertising and content strategies. Our focus is on reaching the right audience, building brand visibility and creating meaningful business opportunities.",
-  actions: {
-    primary: { label: "Start a project", href: links.contact },
-    secondary: { label: "Explore our services", href: links.services },
-  },
   scene: {
     image: heroScene,
     alt: "Paper-craft marketer in a green suit at her laptop, working through Google Analytics, Search Console, Google Ads, Meta Ads Manager, Meta Business Suite and WordPress while bubbles pop up for SEO, SEM, Google Ads, Meta Ads, SMM and content marketing.",

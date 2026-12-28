@@ -68,10 +68,10 @@ function FloorCard({ floor }: { floor: Floor }) {
             </span>
           </header>
 
-          <h3 data-dir="title" className="absolute top-[142px] left-6 text-[25px] leading-8 font-semibold tracking-[-0.3px] text-ink-warm">
+          <h3 data-dir="title" className="absolute top-[142px] left-6 text-[25px] leading-7 font-semibold tracking-[-0.3px] text-ink-warm">
             {titleCase(floor.title)}
           </h3>
-          <p data-dir="text" className="absolute top-[212px] right-6 left-6 font-inter text-[15.5px] leading-6 text-stone">
+          <p data-dir="text" className="absolute top-[216px] right-6 left-6 font-inter text-[15.5px] leading-6 text-stone">
             {floor.text}
           </p>
           {/* static, so its ::after spans the whole card and makes it one big link */}

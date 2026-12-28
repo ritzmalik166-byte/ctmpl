@@ -5,9 +5,14 @@ import { pillarsContent } from "../constants/about.constants";
 import { Note, PaperWall, Tape } from "./Paper";
 import { Eyebrow, SectionHeading } from "./SectionIntro";
 
-/** The ruled lines of an index card: the red header rule, then the blue writing lines (px from its top). */
-const HEADER_RULE = 76;
-const WRITING_LINES = [92, 126, 160, 194, 228];
+/**
+ * The ruled lines of an index card, in px from the top of its text: the red header rule above it,
+ * then one blue writing line under each line of text (same pitch as the text's line height, a few px
+ * below its baseline), carrying on down to the card's foot, which cuts off the spare ones.
+ */
+const HEADER_RULE = -20;
+const LINE_HEIGHT = 26;
+const WRITING_LINES = Array.from({ length: 16 }, (_, i) => i * LINE_HEIGHT + 23);
 
 /** 06 · Four pillars: four taped-up index cards (Figma 286:165). */
 function FourPillarsSection() {
@@ -25,19 +30,21 @@ function FourPillarsSection() {
           {pillars.map((pillar) => (
             <li data-ab="pillar" key={pillar.number} className={`relative wide-zoom ${pillar.offset}`}>
               <Note data-ab-hover="" color="card" rotate={pillar.rotate} className="h-full overflow-hidden px-6 sm:min-h-[330px] pt-[22px] pb-8">
-                <span data-ab="rule" aria-hidden="true" className="absolute inset-x-0 h-[1.5px] bg-[rgb(233_169_154/0.8)]" style={{ top: HEADER_RULE }} />
-                {WRITING_LINES.map((top) => (
-                  <span data-ab="rule" key={top} aria-hidden="true" className="absolute inset-x-0 h-px bg-[rgb(183_205_224/0.6)]" style={{ top }} />
-                ))}
                 <p data-ab="text" className="relative font-typewriter text-[15px] leading-[17px] font-bold tracking-[1px] text-terracotta-deep">
                   {pillar.number}
                 </p>
                 <h3 data-ab="text" className="relative mt-[3px] text-[19px] leading-[26px] font-bold tracking-[-0.2px] lg:whitespace-nowrap text-ink-warm">
                   {pillar.title}
                 </h3>
-                <p data-ab="text" className="relative mt-7 font-inter text-[15.5px] leading-6 text-stone">
-                  {pillar.text}
-                </p>
+                <div className="relative mt-7">
+                  <span data-ab="rule" aria-hidden="true" className="absolute -inset-x-6 h-[1.5px] bg-[rgb(233_169_154/0.8)]" style={{ top: HEADER_RULE }} />
+                  {WRITING_LINES.map((top) => (
+                    <span data-ab="rule" key={top} aria-hidden="true" className="absolute -inset-x-6 h-px bg-[rgb(183_205_224/0.6)]" style={{ top }} />
+                  ))}
+                  <p data-ab="text" className="relative font-inter text-[15.5px] text-stone" style={{ lineHeight: `${LINE_HEIGHT}px` }}>
+                    {pillar.text}
+                  </p>
+                </div>
               </Note>
               <Tape
                 data-ab="tape"

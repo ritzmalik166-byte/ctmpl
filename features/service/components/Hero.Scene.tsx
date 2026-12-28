@@ -84,12 +84,12 @@ function grow(points: string, k: number) {
   return p.map(([x, y]) => `${(cx + (x - cx) * k).toFixed(1)},${(cy + (y - cy) * k).toFixed(1)}`).join(" ");
 }
 
-/** Each floor's paper tile on the call card: the same drawing and colours as its desk in the site menu (Creative Agency has its own). */
+/** Each floor's paper tile on the call card: the same drawing and colours as its desk in the site menu. */
 type Tile = { icon: Parameters<typeof MenuServiceIcon>[0]["icon"]; color: string; shade: string };
 const TILES: Record<string, Tile> = Object.fromEntries(
   floors.map((f) => {
-    const s = navigationServices.find((n) => n.href === floorHref(f.slug));
-    return [f.slug, s ? { icon: s.icon, color: s.color, shade: s.shade } : { icon: "palette", color: "#c2453a", shade: "#8c2a22" }];
+    const s = navigationServices.find((n) => n.href === floorHref(f.slug))!;
+    return [f.slug, { icon: s.icon, color: s.color, shade: s.shade }];
   }),
 );
 

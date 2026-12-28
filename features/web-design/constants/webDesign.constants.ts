@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
-import { links } from "@/features/service-floor/constants/floors";
+import { heroActions, links } from "@/features/service-floor/constants/floors";
 import { headline } from "@/features/service-floor/constants/paper";
 import type { FaqProps, FinalCtaProps, IntroProps, OfferProps, ReasonsProps } from "@/features/service-floor/types";
 
@@ -33,10 +33,7 @@ export const webDesignHero = {
   intro: [
     "At Creative Thinks Media, we design and develop websites that bring your brand to life, from business websites and e-commerce stores to custom web applications that work across devices and support your goals.",
   ],
-  actions: {
-    primary: { label: "Discuss your project", href: links.contact },
-    secondary: { label: "View our work", href: links.portfolio },
-  },
+  actions: heroActions,
   /** Read out for the scene. */
   alt: "Paper-craft developer in a yellow hoodie typing at his desk: code fills the panel on his monitor while the web page beside it builds itself, the same page scrolls on a phone on its stand, and his coffee steams.",
 } as const;

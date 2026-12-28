@@ -105,12 +105,12 @@ function ContactItem({ className, children }: { className?: string; children: Re
   );
 }
 
-/** The contact note: our numbers, email and address, on yellow paper held up by a strip of tape. */
+/** The contact note: our numbers, email and address, on yellow paper held up by a strip of tape. On tablets (sm to lg) two columns: the email under the numbers, the address to their right. */
 function ContactNote({ className }: { className?: string }) {
   const { call, mail, visit } = footerContent.contact;
   const value = "font-instrument text-[15.5px] leading-[25px] text-[#2a231d] transition-colors hover:text-[#a9472b]";
   return (
-    <Note tilt={1} cream delay={0.15} className={cn("pt-[27px] pr-6 pb-4 pl-[22px] sm:max-lg:grid sm:max-lg:grid-cols-[auto_auto] sm:max-lg:justify-between sm:max-lg:gap-x-6 sm:max-lg:gap-y-3 sm:max-lg:pb-5 md:max-lg:grid-cols-[auto_auto_auto]", className)}>
+    <Note tilt={1} cream delay={0.15} className={cn("pt-[27px] pr-6 pb-4 pl-[22px] sm:max-lg:grid sm:max-lg:grid-cols-[minmax(max-content,1fr)_1fr] sm:max-lg:gap-x-6 sm:max-lg:gap-y-3 sm:max-lg:pb-5", className)}>
       {/* the tape */}
       <span aria-hidden="true" className="absolute -top-[16px] left-1/2 h-[22px] w-[90px] -translate-x-1/2 -rotate-3 bg-[rgba(214,192,152,0.82)] shadow-[0_1px_1px_rgba(90,60,20,0.12)]" />
       <ContactItem>
@@ -125,15 +125,15 @@ function ContactNote({ className }: { className?: string }) {
           ))}
         </ul>
       </ContactItem>
-      <ContactItem className="mt-[12px] sm:max-lg:mt-0 sm:max-lg:min-w-0">
+      <ContactItem className="mt-[12px] sm:max-lg:mt-0">
         <ScriptLabel icon={ICONS.mail}>{mail.label}</ScriptLabel>
-        <a href={`mailto:${mail.email}`} title={mail.email} data-note={`mail::${mail.email}`} className={cn(value, "mt-[3px] block [overflow-wrap:anywhere]")}>
-          {/* on a narrow phone the address breaks after the @, not mid-word */}
+        <a href={`mailto:${mail.email}`} title={mail.email} data-note={`mail::${mail.email}`} className={cn(value, "mt-[3px] block [overflow-wrap:anywhere] sm:whitespace-nowrap")}>
+          {/* on a narrow phone the address breaks after the @, not mid-word; from sm it stays on one line */}
           {mail.email.split("@")[0]}@<wbr />
           {mail.email.split("@").slice(1).join("@")}
         </a>
       </ContactItem>
-      <ContactItem className="mt-[11px] sm:max-lg:col-span-2 sm:max-lg:mt-0 md:max-lg:col-span-1">
+      <ContactItem className="mt-[11px] sm:max-lg:col-start-2 sm:max-lg:row-span-2 sm:max-lg:row-start-1 sm:max-lg:mt-0">
         <ScriptLabel icon={ICONS.pin}>{visit.label}</ScriptLabel>
         <a href={visit.mapUrl} title={visit.lines.join(" ")} target="_blank" rel="noopener noreferrer" data-note="map::visit" className={cn(value, "mt-[4px] block leading-[22px]")}>
           {visit.lines.map((line) => (
@@ -229,7 +229,7 @@ function SocialNote({ className }: { className?: string }) {
 /** A note of links (Company, Services, Read and listen): a typed heading by a coloured tag, the links under it. A heading with `href` links to its page (Services → /services). */
 function LinkNote({ heading, href, links, color, tilt, delay, wide, compact, className }: { heading: string; href?: string; links: readonly string[]; color: string; tilt: number; delay: number; wide?: boolean; compact?: boolean; className?: string }) {
   return (
-    <Note tilt={tilt} delay={delay} className={cn("pt-6 pr-2 pb-[18px] pl-3.5 sm:pt-[27px] sm:pr-3 sm:pb-[22px] sm:pl-[19px]", compact && "lg:pr-1.5 lg:pb-2.5 lg:pl-3.5", className)}>
+    <Note tilt={tilt} delay={delay} className={cn("pt-6 pr-2 pb-[18px] pl-3.5 sm:pt-[27px] sm:pr-3 sm:pb-[22px] sm:pl-[19px]", compact && "lg:pr-4 lg:pb-2.5 lg:pl-3.5", className)}>
       <Pin color={color} className="top-[-5px] left-1/2" />
       <h2 className="flex items-center gap-[8px] font-typewriter text-[12.5px] leading-[18px] font-bold tracking-[0.11em] text-[#a9472b] uppercase sm:whitespace-nowrap">
         <span aria-hidden="true" className="size-[11px] shrink-0 -rotate-6" style={{ background: color }} />
@@ -283,7 +283,7 @@ const LINK_NOTES = [
  * The cork board in its wooden frame, with every note pinned to it.
  *  - lg+: as in the design, each note where it was pinned (the cork is 944 × 524);
  *  - sm–md: the logo hung alone in the centre, the contact note across under it
- *    (call, mail, visit side by side), "Find us online" across,
+ *    (call and mail on the left, visit on the right), "Find us online" across,
  *    then the three link notes;
  *  - phones: one note under another, the link notes two across (the third
  *    across the board, its links in two columns).
@@ -323,11 +323,12 @@ function Board() {
               compact={links.length > 8}
               className={cn(
                 // below lg: Company and Read and listen side by side, Services across the board under them
-                "sm:col-span-3 lg:absolute lg:w-[182px]",
-                i === 0 && "lg:top-[216px] lg:left-[361px]",
-                i === 1 && "lg:top-[212px] lg:left-[560px]",
+                "sm:col-span-3 lg:absolute",
+                i === 0 && "lg:top-[216px] lg:left-[361px] lg:w-[170px]",
+                // (wide enough for "Web design & development" and its margin)
+                i === 1 && "lg:top-[212px] lg:left-[542px] lg:w-[198px]",
                 i === 1 && "max-lg:order-last max-lg:col-span-2 sm:max-lg:col-span-6",
-                i === 2 && "lg:top-[215px] lg:left-[751px]"
+                i === 2 && "lg:top-[215px] lg:left-[751px] lg:w-[182px]"
               )}
             />
           ))}
@@ -431,7 +432,7 @@ function PhoneRing({ caller, calling, className }: { caller: string; calling: st
  * Everything drops, rises or slides in as it scrolls into view.
  */
 export function BoardFooter() {
-  const ref = useScrollReveal();
+  const ref = useScrollReveal({ persistent: true }); // (it stays while the pages change)
   const sceneRef = useFooterScene();
   const { copyright, privacy, scene } = footerContent;
   return (

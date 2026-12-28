@@ -606,7 +606,7 @@ const SCENES: Record<FloorSlug, () => ReactNode> = {
   "web-designing-and-development": () => <WebStudioFloor />,
   "celebrity-endorsements": () => <ArtistsCarpetFloor />,
   "digital-marketing": () => <DigitalGrowthFloor />,
-  "creative-agency": () => <CreativeIdeaFloor />,
+  "creative-services": () => <CreativeIdeaFloor />,
   "influencer-marketing-agency": () => <ReelsStudioFloor />,
   "3d-rendering-services": () => <RenderingDeskFloor />,
   "ai-services": () => <AiCreativesFloor />,

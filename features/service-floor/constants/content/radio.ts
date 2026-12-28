@@ -30,7 +30,6 @@ export const radioHero: HeroProps = {
   tagline: "Make your brand heard. Make your message remembered.",
   intro:
     "Creative Thinks Media is a radio advertising agency in India. From creative radio commercials and FM radio advertising to media planning and booking airtime, we manage every stage of your campaign.",
-  actions: { primary: { label: "Plan your radio campaign", href: links.contact } },
   scene: {
     image: heroScene,
     alt: "Paper-craft podcast hosts at a round wooden table take turns on air: a bearded man in a green blazer talks and gestures with his open hand while a woman in a plum blazer listens, chin on her hand, then answers; sound rings pulse off their yellow microphones and steam curls from their mugs.",

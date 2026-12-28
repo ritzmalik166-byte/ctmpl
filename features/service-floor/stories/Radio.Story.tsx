@@ -124,6 +124,8 @@ const scenes: readonly { img: StaticImageData; alt: string; note: string }[] = [
 const { eyebrow, headline, lead, steps } = radioStory;
 const LAST = steps.length - 1;
 const SCREENS_PER_STEP = 0.85;
+/** The held heading: FLOOR_H2_TYPE, a size or two down on short screens (laptops at 100% zoom) so the step's note under the list always fits. */
+const HELD_H2_TYPE = `${FLOOR_H2_TYPE} [@media(max-height:760px)]:lg:text-[40px] [@media(max-height:760px)]:max-xl:text-[30px]`;
 /** How each print lies on the pile. */
 const TILT = [-2.4, 1.8, -1.4, 2.2, -1.8, 1.3];
 /** Where each station sits on the tuner strip, in % of its width. */
@@ -362,12 +364,12 @@ function RadioStory() {
         className="relative hidden overflow-hidden lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:items-center"
       >
         <PaperWall tint="blue" />
-        <Container className="relative grid grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-6 xl:flex xl:justify-between xl:gap-16">
-          <div className="xl:w-[400px] xl:shrink-0">
+        <Container className="relative grid grid-cols-[minmax(0,430px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-6 xl:flex xl:justify-between xl:gap-16">
+          <div className="xl:w-[540px] xl:shrink-0">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
             <SectionHeading
               data-head="heading"
-              headline={headline} type={FLOOR_H2_TYPE}
+              headline={headline} type={HELD_H2_TYPE}
             />
 
             {/* the station list */}
@@ -391,14 +393,14 @@ function RadioStory() {
 
             {/* the current step's note */}
             <div
-              className="relative mt-[clamp(14px,3svh,28px)] min-h-[128px]"
+              className="relative mt-[clamp(10px,2.6svh,28px)] grid"
               aria-live="polite"
             >
               {steps.map((step) => (
                 <div
                   key={step.number}
                   data-blurb
-                  className="absolute inset-x-0 top-0 translate-y-3 opacity-0 transition-[opacity,translate] duration-500 data-active:translate-y-0 data-active:opacity-100"
+                  className="col-start-1 row-start-1 translate-y-3 opacity-0 transition-[opacity,translate] duration-500 data-active:translate-y-0 data-active:opacity-100"
                 >
                   <p className="font-inter text-xs font-bold tracking-[1.3px] text-brand-red uppercase">
                     {step.freq} FM · {step.time}
@@ -406,7 +408,7 @@ function RadioStory() {
                   <h3 className="mt-1 text-2xl font-bold text-ink-warm">
                     {step.title}
                   </h3>
-                  <BodyText className="mt-1.5 text-[15.5px] leading-6 sm:text-base sm:leading-[25px]">
+                  <BodyText type="text-[15.5px] leading-6 [@media(min-height:800px)]:text-[17px] [@media(min-height:800px)]:leading-7" className="mt-1.5">
                     {step.text}
                   </BodyText>
                 </div>
