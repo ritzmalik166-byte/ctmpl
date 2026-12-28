@@ -45,7 +45,7 @@ const ABOUT = {
   "/services/ai-services": ["AI Services", "AI automation, AI marketing, content, creatives and video production"],
   "/services/celebrity-endorsements": ["Celebrity Endorsements", "Matching brands with celebrities for advertising and promotions"],
   "/services/content-marketing": ["Content Marketing", "SEO content, blogs, website copy and social media content"],
-  "/services/creative-agency": ["Creative Agency", "Branding, advertising and creative services, including for real estate"],
+  "/services/creative-services": ["Creative Agency", "Branding, advertising and creative services, including for real estate"],
   "/services/digital-marketing": ["Digital Marketing", "SEO, PPC, social media and complete online branding"],
   "/services/influencer-marketing-agency": ["Influencer Marketing", "Influencer discovery, Instagram and YouTube campaigns, campaign management"],
   "/services/newspaper-ad-services": ["Newspaper Advertising", "Classified, display and insert ads: planned, written, designed and booked"],

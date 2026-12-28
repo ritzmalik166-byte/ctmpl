@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -14,7 +14,7 @@ import handImg from "@/public/images/website/about/meeting/hand.webp";
 import signImg from "@/public/images/website/about/meeting/sign.webp";
 import ScaledStage from "../components/ScaledStage";
 import { BROWSER, Browser, Favicon } from "./Hero.Platforms";
-import { QUERY, meetingBeats, platforms, type Speaker } from "./hero.data";
+import { meetingBeats, platforms, type Speaker } from "./hero.data";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -71,22 +71,43 @@ function Img({ b }: { b: Box }) {
  *
  * Two men at a table with a laptop. The man in navy (the host) walks the man
  * in rust (a client) through Creative Thinks Media on Google, LinkedIn,
- * YouTube, Instagram and Facebook, one tab at a time. For each, the tab opens
- * and the page deals in, the host turns to the client and talks with his open
+ * YouTube, Instagram, Facebook and X, one tab at a time. For each, the tab opens
+ * on a screenshot of the real page, the host turns to the client and talks with his open
  * hand toward the screen while the client watches it; then the client turns
- * back, nods and replies, and the cursor clicks that page's button (the top
- * result, Follow, Subscribe, Follow, Like). The "Since 2008" sign sways on its
+ * back, nods and replies, and the cursor clicks something on the page
+ * (the top result, Follow, Subscribe, a post) and scrolls on down it. The "Since 2008" sign sways on its
  * pin (hover it), the radio plays a few notes, and the heads sway a touch.
  *
  * The chips under the picture (and the tabs on the screen) jump to a
  * platform; each chip's bar fills while its platform is on, and the link next
  * to them opens the real page. Runs only on screen with the tab visible.
+ * The screen pops out of the laptop so its pages read: on hover on desktop, on
+ * a tap on phones and tablets (a tap outside it, the cross or Escape shuts it).
  * Reduced motion: still picture, the chips still switch the screen and note.
  */
 function HeroMeeting({ alt }: { alt: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const go = useRef<((i: number) => void) | null>(null);
+  /** Phones and tablets: the laptop's screen is tapped open. */
+  const [zoomed, setZoomed] = useState(false);
+  const screenBox = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!zoomed) return;
+    // (pointerup, not click: iOS sends no click for a tap on plain page; a scroll ends in pointercancel, so it leaves the screen open)
+    const onUp = (e: PointerEvent) => {
+      const t = e.target as Element;
+      if (!screenBox.current?.contains(t) && !t.closest("[data-chips]")) setZoomed(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setZoomed(false);
+    document.addEventListener("pointerup", onUp);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerup", onUp);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [zoomed]);
 
   useGSAP(
     () => {
@@ -164,13 +185,21 @@ function HeroMeeting({ alt }: { alt: string }) {
           panels.forEach((p, j) => j !== from && j !== to && gsap.set(p, { autoAlpha: 0, x: 0 }));
           if (changing) tl.to(prev, { autoAlpha: 0, x: -26, duration: 0.3, ease: "power2.in" }, 0);
           tl.set(incoming, { autoAlpha: 1, x: 0 }, changing ? 0.28 : 0);
-          tl.fromTo(incoming.querySelectorAll("[data-in]"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.05, ease: "power3.out" }, changing ? 0.3 : 0.05);
+          const page = incoming.querySelector("[data-page]");
+          gsap.killTweensOf(page);
+          tl.fromTo(page, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power3.out" }, changing ? 0.3 : 0.05);
           typeInto(tl, url, platforms[to].url, 0, 0.55);
-          typeInto(tl, incoming.querySelector("[data-query]"), QUERY, 0.45, 1);
           incoming.querySelectorAll("[data-target]").forEach((t) => t.removeAttribute("data-done"));
           const heart = incoming.querySelector("[data-heart]");
           if (heart) gsap.set(heart, { scale: 0, autoAlpha: 0 });
-          incoming.querySelectorAll("[data-progress]").forEach((bar) => tl.fromTo(bar, { scaleX: 0.05 }, { scaleX: 0.92, duration: 7, ease: "none", immediateRender: true }, 0.4));
+        };
+        /** Scrolls a page so `top` (px down it) is at the window's top, or as far as it goes. */
+        const scrollPage = (tl: gsap.core.Timeline, i: number, top: (page: HTMLElement, target: HTMLElement) => number, at: number, duration: number) => {
+          const page = panels[i].querySelector<HTMLElement>("[data-page]");
+          const target = panels[i].querySelector<HTMLElement>("[data-target]");
+          if (!page || !target) return;
+          const y = () => -gsap.utils.clamp(0, Math.max(0, page.offsetHeight - content.offsetHeight), top(page, target));
+          tl.to(page, { y, duration, ease: "power2.inOut" }, at);
         };
         const click = (tl: gsap.core.Timeline, i: number, at: number) => {
           const target = panels[i].querySelector<HTMLElement>("[data-target]");
@@ -227,7 +256,7 @@ function HeroMeeting({ alt }: { alt: string }) {
           const hostTalk = 0.8 + hostLine.length * 0.045;
           const guestTalk = 0.7 + guestLine.length * 0.05;
           const reply = 0.35 + hostTalk + 0.35;
-          const end = reply + guestTalk + 0.9;
+          const end = reply + Math.max(guestTalk + 0.9, 3.6);
 
           const tl = gsap.timeline({ defaults: { ease: "sine.inOut" } });
           gsap.set([note.host, note.guest], { autoAlpha: 0 });
@@ -246,7 +275,10 @@ function HeroMeeting({ alt }: { alt: string }) {
           nod(tl, "guest", reply + 0.15, -1.5, 2);
           talkHead(tl, "guest", reply + 1.1, Math.max(0.4, guestTalk - 0.9), -1.5);
           nod(tl, "host", reply + guestTalk * 0.5, 1.4, 1);
+          // down to what gets clicked if it is below the fold, then on down the page
+          scrollPage(tl, i, (_, target) => (target.offsetTop + target.offsetHeight > content.offsetHeight - 24 ? target.offsetTop + target.offsetHeight / 2 - content.offsetHeight / 2 : 0), 1.1, 0.9);
           click(tl, i, reply - 0.5);
+          scrollPage(tl, i, (page) => page.offsetHeight, reply + 1.5, 1.9);
 
           // both settle
           tl.to(head.host, { rotation: 0, x: 0, y: 0, duration: 0.7 }, end - 0.6);
@@ -338,7 +370,7 @@ function HeroMeeting({ alt }: { alt: string }) {
           wake?.kill();
           beat?.kill();
           bar?.kill();
-          const moved = [head.host, head.guest, hand, signKick, cursor, note.host, note.guest, ...bars, ...panels, ...q("[data-in], [data-target], [data-heart], [data-progress]")];
+          const moved = [head.host, head.guest, hand, signKick, cursor, note.host, note.guest, ...bars, ...panels, ...q("[data-page], [data-target], [data-heart]")];
           gsap.killTweensOf(moved);
           gsap.set([head.host, head.guest, hand, signKick, ...bars], { clearProps: "transform" });
           document.removeEventListener("visibilitychange", sync);
@@ -375,14 +407,39 @@ function HeroMeeting({ alt }: { alt: string }) {
           </g>
         </svg>
 
-        {/* the laptop's screen: a live browser; hovered, it pops out of the laptop at about twice the size so the pages read */}
-        <div className="absolute z-[1] origin-[50%_85%] overflow-hidden rounded-[0.4%] transition-[scale,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hover:z-20 lg:hover:scale-[2.1] lg:hover:rounded-[4px] lg:hover:shadow-[0_18px_40px_rgb(61_41_20/0.35)] motion-reduce:transition-none" style={{ left: px(SCREEN.x), top: py(SCREEN.y), width: `${(SCREEN.w / VIEW.w) * 100}%`, height: `${(SCREEN.h / VIEW.h) * 100}%` }}>
+        {/* the laptop's screen: a live browser; hovered (tapped on phones and tablets, where it fills the picture's width), it pops out of the laptop so the pages read */}
+        <div
+          ref={screenBox}
+          data-zoomed={zoomed ? "" : undefined}
+          className={cn(
+            "absolute origin-[50%_60%] overflow-hidden rounded-[0.4%] transition-[scale,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:origin-[50%_85%]",
+            "lg:hover:z-20 lg:hover:scale-[2.1] lg:hover:rounded-[4px] lg:hover:shadow-[0_18px_40px_rgb(61_41_20/0.35)]",
+            zoomed ? "z-20 scale-[3.3] rounded-[2px] shadow-[0_6px_14px_rgb(61_41_20/0.35)] lg:scale-[2.1]" : "z-[1]",
+          )}
+          style={{ left: px(SCREEN.x), top: py(SCREEN.y), width: `${(SCREEN.w / VIEW.w) * 100}%`, height: `${(SCREEN.h / VIEW.h) * 100}%` }}
+        >
           <div data-screen className="size-full">
             <ScaledStage width={BROWSER.w} height={BROWSER.h}>
               <Browser active={active} onPick={pick} />
             </ScaledStage>
           </div>
+          {/* shut, the whole screen is one tap target (its tabs are too small to hit); not needed where hovering opens it */}
+          {!zoomed && (
+            <button type="button" tabIndex={-1} aria-hidden="true" onClick={() => setZoomed(true)} className="absolute inset-0 cursor-pointer lg:[@media(hover:hover)]:hidden" />
+          )}
         </div>
+        {zoomed && (
+          <button
+            type="button"
+            aria-label="Close the laptop screen"
+            onClick={() => setZoomed(false)}
+            className="absolute top-[-5.7%] right-0 z-30 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-ink-warm text-white shadow-[0_3px_8px_rgb(61_41_20/0.35)] lg:hidden"
+          >
+            <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12">
+              <path d="m2 2 8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </button>
+        )}
 
         {/* the two of them, over the screen's edges */}
         <svg aria-hidden="true" viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} className="pointer-events-none absolute inset-0 size-full overflow-visible">
@@ -421,14 +478,14 @@ function HeroMeeting({ alt }: { alt: string }) {
 
       {/* the platforms: jump to one, or open the real page */}
       <div className="mt-3 flex flex-col items-center gap-2.5 sm:mt-4">
-        <div role="group" aria-label="Show Creative Thinks Media on" className="flex flex-wrap justify-center gap-1.5 sm:gap-2">
+        <div data-chips role="group" aria-label="Show Creative Thinks Media on" className="flex flex-wrap justify-center gap-1.5">
           {platforms.map((p, i) => (
             <button
               key={p.key}
               type="button"
               aria-pressed={active === i}
               onClick={() => pick(i)}
-              className="relative flex h-9 cursor-pointer items-center gap-1.5 overflow-hidden rounded-full bg-[#fffaf1]/70 px-3 font-inter text-[13px] font-semibold text-stone shadow-[0_2px_6px_rgb(61_41_20/0.1)] ring-1 ring-[#e6d8c2] transition-[background-color,color,box-shadow,transform] duration-300 outline-none hover:-translate-y-0.5 hover:bg-[#fffaf1] focus-visible:ring-2 focus-visible:ring-brand-red aria-pressed:bg-white aria-pressed:text-ink-warm aria-pressed:ring-[#d9c4a4] sm:px-3.5"
+              className="relative flex h-9 cursor-pointer items-center gap-1.5 overflow-hidden rounded-full bg-[#fffaf1]/70 px-3 font-inter text-[13px] font-semibold text-stone shadow-[0_2px_6px_rgb(61_41_20/0.1)] ring-1 ring-[#e6d8c2] transition-[background-color,color,box-shadow,transform] duration-300 outline-none hover:-translate-y-0.5 hover:bg-[#fffaf1] focus-visible:ring-2 focus-visible:ring-brand-red aria-pressed:bg-white aria-pressed:text-ink-warm aria-pressed:ring-[#d9c4a4] sm:px-2.5"
             >
               <Favicon k={p.key} className="scale-125" />
               {p.label}

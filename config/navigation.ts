@@ -21,7 +21,7 @@ export const navigationLinks = [
 ];
 
 /**
- * The menu's service desks (MenuServiceGrid), in lift order; Creative Agency has the feature card under them.
+ * The menu's service desks (MenuServiceGrid), all ten in lift order.
  * `icon` picks the drawing in MenuServiceIcon; `color` / `shade` paint its tile and the tile's shadow.
  */
 export const navigationServices = [
@@ -31,6 +31,7 @@ export const navigationServices = [
   { title: "Web Design & Development", text: "Fast sites, built in-house.", href: "/services/web-designing-and-development", icon: "web", color: "#f26b1d", shade: "#b84c0e" },
   { title: "Celebrity Endorsements", text: "The right famous face.", href: "/services/celebrity-endorsements", icon: "star", color: "#e2a90f", shade: "#a87c05" },
   { title: "Digital Marketing", text: "Search and social leads.", href: "/services/digital-marketing", icon: "digital", color: "#7b5ea7", shade: "#55407a" },
+  { title: "Creative Agency", text: "Brand identities and campaigns.", href: "/services/creative-services", icon: "palette", color: "#c2453a", shade: "#8c2a22" },
   { title: "Influencer Marketing", text: "Creators people trust.", href: "/services/influencer-marketing-agency", icon: "influencer", color: "#c2185b", shade: "#8a0f3f" },
   { title: "3D Rendering", text: "See it before it is built.", href: "/services/3d-rendering-services", icon: "cube", color: "#00838f", shade: "#005a62" },
   { title: "AI Services", text: "AI speed with a human touch.", href: "/services/ai-services", icon: "ai", color: "#3d3026", shade: "#1e1712" },

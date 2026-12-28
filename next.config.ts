@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { redirects } from "./config/redirects";
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -16,18 +17,10 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "www.creativethinksmedia.com", pathname: "/**" },
     ],
   },
-  /**
-   * Retired service URLs (301, as on the old site): print moved to
-   * /services/newspaper-ad-services; production, event management and artist
-   * management were removed and send visitors to the home page.
-   */
+  /** Old WordPress URLs → their new pages, 301 in one hop (config/redirects.ts also strips trailing slashes). */
+  skipTrailingSlashRedirect: true,
   async redirects() {
-    return [
-      { source: "/services/print", destination: "/services/newspaper-ad-services", statusCode: 301 },
-      { source: "/services/production", destination: "/", statusCode: 301 },
-      { source: "/services/event-management", destination: "/", statusCode: 301 },
-      { source: "/services/artist-management", destination: "/", statusCode: 301 },
-    ];
+    return redirects;
   },
   turbopack: {
     rules: {

@@ -71,9 +71,19 @@ export function checkName(value: string): string | null {
     if (value.length < LIMITS.name.min) return "Your name is too short.";
     if (value.length > LIMITS.name.max) return `Keep your name under ${LIMITS.name.max} characters.`;
     if (!NAME_RE.test(value)) return "Use letters only in your name.";
+    // one mark at a time, and never the last thing written ("Anne-Marie", "O'Neil", "J.-P. Rao", but not "Priya--Test")
+    if (/[-'] ?[.'-]|\.\.|[-']$/.test(value)) return "Check the hyphens and dots in your name.";
     if (value.replace(/[^\p{L}]/gu, "").length < 2) return "Your name is too short.";
     if (/(.)\1{3,}/u.test(value.replace(/\s/g, ""))) return "Please write your real name.";
     return null;
+}
+
+/** The careers slip is stricter: letters (any language) and spaces, no digits and no punctuation at all. */
+export const APPLICANT_NAME_ERROR = "Letters and spaces only: no numbers or special characters.";
+export const lettersOnly = (value: string): string => value.replace(/[^\p{L}\p{M}\s]/gu, "");
+
+export function checkApplicantName(value: string): string | null {
+    return lettersOnly(value) !== value ? APPLICANT_NAME_ERROR : checkName(value);
 }
 
 /* ---------------------------------------------------------------- countries */
@@ -227,7 +237,7 @@ export function cleanApplication(input: Record<string, unknown>): ApplicationInp
 export function validateApplication(data: ApplicationInput): FieldErrors {
     const errors: FieldErrors = {};
     const put = (field: string, error: string | null) => void (error && (errors[field] = error));
-    put("name", checkName(data.name));
+    put("name", checkApplicantName(data.name));
     put("phone", checkCountryPhone(data.country, data.phone));
     put("email", checkEmail(data.email, true));
     if (!data.position) errors.position = "Pick the position you want.";

@@ -75,7 +75,7 @@ function Folder({ category, index, onView }: { category: WorkCategory; index: nu
         <button
           type="button"
           onClick={() => openDrawer(category.id)}
-          className="group/open mt-auto hidden w-fit items-center gap-3 rounded-full bg-ink py-3 pr-3 pl-6 font-inter text-sm font-bold text-white shadow-[0_6px_14px_rgb(61_41_20/0.25)] transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-[#1f1b18] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marker-navy lg:flex"
+          className="group/open mt-9 hidden w-fit items-center gap-3 rounded-full bg-ink py-3 pr-3 pl-6 font-inter text-sm font-bold text-white shadow-[0_6px_14px_rgb(61_41_20/0.25)] transition-[background-color,translate] duration-300 hover:-translate-y-0.5 hover:bg-[#1f1b18] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marker-navy lg:flex"
         >
           {workStackCopy.open}
           <span className="grid size-8 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover/open:translate-x-1 group-hover/open:-rotate-45">
@@ -233,7 +233,7 @@ function WorkStackSection() {
     <section
       ref={ref}
       id="work"
-      className="relative scroll-mt-20 overflow-x-clip bg-paper-wall pt-20 pb-24 [--stack-top:84px] lg:pt-28 lg:pb-36 lg:[--stack-top:112px]"
+      className="relative scroll-mt-20 overflow-x-clip bg-paper-wall pt-20 [--stack-top:84px] lg:pt-28 lg:pb-4 lg:[--stack-top:112px]"
     >
       <PaperWall tint="cream" />
 
@@ -246,14 +246,15 @@ function WorkStackSection() {
           </BodyText>
         </div>
 
-        <ol aria-label="Our work, by medium" className="mt-16 lg:mt-24">
+        {/* every folder keeps the same room under it, the last one too (flow-root holds it inside the list): a stuck
+            folder lets go when its margin meets the list's end, so without it the pile slid away before the last covered it */}
+        <ol aria-label="Our work, by medium" className="mt-16 flow-root lg:mt-24">
           {workCategories.map((category, i) => (
             <li
               key={category.id}
               data-stack-item
               className={cn(
-                "sticky [--step:10px] lg:[--step:14px]",
-                i < workCategories.length - 1 && "mb-[14vh]",
+                "sticky mb-[14vh] [--step:10px] lg:[--step:14px]",
                 // fits the screen even when it is the last of the pile (9 steps down)
                 "h-[min(560px,calc(100svh-var(--stack-top)-90px-20px))] lg:h-[min(520px,calc(100svh-var(--stack-top)-126px-24px))]",
               )}

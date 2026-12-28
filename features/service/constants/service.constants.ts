@@ -43,7 +43,7 @@ export const dialerContent = {
     "web-designing-and-development": "Fast, responsive websites, designed and coded in-house.",
     "celebrity-endorsements": "The right famous face for your brand, from shortlist to shoot.",
     "digital-marketing": "SEO, ads and social media, measured to the last click.",
-    "creative-agency": "Big ideas that hold together across every format.",
+    "creative-services": "Big ideas that hold together across every format.",
     "influencer-marketing-agency": "Creators your audience already follows and trusts.",
     "3d-rendering-services": "Photoreal renders and walkthroughs before a brick is laid.",
     "ai-services": "Ideas powered by AI, shaped and checked by people.",
@@ -284,7 +284,7 @@ export const meetingRoomContent = {
   eyebrow: "Start a conversation",
   headline: { before: "Have a brief? The ", highlight: "meeting room", after: " is free." } satisfies Headline,
   intro:
-    "Fill in the request and the sign on the door flips to yours. Someone from the team will call or write within a working day.",
+    "Call, write or book the meeting room, and the sign on the door flips to yours. Someone from the team will get back to you within a working day.",
   card: {
     label: "CALL · MAIL · VISIT",
     phones: [

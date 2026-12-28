@@ -7,7 +7,7 @@ import type { FaqProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "
 /** Floor 07 · Creative agency (Figma "Service · Creative agency · Desktop", 314:2206). */
 
 export const creativeAgencyMetadata: Metadata = pageMetadata({
-  path: "/services/creative-agency",
+  path: "/services/creative-services",
   title: "Best Real Estate Creative Agency in Delhi NCR | Creative Thinks Media",
   description:
     "Creative Thinks Media is a real estate creative agency in Delhi NCR offering branding, advertising, digital marketing and creative services in Delhi, Noida & Greater Noida.",
@@ -25,7 +25,7 @@ export const creativeAgencyMetadata: Metadata = pageMetadata({
 });
 
 export const creativeAgencyHero: HeroProps = {
-  floor: "creative-agency",
+  floor: "creative-services",
   headline: headline("Creative and [branding] agency in Delhi NCR."),
   intro:
     "A strong idea only goes as far as the creative behind it. We help businesses build identities, campaigns and visual stories that hold attention in a crowded market.",

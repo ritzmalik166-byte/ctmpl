@@ -7,7 +7,7 @@ import { Note, PaperWall, Pin, Tape } from "@/features/about/components/Paper";
 import { BodyText, Eyebrow, HeadlineText } from "@/features/about/components/SectionIntro";
 import { DESKTOP_FIT } from "@/features/about/constants/about.layout";
 import { cn } from "@/lib/utils/cn";
-import { floorLabel, getFloor, links } from "../constants/floors";
+import { floorLabel, getFloor, heroActions, links } from "../constants/floors";
 import type { HeroProps } from "../types";
 import HeroReveal from "./Hero.Reveal";
 import { FLOOR_H1_TYPE, FLOOR_LEAD_TYPE } from "../constants/type";
@@ -22,14 +22,13 @@ import { FLOOR_H1_TYPE, FLOOR_LEAD_TYPE } from "../constants/type";
  * scene on its own: no frame, border, backing card, tape or caption, and
  * nothing clipped. The entrance is in Hero.Reveal.
  */
-function HeroSection({ floor, headline, tagline, intro, actions, scene, caption, live, bare = false }: HeroProps & { live?: ReactNode; bare?: boolean }) {
+function HeroSection({ floor, headline, tagline, intro, scene, caption, live, bare = false }: HeroProps & { live?: ReactNode; bare?: boolean }) {
   const { name } = getFloor(floor);
   const breadcrumb = [
     { label: "Home", href: "/" },
     { label: "Services", href: links.services },
   ];
-  const primary = actions?.primary ?? { label: "Start a project", href: links.contact };
-  const secondary = actions?.secondary ?? { label: "All services", href: links.services };
+  const { primary, secondary } = heroActions;
   const panel = {
     "--x": `${scene.x}px`,
     "--w": `${scene.width}px`,

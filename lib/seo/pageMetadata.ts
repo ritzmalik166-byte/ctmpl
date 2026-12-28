@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 /** The live site answers on the bare domain (www redirects to it), so canonicals use it too. */
-const ORIGIN = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://creativethinksmedia.com";
+export const ORIGIN = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://creativethinksmedia.com";
 
 const SITE_NAME = "Creative Thinks Media";
 

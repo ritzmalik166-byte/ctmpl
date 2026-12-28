@@ -79,8 +79,9 @@ function FoundingDesk() {
               ))}
             </p>
           </Note>
+          {/* across the middle of the note's top edge, half on it. Placed without a CSS translate: the entrance (GSAP) would drop it */}
+          <Tape data-ab="tape" width={70} rotate={2} className="-top-2.5 left-[70px]" />
         </Tilted>
-        <Tape data-ab="tape" width={70} rotate={6} style={{ left: 323.76, top: 111.6, translate: "-50% -50%" }} />
       </ScaledStage>
     </div>
   );

@@ -34,7 +34,7 @@ export const heroContent = {
   ],
   board: { motto: "Best or nothing.", est: ["est. 16.08.2008", "Noida"] },
   sceneAlt:
-    "Paper-craft illustration of two men at a table, seen from behind: the one in a navy suit gestures at a laptop showing Creative Thinks Media on Google, LinkedIn, YouTube, Instagram and Facebook, while a client in a rust suit watches and replies. A “Since 2008” sign hangs above a vintage radio.",
+    "Paper-craft illustration of two men at a table, seen from behind: the one in a navy suit gestures at a laptop showing Creative Thinks Media on Google, LinkedIn, YouTube, Instagram, Facebook and X, while a client in a rust suit watches and replies. A “Since 2008” sign hangs above a vintage radio.",
 } as const;
 
 /* -------------------------------------------------------------------------- */

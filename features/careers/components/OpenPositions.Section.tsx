@@ -120,7 +120,7 @@ function OpenPositionsSection() {
               <Link
                 href={role.href} title={role.title}
                 data-op="paper"
-                className={cn("block h-[120px] rounded-[4px] px-6 pt-5 shadow-[0_10px_24px_rgb(61_41_20/0.13)] transition-[translate] hover:-translate-y-0.5", paperColors[role.color])}
+                className={cn("block h-full min-h-[120px] rounded-[4px] px-6 pt-5 pb-3.5 shadow-[0_10px_24px_rgb(61_41_20/0.13)] transition-[translate] hover:-translate-y-0.5", paperColors[role.color])}
                 style={{ rotate: `${role.rotate}deg` }}
               >
                 <span className={cn(TYPED, "block text-xs leading-[13.5px] tracking-[1.2px]")}>{role.team}</span>

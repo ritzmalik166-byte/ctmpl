@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/ai-service/Woman and robot with a clean forehead 1.png";
 import { headline } from "../paper";
-import { links } from "../floors";
 import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
 /**
@@ -33,10 +32,6 @@ export const aiServicesHero: HeroProps = {
   tagline: "Ideas powered by AI. Creativity driven by people.",
   intro:
     "We help businesses use artificial intelligence for better marketing content, smoother workflows and engaging brand experiences, from AI automation and content creation to AI-powered marketing solutions.",
-  actions: {
-    primary: { label: "Start a project", href: links.contact },
-    secondary: { label: "Explore all services", href: links.services },
-  },
   scene: {
     image: heroScene,
     alt: "Paper-craft strategist and a friendly robot work on a creative together: she talks and points at the board, the robot nods with its glowing eyes, data pulses into an AI chip that lights up, the robot taps the picture on the board, and a light bulb switches on above them.",

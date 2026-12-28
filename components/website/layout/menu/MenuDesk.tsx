@@ -11,7 +11,7 @@ import { MenuTab } from "./MenuTab";
 import { MenuBlogPreview } from "./MenuBlogPreview";
 import { MenuServiceGrid } from "./MenuServices";
 
-export const MENU_DESK_SIZE = { width: 1440, height: 1060 } as const;
+export const MENU_DESK_SIZE = { width: 1440, height: 980 } as const;
 
 export type MenuDeskVariant = "wide" | "compact" | "tablet";
 
@@ -47,31 +47,31 @@ const TICKET_ZOOM = 0.8;
  */
 const LAYOUTS: Record<Exclude<MenuDeskVariant, "wide">, DeskLayout> = {
   compact: {
-    size: { width: 880, height: 1720 },
+    size: { width: 880, height: 1630 },
     frame: mastheadFor(880),
     pad: 424,
     at: {
       pages: { left: 30, top: 150 },
       services: { left: 324, top: 146 },
-      blogs: { left: 84, top: 962 },
-      letters: { left: 406, top: 956 },
-      ticket: { left: 10 / TICKET_ZOOM, top: 1636 / TICKET_ZOOM, zoom: TICKET_ZOOM },
-      glasses: { left: 412, top: 948 },
+      blogs: { left: 84, top: 872 },
+      letters: { left: 406, top: 866 },
+      ticket: { left: 10 / TICKET_ZOOM, top: 1546 / TICKET_ZOOM, zoom: TICKET_ZOOM },
+      glasses: { left: 412, top: 858 },
       mug: { display: "none" },
       pencil: { display: "none" },
     },
   },
   tablet: {
-    size: { width: 640, height: 2400 },
+    size: { width: 640, height: 2250 },
     frame: mastheadFor(640, { "--date-top": "94px" }),
     pad: 544,
     at: {
       pages: { left: 24, top: 150 },
       blogs: { left: 328, top: 150 },
       services: { left: 60, top: 870 },
-      letters: { left: 48, top: 1700 },
-      ticket: { left: 55, top: 2256, width: 530, height: 104, overflow: "hidden", "--ticket-end": "530px" } as CSSProperties,
-      glasses: { left: 84, top: 1688 },
+      letters: { left: 48, top: 1550 },
+      ticket: { left: 55, top: 2106, width: 530, height: 104, overflow: "hidden", "--ticket-end": "530px" } as CSSProperties,
+      glasses: { left: 84, top: 1538 },
       mug: { display: "none" },
       pencil: { display: "none" },
     },
@@ -147,36 +147,20 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline, blogs, varia
         </div>
         <div className="absolute" style={{ left: 88, top: 536, width: 70, height: 20, transformOrigin: "0 0", transform: "matrix(0.99452, 0.10453, -0.10453, 0.99452, 0, 0)", backgroundColor: "rgba(233,184,166,0.85)" }} />
       </div>
-      <div data-menu="part" className="absolute" style={{ left: 326, top: 146, width: 520, height: 830, ...at("services") }}>
-        <div className="absolute" style={{ left: 16, top: 14, width: 496, height: 768, transformOrigin: "0 0", transform: "matrix(0.99961, -0.02792, 0.02792, 0.99961, 0, 0)", backgroundColor: "#efe2c6", boxShadow: "0px 4px 10px 0px rgba(64,41,20,0.18)" }} />
-        <div className="absolute" style={{ left: 6, top: 6, width: 500, height: 768, transformOrigin: "0 0", transform: "matrix(0.99982, 0.0192, -0.0192, 0.99982, 0, 0)", backgroundColor: "#f6efdc", boxShadow: "0px 3px 8px 0px rgba(64,41,20,0.16)" }} />
-        <div className="absolute" style={{ left: 4, top: 8, width: 500, height: 768, backgroundImage: "url(/images/website/menu/paper-50.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", boxShadow: "0px 8px 16px 0px rgba(64,41,20,0.22)" }}>
+      <div data-menu="part" className="absolute" style={{ left: 326, top: 146, width: 520, height: 680, ...at("services") }}>
+        <div className="absolute" style={{ left: 16, top: 14, width: 496, height: 618, transformOrigin: "0 0", transform: "matrix(0.99961, -0.02792, 0.02792, 0.99961, 0, 0)", backgroundColor: "#efe2c6", boxShadow: "0px 4px 10px 0px rgba(64,41,20,0.18)" }} />
+        <div className="absolute" style={{ left: 6, top: 6, width: 500, height: 618, transformOrigin: "0 0", transform: "matrix(0.99982, 0.0192, -0.0192, 0.99982, 0, 0)", backgroundColor: "#f6efdc", boxShadow: "0px 3px 8px 0px rgba(64,41,20,0.16)" }} />
+        <div className="absolute" style={{ left: 4, top: 8, width: 500, height: 618, backgroundImage: "url(/images/website/menu/paper-50.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", boxShadow: "0px 8px 16px 0px rgba(64,41,20,0.22)" }}>
           <p className="absolute" style={{ left: 26, top: 26, width: 85, height: 15, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 13, lineHeight: "14.6px", color: "#2b2825", whiteSpace: "pre", letterSpacing: 3.2 }}>SERVICES</p>
           <p className="absolute" style={{ left: 321, top: 20, width: 153, height: 29, fontFamily: "var(--font-serif-roman)", fontWeight: 400, fontSize: 20, lineHeight: "28.6px", color: "#b95534", whiteSpace: "pre", textAlign: "right" }}>Ten desks, one roof.</p>
           <div className="absolute" style={{ left: 26, top: 52, width: 448, height: 2, backgroundColor: "#2b2825" }} />
           <div className="absolute" style={{ left: 26, top: 57, width: 448, height: 0.75, backgroundColor: "#2b2825" }} />
           <MenuServiceGrid variant="desk" onNavigate={onNavigate} />
-          <div className="absolute" style={{ left: 470, top: 223, width: 18, height: 18, overflow: "hidden" }}>
+          <div className="absolute" style={{ left: 470, top: 166, width: 18, height: 18, overflow: "hidden" }}>
             <svg aria-hidden="true" className="absolute" viewBox="0 0 4.5 4.5" style={{ left: 2.25, top: 2.25, width: 4.5, height: 4.5, overflow: "visible" }}><path d="M4.5 2.25L3.825 2.25C3.825 3.11985 3.11985 3.825 2.25 3.825L2.25 4.5L2.25 5.175C3.86543 5.175 5.175 3.86543 5.175 2.25L4.5 2.25ZM2.25 4.5L2.25 3.825C1.38015 3.825 0.675 3.11985 0.675 2.25L0 2.25L-0.675 2.25C-0.675 3.86543 0.634567 5.175 2.25 5.175L2.25 4.5ZM0 2.25L0.675 2.25C0.675 1.38015 1.38015 0.675 2.25 0.675L2.25 0L2.25 -0.675C0.634567 -0.675 -0.675 0.634567 -0.675 2.25L0 2.25ZM2.25 0L2.25 0.675C3.11985 0.675 3.825 1.38015 3.825 2.25L4.5 2.25L5.175 2.25C5.175 0.634567 3.86543 -0.675 2.25 -0.675L2.25 0Z" fill="#8a6a43" /></svg>
             <svg aria-hidden="true" className="absolute" viewBox="0 0 4.5 4.5" style={{ left: 2.25, top: 11.25, width: 4.5, height: 4.5, overflow: "visible" }}><path d="M4.5 2.25L3.825 2.25C3.825 3.11985 3.11985 3.825 2.25 3.825L2.25 4.5L2.25 5.175C3.86543 5.175 5.175 3.86543 5.175 2.25L4.5 2.25ZM2.25 4.5L2.25 3.825C1.38015 3.825 0.675 3.11985 0.675 2.25L0 2.25L-0.675 2.25C-0.675 3.86543 0.634567 5.175 2.25 5.175L2.25 4.5ZM0 2.25L0.675 2.25C0.675 1.38015 1.38015 0.675 2.25 0.675L2.25 0L2.25 -0.675C0.634567 -0.675 -0.675 0.634567 -0.675 2.25L0 2.25ZM2.25 0L2.25 0.675C3.11985 0.675 3.825 1.38015 3.825 2.25L4.5 2.25L5.175 2.25C5.175 0.634567 3.86543 -0.675 2.25 -0.675L2.25 0Z" fill="#8a6a43" /></svg>
             <svg aria-hidden="true" className="absolute" viewBox="0 0 8.92 12" style={{ left: 6.08, top: 3, width: 8.92, height: 12, overflow: "visible" }}><path d="M0.477297 2.5977C0.213693 2.3341 -0.213693 2.3341 -0.477297 2.5977C-0.740901 2.86131 -0.740901 3.28869 -0.477297 3.5523L0 3.075L0.477297 2.5977ZM8.4477 12.4773C8.71131 12.7409 9.13869 12.7409 9.4023 12.4773C9.6659 12.2137 9.6659 11.7863 9.4023 11.5227L8.925 12L8.4477 12.4773ZM-0.477297 8.4477C-0.740901 8.71131 -0.740901 9.13869 -0.477297 9.4023C-0.213693 9.6659 0.213693 9.6659 0.477297 9.4023L0 8.925L-0.477297 8.4477ZM9.4023 0.477297C9.6659 0.213693 9.6659 -0.213693 9.4023 -0.477297C9.13869 -0.740901 8.71131 -0.740901 8.4477 -0.477297L8.925 0L9.4023 0.477297ZM0 3.075L-0.477297 3.5523L8.4477 12.4773L8.925 12L9.4023 11.5227L0.477297 2.5977L0 3.075ZM0 8.925L0.477297 9.4023L9.4023 0.477297L8.925 0L8.4477 -0.477297L-0.477297 8.4477L0 8.925Z" fill="#8a6a43" /></svg>
           </div>
-          <div className="absolute" style={{ left: 30, top: 594, width: 444, height: 150, transformOrigin: "0 0", transform: "matrix(0.99978, 0.02094, -0.02094, 0.99978, 0, 0)", backgroundColor: "#b95534", borderRadius: 6 }} />
-          <Link href="/services/creative-agency" title="Creative Agency" onClick={onNavigate} aria-label="Creative Agency: learn more" data-service="feature" className="absolute group transition-[translate] duration-300 hover:-translate-y-0.5" style={{ left: 26, top: 588, width: 448, height: 150, backgroundImage: "url(/images/website/menu/paper-22.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#d16a42", borderRadius: 6, boxShadow: "0px 6px 12px 0px rgba(64,41,20,0.25)" }}>
-            <div className="absolute" style={{ left: 22, top: 24, width: 52, height: 52, backgroundColor: "#fbf3e6", borderRadius: 10 }}>
-              <div className="absolute" style={{ left: 11, top: 11, width: 30, height: 30, overflow: "hidden" }}>
-                <svg aria-hidden="true" className="absolute" viewBox="0 0 7.5 3.75" style={{ left: 11.25, top: 22.5, width: 7.5, height: 3.75, overflow: "visible" }}><path d="M0 -1.125C-0.62132 -1.125 -1.125 -0.62132 -1.125 0C-1.125 0.62132 -0.62132 1.125 0 1.125L0 0L0 -1.125ZM7.5 1.125C8.12132 1.125 8.625 0.62132 8.625 0C8.625 -0.62132 8.12132 -1.125 7.5 -1.125L7.5 0L7.5 1.125ZM1.25 2.625C0.62868 2.625 0.125 3.12868 0.125 3.75C0.125 4.37132 0.62868 4.875 1.25 4.875L1.25 3.75L1.25 2.625ZM6.25 4.875C6.87132 4.875 7.375 4.37132 7.375 3.75C7.375 3.12868 6.87132 2.625 6.25 2.625L6.25 3.75L6.25 4.875ZM0 0L0 1.125L7.5 1.125L7.5 0L7.5 -1.125L0 -1.125L0 0ZM1.25 3.75L1.25 4.875L6.25 4.875L6.25 3.75L6.25 2.625L1.25 2.625L1.25 3.75Z" fill="#d16a42" /></svg>
-                <svg aria-hidden="true" className="absolute" viewBox="0 0 15.09 16.25" style={{ left: 7.45, top: 3.75, width: 15.09, height: 16.25, overflow: "visible" }}><path d="M7.54689 0.000146634L7.53985 1.12521L7.55392 1.12512L7.54689 0.000146634ZM3.17189 13.6251L3.89209 12.7609C3.86916 12.7418 3.84548 12.7236 3.8211 12.7064L3.17189 13.6251ZM4.42189 16.2501L3.29689 16.2501C3.29689 16.8715 3.80056 17.3751 4.42189 17.3751L4.42189 16.2501ZM10.6719 16.2501L10.6719 17.3751C11.2932 17.3751 11.7969 16.8715 11.7969 16.2501L10.6719 16.2501ZM11.9219 13.6251L11.2727 12.7064C11.2483 12.7236 11.2246 12.7418 11.2017 12.7609L11.9219 13.6251ZM7.54689 0.000146634L7.55392 -1.12483C5.71822 -1.13631 3.92675 -0.561786 2.4401 0.515154L3.10009 1.42622L3.76008 2.33729C4.8589 1.54129 6.18303 1.11664 7.53985 1.12512L7.54689 0.000146634ZM3.10009 1.42622L2.4401 0.515154C0.95346 1.59209 -0.150798 3.11527 -0.71203 4.86311L0.359104 5.20705L1.43024 5.55099C1.84506 4.25912 2.66125 3.13329 3.76008 2.33729L3.10009 1.42622ZM0.359104 5.20705L-0.71203 4.86311C-1.27326 6.61095 -1.26219 8.49226 -0.680424 10.2334L0.386588 9.87684L1.4536 9.52031C1.0236 8.23341 1.01542 6.84287 1.43024 5.55099L0.359104 5.20705ZM0.386588 9.87684L-0.680424 10.2334C-0.0986584 11.9745 1.02345 13.4846 2.52267 14.5439L3.17189 13.6251L3.8211 12.7064C2.71299 11.9234 1.8836 10.8072 1.4536 9.52031L0.386588 9.87684ZM3.17189 13.6251L2.45168 14.4894C2.99869 14.9452 3.29689 15.5229 3.29689 16.1251L4.42189 16.1251L5.54689 16.1251C5.54689 14.7274 4.84508 13.5551 3.89209 12.7609L3.17189 13.6251ZM4.42189 16.1251L3.29689 16.1251L3.29689 16.2501L4.42189 16.2501L5.54689 16.2501L5.54689 16.1251L4.42189 16.1251ZM4.42189 16.2501L4.42189 17.3751L10.6719 17.3751L10.6719 16.2501L10.6719 15.1251L4.42189 15.1251L4.42189 16.2501ZM10.6719 16.2501L11.7969 16.2501L11.7969 16.1251L10.6719 16.1251L9.54688 16.1251L9.54688 16.2501L10.6719 16.2501ZM10.6719 16.1251L11.7969 16.1251C11.7969 15.5229 12.0951 14.9452 12.6421 14.4894L11.9219 13.6251L11.2017 12.7609C10.2487 13.5551 9.54688 14.7274 9.54688 16.1251L10.6719 16.1251ZM11.9219 13.6251L12.5711 14.5439C14.0703 13.4846 15.1924 11.9745 15.7742 10.2334L14.7072 9.87684L13.6402 9.52031C13.2102 10.8072 12.3808 11.9234 11.2727 12.7064L11.9219 13.6251ZM14.7072 9.87684L15.7742 10.2334C16.356 8.49226 16.367 6.61095 15.8058 4.86311L14.7347 5.20705L13.6635 5.55099C14.0784 6.84287 14.0702 8.23341 13.6402 9.52031L14.7072 9.87684ZM14.7347 5.20705L15.8058 4.86311C15.2446 3.11527 14.1403 1.59209 12.6537 0.515154L11.9937 1.42622L11.3337 2.33729C12.4325 3.13329 13.2487 4.25912 13.6635 5.55099L14.7347 5.20705ZM11.9937 1.42622L12.6537 0.515154C11.167 -0.561786 9.37555 -1.13631 7.53985 -1.12483L7.54689 0.000146634L7.55392 1.12512C8.91074 1.11664 10.2349 1.54129 11.3337 2.33729L11.9937 1.42622Z" fill="#d16a42" /></svg>
-              </div>
-            </div>
-            <p className="absolute" style={{ left: 92, top: 22, width: 204, height: 32, fontFamily: "var(--font-instrument)", fontWeight: 700, fontSize: 26, lineHeight: "31.72px", color: "#ffffff", whiteSpace: "pre" }}>Creative Agency</p>
-            <p className="absolute" style={{ left: 92, top: 58, width: 236, height: 54, fontFamily: "var(--font-inter)", fontWeight: 400, fontSize: 13, lineHeight: "18px", color: "#fff4ec", whiteSpace: "pre-wrap" }}>We craft brand identities and advertising campaigns in-house in Noida to help businesses stand out.</p>
-            <p className="absolute" style={{ left: 92, top: 118, width: 94, height: 17, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 14, lineHeight: "16.94px", color: "#ffffff", whiteSpace: "pre" }}>Learn more →</p>
-            <div className="absolute" style={{ left: 92, top: 138, width: 94, height: 1.5, backgroundColor: "#fbf3e6" }} />
-            <div className="absolute" style={{ left: 338, top: 30, width: 92, height: 84, transformOrigin: "0 0", transform: "matrix(0.99619, -0.08716, 0.08716, 0.99619, 0, 0)", backgroundColor: "#f7e08a", boxShadow: "0px 4px 6px 0px rgba(64,41,20,0.25)" }}>
-              <p className="absolute" style={{ left: 8, top: 12, width: 76, height: 57, fontFamily: "var(--font-inter)", fontWeight: 700, fontSize: 12.5, lineHeight: "16px", color: "#3b3a6b", whiteSpace: "pre-wrap", textAlign: "center" }}>Made in Noida since 2008</p>
-            </div>
-          </Link>
         </div>
       </div>
       <div data-menu="part" className="absolute" style={{ left: 872, top: 146, width: 268, height: 800, ...at("blogs") }}>
@@ -331,7 +315,7 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline, blogs, varia
           </div>
         </div>
       </div>
-      <div data-menu="part" data-ticket className="absolute" style={{ left: 168, top: 962, width: 1080, height: 66, transformOrigin: "0 0", transform: "matrix(0.99996, -0.00873, 0.00873, 0.99996, 0, 0)", backgroundImage: "url(/images/website/menu/paper-50.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", borderRadius: 4, boxShadow: "0px 6px 12px 0px rgba(64,41,20,0.22)", ...at("ticket") }}>
+      <div data-menu="part" data-ticket className="absolute" style={{ left: 168, top: 882, width: 1080, height: 66, transformOrigin: "0 0", transform: "matrix(0.99996, -0.00873, 0.00873, 0.99996, 0, 0)", backgroundImage: "url(/images/website/menu/paper-50.webp)", backgroundSize: "cover", backgroundPosition: "center", backgroundBlendMode: "multiply", backgroundColor: "#fbf3e6", borderRadius: 4, boxShadow: "0px 6px 12px 0px rgba(64,41,20,0.22)", ...at("ticket") }}>
         <div className="absolute" style={{ left: -12, top: tablet ? 40 : 21, width: 24, height: 24, backgroundColor: "#d5b68a", borderRadius: "50%" }} />
         <div className="absolute" style={{ left: "calc(var(--ticket-end, 1080px) - 12px)", top: tablet ? 40 : 21, width: 24, height: 24, backgroundColor: "#d5b68a", borderRadius: "50%" }} />
         <p className="absolute" style={{ left: 44, top: 25, width: 36, height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 12, lineHeight: "13.48px", color: "#c23b22", whiteSpace: "pre", letterSpacing: 2.4 }}>CALL</p>
@@ -351,8 +335,8 @@ export function MenuDesk({ onClose, onNavigate, closeRef, dateline, blogs, varia
         />
         <p className="absolute" style={{ left: tablet ? 0 : 591, top: tablet ? 78 : 26, width: tablet ? 530 : 458, textAlign: tablet ? "center" : undefined, height: 13, fontFamily: "var(--font-typewriter)", fontWeight: 700, fontSize: 11.5, lineHeight: "12.92px", color: "#4a433d", whiteSpace: "pre", letterSpacing: 1.6 }}>CREATIVE THINKS MEDIA · SECTOR 142, NOIDA · SINCE 2008</p>
       </div>
-      <div data-menu="prop" className="absolute" style={{ left: 24, top: 900, width: 130, height: 117, transformOrigin: "0 0", transform: "matrix(0.99027, 0.13917, -0.13917, 0.99027, 0, 0)", backgroundImage: "url(/images/website/menu/prop-mug.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", ...at("mug") }} />
-      <div data-menu="prop" className="absolute" style={{ left: 930, top: 800, width: 170, height: 72, transformOrigin: "0 0", transform: "matrix(0.98481, -0.17365, 0.17365, 0.98481, 0, 0)", backgroundImage: "url(/images/website/menu/prop-glasses.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", ...at("glasses") }} />
+      <div data-menu="prop" className="absolute" style={{ left: 24, top: 846, width: 130, height: 117, transformOrigin: "0 0", transform: "matrix(0.99027, 0.13917, -0.13917, 0.99027, 0, 0)", backgroundImage: "url(/images/website/menu/prop-mug.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", ...at("mug") }} />
+      <div data-menu="prop" className="absolute" style={{ left: 930, top: 780, width: 170, height: 72, transformOrigin: "0 0", transform: "matrix(0.98481, -0.17365, 0.17365, 0.98481, 0, 0)", backgroundImage: "url(/images/website/menu/prop-glasses.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", ...at("glasses") }} />
       <div data-menu="prop" className="absolute" style={{ left: 1190, top: 790, width: 230, height: 44, transformOrigin: "0 0", transform: "matrix(0.91355, 0.40674, -0.40674, 0.91355, 0, 0)", backgroundImage: "url(/images/website/menu/prop-pencil.webp)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat", ...at("pencil") }} />
       {/* hovering a blog card opens its preview paper */}
       <MenuBlogPreview onNavigate={onNavigate} blogs={blogs} frame={size} />

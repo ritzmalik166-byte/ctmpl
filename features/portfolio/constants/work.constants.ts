@@ -17,7 +17,7 @@ export type WorkCategory = {
   id: CategoryId;
   /** The tab and folder name. */
   label: string;
-  /** One piece's name ("Hoarding 07"). */
+  /** What one piece is called ("Hoarding"), beside its client's name. */
   singular: string;
   kind: WorkKind;
   /** What its pieces are counted in ("7 spots"); "films" or "pieces" when not given. */
@@ -184,8 +184,84 @@ const FILES: Record<CategoryId, { dir: string; stem: string }> = {
   walk: { dir: "walk-through-videos", stem: "walk" },
 };
 
-/** Pieces with a name of their own (by id); the rest are "Hoarding 07" and so on. */
+/** Whose work each piece is: the client or project named on the artwork itself (by id). One without a name here falls back to "Hoarding 07". */
 const TITLES: Partial<Record<string, string>> = {
+  "social-1": "Roots Courtyard 2",
+  "social-2": "Lumora Avacasa",
+  "social-3": "Onyx by Splendor",
+  "social-4": "Fab Luxe by Forbes",
+  "social-5": "Gulshan, Wave City",
+  "social-6": "Grace Resilviaa",
+  "social-7": "Highway Greens",
+  "social-8": "Highway Greens",
+  "social-9": "Highway Greens",
+  "social-10": "Highway Greens",
+  "social-11": "Highway Greens",
+  "social-12": "Highway Greens",
+  "social-13": "GHD Group",
+  "social-14": "Highway Greens",
+  "social-15": "Highway Greens",
+  "social-16": "Mansha Group",
+  "social-17": "Mansha Oasis",
+  "social-18": "Mansha Oasis",
+  "social-19": "Fairfox EON",
+  "social-20": "Renox Thrive",
+  "social-21": "Renox Thrive",
+  "ooh-1": "Fab Luxe by Forbes",
+  "ooh-2": "RudraDhara",
+  "ooh-3": "GHD Group",
+  "ooh-4": "Presidential Towers",
+  "ooh-5": "Gulshan",
+  "ooh-6": "Onyx by Splendor",
+  "ooh-7": "Onyx Zewar Lane",
+  "ooh-8": "Highway Greens",
+  "ooh-9": "Highway Greens",
+  "ooh-10": "Northwind Estates",
+  "ooh-11": "Gulshan Empire",
+  "ooh-12": "Lumora Avacasa",
+  "ooh-15": "Renox Thrive",
+  "ooh-16": "Risland Sky Mansion",
+  "ooh-17": "Risland Sky Mansion",
+  "ooh-18": "Risland Sky Mansion",
+  "ooh-19": "Navrang Square",
+  "print-1": "Ashtech Group",
+  "print-2": "Presidential Towers",
+  "print-3": "Gulshan",
+  "print-4": "Presidential Towers",
+  "print-5": "Lumora Avacasa",
+  "print-6": "Contenaissance",
+  "print-7": "GHD Group, Goa",
+  "print-8": "GHD Velvet Vista",
+  "print-9": "Gulshan Empire",
+  "print-10": "Gulshan Empire",
+  "print-11": "Veridia, Wave City",
+  "print-12": "Veridia, Wave City",
+  "brochure-1": "Kingsun Reserve",
+  "brochure-2": "Saffron Arcade",
+  "brochure-3": "KB Mart",
+  "brochure-4": "Aangan",
+  "brochure-5": "Godrej Empire",
+  "brochure-6": "Anantram",
+  "stationery-1": "Lumora Estates",
+  "stationery-2": "Pincode Infra",
+  "stationery-3": "Gulshan Empire",
+  "stationery-4": "Gulshan Empire",
+  "stationery-5": "Blanco Thornton",
+  "stationery-6": "Mirage",
+  "stationery-7": "Highway Greens",
+  "stationery-8": "Kinza Estate",
+  "stationery-9": "Highway Greens",
+  "stationery-10": "Kinza Estate",
+  "stationery-11": "Highway Greens",
+  "stationery-12": "Fairfox",
+  "stationery-13": "Highway Greens",
+  "stationery-14": "Highway Greens",
+  "site-1": "My Property Fact",
+  "site-2": "Saya Group",
+  "site-3": "Nova Vista Education",
+  "site-4": "Contenaissance",
+  "site-5": "Forbes Global Properties",
+  "site-6": "Eldeco La Vida Bella",
   "logo-1": "Numax Civil Lines",
   "logo-2": "Kinza Estate",
   "logo-3": "Ashtech Presidential Towers",
@@ -261,6 +337,9 @@ const FILMS: Partial<Record<string, Pick<WorkItem, "video" | "youtube" | "aspect
   "walk-11": { youtube: "4Z4ZOWnVJ4Y" },
 };
 
+/** Whose full page belongs to a website's still, where the files' numbers differ (the pages of 5 and 6 were saved the wrong way round). */
+const PAGE_OF: Record<number, number> = { 5: 6, 6: 5 };
+
 /** The cropped pages' sizes (scripts/portfolio/pages.py prints them). */
 const PAGES: Record<number, [number, number]> = { 1: [244, 1699], 2: [332, 1699], 3: [494, 1684], 4: [486, 1699], 5: [404, 1684], 6: [482, 1699] };
 
@@ -279,6 +358,7 @@ const byCategory = workCategories.map((c) =>
   NUMBERS[c.id].map((number): WorkItem => {
     const { dir, stem } = FILES[c.id];
     const id = `${stem}-${number}`;
+    const page = PAGE_OF[number] ?? number;
     return {
       id,
       category: c.id,
@@ -286,9 +366,9 @@ const byCategory = workCategories.map((c) =>
       number,
       title: TITLES[id] ?? `${c.singular} ${String(number).padStart(2, "0")}`,
       src: `/portfolio/${dir}/${id}.jpg`,
-      full: c.kind === "site" ? `/portfolio/${dir}/${id}-full.jpg` : undefined,
+      full: c.kind === "site" ? `/portfolio/${dir}/${stem}-${page}-full.jpg` : undefined,
       ...(c.kind === "film" ? FILMS[id] : undefined),
-      page: c.kind === "site" && PAGES[number] ? { src: `/images/website/portfolio/pages/${id}.webp`, width: PAGES[number][0], height: PAGES[number][1] } : undefined,
+      page: c.kind === "site" && PAGES[page] ? { src: `/images/website/portfolio/pages/${stem}-${page}.webp`, width: PAGES[page][0], height: PAGES[page][1] } : undefined,
     };
   }),
 );

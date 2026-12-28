@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -132,6 +132,12 @@ function Img({ b }: { b: Box }) {
   return <image href={b.src} x={b.x} y={b.y} width={b.w} height={b.h} preserveAspectRatio="none" />;
 }
 
+/** How long a tapped building holds the talk (s). */
+const HOLD_SECONDS = 9;
+
+/** Her line introducing a building, by its turn in the talk (every building has one). */
+const introOf = (b: number) => presentationTalk.findIndex((t) => t.who === "us" && Array.isArray(t.show) && t.show[0] === b);
+
 /**
  * 01 · Clients hero scene: the property presentation.
  *
@@ -150,7 +156,9 @@ function Img({ b }: { b: Box }) {
  * his brow lifts, his fingers rub his chin and his head tilts. Both blink on
  * their own clocks.
  *
- * Point at a building (or tab to it, or tap it) to light it and read its card.
+ * Point at a building (or tab to it) to light it and read its card. Tap it (or
+ * press Enter) and she turns to it and introduces that client; the talk waits
+ * there until it's tapped again or HOLD_SECONDS pass, then goes on.
  * Below 560px of scene the talk and the card drop under the scene, as a chat.
  * Runs only on screen with the tab visible. Reduced motion: the still scene;
  * buildings still light and show their cards when pointed at.
@@ -158,11 +166,25 @@ function Img({ b }: { b: Box }) {
 function HeroPresentation({ alt }: { alt: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState<number | null>(null);
+  /* the picked building was tapped: she introduces it, and the talk waits */
+  const [tapped, setTapped] = useState(false);
+  const introduce = useRef<((building: number | null) => void) | null>(null);
   const [talked, setTalked] = useState<number[]>([]);
   const [lines, setLines] = useState({ us: presentationTalk[0].text, client: presentationTalk.find((t) => t.who === "client")?.text ?? "" });
   const showing = picked !== null ? [picked] : talked;
   const card = showing.length === 1 ? showing[0] : null;
   const cardCase = card !== null ? CASES[card] : null;
+
+  const release = () => {
+    setPicked(null);
+    setTapped(false);
+  };
+  const tap = (i: number) => {
+    const again = tapped && picked === i;
+    setPicked(again ? null : i);
+    setTapped(!again);
+    if (!again) setLines((l) => ({ ...l, us: presentationTalk[introOf(i)].text }));
+  };
 
   useGSAP(
     () => {
@@ -343,10 +365,33 @@ function HeroPresentation({ alt }: { alt: string }) {
 
         let running = false;
         let turn: gsap.core.Timeline | undefined;
+        let held = false; // a tapped building holds the talk after its introduction
+        let next = 0;
         const play = (i: number) => {
+          next = (i + 1) % presentationTalk.length;
           turn = turnFor(i);
-          turn.eventCallback("onComplete", () => play((i + 1) % presentationTalk.length));
+          turn.eventCallback("onComplete", () => {
+            turn = undefined;
+            if (!held) play(next);
+          });
           if (!running) turn.pause();
+        };
+        introduce.current = (building) => {
+          held = building !== null;
+          if (building === null) {
+            if (entered && !turn) play(next);
+            return;
+          }
+          // drop whatever was being said: lips shut, the thought gone, heads level
+          turn?.kill();
+          [...mouths.us, ...mouths.client].forEach((m) => gsap.set(m, { opacity: m.dataset.shape === "rest" ? 1 : 0 }));
+          gsap.set(cloud, { autoAlpha: 0, scale: 0.4 });
+          gsap.to([empHead, cliHead, empBrows, cliBrows, chinHand], { rotation: 0, y: 0, duration: 0.25 });
+          gsap.to(iris, { x: 0, y: 0, duration: 0.25 });
+          setTalked([]);
+          entered = true;
+          sync();
+          play(introOf(building));
         };
 
         /* --- idle: her palm breathing, and blinks on their own clocks --- */
@@ -381,7 +426,7 @@ function HeroPresentation({ alt }: { alt: string }) {
         const stopWaiting = afterIntro(() => {
           start = gsap.delayedCall(0.8, () => {
             entered = true;
-            play(0);
+            if (!held && !turn) play(0);
             sync();
             blinkClock(blinkUs, 2, 3.5, 0.18);
             blinkClock(blinkClient, 2.4, 3.6, 0.1);
@@ -389,6 +434,7 @@ function HeroPresentation({ alt }: { alt: string }) {
         });
 
         return () => {
+          introduce.current = null;
           stopWaiting();
           st.kill();
           start?.kill();
@@ -421,6 +467,16 @@ function HeroPresentation({ alt }: { alt: string }) {
     },
     { scope: ref },
   );
+
+  useEffect(() => {
+    if (!tapped || picked === null) return;
+    introduce.current?.(picked);
+    const wait = window.setTimeout(release, HOLD_SECONDS * 1000);
+    return () => {
+      window.clearTimeout(wait);
+      introduce.current?.(null);
+    };
+  }, [tapped, picked]);
 
   const bubbleClass = (who: "us" | "client") =>
     cn(
@@ -572,10 +628,11 @@ function HeroPresentation({ alt }: { alt: string }) {
               aria-label={`${CASES[i].client}: ${CASES[i].file.campaign}`}
               aria-pressed={picked === i}
               onPointerEnter={(e) => e.pointerType === "mouse" && setPicked(i)}
-              onPointerLeave={(e) => e.pointerType === "mouse" && setPicked(null)}
-              onFocus={() => setPicked(i)}
-              onBlur={() => setPicked(null)}
-              onClick={() => setPicked((v) => (v === i ? null : i))}
+              onPointerLeave={(e) => e.pointerType === "mouse" && release()}
+              // (keyboard only: a tap focuses the button too, and picking here made the tap's click un-pick it)
+              onFocus={(e) => e.currentTarget.matches(":focus-visible") && setPicked(i)}
+              onBlur={release}
+              onClick={() => tap(i)}
               className="absolute cursor-pointer rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
               style={{ left: px(x0), top: py(y0), width: `${((BOARD.w + 12) / VIEW.w) * 100}%`, height: `${((y1 - 30 - y0) / VIEW.h) * 100}%` }}
             />

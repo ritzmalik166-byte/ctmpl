@@ -275,7 +275,7 @@ const SCENES: Record<FloorSlug, ComponentType> = {
   "web-designing-and-development": Web,
   "celebrity-endorsements": Artists,
   "digital-marketing": Digital,
-  "creative-agency": Films,
+  "creative-services": Films,
   "influencer-marketing-agency": Reels,
   "3d-rendering-services": Rendering,
   "ai-services": AiCreatives,

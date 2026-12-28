@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "@/components/website/layout/Navbar";
 import Footer from "@/components/website/layout/Footer";
 import SmoothScroll from "@/components/website/layout/SmoothScroll";
+import { OrganizationSchema } from "@/components/website/seo/OrganizationSchema";
 import { GatewaySessionScript } from "@/features/gateway/components/GatewaySessionScript";
 import { websiteFontVariables } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
@@ -22,6 +23,7 @@ export default function WebsiteLayout({ children }: LayoutProps<"/">) {
         <GatewaySessionScript />
       </head>
       <body className="flex min-h-full flex-col">
+        <OrganizationSchema />
         <SmoothScroll />
         <Navbar />
         <main className="flex-1">{children}</main>

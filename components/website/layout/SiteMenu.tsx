@@ -69,7 +69,7 @@ function useMenuLayout(shown: boolean) {
  * and the papers are dealt onto the desk one after another, settling from a
  * tilt; the props slide in. Closing lifts it all away. While it's open the page
  * holds still, Esc closes it, and focus moves to the Close tag (and back to
- * the menu button after). Desktop: the 1440 × 1060 desk, scaled to the full
+ * the menu button after). Desktop: the 1440 × 980 desk, scaled to the full
  * width of the screen (scrolling if that makes it taller), its masthead too (the
  * logo at the left edge, the Close tag at the right); small desktops and
  * tablets: the compact and tablet desks, the same papers rearranged so the text

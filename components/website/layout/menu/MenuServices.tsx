@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { navigationServices, type NavigationService } from "@/config/navigation";
 
-/** The white line drawings on the service tiles (24 × 24); "palette" is Creative Agency's (it has no tile in the menu grid). */
-export function MenuServiceIcon({ icon }: { icon: NavigationService["icon"] | "palette" }) {
+/** The white line drawings on the service tiles (24 × 24). */
+export function MenuServiceIcon({ icon }: { icon: NavigationService["icon"] }) {
   const p = { fill: "none", stroke: "#ffffff", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" className="size-full">
@@ -81,23 +81,22 @@ type Layout = {
   cardHeight: number;
   gapX: number;
   rowPitch: number;
-  /** Desktop shows a short line under each title; phones only the title. */
-  showText: boolean;
+  /** Desktop: the copy sits beside the tile, with a short line under each title; phones: under the tile, only the title. */
+  beside: boolean;
   tile: number;
   titleSize: number;
 };
 
 const LAYOUTS = {
-  desk: { left: 26, top: 78, columns: 3, cardWidth: 138.6, cardHeight: 150, gapX: 16, rowPitch: 168, showText: true, tile: 40, titleSize: 17 },
-  mobile: { left: 20, top: 90, columns: 2, cardWidth: 152, cardHeight: 126, gapX: 14, rowPitch: 149.4, showText: false, tile: 38, titleSize: 16 },
+  desk: { left: 26, top: 78, columns: 2, cardWidth: 214, cardHeight: 88, gapX: 20, rowPitch: 106, beside: true, tile: 40, titleSize: 17 },
+  mobile: { left: 20, top: 90, columns: 2, cardWidth: 152, cardHeight: 115, gapX: 14, rowPitch: 133, beside: false, tile: 38, titleSize: 16 },
 } satisfies Record<string, Layout>;
 
 const DASH_X = "repeating-linear-gradient(90deg, #b38f5c 0 5px, transparent 5px 10px)";
 const DASH_Y = "repeating-linear-gradient(180deg, #b38f5c 0 5px, transparent 5px 10px)";
 
 /**
- * The menu's service desks: one card per service page (Creative Agency keeps
- * its feature card below), placed in the menu's stage px like the rest of the
+ * The menu's service desks: one card per service page, two to a row, placed in the menu's stage px like the rest of the
  * generated menu, with dashed rules between rows and columns.
  */
 export function MenuServiceGrid({ variant, onNavigate }: { variant: keyof typeof LAYOUTS; onNavigate: () => void }) {
@@ -117,7 +116,7 @@ export function MenuServiceGrid({ variant, onNavigate }: { variant: keyof typeof
             onClick={onNavigate}
             aria-label={`${service.title}: learn more`}
             data-service="card"
-            className="absolute group flex flex-col transition-[translate] duration-300 hover:-translate-y-0.5"
+            className={`absolute group flex transition-[translate] duration-300 hover:-translate-y-0.5 ${l.beside ? "flex-row gap-3" : "flex-col gap-2"}`}
             style={{ left: l.left + col * (l.cardWidth + l.gapX), top: l.top + row * l.rowPitch, width: l.cardWidth, height: l.cardHeight }}
           >
             <span className="relative block shrink-0" style={{ width: l.tile + 2, height: l.tile + 2 }}>
@@ -126,11 +125,13 @@ export function MenuServiceGrid({ variant, onNavigate }: { variant: keyof typeof
                 <MenuServiceIcon icon={service.icon} />
               </span>
             </span>
-            <span className="mt-2 font-instrument font-bold text-[#2b2825]" style={{ fontSize: l.titleSize, lineHeight: `${l.titleSize + 3}px` }}>
-              {service.title}
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="font-instrument font-bold text-[#2b2825]" style={{ fontSize: l.titleSize, lineHeight: `${l.titleSize + 3}px` }}>
+                {service.title}
+              </span>
+              {l.beside && <span className="mt-1 font-inter text-[11.5px] leading-[15px] text-[#67625e]">{service.text}</span>}
+              <span className="mt-2 w-fit border-b-[1.5px] border-[#d16a42] pb-[3px] font-inter text-[13px] leading-[15.73px] font-bold text-[#2b2825]">Learn more →</span>
             </span>
-            {l.showText && <span className="mt-1 font-inter text-[11.5px] leading-[15px] text-[#67625e]">{service.text}</span>}
-            <span className="mt-auto mb-1 w-fit border-b-[1.5px] border-[#d16a42] pb-[3px] font-inter text-[13px] leading-[15.73px] font-bold text-[#2b2825]">Learn more →</span>
           </Link>
         );
       })}

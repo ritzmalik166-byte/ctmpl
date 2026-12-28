@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
 import heroScene from "@/public/images/website/services/content-marketing/Paper-cut writer builds lasting brands_blog.png";
 import { headline } from "../paper";
-import { links } from "../floors";
 import type { FaqProps, FinalCtaProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
 /**
@@ -29,10 +28,6 @@ export const contentMarketingHero: HeroProps = {
   headline: headline("[Content marketing] agency in India."),
   intro:
     "Every brand has something worth saying. Our content marketing services combine creative thinking, audience research and SEO to create website content, blogs, social media posts and email campaigns that reach the right people.",
-  actions: {
-    primary: { label: "Start a project", href: links.contact },
-    secondary: { label: "Explore our services", href: links.services },
-  },
   scene: {
     image: heroScene,
     alt: "Paper-craft writer in glasses at his desk, drafting a blog post on his monitor: the title types out, he pauses to think, the focus keyword is highlighted as the SEO score climbs, and the post is published.",

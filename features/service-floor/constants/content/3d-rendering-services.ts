@@ -8,7 +8,7 @@ import landscapeArt from "@/public/images/website/services/3d-rendering/updates/
 import townshipArt from "@/public/images/website/services/3d-rendering/updates/3d-township.png";
 import marketingArt from "@/public/images/website/services/3d-rendering/updates/marketing-visuals.png";
 import { headline } from "../paper";
-import { links } from "../floors";
+import { heroActions, links } from "../floors";
 import type { FaqProps, FinalCtaProps, IntroProps, ReasonsProps } from "../../types";
 import type { RenderingHeroProps, RenderingMarketingProps, RenderingServicesProps } from "../../rendering/types";
 
@@ -37,10 +37,7 @@ export const renderingHero: RenderingHeroProps = {
   headline: headline("[3D rendering services] in Noida, Delhi NCR."),
   intro:
     "Transform architectural designs into realistic 3D visuals. We help developers, builders and architects present every project with clarity, from the first drawing to the launch campaign.",
-  actions: {
-    primary: { label: "Start a project", href: links.contact },
-    secondary: { label: "View our portfolio", href: links.portfolio },
-  },
+  actions: heroActions,
 };
 
 export const renderingIntro: IntroProps = {

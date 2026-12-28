@@ -8,6 +8,12 @@ import { BodyText, Eyebrow, HeadlineText, SECTION_HEADING_TYPE } from "../compon
 import { foundersContent, type Leader } from "./founders.data";
 import FoundersReveal from "./Founders.Reveal";
 
+/** The press photos: black and white until hovered on desktop; in plain colour on phones, tablets and any touch screen (nothing to hover). */
+const PRESS_PHOTO =
+  "object-cover contrast-[1.15] grayscale transition-[filter,scale] duration-700 group-hover/photo:scale-[1.03] group-hover/photo:contrast-100 group-hover/photo:grayscale-0 max-lg:contrast-100 max-lg:grayscale-0 pointer-coarse:contrast-100 pointer-coarse:grayscale-0";
+/** The newsprint over them (halftone dots, warm cast): desktop only, lifted on hover. */
+const PRESS_INK = "absolute inset-0 transition-opacity duration-700 group-hover/photo:opacity-0 max-lg:hidden pointer-coarse:hidden";
+
 /**
  * The founders, as the front page of "The CTM Times": a newspaper laid on the
  * desk with a masthead, a ticker of the agency's numbers and two feature
@@ -155,12 +161,12 @@ function Story({ founder, side }: { founder: Leader; side: "left" | "right" }) {
               fill
               sizes="(min-width: 1024px) 520px, 90vw"
               placeholder="blur"
-              className="object-cover contrast-[1.15] grayscale transition-[filter,scale] duration-700 group-hover/photo:scale-[1.03] group-hover/photo:contrast-100 group-hover/photo:grayscale-0"
+              className={PRESS_PHOTO}
               style={{ objectPosition: founder.focus }}
             />
             {/* newsprint halftone dots and a warm paper cast, lifted on hover */}
-            <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgb(38_34_29/0.32)_0.9px,transparent_1.3px)] bg-size-[4px_4px] mix-blend-multiply transition-opacity duration-700 group-hover/photo:opacity-0" />
-            <span aria-hidden="true" className="absolute inset-0 bg-[#f3e2c2] mix-blend-multiply transition-opacity duration-700 group-hover/photo:opacity-0" />
+            <span aria-hidden="true" className={cn(PRESS_INK, "bg-[radial-gradient(circle,rgb(38_34_29/0.32)_0.9px,transparent_1.3px)] bg-size-[4px_4px] mix-blend-multiply")} />
+            <span aria-hidden="true" className={cn(PRESS_INK, "bg-[#f3e2c2] mix-blend-multiply")} />
             {/* the print developing (animated away on entrance) */}
             <span aria-hidden="true" data-fd-develop="" className="absolute inset-0 bg-[#f8f3e7] opacity-0" />
           </div>
@@ -194,7 +200,7 @@ function Story({ founder, side }: { founder: Leader; side: "left" | "right" }) {
         <span aria-hidden="true" className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#f8f3e7] px-2 font-serif-roman text-[44px] leading-[1] text-brand-red">
           “
         </span>
-        <p className="font-serif-italic text-[23px] leading-[30px] sm:text-[26px] sm:leading-[33px]">
+        <p className="font-serif-italic text-[23px] leading-[30px] max-lg:text-balance sm:text-[26px] sm:leading-[33px]">
           <span data-fd-mark="" className="bg-[linear-gradient(transparent_58%,rgb(253_224_110/0.85)_58%_92%,transparent_92%)] bg-no-repeat [background-size:var(--mark,100%)_100%] box-decoration-clone">
             {founder.quote}
           </span>
@@ -234,11 +240,11 @@ function Desk({ leader }: { leader: Leader }) {
                 fill
                 sizes="210px"
                 placeholder="blur"
-                className="object-cover contrast-[1.15] grayscale transition-[filter,scale] duration-700 group-hover/photo:scale-[1.03] group-hover/photo:contrast-100 group-hover/photo:grayscale-0"
+                className={PRESS_PHOTO}
                 style={{ objectPosition: leader.focus }}
               />
-              <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle,rgb(38_34_29/0.32)_0.9px,transparent_1.3px)] bg-size-[4px_4px] mix-blend-multiply transition-opacity duration-700 group-hover/photo:opacity-0" />
-              <span aria-hidden="true" className="absolute inset-0 bg-[#f3e2c2] mix-blend-multiply transition-opacity duration-700 group-hover/photo:opacity-0" />
+              <span aria-hidden="true" className={cn(PRESS_INK, "bg-[radial-gradient(circle,rgb(38_34_29/0.32)_0.9px,transparent_1.3px)] bg-size-[4px_4px] mix-blend-multiply")} />
+              <span aria-hidden="true" className={cn(PRESS_INK, "bg-[#f3e2c2] mix-blend-multiply")} />
               <span aria-hidden="true" data-fd-develop="" className="absolute inset-0 bg-[#f8f3e7] opacity-0" />
             </div>
             <figcaption className="absolute right-2 bottom-2 left-2 truncate font-typewriter text-[10px] font-bold tracking-[0.8px] text-[#4a4239] uppercase">
@@ -300,29 +306,38 @@ function Desk({ leader }: { leader: Leader }) {
   );
 }
 
-/** The paragraph's text with `phrase` (if it's in there) ringed in red marker. */
+/**
+ * The paragraph's text with `phrase` (if it's in there) ringed in red marker. The ring needs its
+ * words on one line; on phones a long phrase would leave a gap before it, so there it wraps with
+ * the text and only its last two words are ringed.
+ */
 function Circled({ text, phrase }: { text: string; phrase: string }): ReactNode {
   const at = text.indexOf(phrase);
   if (at < 0) return text;
+  const words = phrase.split(" ");
+  const ringed = words.length > 3 ? words.slice(-2).join(" ") : phrase;
   return (
     <>
       {text.slice(0, at)}
-      <span className="relative whitespace-nowrap">
-        {phrase}
-        <svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute overflow-visible" style={{ top: -6, left: -6, width: "calc(100% + 12px)", height: "calc(100% + 12px)" }}>
-          <path
-            data-fd-ring=""
-            pathLength={1}
-            d="M14 34 C 12 12, 70 4, 110 6 C 160 8, 196 18, 192 34 C 188 52, 130 58, 86 56 C 40 54, 6 46, 10 30 C 13 20, 30 12, 52 10"
-            fill="none"
-            stroke="#e53926"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
-            strokeDasharray="1"
-            strokeDashoffset="0"
-          />
-        </svg>
+      <span className="sm:relative sm:whitespace-nowrap">
+        {phrase.slice(0, phrase.length - ringed.length)}
+        <span className="whitespace-nowrap max-sm:relative">
+          {ringed}
+          <svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute -top-1.5 -left-1.5 h-[calc(100%+12px)] w-[calc(100%+12px)] overflow-visible max-sm:-left-[9px] max-sm:w-[calc(100%+18px)]">
+            <path
+              data-fd-ring=""
+              pathLength={1}
+              d="M14 34 C 12 12, 70 4, 110 6 C 160 8, 196 18, 192 34 C 188 52, 130 58, 86 56 C 40 54, 6 46, 10 30 C 13 20, 30 12, 52 10"
+              fill="none"
+              stroke="#e53926"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+              strokeDasharray="1"
+              strokeDashoffset="0"
+            />
+          </svg>
+        </span>
       </span>
       {text.slice(at + phrase.length)}
     </>

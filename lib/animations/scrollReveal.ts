@@ -40,8 +40,15 @@ const DURATION: Record<string, number> = { label: 0.8, rise: 0.9, drop: 0.9, "sl
  * arrived, so it behaves exactly as before afterwards. Elements of a layout
  * hidden at this screen size are left alone. Waits for fonts (text splits into
  * lines) and the welcome gateway; with reduced motion everything is simply there.
+ *
+ * `persistent`: for a section in the layout, which stays put while the pages above
+ * it change (the footer). ScrollTrigger's positions are measured on the page it was
+ * first shown on, so after going to a shorter page they'd lie past its end and the
+ * section would stay hidden. Its blocks are watched for being on screen instead,
+ * whatever the page's height ("words" and "label" aren't covered: they're
+ * played by ScrollTrigger either way).
  */
-export function useScrollReveal<T extends HTMLElement = HTMLElement>() {
+export function useScrollReveal<T extends HTMLElement = HTMLElement>({ persistent = false }: { persistent?: boolean } = {}) {
   const ref = useRef<T>(null);
 
   useGSAP(
@@ -63,6 +70,20 @@ export function useScrollReveal<T extends HTMLElement = HTMLElement>() {
       });
 
       let stopWaiting = () => {};
+      const observers: IntersectionObserver[] = [];
+      /** Plays `tween` once `el` comes on screen, its top `line` (0-1) of the way down it (or just peeking in at the bottom, if null). */
+      const playWhenSeen = (el: HTMLElement, tween: gsap.core.Tween, line: number | null) => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            observer.disconnect();
+            tween.play();
+          },
+          { rootMargin: line === null ? "0px 0px -20px 0px" : `0px 0px -${Math.round((1 - line) * 100)}% 0px` }
+        );
+        observer.observe(el);
+        observers.push(observer);
+      };
       const build = contextSafe(() => {
         marked.forEach((el) => {
           const kind = el.dataset.sr!;
@@ -71,24 +92,28 @@ export function useScrollReveal<T extends HTMLElement = HTMLElement>() {
           const top = el.getBoundingClientRect().top + window.scrollY;
           const reachable = top - window.innerHeight * usual <= document.documentElement.scrollHeight - window.innerHeight - 80; // with room to spare
           const scrollTrigger = { trigger: el, start: reachable ? `top ${usual * 100}%` : "top bottom-=20", once: true };
+          const played = persistent ? { paused: true } : { scrollTrigger };
+          const seen = (tween: gsap.core.Tween) => persistent && playWhenSeen(el, tween, reachable ? usual : null);
           const delay = delayOf(el);
           if (kind === "words") {
             waveRevealWords(el, scrollTrigger);
           } else if (kind === "stagger") {
-            gsap.to(el.children, { autoAlpha: 1, y: 0, duration: 0.8, delay, stagger: 0.09, ease: "power3.out", scrollTrigger, onComplete: settle(el.children) });
+            seen(gsap.to(el.children, { autoAlpha: 1, y: 0, duration: 0.8, delay, stagger: 0.09, ease: "power3.out", ...played, onComplete: settle(el.children) }));
           } else if (FROM[kind]) {
-            gsap.to(el, {
-              autoAlpha: 1,
-              x: 0,
-              y: 0,
-              yPercent: 0,
-              rotation: 0,
-              duration: DURATION[kind],
-              delay,
-              ease: EASE[kind] ?? "power3.out",
-              scrollTrigger,
-              onComplete: settle(el),
-            });
+            seen(
+              gsap.to(el, {
+                autoAlpha: 1,
+                x: 0,
+                y: 0,
+                yPercent: 0,
+                rotation: 0,
+                duration: DURATION[kind],
+                delay,
+                ease: EASE[kind] ?? "power3.out",
+                ...played,
+                onComplete: settle(el),
+              })
+            );
             const plane = kind === "label" ? el.querySelector("img") : null;
             if (plane) flyLabelPlane(plane, el.dataset.srFlight === "left" ? FLIGHT_FROM_TOP_LEFT : FLIGHT_FROM_TOP_RIGHT, scrollTrigger);
           }
@@ -99,7 +124,10 @@ export function useScrollReveal<T extends HTMLElement = HTMLElement>() {
       document.fonts.ready.then(() => {
         if (ref.current) stopWaiting = afterIntro(build);
       });
-      return () => stopWaiting();
+      return () => {
+        stopWaiting();
+        observers.forEach((o) => o.disconnect());
+      };
     },
     { scope: ref }
   );

@@ -68,7 +68,7 @@ export const footerContent = {
     "Web design & development": "/services/web-designing-and-development",
     "Celebrity endorsements": "/services/celebrity-endorsements",
     "Digital marketing": "/services/digital-marketing",
-    "Creative agency": "/services/creative-agency",
+    "Creative agency": "/services/creative-services",
     "Influencer marketing": "/services/influencer-marketing-agency",
     "3D rendering": "/services/3d-rendering-services",
     "AI services": "/services/ai-services",

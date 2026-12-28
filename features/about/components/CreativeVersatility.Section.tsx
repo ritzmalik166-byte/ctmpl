@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Container from "@/components/ui/Container";
 import AboutReveal from "./About.Reveal";
@@ -45,17 +46,18 @@ function CreativeVersatilitySection() {
           <TypedLabel data-ab="tags-label" className="mt-[30px] text-[13px] leading-[14.5px]">
             {tagsLabel}
           </TypedLabel>
-          <ul className="mt-[13.5px] flex flex-wrap gap-x-3 gap-y-4 wide-zoom lg:relative lg:block lg:h-[284px]">
+          {/* phones and tablets: an even grid of equal, straight tags (2 across, 3 from sm); lg: the loose heap */}
+          <ul className="mt-[13.5px] grid auto-rows-fr grid-cols-2 gap-2.5 sm:gap-3 wide-zoom sm:grid-cols-3 lg:relative lg:block lg:h-[284px]">
             {tags.map((tag) => (
               <li
                 data-ab="tag"
                 data-ab-hover=""
                 key={tag.label}
-                className={cn("relative h-[42px] shrink-0 rounded-[6px] drop-shadow-tag lg:absolute", paperColors[tag.color], tag.position)}
-                style={{ width: tag.width, rotate: `${tag.rotate}deg` }}
+                className={cn("relative flex min-h-[46px] items-center gap-1.5 rounded-[6px] px-2.5 py-2 sm:gap-2 sm:px-3 drop-shadow-tag lg:absolute lg:block lg:h-[42px] lg:min-h-0 lg:w-(--w) lg:rotate-(--tilt) lg:p-0", paperColors[tag.color], tag.position)}
+                style={{ "--w": `${tag.width}px`, "--tilt": `${tag.rotate}deg` } as CSSProperties}
               >
-                <Image src={tagDot} alt="Punched tag dot, our creative versatility" title="Punched tag dot, our creative versatility" aria-hidden="true" width={8} height={8} className="absolute top-[17px] left-3 size-2" />
-                <span className="absolute top-[11px] left-7 font-inter text-sm leading-[17px] font-semibold whitespace-nowrap text-ink-warm">{tag.label}</span>
+                <Image src={tagDot} alt="Punched tag dot, our creative versatility" title="Punched tag dot, our creative versatility" aria-hidden="true" width={8} height={8} className="size-2 shrink-0 lg:absolute lg:top-[17px] lg:left-3" />
+                <span className="min-w-0 font-inter text-[13px] leading-[17px] font-semibold text-ink-warm sm:text-sm sm:leading-[17px] lg:absolute lg:top-[11px] lg:left-7 lg:whitespace-nowrap">{tag.label}</span>
               </li>
             ))}
           </ul>
