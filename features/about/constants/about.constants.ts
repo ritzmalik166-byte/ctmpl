@@ -19,8 +19,8 @@ export const heroContent = {
   ],
   eyebrow: "About Creative Thinks Media",
   headline: {
-    before: "18 Years of Creative Thinking. Still Driven by ",
-    highlight: "Curiosity",
+    before: "18 Years of Creative Thinking. Still Curious. Still ",
+    highlight: "Creating",
     after: ".",
   } satisfies Headline,
   intro: [
@@ -115,7 +115,7 @@ export const howWeGrewContent = {
 /* -------------------------------------------------------------------------- */
 export const tacticalContent = {
   eyebrow: "Tactical expertise",
-  headline: { before: "Good Work Never Stands Still. We Keep Thinking, Learning and ", highlight: "Improving", after: "." } satisfies Headline,
+  headline: { before: "Growing, Learning and Creating ", highlight: "Better Every Day", after: "." } satisfies Headline,
   paragraphs: [
     "Creative Thinks Media brings together creative thinkers, marketing professionals and advertising specialists who understand that every brand has different goals and challenges. Our team works across creative development, advertising, media planning and digital marketing to develop campaigns that connect with the right audiences.",
     "We believe effective advertising requires more than a good idea. It needs thoughtful planning, consistent execution and the ability to adapt. That’s why we continuously review our work, understand campaign performance and look for opportunities to make every activity more effective.",
@@ -143,7 +143,7 @@ export const tacticalContent = {
 /* -------------------------------------------------------------------------- */
 export const pillarsContent = {
   eyebrow: "Why clients stay",
-  headline: { before: "Four Things We ", highlight: "Never Compromise", after: " On." } satisfies Headline,
+  headline: { before: "What We Believe In. What We ", highlight: "Stand By", after: "." } satisfies Headline,
   pillars: [
     {
       number: "01",
@@ -187,7 +187,7 @@ export type WorkTag = { label: string; width: number; color: PaperColor; rotate:
 
 export const versatilityContent = {
   eyebrow: "Creative versatility & flexibility",
-  headline: { before: "One Creative Partner for ", highlight: "Every", after: " Brand Communication Need." } satisfies Headline,
+  headline: { before: "One Partner for ", highlight: "Every", after: " Brand Communication Need." } satisfies Headline,
   quote: {
     label: "Our way of thinking",
     quote: "“Different brands have different stories. Our job is to find the right way to bring each story to life.”",
@@ -259,7 +259,7 @@ export type Testimonial = {
 
 export const testimonialsContent = {
   eyebrow: "Testimonials",
-  headline: { before: "Some talk of our ", highlight: "honorable clients", after: "." } satisfies Headline,
+  headline: { before: "The Relationships That ", highlight: "Speak for Themselves", after: "." } satisfies Headline,
   intro: "They not only deliver on their promises but also tell you exactly what your brand needs, so you never under spend or over spend.",
   testimonials: [
     {
@@ -321,7 +321,7 @@ export const testimonialsContent = {
 /* -------------------------------------------------------------------------- */
 export const marketContent = {
   eyebrow: "Enhanced brand market penetration",
-  headline: { before: "Strong Relationships. Smart Research. Meaningful ", highlight: "Reach", after: "." } satisfies Headline,
+  headline: { before: "Understanding Brands. Connecting with ", highlight: "People", after: "." } satisfies Headline,
   paragraphs: [
     "Since 2008, our journey has taught us that successful brand communication begins with understanding people. We believe in building strong client relationships, understanding market dynamics and developing strategies that connect brands with the right audiences.",
     "Every brand has different goals, challenges and opportunities. That’s why we take the time to understand the business, study its audience and identify the communication channels that can make the greatest impact.",

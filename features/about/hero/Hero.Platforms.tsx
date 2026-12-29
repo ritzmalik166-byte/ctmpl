@@ -44,7 +44,8 @@ export function Browser({ active, onPick }: { active: number; onPick: (i: number
               className="group/tab relative flex h-[30px] cursor-pointer items-center gap-1.5 rounded-t-[8px] px-2.5 font-inter text-[11.5px] font-semibold text-[#5b5248] transition-colors duration-300 hover:bg-white/60 data-on:bg-white data-on:text-ink-warm"
             >
               <Favicon k={p.key} />
-              <span className="truncate">{p.label}</span>
+              {/* X's logo is its name: written out too, it reads "X X" */}
+              {p.key !== "x" && <span className="truncate">{p.label}</span>}
               <span className="absolute inset-x-2 bottom-0 h-[2.5px] origin-left scale-x-0 rounded-full bg-brand-red transition-transform duration-500 ease-[cubic-bezier(.65,0,.35,1)] group-data-on/tab:scale-x-100" />
             </button>
           ))}

@@ -9,7 +9,7 @@ import { PaperWall, paperColors, QuoteCard, TypedLabel } from "./Paper";
 import { BodyText, Eyebrow, SectionHeading } from "./SectionIntro";
 import tagDot from "@/public/images/website/about/tag-dot.svg";
 
-/** 07 · Creative versatility: one creative partner for every brand communication need, as a heap of paper tags (Figma 286:219). */
+/** 07 · Creative versatility: one partner for every brand communication need, as a heap of paper tags (Figma 286:219). */
 function CreativeVersatilitySection() {
   const { eyebrow, headline, quote, paragraphs, tagsLabel, tags, closing } = versatilityContent;
 

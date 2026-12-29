@@ -32,7 +32,7 @@ export type Leader = {
 /** The leadership's front page (About us): masthead, ticker, two lead stories and one below the fold. */
 export const foundersContent = {
   eyebrow: "The people behind the paper",
-  headline: { before: "The leaders who make the ", highlight: "front page", after: "." } satisfies Headline,
+  headline: { before: "The People Behind ", highlight: "Our Journey", after: "." } satisfies Headline,
   intro: "Every agency has a story. Ours started in August 2008 with two founders and a promise to do the best work or nothing at all, and it runs every day on the team that keeps that promise.",
   masthead: {
     title: "The CTM Times",
