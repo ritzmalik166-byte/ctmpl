@@ -488,7 +488,8 @@ function HeroMeeting({ alt }: { alt: string }) {
               className="relative flex h-9 cursor-pointer items-center gap-1.5 overflow-hidden rounded-full bg-[#fffaf1]/70 px-3 font-inter text-[13px] font-semibold text-stone shadow-[0_2px_6px_rgb(61_41_20/0.1)] ring-1 ring-[#e6d8c2] transition-[background-color,color,box-shadow,transform] duration-300 outline-none hover:-translate-y-0.5 hover:bg-[#fffaf1] focus-visible:ring-2 focus-visible:ring-brand-red aria-pressed:bg-white aria-pressed:text-ink-warm aria-pressed:ring-[#d9c4a4] sm:px-2.5"
             >
               <Favicon k={p.key} className="scale-125" />
-              {p.label}
+              {/* X's logo is its name: written out too, it reads "X X" */}
+              {p.key === "x" ? <span className="sr-only">{p.label}</span> : p.label}
               <span aria-hidden="true" data-chip-bar className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-brand-red" />
             </button>
           ))}
