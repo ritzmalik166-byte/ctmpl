@@ -150,6 +150,9 @@ const SCREENS_PER_STEP = 0.7;
  * the taped timeline below follow along, and the copy counter runs from the
  * press on.
  *
+ * Upright large tablets (iPad Pro 13): the same, with the file full width under
+ * the steps, so the tall screen is filled.
+ *
  * Phones and tablets: the six stages one under another, each with its ad and
  * its docket, the ad playing as it comes on screen. Reduced motion: the same,
  * still and finished.
@@ -292,7 +295,7 @@ function PrintStory() {
       {/* ---------------- desktop: the held press hall ---------------- */}
       <div data-press-desk className="relative hidden overflow-hidden lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:items-center">
         <PaperWall tint="peach" />
-        <Container className="relative grid grid-cols-[minmax(0,370px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-6 xl:gap-16">
+        <Container className="relative grid grid-cols-[minmax(0,370px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-6 xl:gap-16 portrait:grid-cols-1 portrait:gap-10">
           <div>
             <div data-head-group>
               <Eyebrow data-head="label">{eyebrow}</Eyebrow>
@@ -311,7 +314,7 @@ function PrintStory() {
               ))}
             </ol>
 
-            <div aria-live="polite" className="relative mt-6 h-[124px]">
+            <div aria-live="polite" className="relative mt-6 h-[124px] portrait:h-[76px]">
               {steps.map((step) => (
                 <div key={step.number} data-blurb className="absolute inset-x-0 top-0">
                   <Note color="yellow" rotate={-1} className="px-5 pt-4 pb-5">
@@ -324,7 +327,7 @@ function PrintStory() {
           </div>
 
           {/* the production file on its cutting mat */}
-          <div className="relative mx-auto w-full max-w-[min(820px,calc((100svh_-_170px)*800/560))]">
+          <div className="relative mx-auto w-full max-w-[min(820px,calc((100svh_-_170px)*800/560))] portrait:max-w-[min(100%,calc((100svh_-_720px)*800/560))]">
             <PrintFile uid={`${uid}d`} steps={steps} className="block h-auto w-full drop-shadow-[0_18px_30px_rgb(61_41_20/0.28)]" style={{ aspectRatio: `${FILE_W} / ${FILE_H}` }} />
           </div>
         </Container>

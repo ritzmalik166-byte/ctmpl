@@ -21,7 +21,7 @@ export type Leader = {
   caption: string;
   /** The story, paragraph by paragraph. */
   paragraphs: string[];
-  /** A phrase in the story that gets ringed in red marker. */
+  /** A phrase in the story that gets ringed in red marker: two or three words, as it is kept on one line. */
   circled: string;
   /** The pull quote: a belief taken from the story itself. */
   quote?: string;
@@ -57,7 +57,7 @@ export const foundersContent = {
       paragraphs: [
         "Ritesh Malik founded Ritz Media World in August 2008 with a simple belief: brands deserve ideas built on insight, not assumption.",
         "For 18 years he has shaped the agency’s vision and creative direction, growing it into a full-service creative, digital and media partner. He also founded Creative Thinks Media.",
-        "He believes brands win through clear, authentic storytelling.",
+        "He believes brands win through clear,\u00a0authentic storytelling.",
       ],
       circled: "18 years",
       quote: "Brands deserve ideas built on insight, not assumption.",
@@ -77,7 +77,7 @@ export const foundersContent = {
         "For 18 years she has looked after the agency’s people, its clients and its day-to-day running, making sure every promise becomes delivered work.",
         "She believes great work is built on trust, care and consistency.",
       ],
-      circled: "every promise becomes delivered work",
+      circled: "delivered work.",
       quote: "Great work is built on trust, care and consistency.",
     },
   ] satisfies Leader[],

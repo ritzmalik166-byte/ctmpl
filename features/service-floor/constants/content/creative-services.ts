@@ -4,7 +4,7 @@ import heroScene from "@/public/images/website/services/creative-agency/designer
 import { headline } from "../paper";
 import type { FaqProps, HeroProps, IntroProps, OfferProps, ReasonsProps } from "../../types";
 
-/** Floor 07 · Creative agency (Figma "Service · Creative agency · Desktop", 314:2206). */
+/** Floor 07 · Creative services (Figma "Service · Creative agency · Desktop", 314:2206). */
 
 export const creativeAgencyMetadata: Metadata = pageMetadata({
   path: "/services/creative-services",

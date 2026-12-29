@@ -19,15 +19,15 @@ export const heroContent = {
   ],
   eyebrow: "About Creative Thinks Media",
   headline: {
-    before: "Started in Noida with Print and Radio. 18 On, Still the Same ",
+    before: "18 Years of Creative Thinking. Still Driven by ",
     highlight: "Curiosity",
     after: ".",
   } satisfies Headline,
   intro: [
-    "Born from two friends and a shared passion for advertising, Creative Thinks Media has grown into an integrated creative and media agency.",
-    "Since 16 August 2008, we've been blending creativity, strategy and media to build stronger brands.",
+    "Born from two friends and a shared passion for advertising, Creative Thinks Media has evolved into an integrated creative and media agency.",
+    "Since 16 August 2008, we've combined creativity, strategy and media to help brands communicate, connect and grow.",
   ],
-  belief: "We believe good ideas deserve more than attention. They deserve the right strategy, execution and reach.",
+  belief: "We believe great ideas deserve more than attention. They deserve the right strategy, execution and reach.",
   actions: [
     { label: "Explore Our Services", href: "/services", variant: "gradient", width: 228 },
     { label: "Let’s Discuss Your Brand", href: "#market-penetration", variant: "paper", width: 258 },
@@ -264,7 +264,7 @@ export const testimonialsContent = {
   testimonials: [
     {
       quote:
-        "They not only make sure that they deliver on their promises, but also educate you on what exactly is needed to be done for your brand, thereby preventing you from under or over spending your precious money.",
+        "Creative Thinks Media truly understands what a brand needs to grow. Their team not only delivers on its promises but also provides the right guidance and explains which marketing strategies are best for your business. They help you make informed decisions, avoid unnecessary expenses, and get the most value from your marketing budget. Their honest approach, knowledge, and commitment make them a reliable partner for any business.",
       name: "Bullmen Realty",
       role: "Managing Director",
       height: 285,
@@ -274,7 +274,7 @@ export const testimonialsContent = {
     },
     {
       quote:
-        "To me, advertising my brand was merely a means to ensure my elongated presence in the market. Thanks to Creative Thinks Media, my advertisements not only ensured my brand’s sustenance but have also got me a great number of quality leads.",
+        "I initially thought advertising was simply a way to keep my brand visible in the market. But working with Creative Thinks Media completely changed my perspective. Their team understood my business goals and created marketing campaigns that delivered real results. Not only did they help strengthen my brand presence, but they also generated quality leads that brought valuable opportunities to my business. I’m truly happy with their dedication, creativity, and marketing expertise.",
       name: "Madhusudan Ghee",
       role: "Managing Director",
       height: 309,
@@ -284,7 +284,7 @@ export const testimonialsContent = {
     },
     {
       quote:
-        "If there is one thing serving as a full service digital agency for more than a decade taught us, it has to be the value of relationships. Our relationship with our clients is both a priority and a point of pride to us.",
+        "What I appreciate most about Creative Thinks Media is the importance they place on building genuine client relationships. Their team is professional, supportive, and always ready to understand our business needs. They don’t just focus on delivering services; they take the time to understand our goals and work alongside us to achieve them. Their commitment, transparency, and personal attention make them a digital marketing partner we can truly trust.",
       name: "Jaypee Group",
       role: "Marketing Head",
       height: 285,
@@ -294,7 +294,7 @@ export const testimonialsContent = {
     },
     {
       quote:
-        "The team at Creative Thinks Media literally cannot do any more justice to the name of their company. I have been nothing other than astound with their out of the box ideas and superb creative thinking.",
+        "The team at Creative Thinks Media truly lives up to its name! I am genuinely impressed by their creativity, fresh ideas, and out-of-the-box approach to every project. They always come up with innovative solutions that help my brand stand out from the competition. Their dedication, creative thinking, and passion for delivering quality work make them a fantastic team to work with. I highly recommend Creative Thinks Media to anyone looking for something unique and impactful.",
       name: "Mahagun, India",
       role: "Marketing Head",
       height: 285,
@@ -304,7 +304,7 @@ export const testimonialsContent = {
     },
     {
       quote:
-        "I must admit that CTM and its team of professionals are always on my favourite list. They have always delivered the best services to me even if they had to put in extra efforts, and their team has always been available for extensive support.",
+        "Creative Thinks Media has always been one of my preferred digital marketing partners. Their team is highly professional, dedicated, and always willing to go the extra mile to deliver the best results. What I appreciate most is their prompt support and willingness to help whenever needed. They never hesitate to put in extra effort to ensure everything is handled smoothly. It’s been a wonderful experience working with a team that truly values its clients and their satisfaction. Highly recommended!",
       name: "Escorts Tractor",
       role: "Chief Communication Officer",
       height: 309,

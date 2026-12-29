@@ -93,7 +93,7 @@ const INITIAL_ACTIVE_STAT = 0;
  * the *initial* state and never changes; afterwards GSAP alone draws and
  * wipes it (a style that followed `active` would make React fight the animation).
  */
-function MarkerCircle({ index }: { index: number }) {
+function MarkerCircle({ index, compact }: { index: number; /** Phones: narrower, so it stays in its column. */ compact: boolean }) {
   const shown = index === INITIAL_ACTIVE_STAT;
   return (
     <svg
@@ -101,7 +101,8 @@ function MarkerCircle({ index }: { index: number }) {
       aria-hidden="true"
       viewBox="0 0 350 145"
       fill="none"
-      className="pointer-events-none absolute top-[-0.3125em] left-[-0.969em] h-[2.266em] w-[5.469em] overflow-visible"
+      preserveAspectRatio={compact ? "none" : undefined}
+      className={cn("pointer-events-none absolute overflow-visible", compact ? "top-[-0.4em] left-[-0.55em] h-[2.6em] w-[3.25em]" : "top-[-0.3125em] left-[-0.969em] h-[2.266em] w-[5.469em]")}
     >
       <path
         d={MARKER_CIRCLE_PATH}
@@ -122,6 +123,8 @@ type StatProps = {
   index: number;
   active: boolean;
   onActivate: (index: number) => void;
+  /** Phones: a tighter circle and a slightly larger caption. */
+  compact?: boolean;
   className?: string;
   style?: CSSProperties;
 };
@@ -131,7 +134,7 @@ type StatProps = {
  * Hover, focus or tap it and a marker circle is drawn round it.
  * Pass `relative` or `absolute` in className to place it.
  */
-function Stat({ stat, index, active, onActivate, className, style }: StatProps) {
+function Stat({ stat, index, active, onActivate, compact = false, className, style }: StatProps) {
   return (
     <button
       type="button"
@@ -147,10 +150,10 @@ function Stat({ stat, index, active, onActivate, className, style }: StatProps) 
       )}
       style={style}
     >
-      <MarkerCircle index={index} />
+      <MarkerCircle index={index} compact={compact} />
       <span data-reveal="stat" className="relative top-[0.12em] block font-instrument text-[0.64em] leading-[1.05] tracking-[-0.02em]">{stat.value}</span>
       {/* caption: in the paragraph font, 66px below the stat's top (4.12 of its own em); a line break in it starts a second line */}
-      <span data-reveal="caption" className="absolute top-[4.12em] left-0 font-inter text-[0.25em] leading-[1.3] font-medium whitespace-pre-line text-marker-black">{stat.caption}</span>
+      <span data-reveal="caption" className={cn("absolute left-0 font-inter leading-[1.3] font-medium whitespace-pre-line text-marker-black", compact ? "top-[3.68em] text-[0.28em]" : "top-[4.12em] text-[0.25em]")}>{stat.caption}</span>
     </button>
   );
 }
@@ -170,9 +173,6 @@ function BoardStory({ active, className, style }: { active: number; className?: 
   );
 }
 
-/** Zig-zag placement on phones, echoing the two columns of the desktop board. */
-const listStatAlign = ["self-start ml-4", "self-end mr-6", "self-start ml-4", "self-end mr-2"];
-
 /** Which stat is active on a board: shared by its stats (marker circle) and magnets (light). */
 function useActiveStat(): ActiveStat {
   const [active, setActive] = useState(INITIAL_ACTIVE_STAT);
@@ -182,7 +182,7 @@ function useActiveStat(): ActiveStat {
 /**
  * The four stats, the active one circled in marker (2008 to begin with, as in Figma).
  *  - "board": positioned on the whiteboard artwork (tablet & desktop)
- *  - "list":  a zig-zag column inside the phone board
+ *  - "list":  two even columns inside the phone board, as on the desktop board
  */
 function BoardStats({ layout, active, onActivate }: ActiveStat & { layout: "board" | "list" }) {
   const ref = useMarkerCircles(active);
@@ -190,7 +190,7 @@ function BoardStats({ layout, active, onActivate }: ActiveStat & { layout: "boar
 
   return (
     // on the board this layer covers the whole scene: let pointers through to the magnets
-    <div ref={ref} className={onBoard ? "pointer-events-none absolute inset-0" : "mt-6 flex flex-col gap-9"}>
+    <div ref={ref} className={onBoard ? "pointer-events-none absolute inset-0" : "mt-6 grid grid-cols-2 gap-y-10 pl-5 text-[clamp(36px,11.2vw,44px)]"}>
       {boardStats.map((stat, i) => (
         <Stat
           key={stat.value}
@@ -198,7 +198,8 @@ function BoardStats({ layout, active, onActivate }: ActiveStat & { layout: "boar
           index={i}
           active={active === i}
           onActivate={onActivate}
-          className={onBoard ? "pointer-events-auto absolute text-[4.444cqw]" : cn("relative text-[44px]", listStatAlign[i])}
+          compact={!onBoard}
+          className={onBoard ? "pointer-events-auto absolute text-[4.444cqw]" : "relative text-[1em]"}
           style={onBoard ? stat.position : undefined}
         />
       ))}

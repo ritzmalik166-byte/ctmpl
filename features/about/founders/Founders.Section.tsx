@@ -307,37 +307,31 @@ function Desk({ leader }: { leader: Leader }) {
 }
 
 /**
- * The paragraph's text with `phrase` (if it's in there) ringed in red marker. The ring needs its
- * words on one line; on phones a long phrase would leave a gap before it, so there it wraps with
- * the text and only its last two words are ringed.
+ * The paragraph's text with `phrase` (if it's in there) ringed in red marker. The ring's words
+ * stay on one line, with a little room either side so it clears the words next to it.
  */
 function Circled({ text, phrase }: { text: string; phrase: string }): ReactNode {
   const at = text.indexOf(phrase);
   if (at < 0) return text;
-  const words = phrase.split(" ");
-  const ringed = words.length > 3 ? words.slice(-2).join(" ") : phrase;
   return (
     <>
       {text.slice(0, at)}
-      <span className="sm:relative sm:whitespace-nowrap">
-        {phrase.slice(0, phrase.length - ringed.length)}
-        <span className="whitespace-nowrap max-sm:relative">
-          {ringed}
-          <svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute -top-1.5 -left-1.5 h-[calc(100%+12px)] w-[calc(100%+12px)] overflow-visible max-sm:-left-[9px] max-sm:w-[calc(100%+18px)]">
-            <path
-              data-fd-ring=""
-              pathLength={1}
-              d="M14 34 C 12 12, 70 4, 110 6 C 160 8, 196 18, 192 34 C 188 52, 130 58, 86 56 C 40 54, 6 46, 10 30 C 13 20, 30 12, 52 10"
-              fill="none"
-              stroke="#e53926"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-              vectorEffect="non-scaling-stroke"
-              strokeDasharray="1"
-              strokeDashoffset="0"
-            />
-          </svg>
-        </span>
+      <span className="relative mx-1 whitespace-nowrap">
+        {phrase}
+        <svg aria-hidden="true" viewBox="0 0 200 60" preserveAspectRatio="none" className="pointer-events-none absolute -top-1.5 -left-2 h-[calc(100%+12px)] w-[calc(100%+16px)] overflow-visible">
+          <path
+            data-fd-ring=""
+            pathLength={1}
+            d="M14 34 C 12 12, 70 4, 110 6 C 160 8, 196 18, 192 34 C 188 52, 130 58, 86 56 C 40 54, 6 46, 10 30 C 13 20, 30 12, 52 10"
+            fill="none"
+            stroke="#e53926"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+            strokeDasharray="1"
+            strokeDashoffset="0"
+          />
+        </svg>
       </span>
       {text.slice(at + phrase.length)}
     </>

@@ -5,12 +5,18 @@ import AboutReveal from "./About.Reveal";
 import { DESKTOP_FIT } from "../constants/about.layout";
 import { testimonialsContent, type Testimonial } from "../constants/about.constants";
 import { Note, PaperWall, Pin } from "./Paper";
-import { BodyText, Eyebrow, SectionHeading } from "./SectionIntro";
+import { BodyText, Eyebrow, SectionHeading, type Headline } from "./SectionIntro";
 import TestimonialsArjun from "./Testimonials.Arjun";
 
-/** 09 · Testimonials: five clients' words pinned up, and Arjun asking for yours (Figma 286:316). */
-function TestimonialsSection() {
-  const { eyebrow, headline, intro, testimonials } = testimonialsContent;
+/**
+ * 09 · Testimonials: five clients' words pinned up, and Arjun asking for yours (Figma 286:316).
+ * Also the Clients page's Kind words, under its own label and headline.
+ */
+function TestimonialsSection({
+  eyebrow = testimonialsContent.eyebrow,
+  headline = testimonialsContent.headline,
+}: { eyebrow?: string; headline?: Headline }) {
+  const { intro, testimonials } = testimonialsContent;
 
   return (
     <AboutReveal kind="testimonials" id="testimonials" className="relative overflow-hidden bg-paper-wall">

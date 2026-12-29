@@ -11,7 +11,7 @@ export const floors = [
   { slug: "web-designing-and-development", number: 4, name: "Web design & development" },
   { slug: "celebrity-endorsements", number: 5, name: "Celebrity endorsements" },
   { slug: "digital-marketing", number: 6, name: "Digital marketing" },
-  { slug: "creative-services", number: 7, name: "Creative agency" },
+  { slug: "creative-services", number: 7, name: "Creative services" },
   { slug: "influencer-marketing-agency", number: 8, name: "Influencer marketing" },
   { slug: "3d-rendering-services", number: 9, name: "3D rendering" },
   { slug: "ai-services", number: 10, name: "AI services" },
