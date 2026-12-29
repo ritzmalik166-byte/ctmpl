@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo/pageMetadata";
-import type { PaperColor, PinColor } from "@/features/about/components/Paper";
+import type { PaperColor } from "@/features/about/components/Paper";
 
 /** Clients (Figma "Clients · Desktop", 316:747): reception, the visitor register and kind words. */
 
@@ -125,34 +125,10 @@ export const visitorRegister = {
   more: "…and 200+\nmore brands",
 } as const;
 
-/** 04 · Kind words. */
+/** 04 · Kind words: its label and headline; the testimonials are the About page's (testimonialsContent). */
 export const kindWords = {
   eyebrow: "Kind words",
   headline: { before: "What they said ", highlight: "on the way out", after: "." },
-  testimonials: [
-    {
-      quote:
-        "The team at Creative Thinks Media literally cannot do any more justice to the name of their company. I have been nothing other than astound with their out of the box ideas and superb creative thinking.",
-      name: "Mahagun, India",
-      role: "Marketing Head",
-      rotate: 1,
-    },
-    {
-      quote:
-        "I must admit that CTM and its team of professionals are always on my favourite list. They have always delivered the best services to me even if they had to put in extra efforts.",
-      name: "Escorts Tractor",
-      role: "Chief Communication Officer",
-      rotate: -0.8,
-    },
-    {
-      quote:
-        "Thanks to Creative Thinks Media, my advertisements not only ensured my brand’s sustenance but have also got me a great number of quality leads.",
-      name: "Madhusudan Ghee",
-      role: "Managing Director",
-      rotate: 0.6,
-    },
-  ] satisfies { quote: string; name: string; role: string; rotate: number }[],
-  pin: "navy" satisfies PinColor,
 } as const;
 
 /** CTA · Meeting room. */

@@ -472,21 +472,23 @@ function RadioStory() {
             {lead}
           </BodyText>
 
-          <ol className="mt-14 grid gap-16 md:grid-cols-2 md:gap-x-10">
+          <ol className="mt-14 grid grid-cols-1 gap-16 md:grid-cols-2 md:gap-x-10">
             {steps.map((step, i) => (
               <li key={step.number} data-stack-step className={TABLET_LONE_CARD}>
                 {/* a strip of paper tuning scale with this station marked */}
                 <div
                   data-stack-freq
                   aria-hidden="true"
-                  className="relative mb-4 h-8 overflow-hidden rounded-[4px] bg-index-card drop-shadow-tag"
+                  className="mb-4 flex h-8 items-center gap-2 rounded-[4px] bg-index-card pr-2.5 pl-3 drop-shadow-tag"
                 >
-                  <div className="absolute inset-x-3 top-1.5 h-3 bg-[repeating-linear-gradient(90deg,rgb(42_35_29/0.35)_0_1px,transparent_1px_8px)]" />
-                  <span
-                    className="absolute top-0 bottom-0 w-[3px] bg-brand-red"
-                    style={{ left: `${stationAt(i)}%` }}
-                  />
-                  <span className="absolute right-2.5 bottom-1 font-inter text-[11px] font-bold text-ink-warm">
+                  <div className="relative h-full flex-1">
+                    <div className="absolute inset-x-0 top-1.5 h-3 bg-[repeating-linear-gradient(90deg,rgb(42_35_29/0.35)_0_1px,transparent_1px_8px)]" />
+                    <span
+                      className="absolute top-0 bottom-0 w-[3px] bg-brand-red"
+                      style={{ left: `${stationAt(i)}%` }}
+                    />
+                  </div>
+                  <span className="w-[58px] shrink-0 text-right font-inter text-[11px] font-bold whitespace-nowrap text-ink-warm tabular-nums">
                     {step.freq} FM
                   </span>
                 </div>
@@ -556,10 +558,10 @@ function Print({
         </div>
       </div>
       <figcaption className="flex items-center gap-3 py-[3.2%]">
-        <span className="rounded-full bg-brand-red px-2.5 py-1 font-inter text-[11px] font-bold tracking-[0.8px] text-white">
+        <span className="w-[78px] shrink-0 rounded-full bg-brand-red py-1 text-center font-inter text-[11px] font-bold tracking-[0.8px] whitespace-nowrap text-white tabular-nums">
           {step.freq} FM
         </span>
-        <span className="truncate text-[17px] leading-tight font-bold text-ink-warm">
+        <span className="min-w-0 text-[15px] leading-tight text-balance sm:text-[17px] font-bold text-ink-warm">
           {step.title}
         </span>
         <span className="ml-auto shrink-0 font-inter text-[11px] font-bold tracking-[1px] text-stone uppercase">

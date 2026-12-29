@@ -172,7 +172,7 @@ export const directoryContent = {
     },
     {
       number: "07",
-      title: "Creative agency",
+      title: "Creative services",
       text: "Brand identity, campaign concepts, design, social creatives and storytelling that bring your brand to life.",
       header: "bg-[#8d957b]",
       rotate: 0.5,
@@ -311,7 +311,7 @@ export const servicesFaq = {
     {
       question: "What services does Creative Thinks Media offer?",
       answer:
-        "Ten floors under one roof: newspaper advertising, radio, content marketing, web design and development, celebrity endorsements, digital marketing, creative agency work, influencer marketing, 3D rendering and AI services.",
+        "Ten floors under one roof: newspaper advertising, radio, content marketing, web design and development, celebrity endorsements, digital marketing, creative services, influencer marketing, 3D rendering and AI services.",
     },
     {
       question: "Can you run a campaign across print, radio and digital together?",
