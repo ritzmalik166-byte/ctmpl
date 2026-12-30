@@ -169,6 +169,7 @@ export function CareerApplications() {
   return (
     <div className="space-y-8">
       <PageHeader
+        icon="briefcase"
         eyebrow="Hiring"
         title="Career applications"
         description="Everyone who dropped a CV on the careers page. Open the CV, move them along, keep a note for the team."

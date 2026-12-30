@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { fontVariables } from "@/config/fonts";
 import { preferencesScript } from "@/features/dashboard/lib/preferences";
 import "../(website)/globals.css";
@@ -9,6 +9,9 @@ export const metadata: Metadata = {
     robots: { index: false, follow: false },
 };
 
+// edge to edge on phones: the tab bar pads itself for the home indicator
+export const viewport: Viewport = { viewportFit: "cover" };
+
 // (admin) is its own root layout, like (website) and (auth).
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
     return (
@@ -17,7 +20,7 @@ export default function AdminRootLayout({ children }: { children: React.ReactNod
             <head>
                 <script dangerouslySetInnerHTML={{ __html: preferencesScript }} />
             </head>
-            <body className="min-h-full bg-[#f7f7f8] font-inter dark:bg-[#0b0b0d]">{children}</body>
+            <body className="min-h-full bg-[#faf9f7] font-inter dark:bg-[#0b0b0d]">{children}</body>
         </html>
     );
 }

@@ -6,13 +6,15 @@
  * step used by the contact and careers forms.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { VISIT_HEADER } from "@/lib/visits/shared";
+import { visitTag } from "@/lib/visits/tracker";
 import type { VerifyPurpose } from "./rules";
 
 export type FormResult<T = object> = ({ ok: true; message: string } & T) | { ok: false; status: number; code?: string; message: string; errors: Record<string, string>; retryAfter?: number };
 
 async function send<T>(url: string, init: RequestInit): Promise<FormResult<T>> {
   try {
-    const res = await fetch(url, { cache: "no-store", ...init });
+    const res = await fetch(url, { cache: "no-store", ...init, headers: { ...init.headers, [VISIT_HEADER]: visitTag() } });
     const body = await res.json().catch(() => ({}));
     if (res.ok && body.success !== false) return { ok: true, message: body.message ?? "", ...(body as T) };
     return {

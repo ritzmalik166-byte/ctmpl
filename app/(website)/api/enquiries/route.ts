@@ -23,6 +23,7 @@ import { CONTACT_FORMS, CONTACT_FORM_LABELS, LIMITS, SERVICE_OPTIONS, cleanConta
 import { syncEnquiryToCrm } from "@/lib/enquiry/crmSync";
 import { consumeVerification } from "@/lib/enquiry/verification";
 import { sendEnquiryNotification } from "@/lib/services/mailer";
+import { recordForm } from "@/lib/visits/ingest";
 
 const MAX_BODY_BYTES = 16 * 1024;
 
@@ -69,6 +70,7 @@ export async function POST(req: NextRequest) {
             const already = await Enquiry.exists({ form: "newsletter", email });
             if (already) return ok({ message: "You're already on the list. The next note lands in your inbox." }, 200);
             await Enquiry.create({ form, email, page, ipHash: sender, userAgent });
+            after(() => recordForm(req, { label: CONTACT_FORM_LABELS.newsletter, page }));
             after(() => sendEnquiryNotification(`New newsletter sign-up: ${email}`, [["Email", email], ["Page", page]], "/admin-dashboard/enquiries"));
             return ok({ message: "You're on the list." }, 201);
         }
@@ -101,6 +103,7 @@ export async function POST(req: NextRequest) {
         const id = enquiry._id.toString();
 
         const service = SERVICE_OPTIONS.find((o) => o.value === data.service)?.label ?? "";
+        after(() => recordForm(req, { label: CONTACT_FORM_LABELS[form], page, enquiryId: id }));
         after(async () => {
             await syncEnquiryToCrm(id).catch((error) => console.error("[enquiries] CRM sync failed:", error));
             await sendEnquiryNotification(

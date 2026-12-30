@@ -4,11 +4,11 @@
  */
 
 :root {
-  --d-bg: #f7f7f8;
+  --d-bg: #faf9f7;
   --d-paper: #ffffff;
   --d-paper-2: #fafafa;
-  --d-line: #e9e9ec;
-  --d-line-strong: #d6d6db;
+  --d-line: #ebe9e5;
+  --d-line-strong: #d8d5cf;
   --d-rule: #f0f0f2;
   --d-margin: transparent;
   --d-ink: #111114;
@@ -18,12 +18,19 @@
   --d-accent: #d4592c;
   --d-accent-deep: #b9481f;
   --d-hover: rgba(17, 17, 20, 0.04);
-  --d-chip: #f2f2f4;
-  --d-topbar: rgba(247, 247, 248, 0.82);
+  --d-chip: #f3f2ef;
+  --d-topbar: rgba(255, 255, 255, 0.82);
+  --d-tint: #fdf1eb;
+  --d-hero-a: #fff6ec;
+  --d-hero-b: #fde7da;
   --d-input: #ffffff;
   --d-board: #ffffff;
   --d-board-ink: #111114;
   --d-board-hover: #f2f2f4;
+  /* chart series: calls, WhatsApp, visits */
+  --d-call: #2a78d6;
+  --d-whatsapp: #0f8f5f;
+  --d-visits: #d4592c;
 }
 
 .dark {
@@ -42,10 +49,16 @@
   --d-hover: rgba(255, 255, 255, 0.045);
   --d-chip: #1f1f24;
   --d-topbar: rgba(11, 11, 13, 0.8);
+  --d-tint: #2a1a13;
+  --d-hero-a: #1c1815;
+  --d-hero-b: #2b1d16;
   --d-input: #111114;
   --d-board: #141417;
   --d-board-ink: #f4f4f6;
   --d-board-hover: #1f1f24;
+  --d-call: #3987e5;
+  --d-whatsapp: #199e70;
+  --d-visits: #ec7346;
 }
 
 /* page background: flat neutral with a faint accent glow at the top */

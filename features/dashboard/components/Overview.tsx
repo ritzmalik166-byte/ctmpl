@@ -4,8 +4,16 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { announceUsersChanged, USERS_CHANGED_EVENT } from "../lib/preferences";
 import { fetchUsers, setUserActive, type DashboardUser, type UsersResponse } from "../lib/usersApi";
+import type { SummaryResponse } from "@/lib/visits/types";
+import { dashboardNav, DASHBOARD_HOME } from "../constants/navigation";
+import { quoteFor } from "../constants/quotes";
+import { addDays, duration, todayInIndia, useReport } from "../lib/analytics";
+import { Columns } from "./analytics/Columns";
+import { Stat } from "./analytics/SummaryTab";
+import { LoadError, RankCard } from "./analytics/bits";
 import { useDashboardUser } from "./DashboardContext";
-import { Avatar, Badge, Button, Card, Icon, Notice, Spinner, StatCard, buttonClasses } from "./ui";
+import { PaperDesk } from "./PaperDesk";
+import { Avatar, Badge, Button, Card, Icon, IconTile, Notice, Spinner, buttonClasses } from "./ui";
 
 function greeting(hour: number) {
   if (hour < 12) return "Good morning";
@@ -25,6 +33,7 @@ function AccessDonut({ counts }: { counts: UsersResponse["counts"] | undefined }
   const pct = total ? Math.round((active / total) * 100) : 0;
 
   const legend = [
+    { label: "All accounts", value: counts?.all, color: "bg-(color:--d-ink-3)" },
     { label: "Active", value: counts?.active, color: "bg-[#17b26a]" },
     { label: "Pending", value: counts?.pending, color: "bg-[#f04438]" },
     { label: "Admins", value: counts?.admins, color: "bg-[#2e90fa]" },
@@ -65,19 +74,60 @@ function AccessDonut({ counts }: { counts: UsersResponse["counts"] | undefined }
   );
 }
 
-const quickLinks = [
-  { href: "/admin-dashboard/blogs/new", label: "Write a blog", text: "Draft and publish a new story", icon: "pen" as const, adminOnly: false },
-  { href: "/admin-dashboard/blogs", label: "Manage blogs", text: "Edit, hide or feature posts", icon: "fileText" as const, adminOnly: false },
-  { href: "/admin-dashboard/enquiries", label: "Contact enquiries", text: "Leads from the website forms", icon: "inbox" as const, adminOnly: true },
-  { href: "/admin-dashboard/applications", label: "Career applications", text: "CVs sent through Careers", icon: "briefcase" as const, adminOnly: true },
-];
+/** The last 7 days of the website: the four numbers that matter, the clicks chart and the sources. */
+function WebsiteWeek({ today }: { today: string }) {
+  const { data, error, loading, reload } = useReport<SummaryResponse>(today ? `/api/admin/analytics?from=${addDays(today, -6)}&to=${today}` : null);
+  return (
+    <section>
+      <div className="mb-3 flex items-end justify-between gap-3">
+        <h2 className="text-[17px] font-semibold tracking-[-0.01em] text-(--d-ink)">
+          Your website <span className="font-normal text-(--d-ink-3)">in the last 7 days</span>
+        </h2>
+        <Link href={`${DASHBOARD_HOME}/analytics`} className="flex items-center gap-1 text-[13.5px] font-semibold whitespace-nowrap text-(--d-accent)">
+          Full analytics <Icon name="arrowRight" className="size-3.5" />
+        </Link>
+      </div>
+      {error && !loading ? (
+        <Card>
+          <LoadError message={error.message} onRetry={reload} />
+        </Card>
+      ) : !data ? (
+        <Card className="flex h-[420px] items-center justify-center text-(--d-ink-3)">
+          <Spinner />
+        </Card>
+      ) : (
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+            <Stat big label="Call clicks" value={String(data.totals.calls)} now={data.totals.calls} before={data.previous.calls} icon="phone" tone="blue" spark={data.trend.map((p) => p.calls)} />
+            <Stat big label="WhatsApp clicks" value={String(data.totals.whatsapps)} now={data.totals.whatsapps} before={data.previous.whatsapps} icon="message" tone="green" spark={data.trend.map((p) => p.whatsapps)} />
+            <Stat big label="Visits" value={data.totals.visits.toLocaleString("en-IN")} now={data.totals.visits} before={data.previous.visits} icon="globe" tone="accent" spark={data.trend.map((p) => p.visits)} />
+            <Stat big label="Average time" value={duration(data.totals.avgVisitMs)} now={data.totals.avgVisitMs} before={data.previous.avgVisitMs} icon="clock" tone="gold" />
+          </div>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+            <Columns
+              title="Call and WhatsApp clicks"
+              note="Per day"
+              points={data.trend}
+              series={[
+                { key: "calls", label: "Calls", color: "var(--d-call)" },
+                { key: "whatsapps", label: "WhatsApp", color: "var(--d-whatsapp)" },
+              ]}
+            />
+            <RankCard title="Where visits come from" empty="No visits yet this week." rows={data.sources.slice(0, 5).map((x) => ({ key: x.name, name: x.name, value: x.count }))} />
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
 
-/** Overview: greeting, the account KPIs and the approval queue. */
+/** Overview: the paper desk with the greeting and the quote of the day, quick navigation, the website's week and the approval queue. */
 export function Overview() {
   const user = useDashboardUser();
   const isAdmin = user.role === "admin";
   const [hello, setHello] = useState("Welcome back");
   const [today, setToday] = useState("");
+  const [day, setDay] = useState("");
   const [data, setData] = useState<{ counts: UsersResponse["counts"]; pending: DashboardUser[] } | null>(null);
   const [approving, setApproving] = useState<string | null>(null);
 
@@ -92,6 +142,7 @@ export function Overview() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- local time is only known in the browser
     setHello(greeting(now.getHours()));
     setToday(longDate.format(now));
+    setDay(todayInIndia());
     if (!isAdmin) return;
     load();
     window.addEventListener(USERS_CHANGED_EVENT, load);
@@ -106,77 +157,66 @@ export function Overview() {
   };
 
   const counts = data?.counts;
-  const links = quickLinks.filter((l) => !l.adminOnly || isAdmin);
+  const links = dashboardNav.filter((l) => l.href !== DASHBOARD_HOME && (!l.adminOnly || isAdmin));
 
   return (
     <div className="space-y-6 animate-[rise-in_0.4s_ease-out] lg:space-y-8">
       {/* welcome */}
-      <section className="relative overflow-hidden rounded-2xl bg-[#0f0f12] px-6 py-7 text-white shadow-[0_12px_32px_-12px_rgba(16,24,40,0.35)] ring-1 ring-black/5 sm:px-8 sm:py-9 dark:ring-white/[0.07]">
-        <span aria-hidden="true" className="absolute -top-32 -right-20 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(236,115,70,0.35),transparent_65%)]" />
-        <span aria-hidden="true" className="absolute -bottom-40 left-1/3 size-[360px] rounded-full bg-[radial-gradient(circle,rgba(46,144,250,0.14),transparent_65%)]" />
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-size-[36px_36px] [mask-image:linear-gradient(90deg,transparent,black_60%)]"
-        />
-        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-[560px]">
-            <p className="flex items-center gap-2 text-[13px] font-medium text-[#a5a5b0]">
-              <Icon name="sparkles" className="size-4 text-[#ec7346]" />
-              {today || "Today"}
-            </p>
-            <h1 className="mt-3 text-[28px] leading-[1.15] font-semibold tracking-[-0.025em] sm:text-[34px]">
+      <section className="relative overflow-hidden rounded-3xl border border-(--d-line) bg-linear-to-br from-(--d-hero-a) to-(--d-hero-b) px-5 pt-6 pb-6 shadow-[0_16px_40px_-24px_rgba(90,60,30,0.35)] sm:px-8 sm:pt-8">
+        <div className="relative grid items-center gap-x-6 gap-y-4 md:grid-cols-[minmax(0,1fr)_minmax(260px,400px)]">
+          <div className="min-w-0">
+            <p className="text-[13px] font-medium text-(--d-ink-2)">{today || "Today"}</p>
+            <h1 className="mt-1.5 text-[27px] leading-[1.15] font-semibold tracking-[-0.025em] text-(--d-ink) sm:text-[34px]">
               {hello}, {user.name.split(" ")[0]}
             </h1>
-            <p className="mt-2 text-[15px] leading-relaxed text-[#b4b4be]">
-              {isAdmin
-                ? counts?.pending
-                  ? `${counts.pending} new ${counts.pending === 1 ? "sign-up is" : "sign-ups are"} waiting for your approval.`
-                  : "You're all caught up. No sign-ups are waiting for approval."
-                : "Here's your workspace. Jump back into the blog from the shortcuts below."}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              {isAdmin && (
-                <Link href="/admin-dashboard/users" className={buttonClasses("primary", "md")}>
-                  {counts?.pending ? "Review requests" : "Manage users"}
-                  <Icon name="arrowRight" className="size-4" />
-                </Link>
-              )}
-              <Link
-                href="/admin-dashboard/blogs/new"
-                className="inline-flex h-9.5 items-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] px-4 text-[14px] font-semibold text-white transition hover:bg-white/[0.12]"
-              >
+            {/* the day's note, on a slip of paper */}
+            <figure className="relative mt-5 max-w-[460px] -rotate-[0.6deg] rounded-md bg-white px-5 py-4 shadow-[0_8px_18px_-8px_rgba(90,60,30,0.35)] dark:bg-[#212126]">
+              <span aria-hidden="true" className="absolute -top-2.5 left-7 h-5 w-16 -rotate-3 bg-[#ffd98a]/80 dark:bg-[#8a6a2a]/80" />
+              <figcaption className="text-[12.5px] font-medium text-(--d-accent)">Today&apos;s thought</figcaption>
+              <blockquote className="mt-1 min-h-12 text-[16px] leading-6 font-medium text-(--d-ink) sm:text-[17px]">{day && quoteFor(day)}</blockquote>
+            </figure>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <Link href="/admin-dashboard/blogs/new" className={buttonClasses("primary", "md")}>
                 <Icon name="plus" className="size-4" />
                 New blog
               </Link>
+              {isAdmin && (
+                <Link href="/admin-dashboard/users" className={buttonClasses("secondary", "md")}>
+                  {counts?.pending ? `Review ${counts.pending} ${counts.pending === 1 ? "sign-up" : "sign-ups"}` : "Manage users"}
+                </Link>
+              )}
             </div>
           </div>
-
-          {isAdmin && data && data.pending.length > 0 && (
-            <div className="w-fit rounded-xl border border-white/10 bg-white/[0.05] p-4 backdrop-blur">
-              <p className="text-[12.5px] font-medium text-[#a5a5b0]">Waiting for approval</p>
-              <div className="mt-3 flex -space-x-2">
-                {data.pending.slice(0, 4).map((u) => (
-                  <Avatar key={u.id} name={u.name} className="ring-2 ring-[#0f0f12]" />
-                ))}
-                {data.counts.pending > 4 && (
-                  <span className="flex size-10 items-center justify-center rounded-full bg-[#ec7346] text-[13px] font-semibold text-white ring-2 ring-[#0f0f12]">+{data.counts.pending - 4}</span>
-                )}
-              </div>
-            </div>
-          )}
+          {/* one copy only: its SVG filters are found by id */}
+          <PaperDesk className="w-full max-w-[270px] justify-self-center max-md:-mb-3 md:max-w-none" />
         </div>
       </section>
 
+      {/* quick navigation: app icons on phones, cards on larger screens */}
+      <nav aria-label="Quick navigation" className={`grid grid-cols-3 gap-x-2 gap-y-5 sm:gap-4 ${isAdmin ? "md:grid-cols-5" : "sm:max-w-[240px]"}`}>
+        {links.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className="group flex flex-col items-center gap-2 text-center transition sm:items-start sm:rounded-2xl sm:border sm:border-(--d-line) sm:bg-(color:--d-paper) sm:p-4 sm:text-left sm:shadow-[0_1px_2px_rgba(90,60,30,0.05)] sm:hover:-translate-y-0.5 sm:hover:shadow-[0_12px_24px_-12px_rgba(90,60,30,0.28)]"
+          >
+            <IconTile name={l.icon} tone={l.tone} size="lg" className="sm:size-11 sm:rounded-xl" />
+            <span className="min-w-0">
+              <span className="block text-[12.5px] leading-tight font-medium text-(--d-ink) sm:text-[14px] sm:font-semibold">
+                <span className="sm:hidden">{l.short}</span>
+                <span className="max-sm:hidden">{l.label}</span>
+              </span>
+              <span className="mt-0.5 text-[12.5px] leading-snug text-(--d-ink-3) max-sm:hidden">{l.text}</span>
+            </span>
+          </Link>
+        ))}
+      </nav>
+
       {isAdmin && (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-            <StatCard label="Total accounts" value={counts?.all} icon="users" tone="yellow" hint="All sign-ups" total={counts?.all} />
-            <StatCard label="Active" value={counts?.active} total={counts?.all} icon="userCheck" tone="green" />
-            <StatCard label="Pending approval" value={counts?.pending} total={counts?.all} icon="clock" tone="pink" />
-            <StatCard label="Admins" value={counts?.admins} total={counts?.all} icon="shield" tone="blue" />
-          </div>
+          <WebsiteWeek today={day} />
 
-          <div className="grid gap-4 sm:gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[380px_minmax(0,1fr)]">
             <AccessDonut counts={counts} />
 
             <Card className="overflow-hidden">
@@ -220,28 +260,6 @@ export function Overview() {
           </div>
         </>
       )}
-
-      <section>
-        <h2 className="mb-3 text-[15px] font-semibold text-(--d-ink)">Shortcuts</h2>
-        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className="group flex items-center gap-3.5 rounded-xl border border-(--d-line) bg-(color:--d-paper) p-4 shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition hover:border-(--d-line-strong) hover:shadow-[0_4px_12px_-2px_rgba(16,24,40,0.08)]"
-            >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-(--d-line) bg-(color:--d-paper-2) text-(--d-ink-2) transition-colors group-hover:text-(--d-accent)">
-                <Icon name={l.icon} className="size-[18px]" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[14px] font-semibold text-(--d-ink)">{l.label}</span>
-                <span className="block text-[12.5px] leading-snug text-(--d-ink-3)">{l.text}</span>
-              </span>
-              <Icon name="arrowRight" className="size-4 text-(--d-ink-3) transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }
