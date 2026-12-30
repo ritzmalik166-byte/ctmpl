@@ -40,7 +40,7 @@ export const creativeAgencyHero: HeroProps = {
 };
 
 export const creativeAgencyIntro: IntroProps = {
-  eyebrow: "Creative agency services in Noida, Delhi",
+  eyebrow: "Creative services in Noida, Delhi",
   headline: headline("[Best or nothing]. That is the line we work by."),
   paragraphs: [
     "Creative Thinks Media offers five core creative services from Noida and Delhi: brand identity and logo design, graphic design and print creative, packaging design, campaign concept and creative direction, and copywriting.",
