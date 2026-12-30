@@ -277,6 +277,7 @@ export function BlogManagement() {
   return (
     <div className="space-y-8">
       <PageHeader
+        icon="pen"
         eyebrow="Content"
         title="Blogs"
         description="Write, publish and look after every story on the website, all from one desk."

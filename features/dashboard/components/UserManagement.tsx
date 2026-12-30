@@ -166,6 +166,7 @@ export function UserManagement() {
   return (
     <div className="space-y-8">
       <PageHeader
+        icon="users"
         eyebrow="Team and access"
         title="User management"
         description="Everyone who has signed up, who's in, and who's still waiting for your approval."

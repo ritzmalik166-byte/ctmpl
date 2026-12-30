@@ -185,7 +185,6 @@ function Story({ founder, side }: { founder: Leader; side: "left" | "right" }) {
             key={i}
             data-fd-para=""
             className={cn(
-              "break-inside-avoid-column text-pretty",
               i === 0 && "first-letter:float-left first-letter:mt-1 first-letter:mr-2 first-letter:font-serif-roman first-letter:text-[64px] first-letter:leading-[50px] first-letter:text-brand-red",
             )}
           >
@@ -276,7 +275,6 @@ function Desk({ leader }: { leader: Leader }) {
                 key={i}
                 data-fd-para=""
                 className={cn(
-                  "break-inside-avoid-column text-pretty",
                   i === 0 && "first-letter:float-left first-letter:mt-1 first-letter:mr-2 first-letter:font-serif-roman first-letter:text-[60px] first-letter:leading-[48px] first-letter:text-brand-red",
                 )}
               >

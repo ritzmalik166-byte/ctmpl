@@ -175,6 +175,7 @@ export function ContactEnquiries() {
   return (
     <div className="space-y-8">
       <PageHeader
+        icon="inbox"
         eyebrow="Leads"
         title="Contact enquiries"
         description="Every note left on the website: meeting requests, blog enquiries, letters from the menu and newsletter sign-ups."

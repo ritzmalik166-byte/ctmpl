@@ -23,6 +23,7 @@ import { LIMITS, RESUME_MAX_BYTES, RESUME_MAX_LABEL, checkResumeMeta, cleanAppli
 import { syncApplicationToCrm } from "@/lib/enquiry/crmSync";
 import { consumeVerification } from "@/lib/enquiry/verification";
 import { sendEnquiryNotification } from "@/lib/services/mailer";
+import { recordForm } from "@/lib/visits/ingest";
 
 /** The CV plus the text fields and multipart overhead. */
 const MAX_BODY_BYTES = RESUME_MAX_BYTES + 64 * 1024;
@@ -111,6 +112,7 @@ export async function POST(req: NextRequest) {
         }
 
         const id = application._id.toString();
+        after(() => recordForm(req, { label: "Career application", page: clip(form.get("page"), LIMITS.page.max), applicationId: id }));
         after(async () => {
             await syncApplicationToCrm(id).catch((error) => console.error("[careers] CRM sync failed:", error));
             await sendEnquiryNotification(

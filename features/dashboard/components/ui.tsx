@@ -69,6 +69,8 @@ const iconPaths = {
   briefcase: "M4 8h16v11H4zM9 8V5h6v3M4 13h16",
   mail: "M4 6h16v12H4zM4 7l8 6 8-6",
   phone: "M6.5 4h3l1.5 4-2 1.5a11 11 0 0 0 5.5 5.5L16 13l4 1.5v3A2 2 0 0 1 18 19.5 15.5 15.5 0 0 1 4.5 6 2 2 0 0 1 6.5 4Z",
+  message: "M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5Z",
+  cursor: "M5 4l6 15 2.2-6.3L19.5 10.5 5 4Z",
   download: "M12 4v12M7 11l5 5 5-5M4 20h16",
   note: "M5 4h14v11l-5 5H5zM14 20v-5h5",
 } as const;
@@ -77,12 +79,41 @@ export type IconName = keyof typeof iconPaths;
 
 export function Icon({ name, className }: { name: IconName; className?: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className={cn("size-5 shrink-0", className)}>
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" className={cn("size-5 shrink-0", className)}>
+      {filledIcons.includes(name) && <path d={iconPaths[name]} fill="currentColor" fillOpacity={0.16} stroke="none" />}
       <path d={iconPaths[name]} />
     </svg>
   );
 }
 
+
+/** Closed shapes that take a soft fill behind the line (two-tone). */
+const filledIcons: readonly IconName[] = ["grid", "users", "userCheck", "clock", "shield", "pen", "bell", "star", "image", "folder", "globe", "fileText", "briefcase", "inbox", "mail", "phone", "message", "cursor", "note", "sparkles", "sun", "moon"];
+
+const tileTones = {
+  accent: "from-[#fff1e9] to-[#fddccb] text-[#c24a1f] ring-[#d4592c]/15 dark:from-[#ec7346]/20 dark:to-[#ec7346]/8 dark:text-[#f59a75] dark:ring-[#ec7346]/20",
+  blue: "from-[#eef6ff] to-[#d3e6fb] text-[#1f66bd] ring-[#2a78d6]/15 dark:from-[#3987e5]/22 dark:to-[#3987e5]/8 dark:text-[#8fc0f7] dark:ring-[#3987e5]/20",
+  green: "from-[#ebfaf3] to-[#cdeedd] text-[#0b7a50] ring-[#0f8f5f]/15 dark:from-[#199e70]/24 dark:to-[#199e70]/8 dark:text-[#6fd3ab] dark:ring-[#199e70]/20",
+  gold: "from-[#fff9e8] to-[#fbe7b2] text-[#a16407] ring-[#d99a1c]/20 dark:from-[#f0b03c]/20 dark:to-[#f0b03c]/8 dark:text-[#f3c871] dark:ring-[#f0b03c]/20",
+  violet: "from-[#f5f2ff] to-[#e0d8fb] text-[#5b3fc4] ring-[#6a4ce2]/15 dark:from-[#8d78ee]/22 dark:to-[#8d78ee]/8 dark:text-[#b9abf8] dark:ring-[#8d78ee]/20",
+} as const;
+export type TileTone = keyof typeof tileTones;
+
+/** A two-tone icon on a softly shaded tile. */
+export function IconTile({ name, tone = "accent", size = "md", className }: { name: IconName; tone?: TileTone; size?: "sm" | "md" | "lg"; className?: string }) {
+  return (
+    <span
+      className={cn(
+        "flex shrink-0 items-center justify-center bg-linear-to-br shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_1px_2px_rgba(90,60,30,0.08)] ring-1 ring-inset dark:shadow-none",
+        size === "sm" ? "size-9 rounded-[10px]" : size === "lg" ? "size-13 rounded-2xl" : "size-11 rounded-xl",
+        tileTones[tone],
+        className
+      )}
+    >
+      <Icon name={name} className={size === "sm" ? "size-[18px]" : size === "lg" ? "size-6" : "size-[21px]"} />
+    </span>
+  );
+}
 
 /* ---------------- buttons ---------------- */
 
@@ -182,10 +213,21 @@ export function Avatar({ name, size = "md", className }: { name: string; size?: 
 }
 
 /** Page title block: small accent eyebrow, title, one-line description and actions on the right. */
-export function PageHeader({ eyebrow, title, description, actions }: { eyebrow?: string; icon?: IconName; title: string; description?: string; actions?: ReactNode }) {
+export function PageHeader({ eyebrow, icon = "fileText", title, description, actions }: { eyebrow?: string; icon?: IconName; title: string; description?: string; actions?: ReactNode }) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <div className="min-w-0">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      {/* the page's icon on a small stack of paper */}
+      <span aria-hidden="true" className="relative mr-2 hidden h-[84px] w-[70px] shrink-0 sm:block">
+        <span className="absolute inset-0 -rotate-8 rounded-md bg-[#dfe9f3] shadow-[0_4px_10px_-4px_rgba(90,60,30,0.25)] dark:bg-[#26313d]" />
+        <span className="absolute inset-0 rotate-5 rounded-md bg-[#ffe9b0] shadow-[0_4px_10px_-4px_rgba(90,60,30,0.25)] dark:bg-[#3d3420]" />
+        <span className="absolute inset-0 -rotate-1 rounded-md bg-white shadow-[0_6px_14px_-5px_rgba(90,60,30,0.3)] [clip-path:polygon(0_0,calc(100%-16px)_0,100%_16px,100%_100%,0_100%)] dark:bg-[#212126]" />
+        <span className="absolute -top-px -right-px size-4 -rotate-1 rounded-bl-md bg-[#e9e2d6] [clip-path:polygon(0_0,100%_100%,0_100%)] dark:bg-[#3a3a42]" />
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-(--d-accent)">
+          <Icon name={icon} className="size-7" />
+          <span className="h-[3px] w-8 rounded-full bg-(color:--d-line)" />
+        </span>
+      </span>
+      <div className="min-w-0 flex-1">
         {eyebrow && <p className="text-[12.5px] font-semibold tracking-[0.06em] text-(--d-accent) uppercase">{eyebrow}</p>}
         <h1 className="mt-1.5 text-[26px] leading-[1.15] font-semibold tracking-[-0.025em] text-(--d-ink) sm:text-[30px]">{title}</h1>
         {description && <p className="mt-1.5 max-w-[640px] text-[15px] leading-relaxed text-(--d-ink-2)">{description}</p>}
@@ -527,7 +569,7 @@ export function Toast({ toast }: { toast: ToastState }) {
     <div
       key={toast.id}
       role={ok ? "status" : "alert"}
-      className="fixed right-4 bottom-4 z-[60] flex max-w-[min(400px,calc(100vw-32px))] items-start gap-3 rounded-xl border border-white/10 bg-[#18181b] py-3 pr-4 pl-3 font-inter text-[14px] leading-snug text-white shadow-[0_16px_32px_-8px_rgba(16,24,40,0.35)] animate-[toast-in_0.25s_ease-out] max-lg:bottom-24 dark:bg-[#27272a]"
+      className="fixed right-4 bottom-[calc(96px+env(safe-area-inset-bottom))] z-[60] lg:bottom-4 flex max-w-[min(400px,calc(100vw-32px))] items-start gap-3 rounded-xl border border-white/10 bg-[#18181b] py-3 pr-4 pl-3 font-inter text-[14px] leading-snug text-white shadow-[0_16px_32px_-8px_rgba(16,24,40,0.35)] animate-[toast-in_0.25s_ease-out] max-lg:bottom-24 dark:bg-[#27272a]"
     >
       <span className={cn("mt-px flex size-5 shrink-0 items-center justify-center rounded-full", ok ? "bg-[#17b26a]" : "bg-[#f04438]")}>
         <Icon name={ok ? "check" : "alert"} className="size-3" />

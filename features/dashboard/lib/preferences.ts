@@ -8,11 +8,12 @@ import { useSyncExternalStore } from "react";
  * `collapsed:` variant (see globals.css). Saved in localStorage.
  */
 
-export const THEME_KEY = "ctm-dash-theme";
+/** "-2": the light redesign starts everyone on light, whatever was saved before. */
+export const THEME_KEY = "ctm-dash-theme-2";
 export const SIDEBAR_KEY = "ctm-dash-sidebar";
 
 /** Inline <head> script: applies saved preferences before the first paint (no flash). */
-export const preferencesScript = `try{var d=document.documentElement,t=localStorage.getItem("${THEME_KEY}");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dark");if(localStorage.getItem("${SIDEBAR_KEY}")==="collapsed")d.dataset.sidebar="collapsed"}catch(e){}`;
+export const preferencesScript = `try{var d=document.documentElement,t=localStorage.getItem("${THEME_KEY}");if(t==="dark")d.classList.add("dark");if(localStorage.getItem("${SIDEBAR_KEY}")==="collapsed")d.dataset.sidebar="collapsed"}catch(e){}`;
 
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
@@ -30,12 +31,11 @@ function save(key: string, value: string) {
 
 export function useTheme() {
   const dark = useSyncExternalStore(subscribe, () => document.documentElement.classList.contains("dark"), () => false);
-  const toggle = () => {
-    const next = !document.documentElement.classList.contains("dark");
+  const setDark = (next: boolean) => {
     document.documentElement.classList.toggle("dark", next);
     save(THEME_KEY, next ? "dark" : "light");
   };
-  return { dark, toggle };
+  return { dark, setDark };
 }
 
 export function useSidebarMode() {
