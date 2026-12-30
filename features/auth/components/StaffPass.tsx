@@ -73,14 +73,12 @@ export function StaffPass({
                 {/* folded corner */}
                 <span className="absolute -top-[3px] -right-[3px] size-4 bg-[linear-gradient(225deg,#faf7f0_50%,#d9c1ad_50%)]" />
               </div>
-
               <div className="absolute top-[64px] right-[16px] left-[120px] flex flex-col gap-1.5">
                 <span className="font-typewriter text-[9px] font-bold tracking-[1.4px] text-[#9d948c] uppercase">Dept.</span>
                 <span className="font-inter text-[12px] leading-tight font-bold text-[#292624]">Creative &amp; Content</span>
                 <span className="mt-1 font-typewriter text-[9px] font-bold tracking-[1.4px] text-[#9d948c] uppercase">Floor</span>
                 <span className="font-inter text-[12px] leading-tight font-bold text-[#292624]">CTM, Noida</span>
               </div>
-
               {/* name, handwritten */}
               <p
                 className={cn(
