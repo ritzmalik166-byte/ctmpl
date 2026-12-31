@@ -114,7 +114,7 @@ function BuildDeskSection() {
       {/* desktop: the held scene */}
       <div data-desk className="relative hidden overflow-hidden lg:sticky lg:top-0 lg:flex lg:h-svh lg:items-center">
         <PaperWall tint="sage" />
-        <Container className="relative grid grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-center gap-14 pt-[84px] pb-8 xl:gap-20">
+        <Container className="relative grid grid-cols-[minmax(0,420px)_minmax(0,1fr)] items-center gap-14 pt-[84px] pb-8 xl:gap-20 portrait:grid-cols-1 portrait:gap-12">
           <div>
             <Eyebrow>{eyebrow}</Eyebrow>
             <SectionHeading headline={headline} type={FLOOR_H2_TYPE} />
@@ -137,7 +137,7 @@ function BuildDeskSection() {
             </ol>
 
             {/* the active step's note */}
-            <div className="relative mt-7 h-[150px]">
+            <div className="relative mt-7 h-[150px] portrait:h-[100px]">
               {steps.map((step) => (
                 <div key={step.number} data-blurb className="absolute inset-x-0 top-0">
                   <Note color="yellow" rotate={-1} className="px-6 pt-5 pb-6">
@@ -149,7 +149,7 @@ function BuildDeskSection() {
             </div>
           </div>
 
-          <BrowserWindow className="mx-auto w-full max-w-[min(720px,calc((100svh_-_170px)*1.4))]">
+          <BrowserWindow className="mx-auto w-full max-w-[min(720px,calc((100svh_-_170px)*1.4))] portrait:max-w-[min(100%,calc((100svh_-_760px)*1.4))]">
             {steps.map((step, i) => (
               <div key={step.screen} data-sheet={step.screen} className="absolute inset-0 origin-bottom-left" style={{ zIndex: steps.length - i }}>
                 <BuildDeskScreen screen={step.screen} />

@@ -256,7 +256,7 @@ function DigitalStory() {
       {/* desktop: the held machine */}
       <div data-desk className="relative hidden overflow-hidden lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:items-center">
         <PaperWall tint="blue" />
-        <Container className="relative grid grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-8 xl:grid-cols-[minmax(0,460px)_minmax(0,1fr)] xl:gap-16">
+        <Container className="relative grid grid-cols-[minmax(0,400px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-8 xl:grid-cols-[minmax(0,460px)_minmax(0,1fr)] xl:gap-16 portrait:grid-cols-1 portrait:gap-12">
           <div>
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
             <SectionHeading data-head="heading" headline={headline} type={FLOOR_H2_TYPE} />
@@ -274,7 +274,7 @@ function DigitalStory() {
               ))}
             </ol>
 
-            <div className="relative mt-6 h-[150px]">
+            <div className="relative mt-6 h-[150px] portrait:h-[100px]">
               {steps.map((step) => (
                 <div key={step.number} data-blurb className="absolute inset-x-0 top-0">
                   <Note color="green" rotate={1} className="px-6 pt-5 pb-6">
@@ -286,7 +286,7 @@ function DigitalStory() {
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[min(700px,calc((100svh_-_170px)*1.148))]">
+          <div className="relative mx-auto w-full max-w-[min(700px,calc((100svh_-_170px)*1.148))] portrait:max-w-[min(100%,calc((100svh_-_720px)*1.148))]">
             <FunnelMachine />
           </div>
         </Container>

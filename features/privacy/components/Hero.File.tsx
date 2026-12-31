@@ -44,7 +44,11 @@ function HeroFile({ className }: { className?: string }) {
             <div
               key={s.label}
               aria-hidden="true"
-              className="absolute h-[56%] w-[58%] origin-bottom [rotate:var(--r)] transition-[rotate,translate] duration-700 ease-[cubic-bezier(.3,1.6,.45,1)] lg:pointer-fine:group-hover/file:[rotate:var(--rh)] lg:pointer-fine:group-hover/file:[translate:0_-4cqw]"
+              className={cn(
+                "absolute h-[56%] w-[58%] origin-bottom [rotate:var(--r)] transition-[rotate,translate] duration-700 ease-[cubic-bezier(.3,1.6,.45,1)] lg:pointer-fine:group-hover/file:[rotate:var(--rh)] lg:pointer-fine:group-hover/file:[translate:0_-4cqw]",
+                // phones: the front sheet sits a little lower, clear of the words on the one behind
+                i === 2 && "max-sm:mt-[4cqw]",
+              )}
               style={{ left: s.x, top: `calc(14% + ${s.y})`, "--r": `${s.r}deg`, "--rh": `${s.rh}deg`, transitionDelay: `${i * 60}ms` } as CSSProperties}
             >
             <div data-pv-sheet className={cn("size-full rounded-[1.2cqw] px-[4.4cqw] pt-[4cqw] shadow-[0_0.8cqw_2cqw_rgb(61_41_20/0.14)]", s.tone)}>
@@ -128,8 +132,8 @@ function HeroFile({ className }: { className?: string }) {
         </div>
       </div>
 
-      {/* a strip of tape holding the file down */}
-      <span aria-hidden="true" className="absolute top-[21%] left-[1%] h-[4cqw] w-[17%] bg-tape shadow-[0_1px_3px_rgb(61_41_20/0.1)] [rotate:-24deg]" />
+      {/* a strip of tape holding the file down (not on phones, where it covers the first sheet's words) */}
+      <span aria-hidden="true" className="absolute top-[21%] left-[1%] hidden h-[4cqw] w-[17%] bg-tape sm:block shadow-[0_1px_3px_rgb(61_41_20/0.1)] [rotate:-24deg]" />
     </div>
   );
 }

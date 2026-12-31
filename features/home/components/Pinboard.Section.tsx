@@ -88,8 +88,12 @@ function Note({ tag, title, href, paper, tilt, pin, image }: PinboardNote) {
           <span
             className={`absolute inset-0 flex flex-col rounded-[3px] px-6 pt-8 pb-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-[clip-path] duration-[720ms] ease-[cubic-bezier(0.65,0,0.25,1)] motion-reduce:transition-none ${PAPER} ${SHEET_CLIP}`}
           >
-            <span className="font-inter text-[11px] leading-none font-bold tracking-[0.16em] text-stone uppercase">{tag}</span>
-            <span className="mt-2 line-clamp-3 text-[19px] leading-[1.18] font-bold text-balance text-ink-soft">{title}</span>
+            {/* category and date on a line each, so every note's date sits in the same place however narrow the note */}
+            <span className="flex flex-col gap-1.5 font-inter text-[11px] leading-none font-bold tracking-[0.16em] text-stone uppercase">
+              <span className="truncate">{category}</span>
+              {date && <time className="whitespace-nowrap">{date}</time>}
+            </span>
+            <span className="mt-2.5 line-clamp-5 text-[19px] leading-[1.18] font-bold text-ink-soft">{title}</span>
             <span className="mt-auto flex items-center gap-1.5 font-caveat text-xl leading-none text-[#b96245]">
               {pinboardCopy.readNote}
               <span aria-hidden="true">→</span>

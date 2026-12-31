@@ -25,7 +25,7 @@ function HeroSection() {
     <HeroMotion className="relative overflow-hidden bg-paper-wall">
       <PaperWall tint="rose" />
 
-      <Container className="relative grid items-center gap-14 pt-[120px] pb-20 sm:pb-24 lg:min-h-[calc(720px*var(--hs))] lg:grid-cols-[minmax(0,1fr)_calc(470px*var(--hs))] lg:gap-[calc(56px*var(--hs))] lg:pt-[140px] xl:grid-cols-[minmax(0,1fr)_calc(520px*var(--hs))]">
+      <Container className="relative grid items-center gap-14 pt-[120px] pb-12 sm:pb-24 lg:min-h-[calc(720px*var(--hs))] lg:grid-cols-[minmax(0,1fr)_calc(470px*var(--hs))] lg:gap-[calc(56px*var(--hs))] lg:pt-[140px] xl:grid-cols-[minmax(0,1fr)_calc(520px*var(--hs))]">
         <div className="relative z-10">
           <nav data-pv-in aria-label="Breadcrumb">
             <ol className="flex flex-wrap font-inter text-xs leading-[13.5px] font-bold tracking-[1.2px] whitespace-pre text-terracotta-deep uppercase">
@@ -93,7 +93,7 @@ function HeroSection() {
           </div>
         </div>
 
-        <HeroFile className="mx-auto max-w-[460px] lg:max-w-none" />
+        <HeroFile className="mx-auto max-w-[350px] sm:max-w-[460px] lg:max-w-none" />
       </Container>
     </HeroMotion>
   );
