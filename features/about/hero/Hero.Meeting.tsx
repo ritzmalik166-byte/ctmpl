@@ -92,15 +92,24 @@ function HeroMeeting({ alt }: { alt: string }) {
   /** Phones and tablets: the laptop's screen is tapped open. */
   const [zoomed, setZoomed] = useState(false);
   const screenBox = useRef<HTMLDivElement>(null);
+  const cross = useRef<HTMLButtonElement>(null);
+  const shutAt = useRef(-Infinity);
+  const shut = () => {
+    shutAt.current = performance.now();
+    setZoomed(false);
+  };
+  /** The screen takes half a second to shrink back: a tap that has just shut it must not land on it and open it again. */
+  const open = () => performance.now() - shutAt.current > 500 && setZoomed(true);
 
   useEffect(() => {
     if (!zoomed) return;
     // (pointerup, not click: iOS sends no click for a tap on plain page; a scroll ends in pointercancel, so it leaves the screen open)
+    // The cross shuts it on its own click: gone by pointerup, it would let that click through to the screen beneath, which opened again.
     const onUp = (e: PointerEvent) => {
       const t = e.target as Element;
-      if (!screenBox.current?.contains(t) && !t.closest("[data-chips]")) setZoomed(false);
+      if (!screenBox.current?.contains(t) && !cross.current?.contains(t) && !t.closest("[data-chips]")) shut();
     };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setZoomed(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && shut();
     document.addEventListener("pointerup", onUp);
     document.addEventListener("keydown", onKey);
     return () => {
@@ -425,15 +434,17 @@ function HeroMeeting({ alt }: { alt: string }) {
           </div>
           {/* shut, the whole screen is one tap target (its tabs are too small to hit); not needed where hovering opens it */}
           {!zoomed && (
-            <button type="button" tabIndex={-1} aria-hidden="true" onClick={() => setZoomed(true)} className="absolute inset-0 cursor-pointer lg:[@media(hover:hover)]:hidden" />
+            <button type="button" tabIndex={-1} aria-hidden="true" onClick={open} className="absolute inset-0 cursor-pointer lg:[@media(hover:hover)]:hidden" />
           )}
         </div>
         {zoomed && (
+          // (on the opened screen's top right corner, which is further in at lg; the ::before widens it to a 48px target)
           <button
+            ref={cross}
             type="button"
             aria-label="Close the laptop screen"
-            onClick={() => setZoomed(false)}
-            className="absolute top-[-5.7%] right-0 z-30 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-ink-warm text-white shadow-[0_3px_8px_rgb(61_41_20/0.35)] lg:hidden"
+            onClick={shut}
+            className="absolute top-[-5.7%] right-0 z-30 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-ink-warm text-white shadow-[0_3px_8px_rgb(61_41_20/0.35)] before:absolute before:-inset-2 before:content-[''] lg:top-[4.1%] lg:right-[18.3%] lg:translate-x-1/2 lg:[@media(hover:hover)]:hidden"
           >
             <svg aria-hidden="true" viewBox="0 0 12 12" width="12" height="12">
               <path d="m2 2 8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

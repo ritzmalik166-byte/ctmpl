@@ -8,7 +8,7 @@ import { episodes } from "../constants/podcasts.constants";
 
 /**
  * 03 · Episodes (Figma 316:2602): an episode per taped-up card, its number,
- * title and summary on the left, the paper player with Play / Download on the right.
+ * title and summary on the left, the paper player with Play (and Download, once its audio file is here) on the right.
  */
 function EpisodesSection() {
   const { eyebrow, headline, player, play, download, items } = episodes;
@@ -42,9 +42,12 @@ function EpisodesSection() {
                   <ButtonLink href={item.watch} title={play} target="_blank" rel="noopener noreferrer" variant="gradient" className="w-[120px] px-0">
                     {play}
                   </ButtonLink>
-                  <ButtonLink href={item.audio} title={download} variant="paper" download className="w-[140px] px-0">
-                    {download}
-                  </ButtonLink>
+                  {/* only with a real audio file: without one it saved this page's HTML */}
+                  {item.audio && (
+                    <ButtonLink href={item.audio} title={download} variant="paper" download className="w-[140px] px-0">
+                      {download}
+                    </ButtonLink>
+                  )}
                 </div>
               </div>
             </article>

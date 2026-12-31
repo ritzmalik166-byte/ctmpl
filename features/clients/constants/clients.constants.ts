@@ -119,7 +119,7 @@ export const visitorRegister = {
     "GHD Infra",
     "Lumora Estates",
     "Sikka Group",
-    "Sanskaar",
+    "Sanskar Realty",
     "VedVan",
   ],
   more: "…and 200+\nmore brands",

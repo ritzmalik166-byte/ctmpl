@@ -364,8 +364,8 @@ function RadioStory() {
         className="relative hidden overflow-hidden lg:motion-safe:sticky lg:motion-safe:top-0 lg:motion-safe:flex lg:motion-safe:h-svh lg:motion-safe:items-center"
       >
         <PaperWall tint="blue" />
-        <Container className="relative grid grid-cols-[minmax(0,430px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-6 xl:flex xl:justify-between xl:gap-16">
-          <div className="xl:w-[540px] xl:shrink-0">
+        <Container className="relative grid grid-cols-[minmax(0,430px)_minmax(0,1fr)] items-center gap-12 pt-[84px] pb-6 xl:flex xl:justify-between xl:gap-16 portrait:grid portrait:grid-cols-1 portrait:gap-12">
+          <div className="xl:w-[540px] xl:shrink-0 portrait:w-auto">
             <Eyebrow data-head="label">{eyebrow}</Eyebrow>
             <SectionHeading
               data-head="heading"
@@ -417,7 +417,7 @@ function RadioStory() {
           </div>
 
           {/* the prints, the producer's note and the tuner strip; sized to the screen's height */}
-          <div className="relative mx-auto w-full xl:mx-0 max-w-[min(620px,calc((100svh_-_250px)*1.32))]">
+          <div className="relative mx-auto w-full xl:mx-0 max-w-[min(620px,calc((100svh_-_250px)*1.32))] portrait:mx-auto portrait:max-w-[min(calc(100%_-_48px),calc((100svh_-_850px)*1.15))]">
             <div className="relative aspect-[3/2.37]">
               {steps.map((step, i) => (
                 <Print

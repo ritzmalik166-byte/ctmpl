@@ -55,7 +55,9 @@ export const aboutPodcast = {
   note: "Podcast = iPod + Broadcast.\nNow you know.",
 } as const;
 
-/** 03 · Episodes. Play opens the episode on YouTube (`watch`, the old site's links); the audio files aren't here yet: Download points at `audio` once added. */
+type Episode = { number: string; title: string; summary: string; length: string; watch: string; audio: string; rotate: number; tape: number };
+
+/** 03 · Episodes. Play opens the episode on YouTube (`watch`, the old site's links); the audio files aren't here yet: give an episode its file's address in `audio` (e.g. "/audio/episode-01.mp3") and its Download button shows. */
 export const episodes = {
   eyebrow: "Episodes",
   headline: { before: "Press ", highlight: "play", after: "." },
@@ -70,7 +72,7 @@ export const episodes = {
         "People often believe radio advertising is moving towards obsolescence because of digital media and the internet. Reports suggest it is still one of the best forms of advertising, effective in any media plan, and its advantages keep it popular with advertisers.",
       length: "12:40",
       watch: "https://youtu.be/-cfDmTtNJPk",
-      audio: "#",
+      audio: "",
       rotate: 0.5,
       tape: 2,
     },
@@ -81,11 +83,11 @@ export const episodes = {
         "An advertising agency takes over your company’s marketing process and runs it for you. You approve the work they send and they take care of the rest. Here are the main reasons to hand your branding to an agency.",
       length: "09:15",
       watch: "https://youtu.be/F1t40ODePsw",
-      audio: "#",
+      audio: "",
       rotate: -0.5,
       tape: -2,
     },
-  ],
+  ] as Episode[],
 } as const;
 
 /** 04 · What we talk about: a sticky note per topic. */

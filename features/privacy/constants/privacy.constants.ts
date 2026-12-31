@@ -94,7 +94,7 @@ export const policySections: readonly PolicySection[] = [
           },
           {
             term: "Company",
-            text: "(referred to as either \"the Company\", \"We\", \"Us\" or \"Our\" in this Agreement) refers to Creative Thinks Media Private Limited, 402-404, 4th Floor, Tower - A1, Corporate Park, Sector 142, Greater Noida, Uttar Pradesh 201305.",
+            text: "(referred to as either \"the Company\", \"We\", \"Us\" or \"Our\" in this Agreement) refers to Creative Thinks Media Private Limited, 7th Floor, Tower A2, Corporate Park, Sector 142, Noida, Uttar Pradesh 201305.",
           },
           {
             term: "Cookies",
